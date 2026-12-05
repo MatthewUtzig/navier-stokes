@@ -88,3 +88,7 @@ the proposed DSS profile and its finite-codimension stability estimate. It
 does not independently establish the profile, validate the missing
 computer-assisted certificate, or prove unforced blow-up. All conclusions
 remain conditional on the source theorem and its verification.
+
+## Supersession note — 2026-12-05
+
+The coefficient b_3/4 derived here is valid but conservative, not optimal under the same hypotheses. The annular tracking error is C_ann exp(n/2-kappa*s); it only needs to be o(n^(1/3)), so the phase can be synchronized at s=n/(2*kappa)+O(P), where the error is bounded. This improves the conditional coefficient to b_3/2. The stronger positive-measure-in-log-time proof and exact-rational checker are in DSS_LOCALIZED_L3_POSITIVE_MEASURE_LOG_TIME_WINDOWS_20261205_GPT62.md and check_dss_localized_l3_positive_measure_windows.py.
