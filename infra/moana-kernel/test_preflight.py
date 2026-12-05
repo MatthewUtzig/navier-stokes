@@ -89,7 +89,21 @@ class MoanaPreflightTests(unittest.TestCase):
         manifest = ready_manifest()
         manifest["resource_policy"]["max_parallel_workers"] = 4
         errors = validate_manifest(manifest, GOOD_METRICS)
-        self.assertTrue(any("max_parallel_workers must equal 2" in error for error in errors))
+        self.assertTrue(any("max_parallel_workers must be integer 2" in error for error in errors))
+
+    def test_boolean_coordinator_limits_are_rejected(self):
+        manifest = ready_manifest()
+        manifest["coordinator"]["max_jobs"] = True
+        manifest["coordinator"]["cpu_slots"] = True
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("coordinator.max_jobs must be integer 1" in error for error in errors))
+        self.assertTrue(any("coordinator.cpu_slots must be integer 1" in error for error in errors))
+
+    def test_boolean_resource_count_is_rejected_as_non_integer(self):
+        manifest = ready_manifest()
+        manifest["resource_policy"]["max_parallel_workers"] = True
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("max_parallel_workers must be integer 2" in error for error in errors))
 
     def test_non_private_worker_ip_is_rejected(self):
         manifest = ready_manifest()

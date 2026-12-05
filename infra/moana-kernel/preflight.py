@@ -23,17 +23,33 @@ def _number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
+def _integer(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
 def _private_ip(value: Any) -> bool:
     if not _nonempty(value):
         return False
     try:
-        return ipaddress.ip_address(value).is_private
+        address = ipaddress.ip_address(value)
+        return (
+            address.is_private
+            and not address.is_loopback
+            and not address.is_link_local
+            and not address.is_multicast
+            and not address.is_reserved
+            and not address.is_unspecified
+        )
     except ValueError:
         return False
 
 
 def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> list[str]:
     errors: list[str] = []
+    if not isinstance(manifest, dict):
+        return ["manifest must be a JSON object"]
+    if not isinstance(metrics, dict):
+        return ["metrics must be a JSON object"]
     coordinator = manifest.get("coordinator")
     network_policy = manifest.get("network_policy")
     policy = manifest.get("resource_policy")
@@ -48,10 +64,10 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         errors.append("coordinator.vpc_id is not configured")
     if not _private_ip(coordinator.get("private_ip")):
         errors.append("coordinator.private_ip must be a private address")
-    if coordinator.get("max_jobs") != 1:
-        errors.append("coordinator.max_jobs must remain 1")
-    if coordinator.get("cpu_slots") != 1:
-        errors.append("coordinator.cpu_slots must remain 1")
+    if not _integer(coordinator.get("max_jobs")) or coordinator.get("max_jobs") != 1:
+        errors.append("coordinator.max_jobs must be integer 1")
+    if not _integer(coordinator.get("cpu_slots")) or coordinator.get("cpu_slots") != 1:
+        errors.append("coordinator.cpu_slots must be integer 1")
 
     if not isinstance(network_policy, dict):
         errors.append("network_policy object is missing")
@@ -82,8 +98,8 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         "worker_min_cpu_cores": 24,
     }
     for key, expected in required_policy.items():
-        if policy.get(key) != expected:
-            errors.append(f"resource_policy.{key} must equal {expected}")
+        if not _integer(policy.get(key)) or policy.get(key) != expected:
+            errors.append(f"resource_policy.{key} must be integer {expected}")
 
     ttl = policy.get("heartbeat_ttl_seconds")
     if not _number(ttl) or ttl <= 0:
@@ -181,7 +197,7 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         if kind == "same_vpc" and _nonempty(worker_vpc) and _nonempty(coordinator_vpc):
             if worker_vpc != coordinator_vpc:
                 errors.append(f"{label}: same_vpc worker VPC differs from coordinator VPC")
-        if kind in {"vpc_peering", "transit_gateway"} and not _nonempty(path.get("route_id")):
+        if isinstance(kind, str) and kind in {"vpc_peering", "transit_gateway"} and not _nonempty(path.get("route_id")):
             errors.append(f"{label}: private peering/transit route_id is required")
 
         auth_ref = worker.get("auth_ref")
@@ -214,9 +230,9 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
 
     min_ready = policy.get("min_ready_workers", 4)
     max_parallel = policy.get("max_parallel_workers", 2)
-    if _number(min_ready) and ready_count < min_ready:
+    if _integer(min_ready) and ready_count < min_ready:
         errors.append(f"only {ready_count} workers are ready; {min_ready} are required")
-    if _number(max_parallel) and max_parallel > ready_count:
+    if _integer(max_parallel) and max_parallel > ready_count:
         errors.append("max_parallel_workers exceeds the ready-worker count")
 
     return errors
