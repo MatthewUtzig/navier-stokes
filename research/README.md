@@ -240,6 +240,10 @@ Run the regression with:
 - [Landau DSS Hodge-excess positive series](LANDAU_DSS_HODGE_EXCESS_POSITIVE_SERIES_20261205.md) computes the kinetic and vorticity angular masses of the degree-minus-one Landau family and derives an exact positive power series for `M - 4L/3`; the sharp Hodge ratio is approached only as the angular amplitude tends to zero.
 - `check_landau_dss_hodge_excess_positive_series.py` checks the exact rational coefficients, strict positivity, and leading ratio asymptotic. The application to a DSS profile remains conditional on differentiated far-field convergence and stationarity.
 
+
+## Explicit Landau Hodge gap from tail amplitude
+- [Explicit amplitude-dependent Landau Hodge gap](LANDAU_HODGE_GAP_EXPLICIT_AMPLITUDE_BOUND_20261205.md) proves a coefficientwise series inequality and converts it into a quantitative lower bound for `M/L - 4/3` in terms of the normalized Landau kinetic-tail amplitude.
+- `check_landau_hodge_gap_explicit_amplitude_bound.py` checks the coefficient factorization, positivity, geometric-series amplitude bound, and rational sample cases. DSS application remains conditional on the stationary far-field classification.
 ## Fully explicit Sobolev-four DSS local floor
 - [Explicit Sobolev constant and fully explicit DSS enstrophy floor](DSS_PROFILE_EXPLICIT_SOBOLEV4_LOCAL_FLOOR_20261205.md) proves the conservative vector Sobolev constant C_S=4 from the L1 Sobolev/Loomis–Whitney inequality, removing the free Sobolev input from the witness-to-local-gradient bound.
 - Exact-rational checker: check_dss_profile_sobolev4_local_floor.py.
