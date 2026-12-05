@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Exact-rational checks for the simplified periodic-profile threshold."""
+"""Exact-rational minimizer check for the sharpened periodic-profile threshold.
+
+The sharp matrix factor and explicit Sobolev reduction are checked by the
+companion trace-free matrix and explicit Sobolev scripts.
+"""
 from fractions import Fraction
 
 
