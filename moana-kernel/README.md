@@ -60,7 +60,7 @@ cryptographic trust.
 
 ## Read-only worker observation probe
 
-`worker_probe.py` is an M2 preparation utility for Linux worker candidates. It reads local procfs and filesystem metadata only and emits a JSON observation record containing load per vCPU, available memory, CPU/I/O PSI, D-state count, scratch free space, and the observed mountpoint/filesystem. It does not contact the network, read credentials, start subprocesses, create scheduler leases, or transfer artifacts.
+`worker_probe.py` is an M2 preparation utility for Linux worker candidates. It reads local procfs and filesystem metadata only and emits a JSON observation record containing load per vCPU, available memory, CPU/I/O PSI, D-state count, scratch free space, root-filesystem used percentage, and the observed scratch mountpoint/filesystem. It does not contact the network, read credentials, start subprocesses, create scheduler leases, or transfer artifacts.
 
 The output is explicitly `unattested_local_observation` and sets `admission_decision` to `not_authorized`. It deliberately omits canonical worker ID, registration, signed heartbeat, private-route/application-handshake, transfer-cost, persistent-mount attestation, active-job count, CPU-slot count, ABI, kernel-digest, and dispatch fields. The authenticated X48 control plane must independently verify and attach those facts; raw worker JSON must never be promoted directly into trusted admission booleans.
 

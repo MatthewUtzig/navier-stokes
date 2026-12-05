@@ -79,6 +79,20 @@ def _count_d_state_processes(proc_root: pathlib.Path) -> int | None:
     return count
 
 
+def _disk_used_percent(path: pathlib.Path) -> float | None:
+    try:
+        usage = shutil.disk_usage(path)
+    except OSError:
+        return None
+    total, free = usage.total, usage.free
+    if (
+        type(total) is not int or type(free) is not int
+        or total <= 0 or free < 0 or free > total
+    ):
+        return None
+    return (total - free) * 100.0 / total
+
+
 def _unescape_mount_field(value: str) -> str:
     return re.sub(
         r"\\([0-7]{3})",
@@ -118,6 +132,7 @@ def collect_snapshot(
     *,
     proc_root: str | pathlib.Path = "/proc",
     mountinfo_path: str | pathlib.Path | None = None,
+    root_path: str | pathlib.Path = "/",
     cpu_count: int | None = None,
     load1: float | None = None,
     observed_at_utc: str | None = None,
@@ -144,6 +159,7 @@ def collect_snapshot(
     except OSError:
         scratch_free_gib = None
 
+    root_disk_used_percent = _disk_used_percent(pathlib.Path(root_path))
     mountinfo = pathlib.Path(mountinfo_path) if mountinfo_path else proc / "self" / "mountinfo"
     mount = _observed_mount(scratch, mountinfo)
     if observed_at_utc is None:
@@ -165,6 +181,7 @@ def collect_snapshot(
         "scratch_path_observed": str(scratch),
         "scratch_free_gib_observed": scratch_free_gib,
         "scratch_mount_observation": mount,
+        "root_disk_used_percent_observed": root_disk_used_percent,
         "admission_decision": "not_authorized",
         "attestation_note": (
             "All fields are untrusted worker-local observations. No worker ID, "
@@ -179,11 +196,13 @@ def main() -> int:
     parser.add_argument("--scratch-path", required=True)
     parser.add_argument("--proc-root", default="/proc")
     parser.add_argument("--mountinfo")
+    parser.add_argument("--root-path", default="/")
     args = parser.parse_args()
     snapshot = collect_snapshot(
         args.scratch_path,
         proc_root=args.proc_root,
         mountinfo_path=args.mountinfo,
+        root_path=args.root_path,
     )
     print(json.dumps(snapshot, indent=2, sort_keys=True))
     return 0
