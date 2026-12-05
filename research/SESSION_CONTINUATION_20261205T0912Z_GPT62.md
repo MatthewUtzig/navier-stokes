@@ -38,3 +38,10 @@ This is a small rigorous logical cleanup in a conditional necessary-condition ar
 - Therefore the Leray-projected nonlinear term changes by O(R^-1/2) in H^-1. The proof uses the R^3 Sobolev inequality, L2-L6 interpolation to L4, and the L2 boundedness of the Leray projection.
 - Exact rational exponent checker passed, Python byte-compilation passed, and git diff --check passed.
 - Commit 6542a2d (research: bound nonlinear stress of solenoidal cutoff) pushed to origin. This is a nonlinear-stress estimate only; it does not bound the dilation term y dot grad B_R, correction time derivative, or full profile residual, and does not prove blow-up.
+
+
+## Pull request / integration status
+- Existing PR #59 is OPEN: https://github.com/MatthewUtzig/navier-stokes/pull/59.
+- It now points at head e4f882a3d4c9ab5411c7f0522a33d6660b2657c2, matching the pushed branch head.
+- The local graph reports 206 commits on origin/main not contained in this branch and 81 commits on this branch not contained in origin/main. GitHub currently reports mergeable UNKNOWN, mergeStateStatus UNKNOWN, and no status checks in the PR response.
+- Do not merge blindly or force-update/rebase this shared branch while the checkout has concurrent uncommitted research changes. The work is published to the research branch and PR #59; integration into main remains blocked pending a safe clean-worktree rebase/update, fresh checks, and review.
