@@ -90,7 +90,7 @@
       "priority": "P0",
       "title": "Reconcile Moana roles, route, leases, resource gates, and task manifests",
       "status": "blocked_admission",
-      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, Kūkülü lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
+      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, K\u016bk\u00fcl\u00fc lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
     },
     {
       "id": "NS-13",
@@ -139,6 +139,13 @@
       "base_sha": "6e1569bddadf68dfe700000ad8cd8ea1f0eb17c7",
       "notes": "PR 757 records the corrected one-half gradient coefficient and exact-rational absorption budget. The qualitative L(3,2) to BKM limit remains conditional; this is not a blow-up theorem.",
       "pr": 757
+    },
+    {
+      "id": "NS-19",
+      "priority": "P1",
+      "title": "Bounded-rate approximation of the Q5 two-endpoint Riccati extremizer",
+      "status": "in_progress_model_side",
+      "notes": "Builds on merged PR #737 (6e1569bddadf68dfe700000ad8cd8ea1f0eb17c7) and merged PR #749 (single initial endpoint pulse); scalar-control regularization only, no PDE feedback closure."
     }
   ],
   "evidence_levels": [
