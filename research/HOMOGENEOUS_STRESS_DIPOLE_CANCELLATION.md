@@ -87,6 +87,57 @@ This proves the lemma. \(\square\)
 
 The lemma does not require \(T\) to be symmetric or positive. It is a consequence of homogeneity and the double-divergence structure.
 
+## 2.1 Finite-radius dipole-defect identity
+
+The same annulus calculation gives an exact identity without assuming homogeneity. For a general \(C^2\) stress on an exterior region, define
+\[
+\Phi_k(r)=\int_{\partial B_r}T_{kj}n_j\,dS,\qquad
+\Psi_k(r)=\int_{\partial B_r}y_k\,G\cdot n\,dS,
+\quad G_i=\partial_jT_{ij}.
+\]
+Then
+\[
+\boxed{
+r^4\int_{S^2}\theta_k f(r\theta)\,d\theta
+=\partial_{\log r}\big(\Psi_k(r)-\Phi_k(r)\big),
+\qquad f=\partial_iG_i.
+}
+\]
+Indeed, integrating \(y_k f\) over an annulus and integrating by parts gives
+\[
+\int_a^b r^{-1}
+\left(r^4\int_{S^2}\theta_k f(r\theta)\,d\theta\right)dr
+=[\Psi_k-\Phi_k]_a^b.
+\]
+Differentiating in the outer radius proves the identity.
+
+For \(T=T_0+E\), with \(T_0\) homogeneous of degree \(-2\) and
+\[
+|\nabla^m E(y)|\leq C_m |y|^{-2-\delta-m},
+\qquad m=0,1,2,\quad \delta>0,
+\]
+the homogeneous part has constant \(\Psi_k-\Phi_k\), while the remainder contributes
+\[
+\Psi_k^E(r)-\Phi_k^E(r)=O(r^{-\delta}),
+\qquad
+\partial_{\log r}(\Psi_k^E-\Phi_k^E)=O(r^{-\delta}).
+\]
+Consequently the degree-one component of the pressure source is \(O(r^{-4-\delta})\), not critical \(r^{-4}\). Its radial pressure exponent is \(-2-\delta\), whose degree-one multiplier is \(\delta(\delta+3)\ne0\).
+
+This identity gives a practical computer-assisted target: certify the logarithmic derivative of two boundary fluxes, rather than estimating the degree-one angular projection of the full second-derivative source directly.
+
+## 2.2 Certificate-ready use of the finite-radius identity
+
+For a candidate profile represented by a spectral or interval-enclosed approximation, the identity suggests a direct audit:
+
+1. On a logarithmic radial grid, enclose \(T_{ij}=W_iW_j\) and its first two spatial derivatives on each sphere.
+2. Use validated spherical quadrature to enclose \(\Phi_k(r)\) and \(\Psi_k(r)\).
+3. Enclose \(\partial_{\log r}(\Psi_k-\Phi_k)\), either by differentiating the spectral representation or by a validated derivative enclosure.
+4. Verify a bound \( |\partial_{\log r}(\Psi_k-\Phi_k)|\leq C r^{-\delta}\) over the certified tail range.
+5. Conclude that the degree-one source coefficient is \(O(r^{-4-\delta})\), and use the nonresonant degree-one pressure multiplier for the remainder.
+
+This tests the pressure compatibility in the structure actually used by the PDE. It is not a substitute for validating the full profile residual or the other angular pressure modes.
+
 ## 3. Consequence for a homogeneous incompressible velocity tail
 
 If \(W=r^{-1}A(\theta)\) is divergence-free, then
