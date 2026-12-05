@@ -655,3 +655,9 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - [Local period-error stability implies BKM divergence](DSS_LOCAL_PERIOD_ERROR_TO_BKM_TRANSFER.md) weakens global homogeneous-\dot H^1 tracking to an eventual per-period local curl-error budget on the finite ball carrying positive profile vorticity mass. The exact-rational checker and unit tests certify only the scalar bound propagation; the profile mass and local error receipt remain analytic inputs. This is a conditional transfer theorem, not a blow-up construction.
 - Run: `python3 -B research/test_dss_local_period_error_to_bkm_transfer.py`.
+
+
+## Candidate half-period rotational symmetry and critical-L3 transfer
+
+- [Half-period rotation doubles the DSS critical-L3 shell density](DSS_HALF_PERIOD_ROTATION_DOUBLES_L3_SHELL_DENSITY.md) uses the exact profile symmetry \(W(s+S/2,y)=QW(s,Q^{-1}y)\), with \(Q\) the candidate's \(\pi/19\) rotation, to show that the far-field angular mass is \(S/4\)-periodic. This halves the log-radius shell spacing and doubles the profile's logarithmic \(L^3\)-mass coefficient. Combined with the single \(\kappa\in(0,1/4)\) supplied by Theorem 1.1, it gives an all-time lower bound \(8\kappa m_0/S\) for the scale-invariant physical \(L^3\) norm cubed divided by \(\log(T/(T-t))\). Conditional on the far-field tail, positive trace, exact symmetry and stability hypotheses; it does not verify the missing certificate.
+- Exact-rational regression: **check_dss_half_period_rotation_l3_shell_density.py**. It checks cap/patch constants, the tail-radius threshold, the factor-of-two shell density, and the fixed-\(\kappa\) transfer coefficient; it does not verify any PDE or certificate hypothesis.
