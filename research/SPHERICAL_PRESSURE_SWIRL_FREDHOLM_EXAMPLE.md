@@ -48,10 +48,10 @@ Using (dS=2\pi\,dc) after azimuthal integration,
 &=\boxed{-\frac{64\pi}{15}\alpha}.
 \end{aligned}
 \]
-Thus the Fredholm condition for ((\Delta_{S^2}+2)Q=G_A) holds in this family if and only if \(\alpha=0\).
+Thus the Fredholm condition for ((\Delta_{S^2}+2)Q=-G_A) holds in this family if and only if \(\alpha=0\).
 
 - For \(\alpha\ne0\), no smooth degree-(-2) homogeneous pressure coefficient (Q) solves the leading pressure Poisson equation for this velocity tail.
-- For \(\alpha=0\), (G_A=-2) is constant, so (Q=-1) is one solution; the degree-one gauge freedom remains and later profile/correction equations still need checking.
+- For \(\alpha=0\), (G_A=-2) is constant, so the correctly signed equation has (Q=1) as one solution; the degree-one gauge freedom remains and later profile/correction equations still need checking.
 
 ## 3. Interpretation
 

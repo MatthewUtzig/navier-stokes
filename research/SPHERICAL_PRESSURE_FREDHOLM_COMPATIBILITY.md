@@ -42,7 +42,7 @@ For a scalar homogeneous function r^\alpha Q(n),
 \]
 At alpha=-2 this gives the necessary angular pressure equation
 \[
-\boxed{(\Delta_{S^2}+2)Q=G_A,\qquad
+\boxed{(\Delta_{S^2}+2)Q=-G_A,\qquad
 G_A(n):=\operatorname{tr}(M_A(n)^2).}
 \]
 

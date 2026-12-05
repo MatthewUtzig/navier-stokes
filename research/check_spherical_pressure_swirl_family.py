@@ -38,11 +38,11 @@ def main() -> None:
             assert observed == 0
         else:
             assert observed != 0
-    # For alpha=0, G=-2 is constant and Q=-1 solves (Delta_S2+2)Q=G.
-    assert 2 * F(-1) == F(-2)
+    # For alpha=0, G=-2 is constant and Q=1 solves (Delta_S2+2)Q=-G.
+    assert 2 * F(1) == -F(-2)
     print("PASS: exact axial l=1 projection is -64*pi*alpha/15")
     print("PASS: Fredholm compatibility holds in this family iff alpha=0")
-    print("PASS: alpha=0 has constant angular pressure solution Q=-1")
+    print("PASS: alpha=0 has constant angular pressure solution Q=1")
     print("SCOPE: smooth divergence-free homogeneous tail only; no DSS profile or blow-up theorem")
 
 
