@@ -146,15 +146,17 @@ Hence \(L\ne0\). Since \(L\ge0\),
 
 Combining this theorem with the corrected finite-part trace estimate gives
 \[
-S(R)=P N(\log R)\longrightarrow L,
+S_{\rm av}(R):=N(\log R)\longrightarrow L_{\rm av},
 \qquad
-S(R)\ge \frac L2
+S_{\rm int}(R):=P S_{\rm av}(R)\longrightarrow P L_{\rm av}.
+\]
+Consequently,
+\[
+S_{\rm int}(R)\ge \frac{P L_{\rm av}}2
 \quad\text{for all sufficiently large }R.
 \]
-Thus \(L\) is the unnormalized period-integrated trace coefficient, while
-\(\Lambda_{\rm tr}=L/P\) is the normalized period average. The result gives a
-positive annular space-time \(L^2\) lower bound and the associated critical
-\(L^3\) lower bound.
+Here \(S_{\rm av}\) is the period-averaged spherical trace and \(S_{\rm int}\)
+is the period-integrated trace used in the critical \(L^3\) lower bound.
 
 The result is conditional on the stated profile class, canonical pressure, shell-average closure, annular time modulus, and \(L^3\) mild continuation criterion. It proves strict positivity of the radial trace coefficient for a nonzero profile in that class. It does **not** prove that such a profile exists, validate any external numerical certificate, or by itself establish an unforced Navier–Stokes blow-up solution.
 
