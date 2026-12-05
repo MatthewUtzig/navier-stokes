@@ -66,3 +66,5 @@ These notes are diagnostics, not claims that the announced theorem is false or i
 - `research/PERIODIC_PROFILE_PEAK_STRAIN_EIGENVALUE_OBSTRUCTION.md` derives the necessary strict lower bound `ess sup lambda_max(S) > 1/4` from the period-averaged vorticity identity, with the sharper `1/4 + nu A/B` bound. The exact-rational companion checks the algebra, not a numerical profile.
 
 - `research/PERIODIC_RESONANT_COEFFICIENT_RESOLVENT.md` gives the unique periodic resolvent for the resonant degree-\(-3\) far-field coefficient when the degree-one pressure kernel may vary in similarity time. Its exact-rational companion checks the Fourier multiplier and contraction factor; neither file establishes a profile or blow-up theorem.
+
+- `research/PERIODIC_FAR_FIELD_COEFFICIENT_RESOLVENT_HIERARCHY.md` extends the cubic coefficient calculation to all higher homogeneous orders, with a unique relative-periodic resolvent and the sharp kernel bound `2/(m-1)`. Its exact-rational companion checks Fourier multipliers only.
