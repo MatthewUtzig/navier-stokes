@@ -402,3 +402,9 @@ Run the regression with:
 ## Exact divergence-free Hodge sharpening for DSS-to-BKM transfer
 - The global tracking-to-BKM estimate uses the homogeneous Hodge identity to obtain `||curl E||_2 = ||grad E||_2` for divergence-free tracking error, replacing the previous coarse `sqrt(2)`/`3/2` constant by `1`.
 - The exact-rational checker bounds the per-period curl-error integral from the tracking constant, period and exponential-decay envelope; regression tests verify the improved `2/3` error-budget factor.
+
+## Physical mixed-norm scaling clarification (2026-12-05)
+
+- `DSS_PHYSICAL_MIXED_NORM_CRITICALITY_LEMMA_20261205T1145Z_GPT62.md` derives the exact physical-time weight for arbitrary spatial derivative order and dimension, distinguishing scale-critical physical norms from one-period profile norms. Its exact-rational checker covers dimensions 2–8 and derivative orders 0–3; this is a scaling identity, not a regularity theorem.
+- `DSS_PRESSURE_PROFILE_PHYSICAL_SCALING_AUDIT_20261205.md` derives the similarity-time translation induced by physical dilation, the exact pressure-gradient/time-Jacobian identity, and the exponential weights in physical mixed norms.
+- `DSS_L3_TIME_INTEGRATED_PRESSURE_VARIATION.md` and `check_dss_time_integrated_pressure_variation.py` now distinguish similarity-profile norms from physical-field norms and test phase-shift invariance and scaling exponents exactly.
