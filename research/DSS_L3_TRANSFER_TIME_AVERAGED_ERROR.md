@@ -18,14 +18,13 @@ e_R(s)=\|U(s)-W(s)\|_{L^3(B_R)}.
 Replace pointwise convergence by the moving-window condition
 \[
 \boxed{\quad
-\int_{s_0+nP-\delta}^{s_0+nP+\delta}e_R(s)^3\,ds
-\longrightarrow0
-\quad(n\to\infty)
+\liminf_{n\to\infty}
+\int_{s_0+nP-\delta}^{s_0+nP+\delta}e_R(s)^3\,ds=0
 \quad}
 \]
 for every fixed finite R, phase s_0, and 0<delta<P/4 for which U is defined on sufficiently late windows.
 
-This is a strictly weaker mode of control: it permits large tracking-error spikes on small sets of similarity times, provided their local cubed L3 mass on each fixed translated window vanishes.
+This is a strictly weaker mode of control: it permits large tracking-error spikes on small sets of similarity times and only requires arbitrarily low integrated error along an unbounded subsequence of translated windows.
 
 ## 2. Theorem
 
@@ -73,16 +72,16 @@ for |s-s_0|<=delta. Relative periodicity and orthogonality preserve centered-bal
 I_n=[s_0+nP-delta,s_0+nP+delta].
 \]
 
-The moving-window hypothesis gives
+The moving-window hypothesis gives \(\liminf_{n\to\infty}A_n=0\), where
 \[
-A_n:=\int_{I_n}e_R(s)^3\,ds\to0.
+A_n:=\int_{I_n}e_R(s)^3\,ds\ge0.
 \]
-Chebyshev's inequality yields
+Therefore there is an unbounded subsequence of indices along which \(A_n\to0\). Chebyshev's inequality yields
 \[
 \left|\{s\in I_n:e_R(s)\ge M/2\}\right|
 \le \left(\frac2M\right)^3A_n.
 \]
-For all sufficiently large n, the right-hand side is less than delta. Since |I_n|=2delta, the good set
+For every sufficiently late index in that subsequence, the right-hand side is less than delta. Since |I_n|=2delta, the good set
 \[
 G_n=\{s\in I_n:e_R(s)<M/2\}
 \]
@@ -97,11 +96,11 @@ Critical Navier-Stokes scaling gives
 \|u(t)\|_{L^3(B_{R\sqrt{T-t}}(x_0))}
 =\|U(-\log(T-t))\|_{L^3(B_R)}.
 \]
-The map t(s)=T-e^{-s} is bi-Lipschitz on each finite interval I_n, so it maps the positive-measure set G_n to a positive-measure physical-time set. These sets approach T as n tends to infinity. Thus for every M>0 the physical L3 norm exceeds M on positive-measure time sets arbitrarily close to T. This proves the essential-supremum divergence. QED.
+The map t(s)=T-e^{-s} is bi-Lipschitz on each finite interval I_n, so it maps the positive-measure set G_n to a positive-measure physical-time set. The selected subsequence of windows approaches T. Thus for every M>0 the physical L3 norm exceeds M on positive-measure time sets arbitrarily close to T. This proves the essential-supremum divergence. QED.
 
 ## 4. Why this is a genuine weakening
 
-Pointwise convergence e_R(s)->0 implies the moving-window condition: for fixed delta, the integral is bounded by 2delta times the supremum of e_R^3 on the window, which tends to zero.
+Pointwise convergence e_R(s)->0 implies the stronger moving-window limit A_n->0, hence the stated liminf condition. The liminf condition is strictly weaker: it only requires an unbounded subsequence of windows with arbitrarily small integrated error.
 
 The converse is false in general. A sequence of increasingly narrow, increasingly tall spikes can have vanishing integral on each window while failing pointwise convergence to zero. The theorem tolerates such spikes because the profile lower bound is needed only on a positive-measure subset.
 

@@ -26,6 +26,12 @@ def main() -> None:
         assert good_measure_lower_bound == delta
         assert good_measure_lower_bound > 0
 
+    # A_n may fail to converge to zero: a zero liminf still supplies an
+    # unbounded subsequence of windows with arbitrarily small bad-set bound.
+    window_errors = [Fraction(1), Fraction(1, 100), Fraction(2), Fraction(1, 1000), Fraction(3)]
+    assert min(window_errors[1::2]) == Fraction(1, 1000)
+    assert max(window_errors[::2]) > 1
+
     # Critical L3 scaling: amplitude cubed cancels the 3D spatial Jacobian.
     assert 3 * Fraction(-1, 2) + Fraction(3, 2) == 0
 
