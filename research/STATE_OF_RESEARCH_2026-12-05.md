@@ -275,3 +275,32 @@ Three independent cutoff estimates were also merged: interior pressure defect O(
 GitHub merges: PR #358 (bad3335), #359 (793be8b), #360 (af603c4), and #368 (59d7be4). See the master prompt's dated session-correction section for the complete merge SHAs and assumptions.
 
 The Moana fleet audit remains fail-closed: four logical worker identities are recorded, but no complete signed worker enrollment, canonical endpoint mapping, persistent scratch attestation, or private VPC path has been verified. No worker or subagent was dispatched. The x48 coordinator had high load and I/O pressure during inspection. The one-hour work target was not completed in this chat block; continue the research cycle rather than treating this session as a completed hour.
+
+
+## 10. One-sign-swirl exclusion of the lowest toroidal DSS mode (5 December 2026)
+
+A new conditional obstruction links the physical angular-momentum invariant to the axisymmetric DSS far-field tangent.
+
+For \(\Gamma=r u_\theta\), the swirl equation is
+\[
+\partial_t\Gamma+u_r\partial_r\Gamma+u_z\partial_z\Gamma
+=\nu(\partial_{rr}-r^{-1}\partial_r+\partial_{zz})\Gamma.
+\]
+The equivalent \(\eta=u_\theta/r\) equation and the parabolic maximum principle preserve the sign of \(\Gamma\) when its initial sign is fixed. Under the stated decay, the finite axial angular momentum
+\[
+L_z=\int_{\mathbb R^3}\Gamma\,dx
+\]
+is conserved.
+
+Assume a backward-DSS profile tracks the physical rescaling globally in \(L^6\) at rate \(e^{-\kappa s}\) with the strict condition \(\kappa>1/4\), and has a uniform axisymmetric cylinder-tangent expansion. The \(l=1\) toroidal coefficient \(a(\xi)\), periodic in logarithmic radius, reconstructs a physical \(r^{-1}a(\log r)\sin\theta\) swirl tail. Local \(L^6\) convergence transfers the sign of the physical angular-momentum density to this tail. Thus \(a\) must have the sign of the physical swirl. If nonzero, its periodicity makes the angular momentum in a sequence of growing annuli increase like \(R^3\), contradicting the finite conserved total angular momentum. Therefore \(a\equiv0\).
+
+For odd axisymmetric tangents, this removes only the toroidal \(l=1\) mode. Higher toroidal swirl modes remain. Combining the exclusion with the symmetry-conditioned Hodge estimates gives the gap \(36/7\) for the full odd axisymmetric class with higher swirl, rather than only for the no-swirl subclass.
+
+Files added:
+- **research/DSS_AXISYMMETRIC_SWIRL_L1_TOROIDAL_EXCLUSION.md**
+- **research/check_dss_axisymmetric_swirl_l1_toroidal_exclusion.py**
+- Index entry in **research/README.md**
+
+Verification: the new exact-rational checker and the existing symmetry-Hodge checker both pass in normal, **-O**, and **-OO** modes; **git diff --check** passes. The checker covers transfer exponents, angular projection normalization, logarithmic shell scaling, and a finite exact-rational modal grid; the all-mode lower bounds follow from the displayed closed-form inequalities. It does not verify the PDE maximum principle or the profile/tracking hypotheses.
+
+Evidence status: **conditional analytic theorem**, not a profile construction and not a blow-up proof. The strict \(L^6\) tracking rate, uniform far-field tangent expansion, odd symmetry, one-sign swirl, and finite angular momentum must all be established for any proposed solution before the improved Hodge gap can be used.
