@@ -230,7 +230,142 @@ Run the standard-library regression checks:
 ```sh
 python3 -B research/check_trace_free_gradient_stretching_bound.py
 python3 -B research/check_periodic_profile_amplitude_threshold.py
+python3 -B research/check_betchov_strain_peak_threshold.py
 python3 -B research/check_explicit_profile_sobolev_constant.py
 ```
 
 For a candidate profile, rigorously bound X(s), Y(s), and the cubic N(W(s)) over a full period. Verify periodic closure and the exact enstrophy identity. A certified upper bound for max_s X(s) below 2 sqrt(3) pi nu^(3/4) would contradict the assumed nontrivial profile hypotheses. A profile above the threshold is not thereby validated.
+
+
+## 7. Stronger global bound from the Betchov strain identity
+
+The pointwise trace-free-gradient estimate above is not the strongest way to
+control the integrated cubic term. The vorticity and gradient enstrophy
+identities give an additional cancellation, the integrated Betchov identity.
+
+Let
+\[
+A=\nabla W=S+K,\qquad S=\tfrac12(A+A^T),\qquad K=\tfrac12(A-A^T).
+\]
+Since \(K\) is skew-symmetric in three dimensions, write \(Kx=k\times x\).
+With the convention \(\omega=\nabla\times W\), one has \(k=\omega/2\) and
+\[
+K^2=kk^T-|k|^2I.
+\]
+The pointwise cubic integrand therefore satisfies
+\[
+\begin{aligned}
+\partial_jW_k\,\partial_kW_i\,\partial_jW_i
+&=\operatorname{tr}(A^TA^2)\\
+&=\operatorname{tr}(S^3)-\operatorname{tr}(SK^2)\\
+&=\operatorname{tr}(S^3)-k^TSk\\
+&=\operatorname{tr}(S^3)-\tfrac14\,\omega\cdot S\omega.
+\end{aligned}
+\]
+
+For divergence-free fields with the stated decay, the vorticity-form
+enstrophy identity has nonlinear term
+\(-\int\omega\cdot S\omega\), while the gradient-form identity has
+nonlinear term \(N(W)\). The identities
+\[
+\|\nabla W\|_2^2=\|\omega\|_2^2,\qquad
+\|\Delta W\|_2^2=\|\nabla\omega\|_2^2
+\]
+make their linear and drift terms identical. Hence, at each profile time,
+\[
+N(W)=-\int_{\mathbb R^3}\omega\cdot S\omega\,dy.
+\]
+Integrating the pointwise algebraic formula then gives
+\[
+\boxed{
+N(W)=\frac43\int_{\mathbb R^3}\operatorname{tr}(S^3)\,dy.
+}
+\]
+This is the Betchov strain-form identity used below. Its boundary terms
+vanish under the polynomial-tail hypotheses in
+\`PERIODIC_PROFILE_ENSTROPHY_POLYNOMIAL_TAIL_AUDIT.md\`; in particular,
+\(W=O(|y|^{-1})\), \(\nabla W=O(|y|^{-2})\), and
+\(\nabla^2W=O(|y|^{-3})\) are compatible with the required integrability.
+No assumption \(W\in L^2\) is needed.
+
+
+For a symmetric trace-free \(3\times3\) matrix, the sharp eigenvalue
+inequality is
+\[
+|\operatorname{tr}(S^3)|\leq \frac1{\sqrt6}|S|_F^3.
+\]
+Thus
+\[
+|N(W)|\leq \frac4{3\sqrt6}\|S\|_3^3.
+\]
+
+Use the sharp scalar Sobolev inequality on \(\mathbb R^3\),
+\[
+\|f\|_6\leq C_S\|\nabla f\|_2,\qquad
+C_S=\frac{2^{2/3}}{\sqrt3\,\pi^{2/3}},
+\]
+together with Kato's inequality
+\(\|\nabla |S|\|_2\leq\|\nabla S\|_2\) and interpolation:
+\[
+\|S\|_3^3
+\leq \|S\|_2^{3/2}\|S\|_6^{3/2}
+\leq C_S^{3/2}\|S\|_2^{3/2}\|\nabla S\|_2^{3/2}.
+\]
+For divergence-free \(W\), integration by parts (or Fourier
+Plancherel) gives the exact tensor norm identities
+\[
+\|S\|_2^2=\tfrac12 X^2,\qquad
+\|\nabla S\|_2^2=\tfrac12 Y^2.
+\]
+Since \(C_S^{3/2}=2/(3^{3/4}\pi)\), we obtain
+\[
+\begin{aligned}
+|N(W)|
+&\leq \frac4{3\sqrt6}\,
+C_S^{3/2}\left(\frac{XY}{2}\right)^{3/2}\\
+&=\frac{2}{3^{9/4}\pi}X^{3/2}Y^{3/2}.
+\end{aligned}
+\]
+The matrix inequality and scalar Sobolev constant are individually sharp.
+Their combination is a rigorous bound, but simultaneous equality need not
+be attainable by an admissible decaying divergence-free profile.
+
+
+## 8. Explicit sharp-Sobolev peak-amplitude threshold
+
+At a maximum \(s_*\) of the periodic function \(X(s)^2\), the derivative
+vanishes and the enstrophy identity gives
+\[
+\nu Y_*^2+\tfrac14X_*^2=-N(W(s_*))
+\leq \frac{2}{3^{9/4}\pi}X_*^{3/2}Y_*^{3/2}.
+\]
+Writing \(r=Y_*/X_*>0\) and dividing by \(X_*^2\),
+\[
+X_*\geq \frac{3^{9/4}\pi}{2}
+\left(\nu r^{1/2}+\tfrac14r^{-3/2}\right).
+\]
+The unique minimizer is \(r^2=3/(4\nu)\). At this value,
+\[
+\left(\frac34\right)^{1/4}
++\frac{1}{\sqrt2\,3^{3/4}}
+=\left(\frac43\right)^{3/4}.
+\]
+Consequently every nonzero periodic profile satisfying the hypotheses
+obeys the explicit necessary condition
+\[
+\boxed{
+\max_s\|\nabla W(s)\|_{L^2(\mathbb R^3)}
+\geq 3\sqrt6\,\pi\,\nu^{3/4}.
+}
+\]
+
+For comparison, applying the sharp Sobolev inequality to the pointwise
+gradient-matrix estimate in Sections 2–4 gives
+\(2\sqrt3\,\pi\,\nu^{3/4}\). The Betchov strain-form cancellation improves
+that threshold by the factor \(3/\sqrt2\). Relative to the earlier
+non-sharp \(C_{GN}\)-based baseline \(\sqrt2\,\pi\,\nu^{3/4}\), the
+combined improvement factor is \(3\sqrt3\).
+
+This is a necessary peak-amplitude condition, not a construction. The
+reported candidate profile has a gradient norm of order \(10^4\), so this
+bound alone does not rule out that candidate.

@@ -65,3 +65,23 @@ These notes are diagnostics, not claims that the announced theorem is false or i
 - `research/PERIODIC_PROFILE_RMS_HOLDER_AUDIT.md` corrects an invalid attempt to control a third-order time moment using only second moments. It gives an explicit concentration counterexample and states additional hypotheses under which a replacement estimate is valid. `research/check_periodic_profile_rms_holder_audit.py` verifies the counterexample exactly.
 - `research/PERIODIC_PROFILE_PEAK_STRAIN_EIGENVALUE_OBSTRUCTION.md` derives the necessary strict lower bound `ess sup lambda_max(S) > 1/4` from the period-averaged vorticity identity, with the sharper `1/4 + nu A/B` bound. The exact-rational companion checks the algebra, not a numerical profile.
 - research/RELATIVE_PERIODIC_PROFILE_ENSTROPHY_INVARIANCE.md extends the profile enstrophy and maximum-amplitude arguments from strict periodicity to relative periodicity under a fixed proper rotation. The exact Fourier regression in research/check_relative_periodic_profile_invariance.py checks the stretching sign, Betchov identity, curl/gradient norm identities and SO(3) covariance using rational coefficients. This is a conditional symmetry/identity result, not a profile-existence or blow-up theorem.
+
+
+## New DSS-profile constraint: Betchov strain-form peak threshold
+
+The periodic-profile enstrophy identity can be sharpened using the integrated
+Betchov identity and the sharp three-dimensional Sobolev inequality. Under
+the stated smoothness and polynomial-tail hypotheses, every nonzero periodic
+profile must satisfy
+
+\[
+\max_s\|\nabla W(s)\|_{L^2(\mathbb R^3)}
+\ge 3\sqrt6\,\pi\,\nu^{3/4}.
+\]
+
+This is a necessary condition on a candidate profile, not a blowup
+construction. The derivation and tail assumptions are recorded in
+\`research/PERIODIC_PROFILE_AMPLITUDE_THRESHOLD.md\`. A deterministic
+manufactured-field and constant regression is available as
+
+\`python3 -B research/check_betchov_strain_peak_threshold.py\`.
