@@ -162,3 +162,8 @@ Run the regression with:
 
 - [Uniform local enstrophy for nontrivial DSS profiles](NONTRIVIAL_DSS_PROFILE_UNIFORM_LOCAL_ENSTROPHY.md) proves conditional forward non-extinction of vorticity enstrophy, then uses period compactness to obtain a fixed-ball gradient lower bound and the physical `(T-t)^(-1/4)` scaling.
 - `check_dss_nontrivial_local_enstrophy.py` checks the drift coefficient, local vorticity-to-gradient factor, similarity scaling and perturbation margin; the PDE identity and compactness hypotheses remain analytic assumptions.
+
+## Finite-radius DSS tail coefficient
+- [Finite-radius enclosure for the DSS critical-tail coefficient](FINITE_RADIUS_CRITICAL_TAIL_COEFFICIENT_ENCLOSURE_20261205.md)
+- Exact-rational checker: `check_finite_radius_critical_tail_coefficient_enclosure.py` (validates interval arithmetic only; it does not certify profile data or quadrature)
+- Example input: `examples/finite_radius_critical_tail_coefficient.example.json`
