@@ -1,72 +1,169 @@
-# Optimized threshold for the full strain-excess moment hierarchy
+# Backward-DSS strain-excess moment hierarchy
 
-**Date:** 2026-12-05  
-**Status:** exact optimization of a conditional necessary inequality; not a blow-up theorem.
+## 1. Profile convention and hypotheses
 
-Let
+This note uses the **backward blow-up** similarity convention
 \[
-S=\tfrac12(\nabla W+\nabla W^{\mathsf T}),\quad
-\Omega=\nabla\times W,\quad
-\lambda=\lambda_{\max}(S),
+u(t,x)=(T-t)^{-1/2}W(s,y),\qquad
+s=-\log(T-t),\quad y=x/\sqrt{T-t}.
 \]
-and suppose a smooth, decaying, similarity-periodic profile satisfies
+The corresponding profile equation is
 \[
-\overline{\int\Omega\cdot S\Omega}=\nu A+\tfrac14B,
-\quad A=\overline{\|\nabla\Omega\|_2^2}>0,
-\quad B=\overline{\|\Omega\|_2^2}>0,
-\quad \lambda\le M.
+\partial_s W+\frac12W+\frac12(y\cdot\nabla)W
+ +(W\cdot\nabla)W+\nabla P=\nu\Delta W,
+\qquad \nabla\cdot W=0.
 \]
-Set \(\delta=M-\tfrac14>0\). The integrated threshold argument gives, for every real \(q\ge2\),
+Assume a smooth discretely self-similar profile
 \[
-H_q:=\overline{\int(\lambda-\tfrac14)_+^q|\Omega|^2}
-\ge q\nu A\delta^{q-1}-(q-1)B\delta^q.
-\tag{1}
+W(s+P,y)=R W(s,R^{-1}y),
 \]
-This is a necessary condition under the stated profile and integration hypotheses.
+where \(P>0\) and \(R\) is orthogonal. Assume enough spatial decay and
+regularity that the integrations by parts below are justified, with
+\(\Omega=\nabla\times W\in L^2\) and
+\(\nabla\Omega\in L^2\) over one similarity period.
 
-## Exact optimization in the cap
-
-Define
+Write
 \[
-F_q(d)=q\nu A d^{q-1}-(q-1)B d^q,
-\qquad 0<d\le\delta.
+S=\tfrac12(\nabla W+\nabla W^T),\qquad
+\lambda(s,y)=\lambda_{\max}(S(s,y)),
 \]
-Differentiation gives
+and define the period averages
 \[
-F_q'(d)=q(q-1)d^{q-2}(\nu A-Bd).
+A=\frac1P\int_0^P\!\int_{\mathbb R^3}|\nabla\Omega|^2\,dy\,ds,
+\qquad
+B=\frac1P\int_0^P\!\int_{\mathbb R^3}|\Omega|^2\,dy\,ds.
 \]
-Thus the unconstrained maximizer is \(d_*=\nu A/B\), and the best threshold bound available from (1) is obtained at
+For a nontrivial decaying profile, take \(A,B>0\).
+
+## 2. Correct period-averaged enstrophy identity
+
+Taking curl of the profile equation gives
 \[
-\widehat d=\min\{\nu A/B,\ M-1/4\}.
+\partial_s\Omega+\frac12\Omega+\frac12(y\cdot\nabla)\Omega
+ +(W\cdot\nabla)\Omega
+ =(\Omega\cdot\nabla)W+\nu\Delta\Omega.
 \]
-In particular,
+Pair with \(\Omega\) and integrate over space. The transport term
+vanishes, and
 \[
-\boxed{H_q\ge q\nu A\widehat d^{q-1}-(q-1)B\widehat d^q.}
-\tag{2}
+\frac12\frac{d}{ds}\|\Omega(s)\|_2^2
+ +\frac12\|\Omega(s)\|_2^2
+ +\frac14\int y\cdot\nabla|\Omega|^2\,dy
+ =\int\Omega\cdot S\Omega\,dy
+  -\nu\|\nabla\Omega(s)\|_2^2.
 \]
-If the cap reaches the optimizer, \(M-1/4\ge\nu A/B\), then
+Since \(\int y\cdot\nabla|\Omega|^2=-3\|\Omega\|_2^2\),
+
+the identity becomes
 \[
-\boxed{H_q\ge\frac{(\nu A)^q}{B^{q-1}}.}
-\tag{3}
+\frac12\frac{d}{ds}\|\Omega(s)\|_2^2
+ -\frac14\|\Omega(s)\|_2^2
+ =\int\Omega\cdot S\Omega\,dy
+  -\nu\|\nabla\Omega(s)\|_2^2.
 \]
-If the cap is smaller, (2) is the exact cap-limited expression and is positive precisely when
+Discrete self-similarity and orthogonality of \(R\) make
+\(\|\Omega(s)\|_2^2\) periodic, so its derivative averages to zero.
+Consequently,
 \[
-M-1/4<\frac{q}{q-1}\frac{\nu A}{B}.
+\boxed{
+\overline{\int}\Omega\cdot S\Omega
+ =\nu A-\frac14B.
+}
 \]
+The sign is important: for the backward blow-up convention written
+above, the dilation terms produce \(-B/4\), not \(+B/4\).
 
-For q=2 this recovers the optimized second-moment estimate. The q=1 endpoint is separately represented by the first-moment inequality; the differentiable optimization above is stated for q>=2.
+## 3. Strain-excess hierarchy
 
-## What this does and does not imply
+Pointwise, the largest eigenvalue bounds the Rayleigh quotient:
+\[
+\Omega\cdot S\Omega\leq\lambda|\Omega|^2.
+\]
+Combining this with the averaged identity yields
+\[
+\nu A
+=\overline{\int}\left(\Omega\cdot S\Omega
+                 +\frac14|\Omega|^2\right)
+\leq\overline{\int}
+       (\lambda+\tfrac14)|\Omega|^2
+\leq H_1,
+\]
+where, for real \(q\geq1\),
+\[
+H_q=\overline{\int}
+       (\lambda+\tfrac14)_+^q|\Omega|^2.
+\]
+Use the finite measure
+\(d\mu=P^{-1}|\Omega|^2\,dy\,ds\), whose total mass is \(B\).
+Jensen's inequality gives
+\[
+H_q=\int (\lambda+\tfrac14)_+^q\,d\mu
+\geq B^{1-q}
+       \left(\int(\lambda+\tfrac14)_+\,d\mu\right)^q.
+\]
+Since \(H_1\geq\nu A\), the full necessary moment hierarchy is
+\[
+\boxed{
+H_q\geq\frac{(\nu A)^q}{B^{q-1}},
+\qquad q\geq1.
+}
+\]
+This follows directly from the enstrophy identity and convexity; no
+separate cap optimization is needed.
 
-- It optimizes the family of necessary moment lower bounds; it does not prove that any profile exists.
-- It does not establish an upper bound on \(H_q\), nor show a contradiction with the profile equation.
-- To obtain a nonexistence result one still needs an independently proved upper estimate for the same moment, compatible with the exact profile assumptions.
-- A pointwise/grid maximum for \(\lambda\) is not a certified global cap without validated interpolation and tail control.
-- The profile identity and all integrations by parts must be justified in the function class used.
+## 4. Consequence of a pointwise strain cap
 
-## Reproducibility
+If \(\lambda\leq M\) almost everywhere, set
+\(\delta=M+\tfrac14\). Then
+\[
+H_1\leq\delta B.
+\]
+Together with \(H_1\geq\nu A\), this forces
+\[
+\boxed{\delta\geq\frac{\nu A}{B}.}
+\]
+Thus, if \(M+\tfrac14<\nu A/B\), the assumed profile cannot exist.
 
-Run:
-`python3 research/check_optimized_strain_excess_hierarchy.py`
+The threshold/tangent inequality
+\[
+x^q\geq qd^{q-1}x-(q-1)d^q,
+\qquad x\geq0,\ d>0,
+\]
+also gives
+\[
+H_q\geq q\nu A\,d^{q-1}-(q-1)B\,d^q.
+\]
+Its unconstrained maximizer is
+\(d_* = \nu A/B\). The cap consistency condition above shows
+\(d_*\leq\delta\) for every profile satisfying the hypotheses.
+Therefore the optimizer is always inside the allowed cap interval.
+The formerly proposed cap-limited branch \(\delta<d_*\) is not a
+second feasible case: it contradicts the averaged identity and the
+pointwise eigenvalue cap before the higher-moment estimate is applied.
+At \(d=d_*\), the tangent bound equals
+\((\nu A)^q/B^{q-1}\), exactly the Jensen bound.
 
-The companion test uses exact rational arithmetic for integer q=2,...,8, both cap-limited and unconstrained branches, and invalid inputs. It checks the algebraic optimizer, not a PDE solution.
+## 5. Scope and limitations
+
+- This is a conditional necessary estimate for a smooth backward-DSS
+  profile. It does not construct a profile or prove finite-time blowup.
+- The pointwise bound \(\lambda\leq M\) is an additional hypothesis,
+  not a known consequence of the energy inequality.
+- The enstrophy identity requires finite \(A,B\), sufficient decay,
+  and vanishing boundary fluxes. If these fail, the identity must be
+  replaced by a justified truncated estimate.
+- If \(B=0\), the nontrivial-vorticity hierarchy is inapplicable and
+  the irrotational case must be handled separately.
+- The opposite similarity orientation changes the dilation sign.
+  The identity \(\nu A+B/4\) and threshold \(\lambda-1/4\) must
+  not be mixed with the backward blow-up convention specified here.
+- Even a strong lower bound on \(H_q\) is not a contradiction without
+  an independent upper bound on the same moment.
+
+## 6. Verification status
+
+The companion exact-rational checker verifies the tangent-bound
+optimization, the Jensen lower-bound value, and the cap-consistency
+logic for representative rational inputs. It checks arithmetic only;
+the enstrophy identity and PDE hypotheses are established analytically
+above and must be audited separately for any concrete profile.

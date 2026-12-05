@@ -1,60 +1,56 @@
 #!/usr/bin/env python3
-"""Exact-rational tests for optimizing every integer strain-excess moment."""
+"""Exact-rational checks for the backward-DSS strain-excess hierarchy."""
+
 from fractions import Fraction as F
 
 
-def hierarchy_bound(nu: F, a: F, b: F, cap: F, q: int) -> F:
-    if min(nu, a, b, cap) <= 0:
-        raise ValueError("nu, A, B and cap must be positive")
-    if type(q) is not int or q < 2:
-        raise ValueError("q must be an integer >= 2")
-    d = min(nu * a / b, cap)
-    return q * nu * a * d ** (q - 1) - (q - 1) * b * d**q
+def optimizer(nu_a: F, b: F) -> F:
+    if nu_a <= 0 or b <= 0:
+        raise ValueError("nu*A and B must be positive")
+    return nu_a / b
+
+
+def tangent_bound(q: int, nu_a: F, b: F, d: F) -> F:
+    """Integrated convex-tangent lower bound for H_q."""
+    if q < 1 or d <= 0:
+        raise ValueError("require q >= 1 and d > 0")
+    return q * nu_a * d ** (q - 1) - (q - 1) * b * d**q
+
+
+def jensen_bound(q: int, nu_a: F, b: F) -> F:
+    """The exact moment lower bound (nu*A)^q / B^(q-1)."""
+    if q < 1 or nu_a <= 0 or b <= 0:
+        raise ValueError("require q >= 1, nu*A > 0, and B > 0")
+    return nu_a**q / b ** (q - 1)
+
+
+def cap_is_consistent(delta: F, nu_a: F, b: F) -> bool:
+    """A pointwise cap x_+ <= delta requires delta >= nu*A/B."""
+    return delta >= optimizer(nu_a, b)
 
 
 def main() -> None:
-    nu, a, b = F(2, 3), F(5, 2), F(7, 4)
-    optimum = nu * a / b
-    assert optimum == F(20, 21)
+    nu_a = F(3, 2)
+    b = F(2)
+    d_star = optimizer(nu_a, b)
+    assert d_star == F(3, 4)
 
-    # At or above the optimizer, the exact maximum is (nu*A)^q/B^(q-1).
-    for q in range(2, 9):
-        expected = (nu * a) ** q / b ** (q - 1)
-        assert hierarchy_bound(nu, a, b, optimum, q) == expected
-        assert hierarchy_bound(nu, a, b, optimum + F(1, 7), q) == expected
+    # For a feasible pointwise cap, the unconstrained optimizer is inside
+    # the cap. A smaller cap contradicts the enstrophy identity.
+    feasible_delta = F(4, 5)
+    impossible_delta = F(2, 3)
+    assert cap_is_consistent(feasible_delta, nu_a, b)
+    assert not cap_is_consistent(impossible_delta, nu_a, b)
 
-        # Below the optimizer the cap is active, and the expression is exact.
-        cap = optimum / 2
-        expected_cap = q * nu * a * cap ** (q - 1) - (q - 1) * b * cap**q
-        assert hierarchy_bound(nu, a, b, cap, q) == expected_cap
-        assert expected_cap > 0
+    trial_thresholds = (F(1, 4), F(1, 2), d_star, F(1), F(2))
+    for q in (1, 2, 3, 4, 5):
+        exact = jensen_bound(q, nu_a, b)
+        assert tangent_bound(q, nu_a, b, d_star) == exact
+        for d in trial_thresholds:
+            assert tangent_bound(q, nu_a, b, d) <= exact
 
-    # The unoptimized expression changes sign at q/(q-1) * nu*A/B.
-    # The optimized cap functional stays positive once the cap reaches
-    # nu*A/B, because it then selects the interior maximizer instead.
-    for q in range(2, 9):
-        zero = F(q, q - 1) * optimum
-        raw = lambda d: q * nu * a * d ** (q - 1) - (q - 1) * b * d**q
-        assert raw(zero) == 0
-        assert raw(zero + F(1, 100)) < 0
-        assert hierarchy_bound(nu, a, b, zero + F(1, 100), q) > 0
-
-    for args in (
-        (F(0), F(1), F(1), F(1), 2),
-        (F(1), F(0), F(1), F(1), 2),
-        (F(1), F(1), F(0), F(1), 2),
-        (F(1), F(1), F(1), F(0), 2),
-        (F(1), F(1), F(1), F(1), 1),
-        (F(1), F(1), F(1), F(1), True),
-    ):
-        try:
-            hierarchy_bound(*args)
-        except ValueError:
-            pass
-        else:
-            raise AssertionError("invalid input accepted")
-
-    print("PASS: exact optimized hierarchy for integer q=2,...,8")
+    print("PASS: backward-DSS sign convention, Jensen hierarchy, "
+          "unconstrained optimizer, and cap consistency")
 
 
 if __name__ == "__main__":
