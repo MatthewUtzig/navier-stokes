@@ -585,3 +585,8 @@ These are coefficient-level ODE and finite-dimensional evolution lemmas. Their a
 ## First velocity-recurrence mismatch for the proposed V1 correction
 - [First velocity-recurrence mismatch](DSS_FIRST_VELOCITY_RECURRENCE_MISMATCH_20261205.md) derives the first coefficient equation and shows the candidate W1=a1(s)V1 cannot satisfy it: curl((U·grad)U) has a nonzero x^4*y*z coefficient absent from curl(V1). The leading viscous term Delta U is a pure harmonic-pressure gradient and does not alter this curl comparison.
 - Exact-rational checker: check_dss_first_recurrence_mismatch.py. The constructive follow-up is to compute the full Leray projection P((U·grad)U) and decompose it into vector spherical harmonics.
+
+
+## Exact first-correction L=3 pressure resonance for the axisymmetric U profile
+- [First-correction L=3 pressure resonance](DSS_FIRST_CORRECTION_L3_PRESSURE_RESONANCE_20261205.md) derives the actual first velocity coefficient W1=P((U·grad)U), rather than the guessed single V1 mode, and computes the complete U-W1 pressure source. Its zonal L=3 coefficient is -372/5, forcing the secular pressure term -372/35 eta P3; this excludes a periodic pressure expansion for this specified leading U.
+- Exact-rational checker: check_dss_first_correction_pressure_resonance.py. It verifies the first recurrence, W1, full source polynomial, Legendre projection, and secular coefficient.
