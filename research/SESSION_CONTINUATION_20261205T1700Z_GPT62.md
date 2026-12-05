@@ -42,3 +42,11 @@ The new lemma corrects/strengthens the prior exponential-defect result:
 
 ## Time accounting
 This is a partial continuation, not a completed one-hour work interval. No one-hour duration is claimed.
+
+
+## GitHub publication update
+- Pushed branch `research/dss-cesaro-profile-defect-20261205` to origin successfully.
+- Created draft PR #432: https://github.com/MatthewUtzig/navier-stokes/pull/432.
+- PR is OPEN and DRAFT. GitHub reports mergeable=CONFLICTING against main because this branch descends from a research branch that is 147 commits behind origin/main (7 commits ahead).
+- No status checks or review decision are reported. Attempt to retarget to the direct parent research branch was blocked by GitHub API rate limiting (HTTP 403); the PR base remains main.
+- Do not merge or rebase automatically. Reconcile the intended base with the X24 coordinator and the parent branch owner, then recheck conflicts and required reviews.
