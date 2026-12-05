@@ -90,7 +90,7 @@
       "priority": "P0",
       "title": "Reconcile Moana roles, route, leases, resource gates, and task manifests",
       "status": "blocked_admission",
-      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, Kūkülü lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
+      "notes": "Late 2026-12-05 live recheck: three active X24 candidates are identity-matched to logical roles X24-01..03 in VPC-A / us-east-2b; X24-04 has no verified physical identity. No worker.json configuration or active Moana worker service was found on any active candidate. Root volumes are 30 GiB with 1.1–3.2 GiB free; home free space ranges from 2.1–292 GiB; dedicated scratch free space ranges from 688 GiB–1.3 TiB; inode use is below 25%. I/O PSI avg10 peaks at 3.22%, CPU PSI is near zero. The separate integration staging host is in VPC-B; no signed VPC-A↔VPC-B private-route/peering/endpoint attestation or zero-cost transfer proof is available, and the X48 coordinator VPC identity was not independently returned in this pass. No fenced lease, shared task tracker or authenticated subagent executor is verified. Example manifest remains zero eligible/admitted with dispatch_permitted=false. Keep dispatch and cross-VPC artifact transfer disabled."
     },
     {
       "id": "NS-13",
@@ -169,6 +169,16 @@
       "base_sha": "cf273131a00ac0e02a156d49e6b94a18b6915a01",
       "notes": "PR 762 records the time-integrated weighted stress-tail pressure transfer, recovers the 352/7 pointwise-envelope coefficient, adds the Hardy weighted-H1 receipt, and makes C_P,3 <= 27 explicit. The actual weighted tail, trajectory matching, exact profile, and blow-up remain unproved.",
       "pr": 762
+    },
+    {
+      "id": "NS-22",
+      "priority": "P1",
+      "title": "Add inode-aware, mountpoint-verified storage preflight to Moana",
+      "status": "merged_R1",
+      "branch": "research/NS-22-moana-storage-inode-preflight-20261205-gpt62",
+      "base_sha": "7490f79d3e8f8f14d8a5e0e08e16c2f96e9e6d7b",
+      "pr": 763,
+      "notes": "PR #763 extends the non-authorizing storage subcheck to read total/available bytes and inodes from one opened directory descriptor, requires root and scratch mountpoints on distinct devices, and distinguishes impossible capacity from temporary byte/inode pressure. Fifteen focused tests and the combined admission/brokered/storage suites pass in normal, -O and -OO modes. dispatch_authorized remains false; identity, private-route, lease and task-tracker gates remain separate."
     }
   ],
   "evidence_levels": [
