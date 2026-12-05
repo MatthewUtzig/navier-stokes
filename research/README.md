@@ -749,3 +749,10 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [Half-period rotation doubles the DSS critical-\(L^3\) shell density](DSS_HALF_PERIOD_ROTATION_DOUBLES_L3_SHELL_DENSITY.md) uses the exact \(\pi/19\) half-period screw symmetry to halve the log-shell spacing and double the explicit lower-bound coefficient. It remains conditional on profile existence, positive trace, far-field control, and the stated tracking estimate.
 - Exact-rational regression: check_dss_half_period_rotation_l3_shell_density.py; run python3 -B -W error research/check_dss_half_period_rotation_l3_shell_density.py. It checks algebraic constants and exponents, not the PDE hypotheses or numerical certificate.
 - The candidate-class strict positivity \(L_{\rm av}>0\) is supplied conditionally by the zero-trace/ESS exclusion audit (DSS_ZERO_TRACE_EXCLUSION_SUITABLE_WEAK_ESS_20261205.md). The identity-period note uses \(L_{\rm av}\); the fixed-phase and relative-\(H^{-1}\) notes use \(L_{\rm int}=P L_{\rm av}\). These results do not verify the missing numerical certificate or independently establish the full blow-up claim.
+
+
+## DSS shrinking-ball critical-\(L^3\) concentration
+
+- The conditional shrinking-ball lemma combines the merged profile log-shell lower bound with a quantitative profile-tracking estimate on \(B_{R_s}\), \(R_s=R_0e^{2\kappa s}s^{-\beta}\). It gives \(\int_{B_{r(t)}(x_0)}|u(t,x)|^3\,dx\gtrsim \log(T/(T-t))\) on a physical ball whose radius tends to zero, and hence a conditional \(L^\infty\) blow-up lower bound.
+- The hypothesis is an actual-solution tracking estimate; this note does not prove the stable manifold or construct the solution.
+- Exact-rational exponent regression: check_dss_shrinking_ball_critical_l3_concentration.py. It checks the shrinking-radius and singular-time exponents, not the profile or tracking hypotheses.
