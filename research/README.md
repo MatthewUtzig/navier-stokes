@@ -329,3 +329,8 @@ The sign is positive. The exact-rational regressions are
 - check_radial_energy_flux_closure.py
 
 The finite-part identity gives \(L\ge0\), not strict positivity by itself. A separate zero-trace exclusion is required before using a positive annular \(L^3\) lower bound.
+
+
+## DSS zero-trace exclusion
+
+DSS_ZERO_TRACE_EXCLUSION_FROM_SHELL_AVERAGE_AND_TIME_REGULARITY.md combines the weak radial shell-average rate \(N(\rho)=L+O(e^{-2\rho})\) with the annular \(H^{-1}\)-to-\(L^\infty\) time modulus. An anisotropic cap-time argument gives \(W=O(r^{-11/9})\) if \(L=0\), hence a bounded \(L^3\) mild solution and a continuation contradiction. The exact-rational exponent and cap-constant audit is check_dss_zero_trace_exclusion.py. This is conditional on the canonical-pressure and profile hypotheses; it is not a profile-existence result.

@@ -128,3 +128,15 @@ L=\int_0^P\int_{S^2}|A(s,\theta)|^2\,d\theta\,ds.
 This identifies the trace coefficient with the leading homogeneous tail, but does not establish that the coefficient is nonzero.
 
 The exact-rational checker verifies the finite-part and trace algebra for synthetic rational data. It does not certify a profile, a numerical quadrature, or finite-time blow-up.
+
+
+## 6. Strict positivity from zero-trace exclusion
+
+Under the additional annular time-modulus estimate
+\[
+\|Z(s,\rho,\cdot)-Z(s',\rho,\cdot)\|_\infty
+\le C_t|s-s'|^{1/5}
+\]
+and the nonzero-profile/mild-continuation hypotheses, the shell-average rate \(N(\rho)=L+O(e^{-2\rho})\) excludes \(L=0\). The cap-time mass lemma gives \(Z=O(e^{-2\rho/9})\), hence \(W=O(r^{-11/9})\), uniform \(L^3\cap L^4\), and the \(L^3\) mild continuation contradiction. See DSS_ZERO_TRACE_EXCLUSION_FROM_SHELL_AVERAGE_AND_TIME_REGULARITY.md.
+
+Thus, for profiles satisfying all of those hypotheses, \(L>0\). The finite-part identity alone still gives only \(L\ge0\); strict positivity comes from the separate zero-trace theorem.
