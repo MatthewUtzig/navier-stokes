@@ -101,3 +101,7 @@ Before publishing:
 5. Independently check the finite-codimension stability estimate and its constants.
 
 The primary target remains unforced 3D blowup from smooth finite-energy initial data.
+
+### Additional pressure estimate
+
+A separate three-region Calderón–Zygmund argument now derives \(\nabla q=O(r^{-3})\) from the profile velocity tail bounds, conditional on the decaying Leray-pressure normalization and exclusion of an added harmonic-gradient component. See `DSS_PRESSURE_GRADIENT_DECAY_FROM_PROFILE_TAILS.md`. This supplies the pressure input needed for the annular phase-equicontinuity lemma; the normalization still needs to be checked against the exact profile theorem.

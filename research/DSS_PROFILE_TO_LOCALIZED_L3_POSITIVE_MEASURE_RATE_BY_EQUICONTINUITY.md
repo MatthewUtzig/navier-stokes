@@ -173,7 +173,7 @@ This is stronger than the fixed-phase sequence result: the same limiting logarit
 
 The compactness and transfer argument is rigorous once the following profile inputs are established with constants uniform over one DSS period:
 
-1. The pointwise decay bounds in (2.1), especially the pressure-gradient bound.
+1. The velocity derivative bounds in (2.1) and the decaying pressure normalization; the separate [pressure-kernel lemma](DSS_PRESSURE_GRADIENT_DECAY_FROM_PROFILE_TAILS.md) derives the required pressure decay under that normalization.
 2. Differentiability of \(g_n\) in \(s\) and validity of differentiation under the finite-annulus integral.
 3. The phase-average lower bound (3.1) for all sufficiently large \(n\).
 4. The exact DSS recurrence preserving radial annuli.
