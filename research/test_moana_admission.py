@@ -204,6 +204,16 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(decision.admitted)
         self.assertIn("wrong_worker_role", decision.reasons)
 
+    def test_missing_required_worker_role_fails_closed(self):
+        policy = make_policy()
+        del policy["required_worker_role"]
+        decision = evaluate_worker(make_worker("x24-01"), policy)
+        self.assertFalse(decision.admitted)
+        self.assertIn("required_worker_role_not_pinned", decision.reasons)
+        result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "worker_role_not_pinned")
+
     def test_cross_vpc_is_blocked_by_default(self):
         decision = evaluate_worker(
             make_worker("x24-01", vpc_id="vpc-b", network_path_kind="vpc_peering"),
@@ -266,6 +276,43 @@ class MoanaAdmissionTests(unittest.TestCase):
         result = plan_dispatch(workers, [{"task_id": "task-1"}], make_policy())
         self.assertFalse(result["dispatch_allowed"])
         self.assertEqual(result["reason"], "worker_roster_has_duplicate_identity")
+
+    def test_missing_pinned_worker_ids_block_all_dispatch(self):
+        policy = make_policy()
+        del policy["required_worker_ids"]
+        result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "worker_roster_not_pinned")
+        self.assertEqual(result["assignments"], [])
+
+    def test_malformed_pinned_worker_ids_block_all_dispatch(self):
+        malformed_rosters = (
+            None,
+            [],
+            ["x24-01", "x24-02", "x24-03"],
+            ["x24-01", "x24-02", "x24-03", "x24-03"],
+            ["x24-01", "x24-02", "x24-03", " "],
+            "x24-01,x24-02,x24-03,x24-04",
+        )
+        for roster in malformed_rosters:
+            with self.subTest(roster=roster):
+                result = plan_dispatch(
+                    four_workers(),
+                    [{"task_id": "task-1"}],
+                    make_policy(required_worker_ids=roster),
+                )
+                self.assertFalse(result["dispatch_allowed"])
+                self.assertEqual(result["reason"], "worker_roster_not_pinned")
+                self.assertEqual(result["assignments"], [])
+
+    def test_worker_ids_must_match_the_pinned_roster(self):
+        policy = make_policy(
+            required_worker_ids=["x24-01", "x24-02", "x24-03", "x24-05"]
+        )
+        result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "worker_roster_does_not_match_pinned_ids")
+        self.assertEqual(result["assignments"], [])
 
     def test_one_unhealthy_worker_blocks_partial_dispatch(self):
         workers = four_workers()

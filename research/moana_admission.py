@@ -95,8 +95,14 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> Adm
     if worker.get("status") != "ready":
         reasons.append("worker_not_ready")
 
-    required_role = policy.get("required_worker_role", "x24-compute")
-    if worker.get("role") != required_role:
+    required_role = policy.get("required_worker_role")
+    if (
+        not isinstance(required_role, str)
+        or not required_role.strip()
+        or required_role != required_role.strip()
+    ):
+        reasons.append("required_worker_role_not_pinned")
+    elif worker.get("role") != required_role:
         reasons.append("wrong_worker_role")
 
     for field in ("instance_id", "vpc_id", "availability_zone"):
@@ -239,6 +245,14 @@ def plan_dispatch(
     if not isinstance(policy, Mapping):
         return _plan_result(False, "invalid_policy", [], [])
 
+    required_role = policy.get("required_worker_role")
+    if (
+        not isinstance(required_role, str)
+        or not required_role.strip()
+        or required_role != required_role.strip()
+    ):
+        return _plan_result(False, "worker_role_not_pinned", [], [])
+
     if policy.get("dispatch_enabled") is not True:
         return _plan_result(False, "dispatch_disabled", [], [])
     if policy.get("operator_approval") is not True:
@@ -311,14 +325,18 @@ def plan_dispatch(
         return _plan_result(False, "worker_roster_has_duplicate_identity", [], [])
 
     required_ids = policy.get("required_worker_ids")
-    if required_ids is not None:
-        if (
-            not isinstance(required_ids, (list, tuple))
-            or any(not isinstance(item, str) or not item.strip() for item in required_ids)
-            or len(set(required_ids)) != required_count
-            or set(required_ids) != set(worker_ids)
-        ):
-            return _plan_result(False, "worker_roster_does_not_match_pinned_ids", [], [])
+    if (
+        not isinstance(required_ids, (list, tuple))
+        or len(required_ids) != required_count
+        or any(
+            not isinstance(item, str) or not item.strip() or item != item.strip()
+            for item in required_ids
+        )
+        or len(set(required_ids)) != required_count
+    ):
+        return _plan_result(False, "worker_roster_not_pinned", [], [])
+    if set(required_ids) != set(worker_ids):
+        return _plan_result(False, "worker_roster_does_not_match_pinned_ids", [], [])
 
     decisions = [evaluate_worker(worker, policy) for worker in workers]
     if not all(decision.admitted for decision in decisions):
