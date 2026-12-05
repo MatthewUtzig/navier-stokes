@@ -655,3 +655,8 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - [Local period-error stability implies BKM divergence](DSS_LOCAL_PERIOD_ERROR_TO_BKM_TRANSFER.md) weakens global homogeneous-\dot H^1 tracking to an eventual per-period local curl-error budget on the finite ball carrying positive profile vorticity mass. The exact-rational checker and unit tests certify only the scalar bound propagation; the profile mass and local error receipt remain analytic inputs. This is a conditional transfer theorem, not a blow-up construction.
 - Run: `python3 -B research/test_dss_local_period_error_to_bkm_transfer.py`.
+
+## Energy–enstrophy decoupling
+
+- [DSS cutoff energy–enstrophy decoupling](DSS_CUTOFF_ENERGY_ENSTROPHY_DECOUPLING_20261205_GPT62.md) derives (|u_0^{(R)}|_2^2=\Theta(R)) while (|\nabla u_0^{(R)}|_2^2=\Theta(1)) and initial enstrophy remains bounded above and below.
+- [Exact-rational energy/enstrophy shell checker](check_dss_energy_enstrophy_shells.py) verifies the geometric sums and cutoff-annulus exponents.
