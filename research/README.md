@@ -687,3 +687,11 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [Critical-L3 lower bound for a prescribed divergence defect](DSS_ZERO_TRACE_DIVERGENCE_CORRECTION_LOWER_BOUND_20261205.md) records the correct negative-Sobolev duality estimate for the explicit model tail. It is norm-specific and does not obstruct the paper's dot-H1 stability topology.
 - Exact-rational companions: `check_dss_homogeneous_tail_explicit_angular_correction.py`, `check_dss_radial_cutoff_dot_h1_compatibility.py`, and `check_zero_trace_divergence_lower_bound.py`.
 - These are localization and scaling lemmas only. They do not construct the DSS profile, supply the missing numerical certificate, or prove Navier-Stokes blow-up. The angular expansion is optional; the full-source dot-H1 cutoff uses only the published pointwise profile bounds and global smooth solenoidality.
+
+
+## Dihedral symmetry gap for the DSS radial tail
+
+- [Dihedral symmetry gap for the DSS radial tail](DSS_DIHEDRAL_SYMMETRY_RADIAL_HARMONIC_GAP_20261205.md) derives the spatial symmetry forced by the Lean certificate interface: a half-period axial screw plus a zero-time x-axis half-turn, with period-one time. For azimuth order m=1 the first radial harmonic may be degree one; for m>=2 the first permitted invariant is degree two, represented by x^2+y^2-2z^2.
+- The resulting exact leading-cutoff coefficients are 150/7 for m=1 and 170/21 for m>=2. The latter is 17/45 of the unrestricted coefficient. The actual numerical azimuth order and existence of a leading homogeneous tail remain unverified because the certificate data are absent.
+- Exact algebra/source companion: `check_dss_dihedral_symmetry_harmonic_gap.py`. It checks the polynomial invariances, rational constants, and the relevant Lean declaration text; it is not a Lean kernel proof.
+- This formal symmetry class is dihedral, not octahedral. Do not claim the degree-four octahedral gap for this profile without additional certificate-backed symmetries.
