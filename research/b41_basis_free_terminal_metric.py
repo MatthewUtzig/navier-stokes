@@ -1,5 +1,6 @@
 """Conditional B.41 basis-free terminal metric, exact rational reference."""
 from fractions import Fraction as F
+from b41_weighted_adaptive_cover import adaptive_terminal_fallback
 from b41_descartes_index import rat, gram_shift_intervals
 from b41_interval_schur_inertia import certify
 
@@ -50,6 +51,12 @@ def terminal_certificate(diagonal, box, tau, L, gauge=()):
                     bad_index_upper=None,quotient_metric=[],
                     Q_lower_metric=[],strict_if_nonzero_retained_state=True)
     receipt=certify([d[i] for i in R],[box[i] for i in R],b,tau)
+    if not receipt["pass"]:
+        adaptive=adaptive_terminal_fallback([d[i] for i in R],
+                     [box[i] for i in R],[(1,1)]*len(box[0]),b,tau)
+        if adaptive is not None:
+            receipt={"pass":True,"bad_index_upper":b}
+            common["adaptive_index_cover"]=adaptive
     common["bad_index_upper"]=receipt["bad_index_upper"]
     if not receipt["pass"]:
         return dict(common,pass_certificate=False,quotient_metric=None,
