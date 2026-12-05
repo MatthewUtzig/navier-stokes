@@ -60,3 +60,4 @@ These notes are diagnostics, not claims that the announced theorem is false or i
 - `research/TWO_TERM_RENORMALIZED_CUTOFF_ASYMPTOTICS.md` derives the first subleading renormalized energy-flux term for a conditional two-term far-field expansion; `research/check_two_term_remainder.py` checks the coefficient identity.
 - `research/PERIODIC_PROFILE_FAR_FIELD_MODE_OBSTRUCTION.md` matches asymptotic coefficients in the periodic unforced profile equation and rules out nonzero pure-power corrections with exponents `0 < delta < 2` under explicit differentiated-tail hypotheses.
 - `research/RESONANT_CUBIC_FAR_FIELD_EQUATION.md` derives the degree-`-3` resonant coefficient equation where pressure, viscosity, and quadratic convection enter at the same order.
+- `research/PRESSURE_RESONANCE_FAR_FIELD_COMPATIBILITY.md` derives the degree-one spherical-harmonic solvability condition for the leading pressure tail and the associated logarithmic correction if it fails.
