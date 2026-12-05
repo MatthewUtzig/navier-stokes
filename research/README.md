@@ -664,8 +664,8 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 ## Next-order axisymmetric pressure selection rule
 
-- [Possible l=7 pressure resonance from the C-D cross-interaction](DSS_NEXT_ORDER_L7_CROSS_RESONANCE_20261205.md) derives the exact degree-seven source coefficient at radial order r^-10. The l=7 resonant projection is an explicit linear functional of the top coefficients of the preceding C and D profiles. Whether the actual profile makes this functional zero remains to be determined from the lower-order profile equations.
-- Exact-rational companion: `check_dss_next_order_l7_cross_resonance.py`; tests: `test_dss_next_order_l7_cross_resonance.py`. These verify the polynomial cross-interaction identity, not the actual DSS profile or blow-up.
+- [No forced l=7 resonance at the next pressure order](DSS_NEXT_ORDER_NO_L7_RESONANCE_20261205.md) places the free r^-6 P5 pressure mode in the next velocity coefficient E (not D), then proves the combined a-E and C-D source at radial order r^-10 has angular degree at most six. Thus no r^-8 log(r) P7 term is forced under the stated axisymmetric polynomial-tail assumptions.
+- Exact-rational companion: `check_dss_next_order_no_l7_resonance.py`; tests: `test_dss_next_order_no_l7_resonance.py`. These verify degree bounds, not the actual DSS profile or blow-up.
 
 
 - [No forced l=5 resonance at the next pressure order](DSS_NEXT_ORDER_NO_L5_RESONANCE_20261205.md) shows that, under the same differentiated axisymmetric polynomial-tail assumptions, the next pressure source at radial order r^-8 has angular degree at most four. The only resonant mode for an r^-6 pressure coefficient is l=5, so no r^-6 log(r) P5 term is forced at this order.
