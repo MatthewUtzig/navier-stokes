@@ -62,7 +62,17 @@ Thus at least 73.3% of the enstrophy-weighted space-time mass must lie where the
 
 At the endpoint \(r=1\), (1) forces \(\mathbb E[X^q]=1\), hence \(X=1\) \(\mu\)-almost everywhere. This is an extreme rigidity condition: enstrophy-weighted mass must be supported at the global strain maximum.
 
-## 3. Interpretation and limitations
+## 3. The second moment is optimal for this tail bound
+
+Write \(a=1-\eta\in[0,1)\) and \(\varepsilon=1-r\ge0\). The bound from order \(q\) is
+\[
+P_\eta\ge \max\left\{0,1-\varepsilon\frac{q}{1-a^q}\right\}.
+\]
+For fixed \(a\in(0,1)\), the function \(q\mapsto q/(1-a^q)\) is increasing for \(q>0\): with \(c=-\log a>0\) and \(y=cq\), it is \(c^{-1}y/(1-e^{-y})\), whose derivative has the sign of \(1-(1+y)e^{-y}>0\). For \(a=0\), it is simply \(q\). Hence among all \(q\ge2\), the strongest lower bound in (2) is always attained at \(q=2\). Higher moments remain useful as profile diagnostics, but they do not improve this particular one-threshold mass estimate.
+
+The endpoint \(\eta=1\) is nondegenerate: then \(a=0\), the denominator in (2) is one, and the set is \(\{X>0\}\). The excluded endpoint is \(\eta=0\), not \(\eta=1\).
+
+## 4. Interpretation and limitations
 
 - The estimate quantifies *where enstrophy mass must sit* if a candidate profile has a small gap \(\delta\) between its global strain bound and the similarity drift threshold.
 - It does not show that such a profile exists, is dynamically accessible, or matches smooth finite-energy initial data.

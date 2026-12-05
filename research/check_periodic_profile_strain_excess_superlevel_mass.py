@@ -44,6 +44,8 @@ def main() -> None:
     # must sit at the maximal normalized strain excess X=1.
     assert normalized_moment_lower_bound(F(1), 7) == 1
     assert superlevel_mass_lower_bound(F(1), F(1, 4), 2) == F(1)
+    # eta=1 is nondegenerate: alpha=(1-eta)^q=0 and P{X>0} >= E[X^q].
+    assert superlevel_mass_lower_bound(F(9, 10), F(1), 2) == F(4, 5)
     # Weak lower bounds are clipped at zero, never interpreted as evidence.
     assert superlevel_mass_lower_bound(F(1, 2), F(1, 10), 2) == 0
     for bad in (
