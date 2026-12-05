@@ -159,8 +159,7 @@ def _parse_roster(data: Any) -> tuple[dict[str, Any], list[dict[str, Any]], dict
     if roster["schema_version"] != ROSTER_SCHEMA:
         raise FleetAdmissionError("unsupported roster schema_version")
     reasons: list[str] = []
-    if not _strict_bool(roster["canonical_roster_approved"], "canonical_roster_approved"):
-        raise FleetAdmissionError("canonical_roster_approved must be a boolean")
+    _strict_bool(roster["canonical_roster_approved"], "canonical_roster_approved")
     if not roster["canonical_roster_approved"]:
         reasons.append("canonical_roster_not_approved")
 
@@ -377,7 +376,8 @@ def validate_fleet(
         "dispatch_ready": admitted,
         "dispatch_started": False,
         "worker_count": len(workers),
-        "eligible_worker_ids": eligible_workers,
+        # Never expose a partial dispatch set after any global rejection.
+        "eligible_worker_ids": eligible_workers if admitted else [],
         "probe_age_seconds": age_seconds,
         "private_vpc_only": (
             network["transport"] == "private-vpc"
@@ -407,7 +407,9 @@ def main(argv: list[str] | None = None) -> int:
         probe = _load_json(args.probe)
         report = validate_fleet(roster, probe)
     except (OSError, json.JSONDecodeError, FleetAdmissionError) as exc:
-        print(json.dumps({"status": "rejected", "admitted": False, "error": str(exc)}, indent=2))
+        print(json.dumps({"status": "rejected", "admitted": False,
+                          "dispatch_ready": False, "dispatch_started": False,
+                          "eligible_worker_ids": [], "error": str(exc)}, indent=2))
         return 2
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0 if report["admitted"] else 2

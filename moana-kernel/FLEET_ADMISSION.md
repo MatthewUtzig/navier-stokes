@@ -76,3 +76,10 @@ pricing before large transfers.
 
 The current Moana deployment remains observation-only until the real canonical
 roster and live probes pass this gate.
+
+### All-or-nothing eligibility invariant
+
+The result's `eligible_worker_ids` is empty whenever fleet admission is
+rejected, even if some individual nodes pass their local checks. Inspect
+`node_reports` for diagnostics, not a partial dispatch set. A successful
+preflight still does not replace authenticated admission or a fenced lease.
