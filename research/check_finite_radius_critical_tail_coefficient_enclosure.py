@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Exact-rational verifier for the finite-radius DSS tail-coefficient enclosure.
+"""Exact-rational verifier for the corrected finite-radius DSS tail enclosure.
 
-This checks only the algebraic propagation of supplied interval bounds. It does
-not certify quadrature, a DSS profile, or the analytic tail constants.
+Checks algebraic propagation of supplied interval bounds only. It does not
+certify quadrature, a DSS profile, or the analytic tail constants.
 """
 from __future__ import annotations
 
@@ -12,7 +12,6 @@ from fractions import Fraction
 from math import isqrt
 from pathlib import Path
 from typing import Any
-
 
 REQUIRED = (
     "E_lower", "E_upper", "G_lower", "G_upper",
@@ -44,7 +43,6 @@ def fraction_text(value: Fraction) -> str:
 
 
 def sqrt_lower(value: Fraction, bits: int = 128) -> Fraction:
-    """Return q <= sqrt(value), using an exact dyadic rational q."""
     require(value >= 0, "square-root input must be nonnegative")
     scale = 1 << bits
     scaled_floor = (value.numerator * scale * scale) // value.denominator
@@ -52,7 +50,6 @@ def sqrt_lower(value: Fraction, bits: int = 128) -> Fraction:
 
 
 def sqrt_upper(value: Fraction, bits: int = 128) -> Fraction:
-    """Return q >= sqrt(value), using an exact dyadic rational q."""
     require(value >= 0, "square-root input must be nonnegative")
     scale = 1 << bits
     numerator = value.numerator * scale * scale
@@ -84,28 +81,20 @@ def finite_radius_bounds(certificate: dict[str, Any]) -> dict[str, str | bool]:
     require(cw_hi > 0, "C_W_upper must be positive")
 
     cfp_hi = 2 * nu_hi * cg_hi + cr_hi / 2
-
-    lower_numerator = e_lo + 4 * nu_lo * g_lo - cfp_hi / r_lo
-    l_lower = max(Fraction(0), lower_numerator / r_hi)
-
-    upper_numerator = (
-        e_hi + 4 * nu_hi * g_hi
-        + (4 * nu_hi * cg_hi + cfp_hi) / r_lo
+    lower_numerator = (
+        e_lo - 4 * nu_hi * g_hi
+        - (4 * nu_hi * cg_hi + cfp_hi) / r_lo
     )
+    l_lower = max(Fraction(0), lower_numerator / r_hi)
+    upper_numerator = e_hi - 4 * nu_lo * g_lo + cfp_hi / r_lo
     l_upper = upper_numerator / r_lo
     require(l_lower <= l_upper, "computed L interval is inconsistent")
 
-    # 2*pi*P < (44/7)*P_upper; use an outward upper square-root bound.
     denominator_upper = sqrt_upper(Fraction(44, 7) * p_hi)
     if l_lower == 0:
         k_lower = Fraction(0)
     else:
-        k_lower = (
-            l_lower * sqrt_lower(l_lower)
-            / (4 * denominator_upper)
-        )
-
-    # 3/(16*pi) > 21/352 because pi < 22/7.
+        k_lower = l_lower * sqrt_lower(l_lower) / (4 * denominator_upper)
     phase_measure_lower = Fraction(21, 352) * k_lower / (cw_hi ** 3)
 
     return {
@@ -120,28 +109,21 @@ def finite_radius_bounds(certificate: dict[str, Any]) -> dict[str, str | bool]:
 
 
 def self_test() -> dict[str, str | bool]:
-    # Exact synthetic data: G_inf-G(R)=C_G/R and zero finite-part residual.
     sample = {
-        "E_lower": "4/5",
-        "E_upper": "4/5",
-        "G_lower": "3/4",
-        "G_upper": "3/4",
-        "nu_lower": "1",
-        "nu_upper": "1",
-        "C_G_upper": "1/10",
-        "C_R_upper": "1/5",
-        "R_lower": "2",
-        "R_upper": "2",
-        "P_upper": "1",
-        "C_W_upper": "1",
+        "E_lower": "36/5", "E_upper": "36/5",
+        "G_lower": "3/4", "G_upper": "3/4",
+        "nu_lower": "1", "nu_upper": "1",
+        "C_G_upper": "1/10", "C_R_upper": "1/5",
+        "R_lower": "2", "R_upper": "2",
+        "P_upper": "1", "C_W_upper": "1",
     }
     result = finite_radius_bounds(sample)
-    require(Fraction(result["L_lower"]) == Fraction(73, 40), "sample L lower bound changed")
-    require(Fraction(result["L_upper"]) == Fraction(83, 40), "sample L upper bound changed")
+    require(Fraction(result["L_lower"]) == Fraction(77, 40), "sample L lower bound changed")
+    require(Fraction(result["L_upper"]) == Fraction(87, 40), "sample L upper bound changed")
     require(Fraction(result["L_lower"]) <= 2 <= Fraction(result["L_upper"]),
             "sample enclosure does not contain the exact L")
 
-    # Deterministic exact-rational family with nonzero tail gap and residual.
+    # Exact family with positive finite-part residual and nonzero tail gap.
     for index in range(1, 40):
         radius = Fraction(index + 1)
         viscosity = Fraction(index + 2, 3)
@@ -150,28 +132,34 @@ def self_test() -> dict[str, str | bool]:
         g_radius = Fraction(index + 1, 4)
         g_infinity = g_radius + c_g / (2 * radius)
         exact_l = Fraction(index + 3, 2)
-        residual = (2 * viscosity * c_g + c_r / 2) / (2 * radius)
-        energy = exact_l * radius - 4 * viscosity * g_infinity + residual
-        require(energy >= 0, "synthetic test generated negative energy")
+        c_fp = 2 * viscosity * c_g + c_r / 2
+        residual = c_fp / (2 * radius)
+        energy = exact_l * radius + 4 * viscosity * g_infinity + residual
         cert = {
-            "E_lower": fraction_text(energy),
-            "E_upper": fraction_text(energy),
-            "G_lower": fraction_text(g_radius),
-            "G_upper": fraction_text(g_radius),
-            "nu_lower": fraction_text(viscosity),
-            "nu_upper": fraction_text(viscosity),
-            "C_G_upper": fraction_text(c_g),
-            "C_R_upper": fraction_text(c_r),
-            "R_lower": fraction_text(radius),
-            "R_upper": fraction_text(radius),
-            "P_upper": "1",
-            "C_W_upper": "1",
+            "E_lower": fraction_text(energy), "E_upper": fraction_text(energy),
+            "G_lower": fraction_text(g_radius), "G_upper": fraction_text(g_radius),
+            "nu_lower": fraction_text(viscosity), "nu_upper": fraction_text(viscosity),
+            "C_G_upper": fraction_text(c_g), "C_R_upper": fraction_text(c_r),
+            "R_lower": fraction_text(radius), "R_upper": fraction_text(radius),
+            "P_upper": "1", "C_W_upper": "1",
         }
         enclosure = finite_radius_bounds(cert)
         require(Fraction(enclosure["L_lower"]) <= exact_l <= Fraction(enclosure["L_upper"]),
                 f"synthetic enclosure failed at index {index}")
 
-    # Outward square-root checks are exact, including under python -O/-OO.
+    # The corrected identity permits L=0, G_infty>0, E=4 nu G_infty.
+    zero_trace = {
+        "E_lower": "8", "E_upper": "8",
+        "G_lower": "2", "G_upper": "2",
+        "nu_lower": "1", "nu_upper": "1",
+        "C_G_upper": "0", "C_R_upper": "0",
+        "R_lower": "7", "R_upper": "7",
+        "P_upper": "1", "C_W_upper": "1",
+    }
+    z = finite_radius_bounds(zero_trace)
+    require(Fraction(z["L_lower"]) == 0, "zero-trace branch must not be promoted to positive")
+    require(Fraction(z["L_upper"]) == 0, "zero-trace exact data should enclose L=0")
+
     for value in (Fraction(0), Fraction(1, 7), Fraction(2), Fraction(81, 16)):
         lo, hi = sqrt_lower(value), sqrt_upper(value)
         require(lo * lo <= value <= hi * hi, "square-root enclosure failed")

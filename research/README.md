@@ -19,6 +19,11 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 
 ## DSS analytical audits
 
+- [Finite-radius critical-tail coefficient enclosure](FINITE_RADIUS_CRITICAL_TAIL_COEFFICIENT_ENCLOSURE_20261205.md) — corrected sign; lower/upper L bounds use E-4 nu G and explicitly retain the zero-trace branch when the certified lower endpoint is zero.
+
+- [Radial energy and spherical-trace sign correction](CRITICAL_TAIL_ENERGY_FLUX_IDENTITY.md) and [quantitative corrected trace law](QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md) correct the viscous term to E-4 nu G=R S+remainder. The radial identity proves L>=0, not L>0; downstream critical-L3 tail claims require an independent positive-trace argument. The zero-trace interpolation/Kato route is conditional on its six explicit gates.
+- The exact-rational spherical-trace regression now checks the corrected sign and an algebraically admissible L=0, G_infty>0 branch.
+
 - DSS_LOGARITHMIC_PHASE_WINDOW_FROM_POINTWISE_TAILS.md — sharpens the local similarity-time derivative envelope from a crude O(R) drift bound to O((log R)^(1/3)) under uniform pointwise velocity, derivative, Laplacian, and pressure-gradient tails; at the logarithmic radius R(M), this gives L_R=O(M) and a uniform positive phase-window lower bound. Conditional on all four tail hypotheses.
 - check_dss_logarithmic_phase_window.py and test_dss_logarithmic_phase_window.py — exact beta-integral and scaling regressions; they do not certify the profile tails or construct a DSS profile.
 - ESS_DSS_L3_COMPATIBILITY.md — backward-DSS scaling and the conditional strong-\(L^3\) endpoint obstruction.
@@ -116,7 +121,7 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 - [Weak DSS vorticity blow-down](DSS_VORTICITY_WEAK_BLOWDOWN_LIMIT.md) — distributional transport of far-field vorticity tangents under first-derivative decay.
 - [Velocity tangent Liouville lemma](DSS_VELOCITY_TANGENT_LIOUVILLE.md) — harmonic Liouville upgrade from vorticity transport to velocity transport.
 - [Floquet–Hodge gap for log-periodic velocity tails](DSS_FLOQUET_HODGE_GAP_FOR_LOG_PERIODIC_TAILS.md) — extends the sharp (4/3) spherical Hodge inequality to twisted log-periodic tangents, with explicit control of logarithmic oscillation and distance from the rotation-invariant Stokeslet subspace; conditional kinematic result, not a profile-existence or blow-up proof.
-- [DSS period-averaged critical-L3 tail lower bound](DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md) — derives logarithmically divergent profile L3 mass from the positive spherical energy-trace limit.
+- [DSS period-averaged critical-L3 tail lower bound](DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md) — derives logarithmically divergent profile L3 mass conditional on an independently established positive spherical energy-trace limit L>0; the corrected radial finite-part identity alone proves only L>=0.
 - [DSS profile-to-physical L3 growth](DSS_PROFILE_TO_PHYSICAL_L3_GROWTH_RATE.md) — transfers that profile lower bound to the localized whole-space solution using exponential similarity-variable L6 stability; conditionally gives an n^(1/3) L3 lower bound on a positive-measure subset of every sufficiently late similarity period.
 - [DSS critical-norm nonextendibility gate](DSS_L3_NONEXTENDIBILITY_FINAL_GATE_20261205.md) — records the precise suitable-weak-solution and finite-energy hypotheses under which terminal essential-unboundedness of the physical L3 norm rules out smooth continuation by the Escauriaza–Seregin–Šverák endpoint criterion; conditional, not a profile construction.
 - [Quantitative L3 transfer with vanishing tracking error on shrinking annuli](DSS_L3_QUANTITATIVE_VANISHING_ERROR_SHRINKING_ANNULI.md) — removes the prescribed exponential rate, selects each period's annulus from its actual L6 error envelope, and obtains a diverging positive-measure L3 lower bound while the physical annuli shrink to the singular point.
