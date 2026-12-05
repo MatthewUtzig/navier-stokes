@@ -51,3 +51,10 @@ The existing read-only Moana worker probe was run locally on X24 .24 and .152; X
 Under the current example policy (I/O PSI maximum 5%, root-disk-used maximum 85%), .24 fails the I/O pressure and root-disk limits; .123 and .152 fail the root-disk limit. .24 also had incomplete D-state telemetry in its worker-probe result. The reported free space is on /home, not an independently attested dedicated scratch mount. No candidate has an authenticated canonical worker identity, pinned role, signed heartbeat, scheduler lease, or verified X48 private application handshake. Thus all remain observation-only and no dispatch is authorized.
 
 These observations were collected with low-priority, single-CPU local commands. No numerical PDE sweep, full solver run, bulk transfer, cross-VPC route probe, or public fallback was used.
+
+
+## Upstream blow-up proof audit
+
+The existing Alpöge–Buckmaster audit in this worktree confirms that the upstream paper is a concrete unforced blow-up program, but its load-bearing numerical certificate is absent from the public repository snapshot. The paper's printed digest is not a complete release contract: the hash algorithm, canonical serialization/bytes, and covered file list are unspecified. The independent Arb/FLINT verifier's green dummy-data tests do not verify that missing certificate, and its field-coverage matrix still has unverified obligations among the 15 CellSystemCondition requirements.
+
+The formal Lean package also does not encode every quantitative conclusion stated in the paper: the written smoothness, approximate-profile closeness, prescribed symmetries, blow-up rate, and similarity-variable convergence must be audited separately against the formal statements. No independent certificate verification or Clay resolution is established. The next high-value mathematical/reproducibility step is to obtain the actual certificate plus canonical hash/serialization specification, then close the field-by-field interval-verification matrix before treating the profile input as certified.
