@@ -56,3 +56,11 @@ This is explicitly conditional: the global L-infinity and global W^{1,3} envelop
 
 ## Time accounting
 This continuation does not claim one hour of continuous work. No unattended long-running workload was left running.
+
+
+## Publication update — 2026-12-05 11:xx UTC
+- Created branch `research/canonical-pressure-elimination-20261205` from the updated research checkout.
+- Commit `80fa95e` pushed successfully to origin.
+- Opened PR #321: https://github.com/MatthewUtzig/navier-stokes/pull/321
+- Live PR query: OPEN, MERGEABLE, no reviews and no status checks reported. It has not been merged. Do not merge until mathematical review and required checks are complete.
+- The pre-existing untracked `research/SESSION_CONTINUATION_20261205T1114Z_GPT62.md` was deliberately left untouched.
