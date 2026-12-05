@@ -26,19 +26,10 @@ def _matching_bound(supports, budgets, n):
     return sum(augment(slot, set()) for slot in range(len(slots)))
 
 
-def verify_grouped_index(d, y, b, mu, groups):
-    """Verify H >= D-YY^T has n-b directions strictly above mu D.
-
-    Each group has exactly columns, tau, bad, leaves. Positive tau uses
-    a complete local cover; zero tau uses a local kernel/rank bound.
-    The row support is derived from the intervals, never trusted input.
-    False means inconclusive; no global fixed positive basis is asserted.
-    """
-    d, y, _, b = normalize(d, y, 1, b)
+def _prepare_groups(d, y, groups):
+    """Validate the column partition and local receipt structure."""
+    d, y, _, _ = normalize(d, y, 1, 0)
     n, m = len(d), len(y[0])
-    mu = rational(mu)
-    if not 0 < mu < 1:
-        raise ValueError("requested margin must be in (0,1)")
     if not isinstance(groups, (tuple, list)) or len(groups) > m:
         raise ValueError("invalid groups")
     used = set()
@@ -66,14 +57,14 @@ def verify_grouped_index(d, y, b, mu, groups):
             raise ValueError("invalid local threshold or cover")
         if tau == 0:
             if leaves or bad < min(len(support), len(cols)):
-                return False
+                return None
         else:
             if bad == len(support) or not 1 <= len(leaves) <= MAX_NODES:
-                return False
+                return None
             # A complete binary cover with L leaves has exactly 2L-1 nodes.
             nodes += 2*len(leaves)-1
             if nodes > MAX_NODES:
-                return False
+                return None
             prepared.append(([d[i] for i in support],
                              [[y[i][j] for j in cols] for i in support],
                              tau, bad, leaves))
@@ -83,6 +74,39 @@ def verify_grouped_index(d, y, b, mu, groups):
         budgets.append(bad)
     if used != set(range(m)):
         raise ValueError("column partition incomplete")
+    return d, tuple(loads), tuple(supports), tuple(budgets), prepared
+
+
+def grouped_load_receipt(d, y, groups):
+    """Return verified row loads and constraint supports, or None.
+
+    This does not yet establish a global positive margin or index budget.
+    It is an intermediate receipt for composing the local inequalities.
+    """
+    data = _prepare_groups(d, y, groups)
+    if data is None or not all(verify_cover(*p) for p in data[4]):
+        return None
+    return data[:4]
+
+
+def verify_grouped_index(d, y, b, mu, groups):
+    """Verify H >= D-YY^T has n-b directions strictly above mu D.
+
+    Each group has exactly columns, tau, bad, leaves. Positive tau uses
+    a complete local cover; zero tau uses a local kernel/rank bound.
+    The row support is derived from the intervals, never trusted input.
+    False means inconclusive; no global fixed positive basis is asserted.
+    """
+    n = len(d)
+    if type(b) is not int or not 0 <= b < n:
+        raise ValueError("invalid index budget")
+    mu = rational(mu)
+    if not 0 < mu < 1:
+        raise ValueError("requested margin must be in (0,1)")
+    data = _prepare_groups(d, y, groups)
+    if data is None:
+        return False
+    _, loads, supports, budgets, prepared = data
     if max(loads) > 1-mu or _matching_bound(supports, budgets, n) > b:
         return False
     return all(verify_cover(*p) for p in prepared)
