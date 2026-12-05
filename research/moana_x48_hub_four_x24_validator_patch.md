@@ -37,7 +37,7 @@ PYTHONPATH=/path/to/patched/moana-release python3 -m unittest -v \
   research/test_moana_x48_hub_four_x24_policy.py
 ```
 
-The previous 11-test result applies only to the earlier compatibility version. It does not validate this stricter revision. The new runtime negative tests have not yet been executed.
+The previous 11-test result applies only to the earlier compatibility version. It does not validate this stricter runtime patch. Separately, the staged v0.93 enrollment validator now requires total/available memory consistency, root usage, CPU PSI, and a signed telemetry capture timestamp, and checks freshness, finite numeric values, and the strict X48 profile. Its 30 enrollment tests, 2 schema tests, and 5 standalone policy-template tests pass; Python compilation and JSON parsing also pass. These tests validate the local receipt gate and policy template only. The runtime patch test that imports the pinned Moana `federation_coordinator` has not been run because the matching Moana source release is not present in this workspace.
 
 ## Activation remains blocked
 

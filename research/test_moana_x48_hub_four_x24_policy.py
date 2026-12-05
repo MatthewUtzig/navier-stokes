@@ -73,6 +73,7 @@ class X48HubFourX24PolicyTests(unittest.TestCase):
             ("max_cpu_psi", lambda p: p["admission"].__setitem__("max_cpu_psi", 20.0)),
             ("max_io_psi", lambda p: p["admission"].__setitem__("max_io_psi", 15.0)),
             ("max_root_used_percent", lambda p: p["admission"].__setitem__("max_root_used_percent", 98.0)),
+            ("max_telemetry_age_seconds", lambda p: p["admission"].__setitem__("max_telemetry_age_seconds", 60.0)),
             ("min_available_memory_gib", lambda p: p["admission"].__setitem__("min_available_memory_gib", 16)),
             ("min_scratch_free_gib", lambda p: p["admission"].__setitem__("min_scratch_free_gib", 32)),
         )

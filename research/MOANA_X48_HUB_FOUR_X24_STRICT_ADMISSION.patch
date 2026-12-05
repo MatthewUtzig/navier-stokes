@@ -11,7 +11,7 @@
          raise ValueError("fleet policy fields are missing, unknown, or unsupported")
 +    if coordinator_id == "x48" and version != "moana.federation.policy.v2":
 +        raise ValueError("x48 coordinator requires schema v2")
-@@ -209,6 +214,36 @@ def validate_policy(policy):
+@@ -209,6 +214,37 @@ def validate_policy(policy):
      for name, floor in minima.items():
          if _finite(admission[name], name) < floor:
              raise ValueError("policy weakens admission reserve: " + name)
@@ -24,6 +24,7 @@
 +            "max_cpu_psi": 5.0,
 +            "max_io_psi": 5.0,
 +            "max_root_used_percent": 85.0,
++            "max_telemetry_age_seconds": 15.0,
 +        }
 +        strict_minima = {
 +            "min_available_memory_gib": 32.0,
