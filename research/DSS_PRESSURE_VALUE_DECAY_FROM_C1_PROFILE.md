@@ -30,7 +30,13 @@ The convolution in the first representation is absolutely convergent. Then
 \]
 For the normalization in (3), \(c(s)=0\). An arbitrary time-dependent additive pressure gauge is absorbed into \(c(s)\).
 
-The constant depends only on \(C_0,C_1\) and the stated uniform local bounds. In particular, no pointwise bound on \(\nabla^2W\) is needed for (4).
+For \(R=|y|\ge1\), the proof below gives the explicit tail constant
+\[
+C_{q,*}=C_0^2+\frac{41}{2}C_0C_1,
+\qquad |q(s,y)-c(s)|\le C_{q,*}R^{-2}.
+\tag{5}
+\]
+The all-radius \(O((1+R)^{-2})\) statement follows by enlarging the constant on a bounded set. In particular, no pointwise bound on \(\nabla^2W\) is needed.
 
 ## 2. Proof
 
@@ -123,6 +129,35 @@ For \(|y|\ge2R\), \(|x-y|\ge |y|/2\), so
 \tag{12}
 \]
 Combining (8)–(12) proves (4) for \(R\ge2\). The convolution representation and the local integrability of \(J\) give a uniform bound on bounded \(y\), completing the proof.
+
+### 2.4 Explicit coefficient in the tail bound
+
+Write \(C_F=C_0C_1\). For \(R=|x|\ge1\), the four-region proof above can be tracked as follows.
+
+- Near region: \((1+|y|)^{-3}\le(1+R/2)^{-3}\le8R^{-3}\), while \(\int_{|z|<R/2}|J(z)|\,dz=R/2\). The contribution is at most \(4C_FR^{-2}\).
+- Inner constant term: the centered-ball flux moment is at most \(4\pi C_0^2\), and \(|J(x)|=(4\pi R^2)^{-1}\). The contribution is at most \(C_0^2R^{-2}\).
+- Inner Taylor remainder: \(\|\nabla J(z)\|_{\mathrm{op}}\le(2\pi)^{-1}|z|^{-3}\), hence it is at most \(4(\pi R^3)^{-1}\cdot 4\pi C_F\int_0^{R/2}r^3(1+r)^{-3}\,dr\le8C_FR^{-2}\).
+- Outer shell: \(|J(x-y)|\le(\pi R^2)^{-1}\), and
+  \[
+  \int_{R/2<|y|<2R}|F(y)|\,dy
+  \le4\pi C_F\int_{R/2}^{2R}\frac{r^2}{(1+r)^3}\,dr
+  \le4\pi C_F\log4<8\pi C_F.
+  \]
+  Thus this contribution is at most \(8C_FR^{-2}\).
+- Far region: \(|x-y|\ge|y|/2\), giving
+  \[
+  \int_{|y|\ge2R}|J(x-y)F(y)|\,dy
+  \le4C_F\int_{2R}^{\infty}r^{-3}\,dr
+  =\frac12C_FR^{-2}.
+  \]
+
+Adding the contributions gives
+\[
+|q(s,x)-c(s)|\le
+\left(C_0^2+\left(4+8+8+\frac12\right)C_0C_1\right)R^{-2}
+=\left(C_0^2+\frac{41}{2}C_0C_1\right)R^{-2}.
+\]
+The additive pressure gauge does not affect the spherical flux because \(\int_{\partial B_R}W\cdot n\,dS=0\).
 
 ## 3. Consequence for pressure flux
 

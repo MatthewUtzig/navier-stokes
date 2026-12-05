@@ -1,206 +1,141 @@
-# Critical-tail radial energy flux and finite-part identity
+# Critical-tail energy-flux identity for relative-periodic DSS profiles
 
 **Date:** 2026-12-05
 
-**Status:** conditional exact identity for a smooth periodic backward profile; not a profile-existence or blow-up theorem.
+**Status:** conditional analytic identity. This note fixes the finite-part dissipation sign and makes the period integration explicit. The pressure-value tail follows from the \(C^1\) velocity bounds; no pointwise pressure-gradient or Hessian bound is assumed.
 
-**Purpose:** replace a one-sided cutoff-flux argument with a paired, renormalized radial balance that is compatible with the critical \(r^{-1}\) tail.
+## 1. Profile class and period-integrated quantities
 
-## 1. Profile class and hypotheses
+Let \(W(s,y)\) be a smooth divergence-free solution of
+\[
+\partial_sW-\nu\Delta W+(W\cdot\nabla)W
++\frac12(y\cdot\nabla)W+\frac12W+\nabla q=0,
+\qquad \nabla\cdot W=0,
+\tag{1}
+\]
+with relative periodicity
+\[
+W(s+P,y)=QW(s,Q^Ty),\qquad Q\in O(3).
+\tag{2}
+\]
+Assume, uniformly in \(s\),
+\[
+|W(s,y)|\le C_W(1+|y|)^{-1},\qquad
+|\nabla W(s,y)|\le C_\nabla(1+|y|)^{-2}.
+\tag{3}
+\]
+Take the canonical Leray pressure, up to an additive function \(c(s)\). The \(C^1\)-tail pressure lemma gives
+\[
+|q(s,y)-c(s)|\le C_{q,*}|y|^{-2},\qquad |y|\ge1,
+\quad
+C_{q,*}=C_W^2+\frac{41}{2}C_WC_\nabla.
+\tag{4}
+\]
+No bound on \(\nabla q\) is required.
 
-Let \(\nu>0\), \(P>0\), and let \(W:\mathbb R\times\mathbb R^3\to\mathbb R^3\) and \(q:\mathbb R\times\mathbb R^3\to\mathbb R\) be smooth and solve
-\[
-\partial_s W+\frac12 W+\frac12(y\cdot\nabla)W
- +(W\cdot\nabla)W+\nabla q=\nu\Delta W,
-\qquad \nabla\cdot W=0.
-\]
-Assume periodicity up to an orthogonal isometry \(U\):
-\[
-W(s+P,y)=U W(s,U^{-1}y),\qquad U^\mathsf TU=I.
-\]
-Assume uniform-in-\(s\) bounds
-\[
-|W(s,y)|\le C(1+|y|)^{-1},\quad
-|\nabla W(s,y)|\le C(1+|y|)^{-2},\quad
-|\nabla q(s,y)|\le C(1+|y|)^{-3}.
-\]
-These are the strong-profile bounds relevant to the Alpöge–Buckmaster profile theorem; its normalized profile has \(\nu=1\). The argument below uses no second-derivative bound on \(W\).
-
-## 2. Pressure normalization
-
-The gradient bound implies that, for each \(s\), \(q(s,r\theta)\) has a limit \(c(s)\) as \(r\to\infty\), independent of \(\theta\). Indeed, the radial tail integral is bounded by
-\[
-\int_r^\infty C(1+\rho)^{-3}\,d\rho
- \le \frac{C}{2(1+r)^2},
-\]
-and the difference between two directions on the sphere of radius \(r\) is at most \(C\pi r(1+r)^{-3}=O(r^{-2})\). Hence
-\[
-|q(s,y)-c(s)|\le C'(1+|y|)^{-2}.
-\]
-Subtracting \(c(s)\) does not change the pressure flux, because
-\[
-\int_{\partial B_R}W\cdot n\,dS
-=\int_{B_R}\nabla\cdot W\,dy=0.
-\]
-Thus the boundary pressure term may be estimated using \(q-c(s)\), without imposing an extra pressure-decay hypothesis.
-## 3. Exact finite-radius identity
-
-Define
-\[
-E(R)=\int_0^P\int_{B_R}|W|^2\,dy\,ds,\qquad
-G(R)=\int_0^P\int_{B_R}|\nabla W|^2\,dy\,ds,
-\]
-and
-\[
-S(R)=\int_0^P\int_{\partial B_R}|W|^2\,dS\,ds.
-\]
-By the coarea formula, \(E'(R)=S(R)\).
-
-**Claim.** For every \(R>0\),
-\[
-\boxed{E(R)+4\nu G(R)=R E'(R)+\mathcal R(R),}
-\]
-where
+All quantities below are integrated over one relative period:
 \[
 \begin{aligned}
-\mathcal R(R)={}&
-2\int_0^P\int_{\partial B_R}|W|^2W\cdot n\,dS\,ds\\
-&+4\int_0^P\int_{\partial B_R}(q-c(s))W\cdot n\,dS\,ds\\
-&-4\nu\int_0^P\int_{\partial B_R}W\cdot\partial_nW\,dS\,ds.
+E(R)&=\int_0^P\int_{B_R}|W(s,y)|^2\,dy\,ds,\\
+G(R)&=\int_0^P\int_{B_R}|\nabla W(s,y)|^2\,dy\,ds,\\
+M(R)&=\int_0^P R^2\int_{\mathbb S^2}|W(s,R\theta)|^2\,d\theta\,ds,\\
+K(R)&=\int_0^P R^2\int_{\mathbb S^2}
+\left(\frac12|W|^2W\cdot\theta
++(q-c(s))W\cdot\theta
+-\nu W\cdot\partial_rW\right)_{y=R\theta}
+\,d\theta\,ds.
 \end{aligned}
+\tag{5}
 \]
-Under the stated pointwise bounds,
+In particular, \(E'(R)=M(R)\). Write
 \[
-|\mathcal R(R)|\le C_\nu R^{-1}\qquad(R\ge1).
+G_\infty=\int_0^P\|\nabla W(s)\|_2^2\,ds.
+\tag{6}
 \]
 
-### Proof
+## 2. Spherical local-energy identity
 
-Pair the profile equation with \(W\) and integrate over \([0,P]\times B_R\). The time derivative contributes
+Dotting (1) with \(W\) gives
 \[
-\frac12\left[\int_{B_R}|W(P,y)|^2dy-\int_{B_R}|W(0,y)|^2dy\right]=0,
+\frac12\partial_s|W|^2+
+\nabla\cdot\left(
+\frac12|W|^2W+(q-c(s))W
+-\nu(\nabla W)^TW+\frac14y|W|^2
+\right)
++\nu|\nabla W|^2-\frac14|W|^2=0.
+\tag{7}
 \]
-because \(U\) is orthogonal and maps \(B_R\) onto itself.
+Integrate over \(B_R\) and then over \(s\in[0,P]\). The time derivative integrates to zero by relative periodicity and rotational invariance of the ball. The radial drift flux is \(\frac14 R M(R)\). Therefore
+\[
+K(R)+\frac14 R M(R)+\nu G(R)-\frac14 E(R)=0,
+\]
+or equivalently
+\[
+\boxed{E(R)=R M(R)+4\nu G(R)+4K(R).}
+\tag{8}
+\]
+This identity fixes the sign of the dissipation term.
 
-The zeroth-order and dilation terms combine as
+## 3. Explicit tail constants
+
+For \(R\ge1\), the pressure estimate (4) and (3) imply
 \[
-\begin{aligned}
-&\int_{B_R}\left(\frac12W+\frac12(y\cdot\nabla)W\right)\cdot W\,dy\\
-&\qquad=\frac12\int_{B_R}|W|^2dy
-+\frac14\int_{B_R}y\cdot\nabla|W|^2dy\\
-&\qquad=-\frac14\int_{B_R}|W|^2dy
-+\frac R4\int_{\partial B_R}|W|^2dS.
-\end{aligned}
-\]
-Incompressibility gives the convective and pressure boundary terms
-\[
-\int_{B_R}(W\cdot\nabla)W\cdot W
-=\frac12\int_{\partial B_R}|W|^2W\cdot n,
+|4K(R)|\le \frac{C_R}{R},
 \qquad
-\int_{B_R}\nabla q\cdot W
-=\int_{\partial B_R}qW\cdot n.
+C_R=8\pi P C_W^3
++16\pi P C_W C_{q,*}
++16\pi\nu P C_WC_\nabla.
+\tag{9}
 \]
-Finally,
+The three terms are respectively the convective, pressure and viscous spherical fluxes. Also,
 \[
--\nu\int_{B_R}\Delta W\cdot W
-=\nu\int_{B_R}|\nabla W|^2
--\nu\int_{\partial B_R}W\cdot\partial_nW.
+0\le G_\infty-G(R)\le\frac{C_G}{R},
+\qquad C_G=4\pi P C_\nabla^2.
+\tag{10}
 \]
-Combining these terms, integrating over one period, and multiplying by four gives the boxed identity. The boundary estimates are respectively \(O(R^{-1})\), \(O(R^{-1})\), and \(O(R^{-1})\), since the sphere has area \(4\pi R^2\), \(W=O(R^{-1})\), \(\nabla W=O(R^{-2})\), and \(q-c(s)=O(R^{-2})\).
-## 4. Renormalized kinetic-energy law
+Set \(\mathcal R(R)=4K(R)\), so \(|\mathcal R(R)|\le C_R/R\).
 
-The bounds imply \(E(R)=O(R)\) and \(G(R)\uparrow G_\infty<\infty\). Put \(F(R)=E(R)/R\). The exact identity gives
-\[
-F'(R)=\frac{R E'(R)-E(R)}{R^2}
-=\frac{4\nu G(R)}{R^2}+O(R^{-3}).
-\]
-The right side is absolutely integrable on \([1,\infty)\), so \(F(R)\) has a finite limit \(L\ge0\). Integrating from \(R\) to infinity,
-\[
-F(R)=L-4\nu\int_R^\infty\frac{G(\rho)}{\rho^2}\,d\rho
-+O(R^{-2}).
-\]
-Since \(G(\rho)\to G_\infty\), dominated convergence after the change of variables \(\rho=Rt\) gives
-\[
-R\int_R^\infty\frac{G(\rho)}{\rho^2}\,d\rho
-=\int_1^\infty\frac{G(Rt)}{t^2}\,dt
-\longrightarrow G_\infty.
-\]
-Therefore
-\[
-\boxed{E(R)=LR-4\nu G_\infty+o(1).}
-\]
-This is a finite-part identity, not merely an \(O(R)\) estimate.
+## 4. Finite-part identity and its sign
 
-If \(L=0\), then \(E(R)\to-4\nu G_\infty\). Since \(E(R)\ge0\) and \(G_\infty\ge0\), this forces \(G_\infty=0\). Hence \(\nabla W=0\) everywhere; spatial decay then gives \(W\equiv0\). Consequently every nonzero profile in this class satisfies
+Let \(F(R)=E(R)/R\). From (8) and \(E'(R)=M(R)\),
 \[
-\boxed{L=\lim_{R\to\infty}\frac{E(R)}R>0.}
+F'(R)=\frac{RE'(R)-E(R)}{R^2}
+=-\frac{4\nu G(R)+\mathcal R(R)}{R^2}.
+\tag{11}
 \]
-In particular, such a profile is not in \(L^2([0,P]\times\mathbb R^3)\).
-
-## 5. A shell-wise tail consequence
-
-Since \(E(R)=LR-4\nu G_\infty+o(1)\),
+Since \(G(R)\) is bounded and \(\mathcal R(R)=O(R^{-1})\), \(F'\) is integrable at infinity. Thus
 \[
-\frac1R\int_R^{2R}S(\rho)\,d\rho
-=\frac{E(2R)-E(R)}R\longrightarrow L.
+L=\lim_{R\to\infty}\frac{E(R)}R
+\tag{12}
 \]
-Thus for every sufficiently large \(R\), some \(r\in[R,2R]\) satisfies
+exists and \(L\ge0\).
+
+Integrating (11) from \(R\) to infinity gives
 \[
-\int_0^P\int_{\partial B_r}|W|^2\,dS\,ds\ge \frac L2.
+F(R)-L
+=4\nu\int_R^\infty\frac{G(\rho)}{\rho^2}\,d\rho
++\int_R^\infty\frac{\mathcal R(\rho)}{\rho^2}\,d\rho.
+\tag{13}
 \]
-Equivalently, along a sequence of radii,
+Using \(G_\infty-G(\rho)\le C_G/\rho\) and
 \[
-r^2\int_0^P\int_{\mathbb S^2}|W(s,r\theta)|^2\,d\theta\,ds
-\ge \frac L2.
+R\int_R^\infty\rho^{-3}\,d\rho=\frac1{2R},
 \]
-The critical \(r^{-1}\) tail is therefore saturated in a period-averaged angular \(L^2\) sense along every sufficiently large dyadic shell. This is stronger than the upper bound \(|W|\lesssim r^{-1}\), but it is not a pointwise lower bound in \(s\) or \(\theta\).
-## 6. Compatibility with two-term far-field expansions
-
-Suppose, with uniformity and remainder control sufficient to integrate the square, that
+we obtain the corrected finite-part formula
 \[
-W(s,r\theta)=r^{-1}A(s,\theta)
-+r^{-1-\delta}B(s,\theta)+o(r^{-1-\delta}).
+\boxed{
+E(R)-LR-4\nu G_\infty=\varepsilon_R,\qquad
+|\varepsilon_R|\le\frac{C_{\rm FP}}R,\qquad
+C_{\rm FP}=2\nu C_G+\frac12C_R.
+}
+\tag{14}
 \]
-Set
-\[
-L_A=\int_0^P\int_{\mathbb S^2}|A|^2\,d\theta\,ds,\qquad
-C_{AB}=\int_0^P\int_{\mathbb S^2}A\cdot B\,d\theta\,ds.
-\]
-The leading term gives \(L=L_A\). The cross term contributes
-\[
-2C_{AB}\int_{r_0}^Rr^{-\delta}\,dr
-\]
-to \(E(R)-L_AR\), up to terms from \(|B|^2\), the remainder, and the finite-radius interior.
+The sign is **minus** in the expression \(E-LR-4\nu G_\infty\), equivalently the finite part of \(E-LR\) is \(+4\nu G_\infty\).
 
-The finite-part law in Section 4 requires \(E(R)-LR\) to converge to a finite limit. Therefore, whenever this cross term is the first uncancelled nonintegrable correction, its coefficient must vanish:
-- \(0<\delta<1\): the \(R^{1-\delta}\) coefficient forces \(C_{AB}=0\);
-- \(\delta=1\): the \(\log R\) coefficient forces \(C_{AB}=0\);
-- \(\delta>1\): the cross term is integrable and contributes to the finite part, which must be consistent with \(-4\nu G_\infty\).
+## 5. Positivity and blow-up implications
 
-For \(0<\delta\le1/2\), the \(|B|^2\) term can itself be nonintegrable. A full asymptotic expansion is then needed to identify all cancellations; vanishing of \(C_{AB}\) alone is not sufficient. These are compatibility conditions on an assumed expansion, not a claim that such an expansion exists.
+The identity proves \(L\ge0\), not \(L>0\). Nonnegativity of \(E(R)\) does not establish strict positivity with the corrected sign. A positive finite-radius lower bound or a separate mathematical argument is required before using a critical \(L^3\) lower bound.
 
-## 7. Relation to the cutoff identity
+If an independent certificate establishes \(L>0\), then the period-integrated spherical \(L^2\) trace has a positive \(R^{-2}\) scale, and Hölder on \([0,P]\times\mathbb S^2\) yields the corresponding logarithmic lower bound for the spacetime \(L^3\) integral. This note alone does not prove that \(L>0\).
 
-For a radial cutoff \(\chi_R(y)=\chi(y/R)\), the localized identity contains both
-\[
--\frac14E_R,\qquad
--\frac14D_R,\quad
-D_R=\int |W|^2\,y\cdot\nabla(\chi_R^2)\,dy.
-\]
-If \(W=r^{-1}A+o(r^{-1})\) uniformly on the annulus, then
-\[
-E_R=R C_\chi M_A+o(R),\qquad
-D_R=-R C_\chi M_A+o(R),
-\]
-where \(C_\chi=\int_0^\infty\chi^2\,d\rho\) and
-\(M_A=\int_{\mathbb S^2}|A|^2d\theta\) (with period averaging when appropriate). Hence the leading \(O(R)\) terms cancel in \(E_R+D_R\). The radial identity above resolves the spherical flux and its finite part under the stronger global profile bounds; it does not follow from the cutoff expansion alone.
-
-## 8. Scope and proof-audit use
-
-- This identity applies to the **strong smooth profile** with the stated pointwise decay and pressure-gradient bound. It does not apply directly to a weak profile unless the paper's regularity/decay upgrade has first been established.
-- It does not verify the Alpöge–Buckmaster numerical certificate, its external Arb/FLINT checks, or the weak-to-strong profile upgrade.
-- It does not construct a profile and does not prove finite-time blow-up by itself.
-- Its immediate use is as a certificate-ready necessary diagnostic: enclose \(E(R)\), \(G(R)\), \(R E'(R)\), and the three boundary fluxes with outward-rounded intervals at increasing radii; check convergence of \(E(R)/R\) and the finite part \(E(R)-LR\).
-- The result is a derived conditional identity. Literature novelty has not been established.
-
-[executed on device: ip-10-75-48-125 (2c3917ff-0198-41ec-b4a7-65212d34f2ff)]
+The result is conditional on a smooth relative-periodic profile, (3), and canonical Leray pressure normalization. It does not construct the profile, verify a numerical certificate, or prove finite-time blow-up.

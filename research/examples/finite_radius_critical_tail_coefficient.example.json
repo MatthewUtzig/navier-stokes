@@ -1,14 +1,13 @@
 {
-  "E_lower": "4/5",
-  "E_upper": "4/5",
-  "G_lower": "3/4",
-  "G_upper": "3/4",
+  "E_lower": "1003/5",
+  "E_upper": "1003/5",
+  "G_lower": "1/10",
+  "G_upper": "1/10",
   "nu_lower": "1",
   "nu_upper": "1",
-  "C_G_upper": "1/10",
-  "C_R_upper": "1/5",
-  "R_lower": "2",
-  "R_upper": "2",
+  "R_lower": "100",
+  "R_upper": "100",
   "P_upper": "1",
-  "C_W_upper": "1"
+  "C_W_upper": "1",
+  "C_grad_upper": "1"
 }

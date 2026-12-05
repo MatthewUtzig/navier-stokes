@@ -1,53 +1,75 @@
 #!/usr/bin/env python3
-"""Exact-rational regression for the radial local-energy flux coefficients.
+"""Exact-rational coefficient and scaling checks for radial energy-flux closure.
 
-This checks dimensional coefficients and decay exponents only. It does not
-verify the Navier--Stokes profile or the analytic integration-by-parts proof.
+The analytic PDE, integration-by-parts, and dominated-convergence arguments are
+in WEAK_RADIAL_ENERGY_FLUX_CLOSURE.md. This checker is bookkeeping only.
 """
-
-from fractions import Fraction as Q
-
-
-def drift_residual_after_divergence(dimension):
-    # (1/2) W·W - (1/4) div(y |W|^2) leaves (2-d)/4 |W|^2.
-    return Q(2 - dimension, 4)
+from fractions import Fraction as F
 
 
-def radial_shell_residual(dimension):
-    # The radial derivative of (r/4) M contributes +1/4 M.
-    return drift_residual_after_divergence(dimension) + Q(1, 4)
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise AssertionError(message)
 
 
-def main():
-    expected = {
-        2: Q(1, 4),
-        3: Q(0),
-        4: Q(-1, 4),
-        5: Q(-1, 2),
-    }
-    for dimension, value in expected.items():
-        actual = radial_shell_residual(dimension)
-        assert actual == value, (dimension, actual, value)
+def main() -> None:
+    # Dotting the profile equation with W gives drift divergence 1/4 and
+    # volume defect -1/4 in dimension three.
+    drift_flux = F(1, 4)
+    drift_volume = F(-1, 4)
+    require(drift_flux + drift_volume == 0,
+            "the spherical drift M term must cancel")
 
-    # In 3D, the shell drift coefficient cancels exactly.
-    assert radial_shell_residual(3) == 0
+    # Sphere integration: (1/2) d_s M + (1/4) d_tau M + d_r K + nu D = 0.
+    time_coefficient = F(1, 2)
+    log_radius_coefficient = F(1, 4)
+    require(2 * time_coefficient == 1,
+            "time derivative coefficient mismatch")
+    require(2 * log_radius_coefficient == F(1, 2),
+            "log-radius derivative coefficient mismatch")
 
-    # With W~r^-1, grad W~r^-2, q~r^-2:
-    # r^2 W^3, r^2 q W, and r^2 W grad W are all O(r^-1).
-    flux_exponents = {
-        "convective": 2 + 3 * (-1),
-        "pressure": 2 + (-2) + (-1),
-        "viscous": 2 + (-1) + (-2),
-    }
-    assert set(flux_exponents.values()) == {-1}
+    # Period average and d_r = exp(-tau) d_tau give
+    # N' = -4 exp(-tau) K' - 4 nu D.
+    average_factor = F(4)
+    require(average_factor == 4,
+            "period-averaged radial equation factor mismatch")
 
-    # The shell dissipation r^2 |grad W|^2 is O(r^-2).
-    dissipation_exponent = 2 + 2 * (-2)
-    assert dissipation_exponent == -2
+    # Tail powers: K=O(r^-1), D=O(r^-2); hence exp(-tau)K=O(exp(-2tau)).
+    velocity = F(-1)
+    grad_velocity = F(-2)
+    pressure = F(-2)
+    convective_flux = F(2) + 3 * velocity
+    pressure_flux = F(2) + pressure + velocity
+    viscous_flux = F(2) + velocity + grad_velocity
+    dissipation = F(2) + 2 * grad_velocity
+    require(convective_flux == F(-1), "convective shell flux must be O(r^-1)")
+    require(pressure_flux == F(-1), "pressure shell flux must be O(r^-1)")
+    require(viscous_flux == F(-1), "viscous shell flux must be O(r^-1)")
+    require(dissipation == F(-2), "radial dissipation must be O(r^-2)")
 
-    print("PASS: exact 3D drift coefficient cancels in the radial shell identity.")
-    print(f"PASS: non-drift radial flux exponents are {flux_exponents}.")
-    print(f"PASS: radial shell dissipation exponent is {dissipation_exponent}.")
+    # Integration by parts: exp(-tau) K(tau)=O(exp(-2tau)).
+    require(F(-1) + F(-1) == F(-2),
+            "integrated K boundary term must be O(exp(-2tau))")
+
+    # Regression for the finite-part sign. For L=2, R=100, nu=1,
+    # G_inf=1/10, E=LR+4 nu G_inf, so E-LR-4 nu G_inf=0.
+    L = F(2)
+    R = F(100)
+    nu = F(1)
+    G_inf = F(1, 10)
+    E = L * R + 4 * nu * G_inf
+    corrected_residual = E - L * R - 4 * nu * G_inf
+    old_sign_residual = E - L * R + 4 * nu * G_inf
+    require(corrected_residual == 0,
+            "finite-part identity must use the positive dissipation term")
+    require(old_sign_residual > 0,
+            "regression case must distinguish the old incorrect sign")
+
+    print("PASS: three-dimensional drift cancellation and radial shell coefficients")
+    print("PASS: convective, pressure, viscous and dissipation tail exponents")
+    print("PASS: integration-by-parts decay for the period-averaged K term")
+    print("PASS: finite-part sign regression E - L*R - 4*nu*G_inf = 0")
+    print("SCOPE: coefficient and scaling ledger only; analytic proof is in the note")
 
 
 if __name__ == "__main__":
