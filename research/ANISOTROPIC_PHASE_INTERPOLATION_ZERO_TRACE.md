@@ -9,9 +9,9 @@ The cutoff profile-energy identity gives a nonnegative trace constant
 \[
 L=\lim_{R\to\infty}R^{-1}\int_0^P\int_{B_R}|W|^2\,dy\,ds\geq0,
 \qquad
-S(R)=\int_0^P\int_{\partial B_R}|W|^2\,dS\,ds=L+O(R^{-1}).
+S(R)=\int_0^P\int_{\partial B_R}|W|^2\,dS\,ds=L+O(R^{-2}).
 \]
-The unresolved case is \(L=0\), which yields \(S(R)=O(R^{-1})\). Space-time \(L^3\) integrability alone does not imply the endpoint \(L^\infty_sL^3_y\) bound needed for Kato/ESS continuation. This note supplies a quantitative route from the profile equation to uniform phase continuity and then to that endpoint bound.
+The unresolved case is \(L=0\), which yields \(S(R)=O(R^{-2})\). Space-time \(L^3\) integrability alone does not imply the endpoint \(L^\infty_sL^3_y\) bound needed for Kato/ESS continuation. This note supplies a quantitative route from the profile equation to uniform phase continuity and then to that endpoint bound.
 
 ## 2. Log-radial profile and pressure
 
@@ -93,19 +93,19 @@ For \(\alpha=1/5\), this is \(A\le C N^{2/9}\). The exponent is dimensionally sh
 
 If \(L=0\), then
 \[
-N_R^2=\int_0^P\int_{\mathbb S^2}|RW(s,R\theta)|^2\,d\theta\,ds=S(R)=O(R^{-1}).
+N_R^2=\int_0^P\int_{\mathbb S^2}|RW(s,R\theta)|^2\,d\theta\,ds=S(R)=O(R^{-2}).
 \]
 Apply the anisotropic interpolation estimate with \(\alpha=1/5\):
 \[
-\sup_{s,\theta}|RW(s,R\theta)|\lesssim R^{-1/9},
+\sup_{s,\theta}|RW(s,R\theta)|\lesssim R^{-2/9},
 \qquad
-|W(s,R\theta)|\lesssim R^{-10/9}.
+|W(s,R\theta)|\lesssim R^{-11/9}.
 \]
 Therefore, uniformly in phase,
 \[
 \int_{|y|\ge R_0}|W(s,y)|^3\,dy
-\lesssim\int_{R_0}^\infty r^2r^{-10/3}\,dr
-=\int_{R_0}^\infty r^{-4/3}\,dr<\infty.
+\lesssim\int_{R_0}^\infty r^2r^{-11/3}\,dr
+=\int_{R_0}^\infty r^{-5/3}\,dr<\infty.
 \]
 Smoothness and relative periodicity control the compact core, hence
 \[
