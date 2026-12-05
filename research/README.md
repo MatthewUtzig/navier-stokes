@@ -319,3 +319,6 @@ Run the regression with:
 ## Exponential physical-time measure floor for DSS L3 windows
 - [Exponential physical-time measure floor for DSS L3 blow-up windows](DSS_PHYSICAL_L3_WINDOW_MEASURE_FLOOR_20261205.md) converts the similarity phase-set measure into an exponential physical-time lower bound and an exact-rational enclosure. It corrects the reversed e^-x inequality; no polynomial 1/n duration claim is made.
 - Exact-rational checker: `check_dss_physical_l3_window_measure.py`.
+
+- [Exponential profile-error to critical-observable accumulation](DSS_EXPONENTIAL_PROFILE_DEFECT_TO_CRITICAL_NORM_20261205.md) gives an explicit sufficient condition: uniform boundedness plus exponential convergence in the relevant profile norm makes the powered observable defect integrable, with error at most `a K^(a-1) C exp(-delta s0)/delta`. This supplies a quantitative route to the preceding asymptotic-periodicity lemma, but proving the PDE provides that decay remains open.
+- Exact-rational regression: `check_dss_exponential_profile_defect.py` checks the bounded-interval power inequality and integrated prefactor; it does not establish any PDE stability estimate.
