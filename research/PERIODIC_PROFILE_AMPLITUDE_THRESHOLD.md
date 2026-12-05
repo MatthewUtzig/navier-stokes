@@ -1,7 +1,8 @@
 # A necessary amplitude threshold for periodic self-similar profiles
 
-**Date:** 2026-12-05  
-**Status:** conditional analytic consequence of the periodic profile enstrophy identity and the 3D Gagliardo–Nirenberg inequality  
+**Date:** 2026-12-05
+
+**Status:** conditional analytic consequence of the periodic profile enstrophy identity and the 3D Gagliardo–Nirenberg inequality
 **Scope:** smooth, unforced 3D Navier–Stokes profile on R^3; not a blow-up construction.
 
 ## 1. Hypotheses and notation

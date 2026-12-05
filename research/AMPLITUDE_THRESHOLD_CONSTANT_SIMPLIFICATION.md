@@ -1,6 +1,7 @@
 # Simplified exact amplitude threshold
 
-**Date:** 2026-12-05  
+**Date:** 2026-12-05
+
 **Status:** algebraic simplification of the conditional periodic-profile bound; not a blow-up theorem.
 
 The periodic-profile enstrophy estimate gives, at a period maximum and with
@@ -9,14 +10,18 @@ The periodic-profile enstrophy estimate gives, at a period maximum and with
 [
 X_* ge C_{GN}^{-3}
 left(
-u r^{1/2}+rac14r^{-3/2}ight).
+u r^{1/2}+
+rac14r^{-3/2}
+ight).
 ]
 
 The derivative of the expression in parentheses is
 
 [
-rac{
-u}{2}r^{-1/2}-rac38r^{-5/2}.
+
+rac{
+u}{2}r^{-1/2}-
+rac38r^{-5/2}.
 ]
 
 It vanishes exactly when (r^2=3/(4
@@ -27,10 +32,14 @@ diverges at both endpoints (r\downarrow0) and (r\to\infty)).
 Put (x=sqrt r). At the minimizer,
 [
 
-u=rac{3}{4x^4},qquad
+u=
+rac{3}{4x^4},qquad
 
-u r^{1/2}+rac14r^{-3/2}
-=rac{3}{4x^3}+rac{1}{4x^3}
+u r^{1/2}+
+rac14r^{-3/2}
+=
+rac{3}{4x^3}+
+rac{1}{4x^3}
 =x^{-3}.
 ]
 Since (x^{-3}=(4
@@ -42,8 +51,11 @@ simpler exact form
 max_s|
 abla W(s)|_2
 ge
-rac{1}{C_{GN}^3}left(rac{4
-u}{3}ight)^{3/4}.
+
+rac{1}{C_{GN}^3}left(
+rac{4
+u}{3}
+ight)^{3/4}.
 }
 ]
 

@@ -1,6 +1,7 @@
 # Strain-form sharpening of the periodic-profile stretching bound
 
-**Date:** 2026-12-05  
+**Date:** 2026-12-05
+
 **Status:** conditional analytic sharpening; depends on the same smoothness, periodicity and spatial-decay hypotheses as the profile enstrophy identity. Not a blow-up theorem.
 
 ## 1. Betchov identity

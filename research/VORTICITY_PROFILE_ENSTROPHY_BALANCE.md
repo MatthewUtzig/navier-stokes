@@ -1,7 +1,8 @@
 # Vorticity-form enstrophy balance for a periodic self-similar profile
 
-**Date:** 2026-12-05  
-**Status:** exact conditional identity; independent formulation of the gradient-enstrophy balance, not a blow-up theorem.  
+**Date:** 2026-12-05
+
+**Status:** exact conditional identity; independent formulation of the gradient-enstrophy balance, not a blow-up theorem.
 **Target:** smooth unforced 3D incompressible Navier–Stokes on R^3.
 
 ## 1. Profile and vorticity equations
@@ -106,4 +107,3 @@ This gives two independently implementable evaluations of the same nonlinear bal
 ## 5. Scope limitations
 
 The hypotheses (smoothness, spatial decay, and similarity-time periodicity) are assumptions, not established properties of the Alpöge–Buckmaster profile. The identity neither constructs a profile nor verifies its certificate, stability, or matching to smooth finite-energy initial data. It proves neither blow-up nor global regularity for the original equation.
-

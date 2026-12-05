@@ -29,6 +29,19 @@ def trace_free_matrix_cubic_bound():
     assert 6 * cubic * cubic == norm_sq ** 3
 
 
+def randomized_trace_free_matrix_regression():
+    """Exact rational checks on additional trace-free symmetric matrices."""
+    rng = random.Random(20261205)
+    for _ in range(128):
+        a, b = F(rng.randint(-4, 4)), F(rng.randint(-4, 4))
+        d, e, f = (F(rng.randint(-4, 4)) for _ in range(3))
+        matrix = [[a, d, e], [d, b, f], [e, f, -a - b]]
+        norm_sq = sum(matrix[i][j] ** 2 for i in range(3) for j in range(3))
+        cubic = sum(matrix[i][j] * matrix[j][k] * matrix[k][i]
+                    for i in range(3) for j in range(3) for k in range(3))
+        assert 6 * cubic * cubic <= norm_sq ** 3
+
+
 def betchov_periodic_regression():
     random.seed(20261205)
     n = 12
@@ -45,6 +58,7 @@ def betchov_periodic_regression():
 
     sum_strain_cubic = 0.0
     sum_vorticity_stretch = 0.0
+    sum_nonlinear = 0.0
     for ix in range(n):
         for iy in range(n):
             for iz in range(n):
@@ -67,20 +81,32 @@ def betchov_periodic_regression():
                             for i in range(3) for j in range(3) for k in range(3))
                 stretching = sum(omega[i] * strain[i][j] * omega[j]
                                  for i in range(3) for j in range(3))
+                nonlinear = sum(gradient[i][j] * gradient[i][k] * gradient[k][j]
+                                for i in range(3) for j in range(3) for k in range(3))
                 sum_strain_cubic += cubic
                 sum_vorticity_stretch += stretching
+                sum_nonlinear += nonlinear
     lhs = sum_strain_cubic / n**3
-    rhs = -0.75 * sum_vorticity_stretch / n**3
-    assert abs(lhs - rhs) < 1e-10, (lhs, rhs)
+    stretch = sum_vorticity_stretch / n**3
+    nonlinear = sum_nonlinear / n**3
+    assert abs(lhs + 0.75 * stretch) < 1e-10, (lhs, stretch)
+    assert abs(nonlinear + stretch) < 1e-10, (nonlinear, stretch)
+    assert abs(nonlinear - (4 / 3) * lhs) < 1e-10, (nonlinear, lhs)
 
 
 def main():
     trace_free_matrix_cubic_bound()
+    randomized_trace_free_matrix_regression()
     betchov_periodic_regression()
     # 4/(3 sqrt(6)) * 2^(-3/2) = 1/(3 sqrt(3)).
     assert math.isclose(4 / (3 * math.sqrt(6) * 2 ** 1.5),
                         1 / (3 * math.sqrt(3)), rel_tol=1e-15)
-    print("PASS: exact strain matrix bound, Betchov regression, and sharp coefficient")
+    # Sharp Sobolev in R^3 plus L^2/L^6 interpolation gives C_GN=S_3^(1/4).
+    sobolev_s3 = 2 ** (4 / 3) / (3 * math.pi ** (4 / 3))
+    c_gn = sobolev_s3 ** 0.25
+    assert math.isclose(3 * math.sqrt(3) / c_gn ** 3,
+                        3 ** (9 / 4) * math.pi / 2, rel_tol=1e-14)
+    print("PASS: exact and randomized strain matrix bounds, Betchov regression, and explicit Sobolev coefficient")
 
 
 if __name__ == "__main__":
