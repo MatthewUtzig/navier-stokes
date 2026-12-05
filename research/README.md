@@ -141,3 +141,6 @@ Run the regression with:
 - Evidence boundary: conditional on the profile phase-tail theorem and the paper's finite-codimension stability estimate; it does not construct the profile or verify the missing numerical certificate.
 
 - [2026-12-05 multidisciplinary progress log](SESSION_20261205_MULTIDISCIPLINARY_PROGRESS.md) — master-session record of the DSS-to-L3 improvements, proof obligations, Moana identity hardening, live fleet observations, and publication blockers.
+
+- [Homogeneous Sobolev transfer scaling obstruction](DSS_HOMOGENEOUS_TRANSFER_SCALING_OBSTRUCTION.md) — weighted/higher-derivative Sobolev transfer changes the annular loss and drift decay by compensating amounts, so the b3/2 coefficient is scaling-invariant absent additional structure.
+- [Homogeneous transfer scaling checker](check_dss_homogeneous_transfer_scaling_obstruction.py) — exact-rational checks of the exponent identity, weighted-tail integrability and coefficient invariance.

@@ -105,3 +105,7 @@ The primary target remains unforced 3D blowup from smooth finite-energy initial 
 ### Additional pressure estimate
 
 A separate three-region Calderón–Zygmund argument now derives \(\nabla q=O(r^{-3})\) from the profile velocity tail bounds, conditional on the decaying Leray-pressure normalization and exclusion of an added harmonic-gradient component. See `DSS_PRESSURE_GRADIENT_DECAY_FROM_PROFILE_TAILS.md`. This supplies the pressure input needed for the annular phase-equicontinuity lemma; the normalization still needs to be checked against the exact profile theorem.
+
+### Scaling audit of alternative transfer norms
+
+A homogeneous weighted/higher-derivative Sobolev calculation shows the annular embedding loss \(a_{\delta,\sigma}=1/2+\sigma-\delta\) and drift-limited decay rate \(\kappa_{\delta,\sigma}=1/4+\sigma/2-\delta/2\) satisfy \(a_{\delta,\sigma}=2\kappa_{\delta,\sigma}\). Thus changing homogeneous norms alone does not improve the \(b_3/2\) coefficient; an improvement must exploit non-homogeneous structure, a stronger spectral gap, or a sharper local \(L^3\) stability mechanism. See `DSS_HOMOGENEOUS_TRANSFER_SCALING_OBSTRUCTION.md`.
