@@ -129,6 +129,15 @@
       "status": "merged_partial",
       "pr": 751,
       "notes": "PR 751 merged the positive-rational weighted infinity norm, exact interval example, and regression tests. The explicit q_infinity=10 and q_weighted=1/10 result was independently recomputed. The PR description still records a clean-environment unittest rerun as outstanding; actual Appendix B certificate verification remains blocked by missing data."
+    },
+    {
+      "id": "NS-18",
+      "priority": "P0",
+      "title": "Independently audit and correct the Sobolev-absorbed DSS Caccioppoli energy coefficient",
+      "status": "in_progress",
+      "branch": "research/NS-18-dss-caccioppoli-factor-two-20261205",
+      "base_sha": "6e1569bddadf68dfe700000ad8cd8ea1f0eb17c7",
+      "notes": "PR #750 uses a full G_n^2 after a cutoff estimate that leaves only one half. Derive and test the corrected periodwise and expanded receipts."
     }
   ],
   "evidence_levels": [
