@@ -89,6 +89,9 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 
 - [Weak DSS vorticity blow-down](DSS_VORTICITY_WEAK_BLOWDOWN_LIMIT.md) — distributional transport of far-field vorticity tangents under first-derivative decay.
 - [Velocity tangent Liouville lemma](DSS_VELOCITY_TANGENT_LIOUVILLE.md) — harmonic Liouville upgrade from vorticity transport to velocity transport.
+- [DSS period-averaged critical-L3 tail lower bound](DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md) — derives logarithmically divergent profile L3 mass from the positive spherical energy-trace limit.
+- [DSS profile-to-physical L3 growth](DSS_PROFILE_TO_PHYSICAL_L3_GROWTH_RATE.md) — transfers that profile lower bound to the localized whole-space solution using exponential similarity-variable L6 stability; conditionally gives an n^(1/3) L3 lower bound on a positive-measure subset of every sufficiently late similarity period.
+- [DSS profile-to-physical L3 checker](check_dss_profile_to_physical_l3_growth_rate.py) — exact-rational phase-measure, Hölder-scaling and stability-exponent bookkeeping, plus a numerical asymptotic smoke check.
 - [Nonzero tangent (L^3) obstruction](NONZERO_DSS_TANGENT_L3_OBSTRUCTION.md) — a nonzero weak-* velocity tangent forces essential unboundedness of the profile strong-(L^3) norm; the nonzero tangent and transfer estimates still require certification.
 - [DSS logarithmic critical-L3 tail threshold](DSS_CRITICAL_L3_TAIL_OBSTRUCTION_20261205.md) — exact (1/3) logarithmic decay threshold separating a sufficient strong-(L^3) endpoint obstruction from tails compatible with nonzero blow-down mass.
 
