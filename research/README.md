@@ -310,6 +310,6 @@ Run the regression with:
 - The estimate extends to every conjugate pair `1/p + 1/q = 1`; the two factors have compensating Navier–Stokes scaling powers, so their product is critical. One similarity-period bound does not imply finite physical-time Serrin norm across infinitely many periods.
 - Exact-rational regression: `check_dss_time_integrated_pressure_variation.py` verifies finite-sequence Cauchy–Schwarz, mixed-norm control without time-uniform envelopes, and scaling cancellation for conjugate exponents; analytic hypotheses remain external.
 
-## Rational physical-time measure floor for DSS L3 windows
-- [Rational physical-time measure floor for DSS L3 blow-up windows](DSS_PHYSICAL_L3_WINDOW_MEASURE_FLOOR_20261205.md) converts the similarity phase-set measure into a rational lower bound on physical-time duration using e^-x >= 1/(1+x).
+## Exponential physical-time measure floor for DSS L3 windows
+- [Exponential physical-time measure floor for DSS L3 blow-up windows](DSS_PHYSICAL_L3_WINDOW_MEASURE_FLOOR_20261205.md) converts the similarity phase-set measure into an exponential physical-time lower bound and an exact-rational enclosure. It corrects the reversed e^-x inequality; no polynomial 1/n duration claim is made.
 - Exact-rational checker: `check_dss_physical_l3_window_measure.py`.
