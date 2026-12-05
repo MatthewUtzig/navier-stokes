@@ -18,6 +18,11 @@ Default conservative limits:
 | Concurrent jobs per worker | 1 |
 | Worker CPU busy admission | at most 70% |
 | X48 CPU busy admission | at most 75% |
+| CPU PSI some avg10 | at most 5% |
+| I/O PSI some/full avg10 | at most 5% |
+| D-state processes | exactly 0 |
+| Root filesystem used | at most 85% |
+| Verified persistent scratch | at least 32 GiB |
 | Worker/hub free memory | at least 20% |
 | Heartbeat age | at most 60 seconds |
 | Worker CPU quota | 60% |
@@ -26,7 +31,7 @@ Default conservative limits:
 | Workspace state | clean |
 | Git base | pinned to X48 main SHA |
 
-These are admission limits, not a promise that four machines are currently online. Unknown telemetry is a denial, not a zero. Missing region/AZ identity, a missing or malformed route receipt, a non-bidirectional route, any cross-VPC/NAT/IGW/public-IP/cross-AZ/cross-region path, or a nonzero/unknown estimated egress cost denies that worker.
+These are admission limits, not a promise that four machines are currently online. Unknown telemetry is a denial, not a zero. CPU/I/O PSI, D-state count, root-disk headroom and a verified scratch mount are checked on both the coordinator and each worker; a large separate home volume does not substitute for the root-disk or scratch attestations. Missing region/AZ identity, a missing or malformed route receipt, a non-bidirectional route, any cross-VPC/NAT/IGW/public-IP/cross-AZ/cross-region path, or a nonzero/unknown estimated egress cost denies that worker.
 
 ## Route receipt contract
 

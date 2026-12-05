@@ -15,6 +15,12 @@ def valid_manifest():
         "region": "us-east-1",
         "availability_zone": "us-east-1a",
         "cpu_busy_pct": 35,
+        "cpu_psi_some_avg10_pct": 0.5,
+        "io_psi_some_avg10_pct": 0.5,
+        "io_psi_full_avg10_pct": 0.2,
+        "d_state_processes": 0,
+        "root_disk_used_pct": 60,
+        "scratch_free_gib": 64,
         "memory_available_pct": 55,
         "heartbeat_age_sec": 5,
         "workspace_clean": True,
@@ -49,6 +55,12 @@ def valid_manifest():
                 "estimated_egress_usd_per_gb": 0,
             },
             "cpu_busy_pct": 30 + index,
+            "cpu_psi_some_avg10_pct": 0.5,
+            "io_psi_some_avg10_pct": 0.5,
+            "io_psi_full_avg10_pct": 0.2,
+            "d_state_processes": 0,
+            "root_disk_used_pct": 60,
+            "scratch_free_gib": 64,
             "memory_available_pct": 50,
             "heartbeat_age_sec": 10,
             "active_jobs": 0,
@@ -65,6 +77,12 @@ def valid_manifest():
             "max_parallel_jobs_per_worker": 1,
             "hub_cpu_busy_pct_max": 75,
             "worker_cpu_busy_pct_max": 70,
+            "cpu_psi_some_avg10_pct_max": 5,
+            "io_psi_some_avg10_pct_max": 5,
+            "io_psi_full_avg10_pct_max": 5,
+            "d_state_processes_max": 0,
+            "root_disk_used_pct_max": 85,
+            "scratch_free_gib_min": 32,
             "memory_available_pct_min": 20,
             "heartbeat_ttl_sec": 60,
             "cpu_quota_pct": 60,
@@ -438,6 +456,79 @@ class MoanaFleetAdmissionTests(unittest.TestCase):
             "private_route_bidirectional_not_verified",
             report["denied_workers"]["x24-01"],
         )
+
+
+    def test_high_hub_io_pressure_blocks_every_worker(self):
+        manifest = valid_manifest()
+        manifest["hub"]["io_psi_some_avg10_pct"] = 5.01
+        report = evaluate_manifest(manifest, minimum_workers=1)
+        self.assertIn("hub_io_psi_some_avg10_pct_exceeded_or_unknown", report["hub_denied_reasons"])
+        self.assertEqual(report["preflight_eligible_count"], 0)
+
+    def test_high_worker_io_pressure_denies_only_that_worker(self):
+        manifest = valid_manifest()
+        manifest["workers"][1]["io_psi_full_avg10_pct"] = 5.01
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        self.assertEqual(report["preflight_eligible_count"], 3)
+        self.assertIn("worker_io_psi_full_avg10_pct_exceeded_or_unknown", report["denied_workers"]["x24-02"])
+
+    def test_root_disk_threshold_blocks_hub_and_worker(self):
+        manifest = valid_manifest()
+        manifest["hub"]["root_disk_used_pct"] = 85.01
+        manifest["workers"][0]["root_disk_used_pct"] = 85.01
+        report = evaluate_manifest(manifest, minimum_workers=1)
+        self.assertIn("hub_root_disk_used_pct_exceeded_or_unknown", report["hub_denied_reasons"])
+        self.assertEqual(report["preflight_eligible_count"], 0)
+
+    def test_low_persistent_scratch_denies_only_worker(self):
+        manifest = valid_manifest()
+        manifest["workers"][2]["scratch_free_gib"] = 31.99
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        self.assertEqual(report["preflight_eligible_count"], 3)
+        self.assertIn("worker_scratch_free_gib_below_minimum_or_unknown", report["denied_workers"]["x24-03"])
+
+    def test_d_state_processes_block_hub_or_worker(self):
+        manifest = valid_manifest()
+        manifest["workers"][0]["d_state_processes"] = 1
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        self.assertIn("worker_d_state_processes_exceeded_or_unknown", report["denied_workers"]["x24-01"])
+        manifest = valid_manifest()
+        manifest["hub"]["d_state_processes"] = 1
+        report = evaluate_manifest(manifest, minimum_workers=1)
+        self.assertIn("hub_d_state_processes_exceeded_or_unknown", report["hub_denied_reasons"])
+
+    def test_missing_resource_telemetry_fails_closed(self):
+        manifest = valid_manifest()
+        for field in ("cpu_psi_some_avg10_pct", "io_psi_some_avg10_pct",
+                      "io_psi_full_avg10_pct", "d_state_processes",
+                      "root_disk_used_pct", "scratch_free_gib"):
+            manifest["workers"][0][field] = None
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        reasons = report["denied_workers"]["x24-01"]
+        self.assertIn("worker_cpu_psi_some_avg10_pct_exceeded_or_unknown", reasons)
+        self.assertIn("worker_io_psi_some_avg10_pct_exceeded_or_unknown", reasons)
+        self.assertIn("worker_io_psi_full_avg10_pct_exceeded_or_unknown", reasons)
+        self.assertIn("worker_d_state_processes_exceeded_or_unknown", reasons)
+        self.assertIn("worker_root_disk_used_pct_exceeded_or_unknown", reasons)
+        self.assertIn("worker_scratch_free_gib_below_minimum_or_unknown", reasons)
+
+    def test_resource_policy_cannot_be_weakened_or_malformed(self):
+        invalid = (
+            ("cpu_psi_some_avg10_pct_max", 5.01),
+            ("io_psi_some_avg10_pct_max", float("nan")),
+            ("io_psi_full_avg10_pct_max", True),
+            ("root_disk_used_pct_max", 85.01),
+            ("d_state_processes_max", 1),
+            ("d_state_processes_max", True),
+            ("scratch_free_gib_min", 31.99),
+            ("scratch_free_gib_min", "32"),
+        )
+        for field, value in invalid:
+            with self.subTest(field=field, value=value):
+                manifest = valid_manifest()
+                manifest["policy"][field] = value
+                with self.assertRaises(ValueError):
+                    evaluate_manifest(manifest)
 
 
 if __name__ == "__main__":

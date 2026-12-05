@@ -14,10 +14,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -OO -m unittest -v moana.tests.test_admissi
 ## Results
 
 - The example JSON parses.
-- 38/38 admission tests pass under normal Python.
-- 38/38 admission tests pass under `-O`.
-- 38/38 admission tests pass under `-OO`.
+- 45/45 admission tests pass under normal Python.
+- 45/45 admission tests pass under `-O`.
+- 45/45 admission tests pass under `-OO`.
 - The unconfigured example remains fail-closed: zero eligible workers, zero admitted workers, and dispatch disabled.
+- Hub and worker admission now also require CPU PSI some-avg10 <= 5%, I/O PSI some/full-avg10 <= 5%, zero D-state processes, root-disk use <= 85%, and at least 32 GiB of verified scratch. Missing telemetry denies the candidate.
 - The route preflight rejects mismatched VPC/region/AZ, non-bidirectional or non-private paths, cross-VPC/cross-AZ/cross-region routes, NAT/internet-gateway/public-IP fallback, missing or malformed receipt hashes, and nonzero/unknown egress-cost estimates.
 
 ## Important limitations

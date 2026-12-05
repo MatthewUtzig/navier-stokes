@@ -143,4 +143,26 @@ The four-slot Moana preflight now requires worker and hub region/AZ equality in 
 
 The live integration inventory reports that the designated X48 hub and the confirmed m8gd.24xlarge candidate are in different VPCs. Cross-VPC traffic remains prohibited; no private route or zero-cost path is established. Therefore the new policy intentionally blocks that candidate until topology and transfer-cost evidence are independently verified. The canonical four-worker roster is not authenticated, and no worker dispatch is enabled.
 
-Validation: `moana.tests.test_admission` passes 38/38 under normal Python, `-O`, and `-OO`. The example manifest continues to produce zero eligible workers, zero admitted workers, and `dispatch_permitted=false`.
+Validation: `moana.tests.test_admission` passes 45/45 under normal Python, `-O`, and `-OO`. The example manifest continues to produce zero eligible workers, zero admitted workers, and `dispatch_permitted=false`. The resource gate also requires CPU/I/O PSI, D-state, root-disk, and verified-scratch limits; the current sample fails those gates on all three reachable endpoints.
+
+
+
+## 9. Live resource recheck — 2026-12-05 21:46 UTC
+
+A read-only sample was collected from the three currently reachable ARM64-looking candidate endpoints. These endpoint labels are not canonical worker identities, and the measurements are not signed worker attestations.
+
+| Reachable endpoint | Logical CPUs | Load 1m / 5m / 15m | CPU PSI some avg10 | I/O PSI some / full avg10 | D-state | Root disk used | Separate data volume |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Endpoint A | 64 | 19.59 / 18.04 / 15.80 | 0.00% | 4.06% / 3.96% | 3 | 89% | /home 73% used |
+| Endpoint B | 96 | 13.25 / 29.74 / 31.81 | 0.00% | 6.28% / 6.26% | 1 | 86% | /home and /srv/x24-3 71% used |
+| Endpoint C | 96 | 8.63 / 10.08 / 9.85 | 0.00% | 0.00% / 0.00% | 0 | 95% | /home and /voltmp 73% used |
+
+The live Moana resource gate added to this branch requires CPU PSI some-avg10 <= 5%, I/O PSI some/full-avg10 <= 5%, zero D-state processes, root filesystem usage <= 85%, and at least 32 GiB of independently verified persistent scratch on both hub and workers. Unknown values deny admission.
+
+Under that gate, all three reachable endpoints fail at least the root-filesystem threshold. Endpoint A also has three D-state processes; Endpoint B exceeds the I/O PSI threshold and has one D-state process. Endpoint C passes those sampled pressure checks but has 95% root-disk usage. The separate /home and /srv/x24-3 or /voltmp capacity readings are not by themselves a scratch-volume identity/mount attestation.
+
+X48 was not re-sampled at this time because remote filesystem operations on the coordinator were responding slowly. Its last recorded 10:59 UTC observation showed load 92.70 on 192 logical CPUs, I/O PSI some/full 11.66% / 9.23%, 56 D-state processes, and 93% use of /srv/x48. Treat that as stale, not current telemetry; retain X48 as low-I/O coordinator-only until a fresh sample passes.
+
+An additional reachable endpoint remains an unverified role and is not counted as a worker. Prior metadata work established that the connected candidates are not four identical X24 instances: only one candidate was confirmed as an m8gd.24xlarge; other candidates were r8gd.16xlarge and i4g.16xlarge, with one identity unresolved. Do not map an endpoint to a canonical X24 slot without IMDSv2 and signed enrollment evidence.
+
+**Decision remains dispatch disabled.** No worker identity, signed heartbeat, same-VPC/AZ route receipt, transfer-cost attestation, scratch-volume identity, or operator approval was created by this sample. No task was dispatched and no bulk artifact was transferred.

@@ -36,6 +36,16 @@ def _percent(value: Any) -> bool:
     return math.isfinite(numeric) and 0 <= numeric <= 100
 
 
+def _finite_nonnegative(value: Any) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        numeric = float(value)
+    except (OverflowError, TypeError, ValueError):
+        return False
+    return math.isfinite(numeric) and numeric >= 0
+
+
 def _private_vpc_ipv4(value: Any) -> bool:
     if not _nonempty(value):
         return False
@@ -70,6 +80,28 @@ def _zero_cost(value: Any) -> bool:
     except (OverflowError, TypeError, ValueError):
         return False
     return math.isfinite(numeric) and numeric == 0.0
+
+
+def _resource_reasons(label: str, record: dict[str, Any], policy: dict[str, Any]) -> list[str]:
+    reasons: list[str] = []
+    for field, limit_key in (
+        ("cpu_psi_some_avg10_pct", "cpu_psi_some_avg10_pct_max"),
+        ("io_psi_some_avg10_pct", "io_psi_some_avg10_pct_max"),
+        ("io_psi_full_avg10_pct", "io_psi_full_avg10_pct_max"),
+        ("root_disk_used_pct", "root_disk_used_pct_max"),
+    ):
+        value = record.get(field)
+        if not _percent(value) or float(value) > float(policy[limit_key]):
+            reasons.append(f"{label}_{field}_exceeded_or_unknown")
+
+    d_state = record.get("d_state_processes")
+    if type(d_state) is not int or d_state < 0 or d_state > policy["d_state_processes_max"]:
+        reasons.append(f"{label}_d_state_processes_exceeded_or_unknown")
+
+    scratch = record.get("scratch_free_gib")
+    if not _finite_nonnegative(scratch) or float(scratch) < float(policy["scratch_free_gib_min"]):
+        reasons.append(f"{label}_scratch_free_gib_below_minimum_or_unknown")
+    return reasons
 
 
 def _route_attestation_reasons(worker: dict[str, Any]) -> list[str]:
@@ -134,6 +166,7 @@ def _hub_reasons(hub: dict[str, Any], policy: dict[str, Any]) -> list[str]:
         reasons.append("hub_workspace_not_clean")
     if not _nonempty(hub.get("git_main_sha")):
         reasons.append("hub_git_main_sha_missing")
+    reasons.extend(_resource_reasons("hub", hub, policy))
     return reasons
 
 
@@ -184,6 +217,7 @@ def _worker_reasons(
     if policy.get("require_git_base_match", True):
         if worker.get("git_base_sha") != hub.get("git_main_sha"):
             reasons.append("worker_git_base_mismatch")
+    reasons.extend(_resource_reasons("worker", worker, policy))
     return reasons
 
 
@@ -211,6 +245,10 @@ def _validate_policy(policy: dict[str, Any], minimum_workers: int) -> int:
     percent_bounds = {
         "hub_cpu_busy_pct_max": (0, 75),
         "worker_cpu_busy_pct_max": (0, 70),
+        "cpu_psi_some_avg10_pct_max": (0, 5),
+        "io_psi_some_avg10_pct_max": (0, 5),
+        "io_psi_full_avg10_pct_max": (0, 5),
+        "root_disk_used_pct_max": (0, 85),
         "memory_available_pct_min": (20, 100),
         "cpu_quota_pct": (1, 60),
         "memory_limit_pct": (1, 70),
@@ -219,6 +257,13 @@ def _validate_policy(policy: dict[str, Any], minimum_workers: int) -> int:
         value = policy.get(key)
         if not _percent(value) or not minimum <= float(value) <= maximum:
             raise ValueError(f"{key} must be a finite percentage in [{minimum}, {maximum}]")
+
+    d_state_limit = policy.get("d_state_processes_max")
+    if type(d_state_limit) is not int or d_state_limit != 0:
+        raise ValueError("d_state_processes_max must remain integer 0")
+    scratch_min = policy.get("scratch_free_gib_min")
+    if not _finite_nonnegative(scratch_min) or float(scratch_min) < 32:
+        raise ValueError("scratch_free_gib_min must be finite and at least 32 GiB")
 
     required_flags = {
         "require_private_vpc": True,
