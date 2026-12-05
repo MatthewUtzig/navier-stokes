@@ -27,7 +27,9 @@
       "id": "NS-03",
       "priority": "P0",
       "title": "Audit Lean theorem correspondence, axioms, and reproducibility",
-      "status": "unclaimed"
+      "status": "in_progress_model_side",
+      "notes": "Static theorem crosswalk and reproducible Lean build/curated axiom-audit workflow staged on research/NS-03-lean-build-axiom-audit-20261205. Clean Lean build and actual axiom replay remain pending CI."
+
     },
     {
       "id": "NS-04",

@@ -1,0 +1,51 @@
+name: Lean proof build and axiom audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean-proof-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean-proof-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean-proof-audit:
+    name: Build and audit Lean theorem dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: lean
+    env:
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Build all default Lean targets
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: false
+          build: true
+          build-args: "-j 2"
+          test: false
+          use-mathlib-cache: true
+          lake-package-directory: lean
+
+      - name: Test axiom-output checker
+        run: python3 -m unittest discover -s scripts -p "test_*.py"
+
+      - name: Audit theorem axioms and comparator coverage
+        run: python3 scripts/check_axioms.py
