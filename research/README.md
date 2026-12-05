@@ -138,3 +138,5 @@ Run the regression with:
 - [Optimized DSS annular-delay coefficient](DSS_PROFILE_TO_LOCALIZED_L3_OPTIMAL_LOG_COEFFICIENT.md) sharpens the conditional profile-to-physical-solution transfer: matching the annular Hölder loss requires similarity time s ~ n/(2 kappa), not n/kappa, doubling the lower logarithmic L3 coefficient from b3/4 to b3/2.
 - Run the exact-rational and asymptotic regression with: `python3 -B research/check_dss_profile_to_localized_l3_optimal_log_coefficient.py`.
 - Evidence boundary: conditional on the profile phase-tail theorem and the paper's finite-codimension stability estimate; it does not construct the profile or verify the missing numerical certificate.
+
+- [2026-12-05 multidisciplinary progress log](SESSION_20261205_MULTIDISCIPLINARY_PROGRESS.md) — master-session record of the DSS-to-L3 improvements, proof obligations, Moana identity hardening, live fleet observations, and publication blockers.

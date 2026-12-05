@@ -1,0 +1,103 @@
+# Navier–Stokes master research session — 2026-12-05
+
+## Objective
+
+Primary objective remains a rigorous unforced finite-time blowup construction for 3D incompressible Navier–Stokes. This session extends the DSS-profile-to-localized-smooth-data analysis and hardens Moana's worker admission. No result in this log independently verifies the Alpöge–Buckmaster profile/certificate or resolves the Millennium problem.
+
+## Mathematical improvements
+
+1. **Positive-measure phase-tail estimate** — the phase set lower bound is quantified by
+   \[
+   |E_\alpha|/P\ge (b_3-\alpha)/(C_U-\alpha).
+   \]
+   The proof remains conditional on the profile's phase-averaged annular lower bound and uniform envelope.
+
+2. **Optimized annular transfer** — phase-aligned similarity times reduce the required annular tracking error and improve the conditional sequence coefficient from \(b_3/4\) to \(b_3/2\).
+
+3. **Positive-measure-time essential unboundedness** — finite-block selection converts the phase-tail limsup into arbitrarily large physical \(L^3\) norms on positive-measure time sets in every terminal interval. This avoids treating a null sequence as an \(L^\infty_tL^3_x\) obstruction.
+
+4. **Quantitative positive-measure rate by equicontinuity** — the annular phase averages
+   \[
+   g_n(s)=n^{-1}\int_{A_n}|W(s,y)|^3dy
+   \]
+   are equi-Lipschitz if the profile equation supplies uniform \(|\partial_sW|\lesssim(1+|y|)^{-1}\). Arzelà–Ascoli then gives a single positive-measure phase set on which an entire annular subsequence has lower mass. The optimized transfer yields the same conditional \(b_3/2\) logarithmic coefficient on positive-measure time sets.
+
+5. **Alternative uniform radial trace route** — a separate conditional lemma shows that a phase-uniform \(O(r^{-2})\) radial \(L^2\)-trace error would also give a pointwise annular lower bound \(g_n(s)\ge q(s)-C/n\). This is stronger than necessary if the equicontinuity hypotheses can be verified.
+
+### Exact proof obligations
+
+The equicontinuity route still requires checking the actual DSS profile theorem for:
+- Uniform-in-phase \(W,\nabla W,\nabla^2W\) decay.
+- A justified pressure-gradient bound at least \(|\nabla q|\lesssim(1+|y|)^{-1}\).
+- Differentiability of \(g_n\) under the finite-annulus integral.
+- The phase-average lower bound for all sufficiently large annular indices.
+- Exact DSS recurrence and the finite-codimension \(\dot H^1\) tracking estimate.
+
+The pressure-gradient bound must be derived from the pressure equation and the profile's actual normalization/decay; it must not be inferred from velocity decay alone.
+
+### Regression checks
+
+The following exact-rational scripts were added and run with a single CPU core:
+- `check_dss_profile_to_localized_l3_essential_unboundedness.py`
+- `check_dss_profile_to_localized_l3_positive_measure_rate.py`
+- `check_dss_profile_to_localized_l3_equi_continuity.py`
+
+They validate algebraic consequences, period-ceiling inequalities, measure bounds and limiting coefficients. They do not verify the PDE profile, pressure estimates, measurable-set selection, or stability theorem.
+
+## Moana / fleet work
+
+### Admission hardening
+
+The Moana admission planner now requires:
+- An explicit four-ID logical worker roster.
+- An explicit worker role.
+- An exact per-worker physical EC2 identity map containing instance ID, VPC ID and availability zone.
+- Exact equality between worker receipts and the pinned physical map.
+- Fail-closed behavior for missing, incomplete, extra or mismatched mappings.
+
+The policy example intentionally leaves `required_worker_instances` empty and is non-dispatchable until the operator confirms the physical/logical mapping.
+
+The Moana admission suite passes **37 tests**.
+
+### Live identity snapshot
+
+Read-only IMDSv2 metadata identified:
+- `10.74.16.24`: `i-08b1e13be328a2340`, `m8gd.24xlarge`, VPC `vpc-0cab561576fe835b1`.
+- `10.74.16.123`: `i-07b89812d57ccb1eb`, `r8gd.16xlarge`, same VPC/subnet.
+- `10.74.16.152`: `i-0ba63d5deb39c9742`, `m8gd.24xlarge`, same VPC/subnet.
+- `10.75.48.125`: `i-04b7ca5a909f690de`, `i4g.16xlarge`, a different VPC.
+
+The first three share a VPC and subnet. The fourth is not an X24 instance type and is in the other VPC. The X48 hub is `gary-i8g48` at `10.75.48.74`; its current IMDSv2 call timed out, so the coordinator VPC ID still needs fresh attestation.
+
+All four observed scratch mounts have more than 32 GiB free. The fresh root-volume check on `10.74.16.152` showed about 23 GiB free; the earlier full-root warning is stale. I/O pressure is high on `10.74.16.24`; CPU load is high on `10.75.48.125`.
+
+See `MOANA_LIVE_EC2_IDENTITY_INVENTORY_20261205.md` in the Moana worktree for the detailed snapshot.
+
+### Deployment boundary
+
+- No worker was dispatched: the logical-to-physical roster is unresolved.
+- No cross-VPC private route, VPC peering/TGW attestation, or no-NAT/no-IGW data path was verified.
+- No bulk artifact synchronization was attempted.
+- The current tools expose remote execution and file operations but no subagent-spawn API; no subagents are claimed to have been launched.
+- No CPU-bound Python workload approached 100%; no Zig port was justified in this session.
+- The broader Moana Kernel runtime-swapping/domain-plugin design remains a future workstream. Current changes harden admission, not hot code replacement.
+
+## Git / publication state
+
+Research improvements are committed locally on isolated feature worktrees. The main research worktree contains concurrent uncommitted work from another session, so it was not staged, reset or merged. A dry-run push was attempted, but remote publication/merge was not confirmed. No GitHub merge is claimed.
+
+Before publishing:
+1. Confirm the canonical four logical worker IDs and their physical EC2 mapping.
+2. Reconcile the feature branches against the current GitHub base.
+3. Obtain/confirm the repository writer/publication lease.
+4. Re-run tests on the rebased branches and push feature branches for review.
+
+## Next mathematical actions
+
+1. Audit the exact Alpöge–Buckmaster profile theorem for the uniform derivative and pressure estimates needed by the equicontinuity lemma.
+2. Reconstruct the phase-averaged annular lower bound directly from the profile flux identity.
+3. Obtain and independently reproduce the missing numerical interval-arithmetic certificate.
+4. Rebuild the conditional Lean development and audit theorem-statement fidelity.
+5. Independently check the finite-codimension stability estimate and its constants.
+
+The primary target remains unforced 3D blowup from smooth finite-energy initial data.

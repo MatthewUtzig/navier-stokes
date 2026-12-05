@@ -52,7 +52,12 @@ Differentiating on the finite annulus and using (2.1)–(2.2),
 \end{aligned}
 \tag{2.3}
 \]
-where \(C_*\) is independent of \(n\). The last bound follows by splitting at \(r=1\): the bounded inner contribution is fixed, and for \(r\ge1\), \(r^2/(1+r)^3\le1/r\).
+where \(C_*\) is independent of \(n\). More explicitly, if \(|\Delta W|\le C_\Delta(1+r)^{-3}\), one may take
+\[
+C_4=C_\Delta+\tfrac12C_0+\tfrac12C_1+C_0C_1+C_3,
+\qquad C_*=16\pi C_0^2C_4.
+\]
+The last integral bound follows by splitting at \(r=1\): the bounded inner contribution is at most \(1/3\), and for \(r\ge1\), \(r^2/(1+r)^3\le1/r\).
 
 Thus \(\{g_n\}\) is equi-Lipschitz on \([0,P]\). The Type-I bound also gives a uniform upper bound
 \[
