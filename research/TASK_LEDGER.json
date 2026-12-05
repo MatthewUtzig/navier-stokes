@@ -90,7 +90,7 @@
       "priority": "P0",
       "title": "Reconcile Moana roles, route, leases, resource gates, and task manifests",
       "status": "blocked_admission",
-      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, K\u016bk\u00fcl\u00fc lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
+      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, Kūkülü lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
     },
     {
       "id": "NS-13",
@@ -149,6 +149,16 @@
       "branch": "research/NS-19-q5-two-endpoint-bounded-rate-20261205",
       "base_sha": "2a8dcf3e3bf361819d534b6035e6efe39e10289a",
       "notes": "PR 759 adds the bounded-rate two-endpoint approximation; scalar-control regularization only, no PDE feedback closure."
+    },
+    {
+      "id": "NS-20",
+      "priority": "P1",
+      "title": "Bound the weak-profile tensor double-Riesz pressure operator in Lorentz space",
+      "status": "merged_R1",
+      "branch": "research/lorentz-riesz-pressure-constant-20261205-gpt62",
+      "base_sha": "3f3febf090f8818756560fc24b22b38c390fd3f0",
+      "pr": 758,
+      "notes": "PR 758 derives C_T <= 117/4 for the explicitly K-normalized L(3/2,2) and Frobenius tensor norm, from the exact directional Riesz Lp norms and real interpolation. This is an operator receipt only: the parent Lorentz pressure-product estimate must use the same norm convention or include norm-equivalence factors. PR 757 independently corrects the Caccioppoli absorption factor; the corrected pressure coefficient is bounded by 936 P C_phi M. No profile existence or blow-up theorem is proved."
     }
   ],
   "evidence_levels": [

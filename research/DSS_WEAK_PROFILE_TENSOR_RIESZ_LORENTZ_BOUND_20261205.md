@@ -156,15 +156,21 @@ PR #750 uses the pressure receipt
 \[
 \|\Pi E\|_1\le4C_{\mathcal T}M e_n^2.
 \]
-The present note supplies the operator-norm component \(C_{\mathcal T}\) for the explicitly defined tensor and interpolation norms. Under those same conventions, the resulting conservative coefficient is
+The present note supplies the operator-norm component \(C_{\mathcal T}\) for the explicitly defined tensor and interpolation norms. Under those same conventions, the local pressure-product factor satisfies
 \[
 4C_{\mathcal T}\le117.
 \]
-This replaces an unspecified operator constant by a concrete rational upper bound.
+
+An independent absorption audit was subsequently merged as PR #757. It shows that the localized energy identity retains only \(\tfrac12G_n^2\) after the cutoff cross-term estimate, and therefore doubles the expanded Caccioppoli coefficients relative to PR #750's original display. The pressure-operator bound here is independent of that correction and must be inserted into the **corrected** expansion, not used to rehabilitate the superseded smaller estimate. In the corrected expansion of PR #757, the pressure contribution is
+\[
+32P C_\phi C_{\mathcal T}M e_n^2
+\le936P C_\phi M e_n^2.
+\]
+This replaces the unspecified operator constant by a concrete rational upper bound while retaining the factor-two correction.
 
 **Compatibility condition:** the Lorentz norms and tensor norm in the parent pressure-product estimate must be interpreted with the normalization fixed in Section 2, or the corresponding norm-equivalence factors must be inserted into the product estimate. An equivalent Lorentz norm does not have the same numerical operator norm automatically. This note does not silently identify different normalizations.
 
-The result does not prove the pressure-product estimate, the canonical pressure gauge, the weak-\(L^3\) profile receipt, or trajectory-to-profile convergence. Those remain separate hypotheses/obligations in PR #750.
+The result does not prove the pressure-product estimate, the canonical pressure gauge, the weak-\(L^3\) profile receipt, or trajectory-to-profile convergence. Those remain separate hypotheses/obligations in PR #750 and PR #757.
 
 ## 7. Analytic scope and references
 
