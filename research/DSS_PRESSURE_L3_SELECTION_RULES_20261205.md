@@ -1,15 +1,23 @@
 # Selection rules for the first DSS pressure resonance
 
 **Date:** 2026-12-05
+
 **Classification:** representation-theoretic necessary conditions; not a profile certificate or blow-up result.
 
 ## 1. Purpose
 
 The first resonant pressure correction has angular degree \(L=3\), because
 \[
--\Delta(r^{-4}P_L)=\big(12-L(L+1)\big)r^{-6}P_L
+\Delta(r^{-4}P_L)=\big(12-L(L+1)\big)r^{-6}P_L,
+\qquad
+-\Delta(r^{-4}P_L)=\big(L(L+1)-12\big)r^{-6}P_L.
 \]
-and the coefficient vanishes exactly at \(L=3\). Before computing a large spectral convolution for a discretely self-similar (DSS) profile, we can discard mode combinations that are forbidden by parity, angular-momentum coupling, or discrete rotational symmetry.
+The coefficient of \(-\Delta\) vanishes exactly at \(L=3\). Its logarithmic companion has the positive normalization
+\[
+-\Delta(r^{-4}\log r\,P_3)=7r^{-6}P_3.
+\]
+
+Before computing a large spectral convolution for a discretely self-similar (DSS) profile, we can discard mode combinations that are forbidden by parity, angular-momentum coupling, or discrete rotational symmetry.
 
 These are **necessary selection rules**, not sufficient conditions: a permitted coupling may still have zero coefficient because of the detailed differential operator or tensor contraction.
 
@@ -81,9 +89,9 @@ For a cubic triad, there must be an intermediate degree \(J\) satisfying
 J+\ell_k+L\ \text{even},
 \tag{5}
 \]
-and
+with the intermediate azimuthal index
 \[
-m_i+m_j+m_k=M.
+m_J=m_i+m_j,\qquad |m_J|\le J,\qquad m_J+m_k=M.
 \tag{6}
 \]
 Equations (5) imply the total parity condition
