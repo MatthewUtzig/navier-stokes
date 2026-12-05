@@ -141,7 +141,7 @@ Consequently, the cutoff terms vanish and the period-averaged identity converges
 \]
 This extends the Schwartz-decay enstrophy balance to the borderline \(r^{-1}\) velocity class **provided** the additional second-derivative and pressure decay bounds hold. It does not require finite kinetic energy of the profile itself. It is distinct from the velocity-weighted cutoff energy identity in `CUTOFF_PROFILE_ENERGY_IDENTITY.md`: that energy test has a potentially \(O(R)\) dilation flux for an \(r^{-1}\) velocity tail, whereas the enstrophy cutoff corrections involve derivatives and are \(O(R^{-1})\) under the stronger derivative bounds here. The enstrophy limit does not license dropping the kinetic-energy flux.
 
-The checked-in profile bounds in the paper must still be reconciled with these additional hypotheses. In particular, the displayed first-derivative decay alone does not imply the stated \(\nabla^2W\) or pressure bounds.
+The checked-in profile bounds in the paper must still be reconciled with these additional hypotheses. In particular, the displayed first-derivative decay alone does not imply the stated \(\nabla^2W\) or pressure bounds. The existing exact-rational script `research/check_enstrophy_critical_tail_boundary.py` checks the annular boundary and volume-integrability powers; `research/check_enstrophy_sobolev_threshold.py` checks the one-variable minimizer used in the lower bound.
 
 ## 5. A quantitative Sobolev lower bound for any such profile
 
