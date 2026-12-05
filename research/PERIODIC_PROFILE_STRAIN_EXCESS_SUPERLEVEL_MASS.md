@@ -1,7 +1,7 @@
 # Enstrophy mass forced near maximal strain by the moment hierarchy
 
-**Date:** 2026-12-05  
-**Status:** conditional quantitative profile obstruction; exact-rational companion checks  
+**Date:** 2026-12-05
+**Status:** conditional quantitative profile obstruction; exact-rational companion checks
 **Scope:** consequence of the averaged similarity-profile identity and a global strain upper bound. This is not a profile construction or a Navier–Stokes blow-up theorem.
 
 ## 1. Hypotheses and normalization
