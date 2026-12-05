@@ -282,3 +282,32 @@ A staged v91 role snapshot failed an import-coverage check because observation-o
 ## Execution and publication protocol update
 
 Continue in the authorized chat-connected Remote Desktop Commander environment; do not request a Work-mode handoff for this research. Before compute, inspect CPU/load, disk, processes, network route, and worker admission. Use Kukulu/Moana only through their documented coordinator and signed admission path. If Python reaches sustained CPU saturation, profile first and port only a stable hot loop to Zig; do not introduce speculative assembly or runtime kernel swapping before a tested performance need exists. When the user explicitly authorizes pushing and merging, create small reviewable branches, run targeted tests, verify mergeability, and record the merge commit. Never claim a push, merge, sync, or dispatch until its success is confirmed.
+
+
+## 2026-12-05 proof-chain update — weak-profile physical test transform
+
+A direct change-of-variables audit now checks the physical divergence-free weak formulation under
+\(\tau=1-t\), \(s=-\log\tau\), \(y=x/\sqrt\tau\), \(u=\tau^{-1/2}W\), and physical test
+\(\Phi=\tau^{-1}\psi\). The spacetime Jacobian is \(\tau^{5/2}\); the time, diffusion, and
+transport terms each carry \(\tau^{-5/2}\). Pressure vanishes for divergence-free tests. The
+resulting 3D profile integrand has the coefficients \(-W\cdot\psi\) and
+\(-\tfrac12W\cdot(y\cdot\nabla\psi)\), matching the weakSimilarityIntegrand definition when
+\(G=\nabla W\).
+
+The source reconciliation is recorded in
+research/WEAK_PROFILE_PHYSICAL_TEST_TRANSFORM_RECONCILIATION_20261205.md. It maps the direct
+calculation to Challenge.lean, Weak/Basic.lean, Weak/SliceIntegrand.lean,
+Weak/PhysicalIdentity.lean, and Weak/Main.lean. The Lean implementation uses the dualized
+scaledTest representation and pairing/dilation identities, not a pointwise identification with
+the direct physical test.
+
+Important qualification: WeakPeriodicSimilarityProfileExists gives almost-everywhere
+measurability and uniform slice bounds; it does not state time continuity of W in
+\(\dot H^1\). The formal qualitative \(\mathbb R^3\) breakdown route bypasses the paper's
+smooth-profile upgrade. The paper's Proposition 7.11 upgrade, explicit
+\((T-t)^{-1/4}\) rate, and profile convergence remain separate proof/correspondence obligations.
+
+The exact-rational exponent regression research/check_weak_profile_test_scaling.py checks the
+time/diffusion/transport Jacobian cancellation in dimensions 2 through 8 and the 3D drift
+coefficient. This is scaling verification, not a new profile-existence theorem or a fresh Lean
+build.
