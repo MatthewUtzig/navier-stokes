@@ -413,6 +413,15 @@ Run the regression with:
 - `DSS_PRESSURE_PROFILE_PHYSICAL_SCALING_AUDIT_20261205.md` derives the similarity-time translation induced by physical dilation, the exact pressure-gradient/time-Jacobian identity, and the exponential weights in physical mixed norms.
 - `DSS_L3_TIME_INTEGRATED_PRESSURE_VARIATION.md` and `check_dss_time_integrated_pressure_variation.py` now distinguish similarity-profile norms from physical-field norms and test phase-shift invariance and scaling exponents exactly.
 
+## Complete resonant pressure logarithm recursion
+
+- [Complete triangular inversion of the resonant radial pressure operator](D19_COMPLETE_RESONANT_LOG_RECURSION.md) derives the full lower-log polynomial particular solution for the decaying spherical-harmonic resonance, not only the leading logarithmic coefficient. For a polynomial source S(z), it gives an exact finite sum for every coefficient and keeps the Poisson sign convention explicit.
+- Exact rational checker: `check_d19_resonant_log_recursion.py`; regression: `test_d19_resonant_log_recursion.py`. These validate the radial ODE identity for one resonant angular channel; they do not compute the candidate profile's source projection or establish blow-up.
+
+## Nonresonant radial Floquet polynomial inverse
+
+- [Finite polynomial inverse for nonresonant radial Floquet modes](D19_NONRESONANT_FLOQUET_POLYNOMIAL_INVERSE.md) gives the exact finite Neumann inverse of the conjugated radial Laplacian on polynomial-log amplitudes whenever the radial indicial multiplier is nonzero. Resonant exponents are explicitly excluded and handled by the separate logarithmic recursion.
+- Exact rational checker: `check_d19_nonresonant_floquet_inverse.py`; regression: `test_d19_nonresonant_floquet_inverse.py`. This is a modewise operator identity, not a DSS profile calculation or blow-up result.
 ## One-sign-swirl exclusion of the full leading toroidal DSS tangent
 - [Full toroidal-tail exclusion from angular momentum](DSS_AXISYMMETRIC_SWIRL_L1_TOROIDAL_EXCLUSION.md) first uses finite conserved axial angular momentum to force the periodic \(l=1\) projection to vanish, then uses strong local \(L^6\) tracking and the closed one-sign cone to show the entire leading \(F_\theta(\xi,\theta)\) vanishes. Under odd axisymmetric symmetry, the \(36/7\) Hodge gap follows from the remaining poloidal modes; higher-order/subleading swirl is not excluded.
 - Exact-rational scaling/spectral regression: **check_dss_axisymmetric_swirl_l1_toroidal_exclusion.py**; run in normal, **-O**, and **-OO** modes. The full sign-inheritance corollary is an analytic argument, not a finite-grid numerical check.
