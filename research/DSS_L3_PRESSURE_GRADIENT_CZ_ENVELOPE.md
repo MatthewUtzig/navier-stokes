@@ -82,3 +82,29 @@ This replaces the separately certified local pressure-gradient term by two globa
 ## 6. Conclusion
 
 Under explicit global \(L^\infty\cap W^{1,3}\) profile bounds and the canonical pressure gauge, Calderón–Zygmund theory controls the pressure-gradient contribution to the local similarity-time derivative envelope. This sharpens the list of independent profile quantities needed for the quantitative DSS L3 transfer. It is a conditional estimate only; it constructs neither the DSS profile nor an unforced blow-up solution.
+
+## 4a. Alternative Sobolev-friendly sufficient hypothesis
+
+There is a second route that makes the pressure itself an ordinary \(L^3\) Riesz-transform expression. Suppose instead that, uniformly for almost every similarity time in one period,
+\[
+W(s)\in L^6(\mathbb R^3),\qquad \nabla W(s)\in L^6(\mathbb R^3).
+\]
+Then \(W_iW_j\in L^3\), and the canonical pressure
+\[
+q=\sum_{i,j}R_iR_j(W_iW_j)
+\]
+is well-defined in \(L^3\), up to the usual pressure normalization. Its weak derivative is
+\[
+\partial_kq=\sum_{i,j}R_iR_j\big((\partial_kW_i)W_j+W_i(\partial_kW_j)\big)\in L^3.
+\]
+The same componentwise estimate and the same factor-6 calculation give
+\[
+\boxed{
+\|\nabla q\|_3\le 6C_{R,3}\|W\|_6\|\nabla W\|_6.
+}
+\]
+Thus one may use the global period envelopes \(A_6^{\rm glob}=\operatorname*{ess\,sup}_{s\in[0,P]}\|W(s)\|_6\) and \(G_6^{\rm glob}=\operatorname*{ess\,sup}_{s\in[0,P]}\|\nabla W(s)\|_6\) to obtain
+\[
+A_q(R)\le 6C_{R,3}A_6^{\rm glob}G_6^{\rm glob}.
+\]
+This alternative is useful when a validated profile certificate supplies global \(L^6\) and gradient-\(L^6\) bounds, rather than \(L^\infty\) and gradient-\(L^3\) bounds. It is a different sufficient hypothesis, not an implication between the two pairs of norms.
