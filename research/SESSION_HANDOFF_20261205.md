@@ -76,3 +76,40 @@ No full Lean build or external Arb/FLINT certificate replay was run. The certifi
 3. Extend the period-averaged profile identities only where the hypotheses and boundary terms are explicitly justified; keep numerical candidates separate from proofs.
 
 This continuation did not run for a full hour. No claim of one-hour execution is made; the fleet admission blocker prevents the requested distributed session, and no background compute was left running.
+
+
+## Continuation update — 2026-12-05 08:18 UTC
+
+### Mathematical improvements merged to fork main
+
+- PR #14 merged as `16637ca` (merge commit): made the cubic Frobenius contraction identity explicit and expanded exact-rational checks to 19,764 general 2x2/3x3 matrices.
+- PR #19 merged as `144fc85` (merge commit; underlying commit `29710e5`): used incompressibility (`tr grad W = 0`) and the symmetric/skew decomposition to prove the sharp 3D matrix estimate `|C(A)| <= ||A||_F^3/sqrt(6)`. Equality is attained at `diag(2,-1,-1)`. This strengthens the periodic-profile necessary condition to `avg(sigma G) >= sqrt(6) * (nu avg(D) + avg(G)/4)` under the documented smoothness, decay and periodicity hypotheses.
+- PR #18 was concurrently merged by another research branch as `6ba41bc`, adding the strain-superlevel layer-cake necessary bound and homogeneous-tail dilation coefficients.
+- PR #22 merged the bridge from the layer-cake principal-strain cap to a global Frobenius-gradient essential-supremum cap. It remains conditional on a true global cap including tails.
+
+### Validation
+
+- `research/check_weighted_strain_threshold.py`: 19,764 general matrices and 5,103 trace-free 3x3 matrices passed exact-rational checks, including sharpness equality.
+- `research/check_periodic_profile_enstrophy_balance.py`: exact-rational drift coefficients passed for d=2,3,4.
+- `research/check_vorticity_profile_balance.py`: exact-rational curl/transport coefficient checks passed.
+- `research/check_strain_superlevel_layercake.py`: exact threshold-excess, layer-cake and superlevel-mass checks passed.
+- `research/check_homogeneous_tail_dilation_coefficients.py`: exact-rational tail coefficients and endpoint rejection passed.
+- Python byte-compilation and `git diff --check` passed for the changed artifacts.
+- No profile existence, stability, certificate replay, or unforced blow-up theorem has been established.
+
+### Fleet and execution status
+
+- Active x48 research hub: `ip-10-75-48-125`, checkout `/home/ubuntu/navier-stokes-upstream`, fork `MatthewUtzig/navier-stokes`, upstream `tristanbuckmaster/navier-stokes`.
+- The three currently reachable x24 candidates are `ip-10-74-16-123`, `ip-10-74-16-24`, and `ip-10-74-16-152`. Their canonical pinned worker identities are not proven by these aliases. A fourth x24 compute worker is not presently identified among the reachable devices.
+- `ip-10-74-16-123` was relatively lightly loaded (load average ~1.3) but has no Moana worker config or Kūkülü wrapper. `ip-10-74-16-24` was moderately loaded (load ~3.3) and running a high-CPU Git prune. `ip-10-74-16-152` was heavily loaded (load ~34) with concurrent Git fetch/index-pack/prune activity; Kūkülü wrapper exists but health/workers both fail because `~/.config/kukulu-fleet/worker.json` is missing. All three lack `~/.config/moana-fleet/worker.json`.
+- No jobs were submitted, no credentials/configuration were invented, and no existing processes were killed. No verified Moana coordinator endpoint, worker admission snapshot, or subagent-spawn endpoint is available. No cross-host artifact transfer was attempted.
+- Kūkülü pilot remains hash-pinned; do not bypass its allowlist. No Zig conversion is justified for the exact-rational Python checks, which are not the measured CPU bottleneck. Treat Moana Kernal as a future modular research-runtime design, not a self-modifying OS kernel.
+
+### Next research steps
+
+1. Obtain the actual numerical profile certificate, canonical serialization/hash manifest and verifier artifacts; reproduce outward-rounded Arb/FLINT bounds.
+2. Independently derive and verify the discretely self-similar profile equations and the transition from approximate profile to exact solution.
+3. Use the new sharp trace-free cubic bound and layer-cake superlevel estimate to construct certificate-ready observables, with rigorous spatial-tail enclosures.
+4. Restore authorized Moana worker enrollment and prove the pinned x24 identities before any distributed work.
+
+This continuation did not run for a full hour. No claim of one-hour execution is made. No unattended research process was left running.
