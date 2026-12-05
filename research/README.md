@@ -177,3 +177,8 @@ Run the regression with:
 ## Explicit local-enstrophy radius
 - [Explicit DSS local-enstrophy radius](DSS_EXPLICIT_LOCAL_ENSTROPHY_RADIUS.md) turns a certified positive period-minimum enstrophy and uniform `|curl W| <= C r^-2` tail into an explicit integer ball radius and gradient lower bound.
 - `check_dss_explicit_local_enstrophy_radius.py` checks the rational radius, tail budget, and outward dyadic square-root bound. It does not validate the input profile bounds.
+
+## Weak radial energy-flux closure
+
+- [Weak radial energy-flux closure for relative-periodic profiles](WEAK_RADIAL_ENERGY_FLUX_CLOSURE.md) derives an O(r^-2) convergence rate for the period-averaged angular mass and a cutoff-independent renormalized-energy limit using the scalar local-energy flux.
+- `check_radial_energy_flux_closure.py` checks the exact drift coefficient and radial decay exponents only; the analytic PDE argument and profile hypotheses are stated in the note.
