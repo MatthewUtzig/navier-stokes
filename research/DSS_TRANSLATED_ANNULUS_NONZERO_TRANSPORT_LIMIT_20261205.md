@@ -113,3 +113,26 @@ and determine whether the additional profile asymptotics or flux identities forc
 ## 6. Exact scope and next proof obligation
 
 The compactness step produces a nonzero tangent, and the limiting PDE reduces its dynamics to transport. The inherited twist converts the remaining problem into a coupled translation/rotation constraint. A valid contradiction must prove a Liouville or coercivity statement for that constrained class; it cannot infer vanishing from transport alone. The next branch should attempt both (i) explicit construction of nonzero admissible tangents, to test sharpness, and (ii) a coercive identity using the full spherical divergence relation and the finite-part radial energy law.
+
+## 7. Explicit nonzero tangent: rotational Killing field
+
+The transport, solenoidal, and twisted-period constraints alone admit a nonzero bounded solution. Let \(b\in\mathbb R^3\) be a unit vector fixed by \(Q\) (every proper three-dimensional rotation has such an axis), and set
+\[
+F(z,\theta)=b\times\theta.
+\]
+Then \(F\cdot\theta=0\), and \(F\) is a rotational Killing field on the sphere, so
+\[
+\operatorname{div}_{\mathbb S^2}(b\times\theta)=0.
+\]
+It is independent of \(z\), hence its characteristic extension
+\[
+Z_\infty(s,\xi,\theta)=b\times\theta
+\]
+satisfies \(\partial_s Z_\infty+\tfrac12\partial_\xi Z_\infty=0\). The twist also holds:
+\[
+QF(z,Q^{-1}\theta)=Q(b\times Q^{-1}\theta)
+=(Qb)\times\theta=b\times\theta=F(z-P/2,\theta).
+\]
+This field is smooth, bounded, nonzero, and satisfies the limiting solenoidal constraint. It is an explicit obstruction to any attempted Liouville theorem based only on those three limiting conditions.
+
+**Consequence for the next proof step:** additional information inherited from the original profile is essential. Candidates include the full angular/radial energy-flux identity, nonzero trace in the radial component (the example has zero radial component), higher-order asymptotic information, or a coercive estimate that excludes a pure rotational tangent. The compactness lemma remains valid, but the transport-limit route cannot close the contradiction without such extra structure.
