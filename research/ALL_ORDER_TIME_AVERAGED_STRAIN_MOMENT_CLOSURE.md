@@ -181,7 +181,7 @@ A direct differentiation gives
 Therefore (C_q^{1/q}) is nondecreasing, and (q=2) gives the strongest pure (Y_*) lower bound within this family. Since (C_2=1/3), (6) becomes
 [
 \boxed{\quad
-Y_*\ge\frac{3^{5/4}\pi}{2}\,
+Y_*\ge\frac{3\pi}{2}\,
 \nu\left(\frac AB\right)^{3/4}.
 \quad}
 ]
