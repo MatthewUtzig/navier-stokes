@@ -152,3 +152,8 @@ Run the regression with:
 
 - [C1 tail control of the canonical DSS pressure](DSS_PRESSURE_VALUE_DECAY_FROM_C1_PROFILE.md) proves the canonical pressure-value tail `q-c(s)=O(r^-2)` and vanishing spherical pressure flux using only `W=O(r^-1)` and `grad W=O(r^-2)`; no Hessian tail is required.
 - `check_dss_pressure_value_decay_from_c1_profile.py` checks the exact radial exponents and local/far-field integrability. It does not prove the singular-integral estimate or profile existence.
+
+## DSS pressure-gradient decay from C2 profile tails
+
+- [DSS pressure decay from profile bounds](DSS_PRESSURE_DECAY_FROM_PROFILE_BOUNDS.md) derives the canonical pressure-gradient O(r^-3) and normalized pressure O(r^-2) bounds from divergence-free structure and uniform O(r^-1), O(r^-2), O(r^-3) velocity, gradient and Hessian decay.
+- `check_dss_pressure_decay_from_profile_bounds.py` checks the kernel, moment-cancellation and radial-decay exponent ledger; it does not prove the singular-integral estimate.
