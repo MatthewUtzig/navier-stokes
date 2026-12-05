@@ -39,7 +39,7 @@ Thus the first cross correction is logarithmic:
 [
 2\log R\int_{S^2}A\cdot B\,d\theta+O(1).
 ]
-If the angular correlation vanishes, the logarithm cancels and the next asymptotic term must be resolved. The finite constant also depends on the cutoff and on the matching radius convention.
+If the angular correlation vanishes, the cross-term logarithm cancels, but the quadratic $r^{-2\delta}|B|^2$ contribution must still be checked: its own threshold is $\delta=1/2$. The combined drift functional and this second threshold are derived in the companion note TWO_TERM_RENORMALIZED_CUTOFF_ASYMPTOTICS.md. The finite constant also depends on the cutoff and on the matching radius convention.
 
 ## Case 3: (\delta>1)
 
@@ -62,4 +62,4 @@ Therefore one cannot extrapolate the (0<\delta<1) formula through (\delta=1), no
 
 ## Verification note
 
-The accompanying exact-rational script checks the integration-by-parts identities for the borderline coefficient and the leading finite-radius asymptotic in the integrable regime. It checks only one-dimensional cutoff algebra, not a Navier–Stokes profile.
+The accompanying exact-rational script checks the integration-by-parts identities for the borderline coefficient and the leading finite-radius asymptotic in the integrable regime. The full radial-mass expansion, including the quadratic coefficient and finite-part energy identity, is developed in TWO_TERM_RENORMALIZED_CUTOFF_ASYMPTOTICS.md. These scripts check only one-dimensional cutoff algebra, not a Navier–Stokes profile.
