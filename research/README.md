@@ -299,3 +299,4 @@ Run the regression with:
 ## Time-integrated canonical pressure variation
 
 - [Time-integrated canonical pressure control for DSS phase tracking](DSS_L3_TIME_INTEGRATED_PRESSURE_VARIATION.md) replaces period-uniform-in-time pressure factors by mixed norms \(L^2_tL^\infty_x\) and \(L^2_tL^3_x\), yielding an \(L^1_tL^3_x\) pressure contribution and a profile-dependent total-variation modulus. Uniform phase windows still require a uniform-integrability hypothesis; this is conditional and does not construct a profile or prove blow-up.
+- Exact-rational regression: `check_dss_time_integrated_pressure_variation.py` verifies the finite-sequence Cauchy–Schwarz step and illustrates that mixed-norm control need not provide time-uniform envelopes; analytic hypotheses remain external.
