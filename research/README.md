@@ -681,6 +681,9 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - [P versus NP bridge audit](P_NP_TO_NAVIER_STOKES_BLOWUP_BRIDGE_AUDIT_20261205.md) finds no direct implication for continuum blow-up. P=NP could accelerate finite Galerkin/constraint searches only after an independent, checkable approximation-to-PDE bridge is proved.
 
+- [Divergence-free cutoff annulus scaling](DSS_DIVERGENCE_FREE_CUTOFF_ANNULUS_SCALING_20261205.md) shows that a vector-potential cutoff adds an O(R^-1) annular correction for a 1/r tail; its energy is O(R) and its order-m stress contribution is O(R^(m+1)), the same scale as the free pressure moments. The cutoff gauge/profile and PDE residual therefore must be controlled.
+- Exact exponent companion: `check_dss_divergence_free_cutoff_scaling.py`; tests: `test_dss_divergence_free_cutoff_scaling.py`.
+
 ## Next-order axisymmetric pressure selection rule
 
 - [No forced l=7 resonance at the next pressure order](DSS_NEXT_ORDER_NO_L7_RESONANCE_20261205.md) places the free r^-6 P5 pressure mode in the next velocity coefficient E (not D), then proves the combined a-E and C-D source at radial order r^-10 has angular degree at most six. Thus no r^-8 log(r) P7 term is forced under the stated axisymmetric polynomial-tail assumptions.
