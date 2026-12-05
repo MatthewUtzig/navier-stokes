@@ -1,7 +1,7 @@
 # Global characteristic limit for discretely self-similar Navier–Stokes tails
 
 **Date:** 2026-12-05
-**Status:** Conditional far-field theorem; not a profile-existence or blow-up theorem.
+**Status:** Conditional far-field theorem with an explicit ESS zero-trace exclusion; not a profile-existence or blow-up theorem.
 
 ## 1. Setup and uniform residual hypothesis
 
@@ -192,18 +192,91 @@ and, for \(p>3\),
 \tag{10}
 \]
 
-The earlier zero-trace obstruction supplies \(C_2>0\) for a nontrivial profile that reconstructs a singular solution, provided the Escauriaza–Seregin–Šverák endpoint continuation criterion applies: \(C_2=0\) forces \(B=0\), then (4) gives \(W=O(r^{-3})\), hence a uniformly bounded profile \(L^3\) norm, contradicting endpoint blow-up. This conditional input is separate from the characteristic-limit argument.
+The zero-trace exclusion \(C_2>0\) is justified by the ESS endpoint argument in Section 6. In particular, the contradiction uses the exact similarity field reconstructed from \(W\), not the perturbed finite-energy solution from a stability theorem. This conditional input is separate from the characteristic-limit argument.
 
-## 6. Consequences and proof boundaries
+## 6. ESS exclusion of zero tail mass
+
+Assume the profile is nonzero and satisfies the uniform bounds (1). Suppose, for contradiction, that \(C_2=0\). By definition,
+\[
+C_2=2\int_0^{P/2}\int_{\mathbb S^2}|B(\eta,\theta)|^2\,d\theta\,d\eta.
+\]
+The integrand is continuous and nonnegative, so \(C_2=0\) forces \(B\equiv0\). The characteristic expansion (4) then gives
+\[
+F(s,\tau,\theta)=O(e^{-2\tau}),\qquad
+W(s,y)=O(|y|^{-3})
+\]
+uniformly in similarity time.
+
+Consider the exact similarity field, with \(\tau=1-t\) and \(s=-\log\tau\),
+\[
+u(t,x)=\tau^{-1/2}W(s,x/\sqrt\tau),\qquad
+p(t,x)=\tau^{-1}q(s,x/\sqrt\tau).
+\]
+It is a smooth solution of the unforced equations for every \(t<1\). Under \(W=O(r^{-3})\), the profile bounds (1), and the normalized pressure tail \(q=O(r^{-2})\),
+\[
+\|u(t)\|_2^2=\tau^{1/2}\|W(s)\|_2^2,\qquad
+\int_{t_0}^{1}\|\nabla u(t)\|_2^2\,dt
+=\int_{s_0}^{\infty}e^{-s/2}\|\nabla W(s)\|_2^2\,ds<\infty.
+\]
+The norms of \(W\) and \(\nabla W\) are uniformly bounded over a period, and the displayed tails make their spatial integrals finite. In particular, \(\|u(t)\|_2\to0\) as \(t\uparrow1\).
+
+For completeness, the global energy equality follows by a spatial cutoff. On any compact time interval \(I\subset[t_0,1)\), the similarity scaling gives, for large \(|x|\),
+\[
+|u(t,x)|\le C_I|x|^{-3},\qquad
+|\nabla u(t,x)|\le C_I|x|^{-2},\qquad
+|p(t,x)|\le C_I|x|^{-2}.
+\]
+Choose \(\chi_R=1\) on \(B_R\), supported in \(B_{2R}\), with \(|\nabla\chi_R|\le C/R\). The convective, pressure, and viscous boundary terms in the local energy identity are bounded respectively by
+\[
+C_I R^{-7},\qquad C_I R^{-3},\qquad C_I R^{-3}.
+\]
+They vanish as \(R\to\infty\). Thus the solution satisfies the global energy equality on compact subintervals, has finite total dissipation, and has the strong terminal trace \(u(1)=0\) in \(L^2\). The pressure is locally integrable in the suitable-solution class: for fixed \(R\),
+\[
+\int_{B_R}|p(t,x)|^{3/2}\,dx
+=\int_{|y|\le R/\sqrt\tau}|q(s,y)|^{3/2}\,dy
+\le C_R(1+|\log\tau|),
+\]
+which is integrable in time as \(t\uparrow1\). The weak formulation and local energy inequality therefore extend to the strong terminal trace, giving a suitable finite-energy Leray–Hopf solution on \([t_0,1]\).
+
+Moreover,
+\[
+\|u(t)\|_3=\|W(s)\|_3.
+\]
+The \(O(r^{-3})\) tail and smooth core make the profile's \(L^3\) norm finite, while DSS recurrence makes it uniformly bounded over all phases. Hence
+\[
+u\in L^\infty((t_0,1);L^3(\mathbb R^3)).
+\]
+The Escauriaza–Seregin–Šverák endpoint theorem therefore implies regularity up to \((0,1)\).
+
+This is impossible for a nonzero profile. Since \(W\) decays at infinity, some phase \(s_*\) and ball \(B_R\) have
+\[
+\|\nabla W(s_*)\|_{L^2(B_R)}>0.
+\]
+Continuity in phase and the relative-periodic recurrence (which preserves centered balls and gradient norms) give constants \(c,\delta>0\) such that
+\[
+\|\nabla W(s)\|_{L^2(B_R)}\ge c
+\]
+on every translated phase interval \(s_*+nP+[-\delta,\delta]\). The exact scaling identity
+\[
+\|\nabla u(t)\|_{L^2(B_{R\sqrt\tau})}
+=\tau^{-1/4}\|\nabla W(s)\|_{L^2(B_R)}
+\]
+then diverges along these intervals as \(t\uparrow1\). A solution regular near \((0,1)\) would instead have bounded gradient there, forcing this shrinking-ball norm to be \(O(\tau^{3/4})\). Contradiction.
+
+Therefore \(C_2>0\). By (7), \(C_3>0\), and the phase-by-phase logarithmic \(L^3\) divergence (8)–(9) follows.
+
+The profile hypotheses used here are those stated in the paper's smooth-profile result: Theorem 7.1, Proposition 7.11, and Remark 1.2 (paper PDF: paper/finite-time-blow-up-navier-stokes.pdf in this repository). The theorem's actual profile uses the identity isometry; the argument above permits a fixed orthogonal isometry because it preserves centered balls and gradient norms. The explicit pressure estimate and gauge are recorded in DSS_PRESSURE_DECAY_FROM_PROFILE_BOUNDS.md. The endpoint input is Escauriaza–Seregin–Šverák, “L_{3,\infty}-solutions of the Navier–Stokes equations and backward uniqueness,” Russian Mathematical Surveys 58 (2003), 211–250. This argument does not verify the missing numerical certificate or the certificate-to-profile implication.
+
+## 7. Consequences and proof boundaries
 
 1. The far-field coefficient is a genuine function \(B(\log r-s/2,\theta)\), not necessarily a static angular field.
 2. Its spherical moments are exactly log-periodic, and the full similarity-period average has the quantitative limit (6).
 3. A positive \(L^2\) trace forces the same logarithmic \(L^3\) divergence at every similarity phase, not merely for almost every phase or after averaging.
-4. The result does not show that the numerical certificate constructs a profile. The required \(D^2W=O(r^{-3})\) and \(\nabla q=O(r^{-3})\) estimates must still be proved from the certified profile construction or its regularity upgrade.
+4. The paper's Proposition 7.11 and Remark 1.2, together with the canonical pressure estimate, supply the required \(D^2W=O(r^{-3})\) and \(\nabla q=O(r^{-3})\) bounds at theorem level. Their instantiation still depends on the certificate-to-profile step, which cannot be independently reproduced while the numerical certificate is missing.
 5. The profile itself has infinite \(L^3\) norm. This is consistent with its role as a non-finite-energy blow-up model. A \(\dot H^1\) tracking estimate alone does not transfer (8) to a finite-energy perturbation; such a conclusion would require a separate \(L^3\) error estimate.
 6. This is a conditional profile-tail theorem, not a construction of a profile, a finite-energy stability theorem, or a proof of Navier–Stokes blow-up.
 
-## 7. Relationship to existing DSS-tail branches
+## 8. Relationship to existing DSS-tail branches
 
 This result complements, rather than replaces, three existing approaches:
 
@@ -211,4 +284,4 @@ This result complements, rather than replaces, three existing approaches:
 - The weak vorticity blow-down route obtains subsequential weak-* tangents using only first-derivative velocity bounds. It remains the more robust route when \(D^2W\) or the pressure gradient cannot be controlled pointwise.
 - The ESS compatibility route already shows that a continuous, nonzero periodic \(r^{-1}\) leading coefficient gives infinite \(L^3\) norm at every phase. The present result derives such a coefficient from the profile equation under (1), and identifies its exact logarithmic \(L^3\) growth rate.
 
-The key unresolved verification is whether the actual certified profile satisfies the uniform second-derivative and pressure-gradient bounds in (1). If it does not, the weak-* tangent route must be used instead.
+The key unresolved verification is the unavailable numerical certificate and its exact interface with the paper's profile theorem. If independent verification cannot establish the smooth-profile hypotheses, the weak-* tangent route remains the fallback.
