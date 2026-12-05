@@ -7,15 +7,14 @@
 
 IMDSv2 supplied the following instance metadata:
 
-| Role | Instance ID | Private IPv4 | Region | AZ ID | VPC |
-|---|---|---|---|---|---|
-| X48 | `i-04b7ca5a909f690de` | `10.75.48.125` | `us-east-2` | `use2-az2` | `vpc-0b7cc71d868be429b` |
-| X24-01 | `i-08b1e13be328a2340` | `10.74.16.24` | `us-east-2` | `use2-az2` | `vpc-0cab561576fe835b1` |
-| X24-02 | `i-07b89812d57ccb1eb` | `10.74.16.123` | `us-east-2` | `use2-az2` | `vpc-0cab561576fe835b1` |
-| X24-03 | `i-0ba63d5deb39c9742` | `10.74.16.152` | `us-east-2` | `use2-az2` | `vpc-0cab561576fe835b1` |
+| Role | Region | AZ ID | VPC relationship |
+|---|---|---|---|
+| X48 | `us-east-2` | `use2-az2` | Coordinator VPC |
+| X24-01 | `us-east-2` | `use2-az2` | Worker VPC |
+| X24-02 | `us-east-2` | `use2-az2` | Same worker VPC as X24-01 |
+| X24-03 | `us-east-2` | `use2-az2` | Same worker VPC as X24-01 |
 
-The three currently reachable X24 workers share one VPC and AZ ID. X48 is in a different VPC but the same AZ ID. A fourth X24 slot is not currently represented by an online Desktop Commander device.
-
+The metadata confirms that the three currently reachable X24 workers share one VPC and AZ ID. X48 is in a different VPC but the same AZ ID. A fourth X24 slot is not currently represented by an online Desktop Commander device. Exact instance IDs, private addresses and VPC identifiers are intentionally omitted from this public research note.
 ## 2. Pricing consequence
 
 AWS's official VPC peering documentation states that data transfer over a VPC peering connection that stays within one Availability Zone is free, including between different accounts. Cross-AZ and inter-Region peering traffic is chargeable. See:
