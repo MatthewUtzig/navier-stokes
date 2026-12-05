@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:moana:navier-stokes:b41-global-conditions-reference-v1",
+  "title": "Navier-Stokes Appendix B.41 global conditions (reference schema)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "root_node_id",
+    "slaved_variables",
+    "free_variables",
+    "nodes",
+    "global_columns",
+    "root_front"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "b41-global-conditions-reference-v1"
+    },
+    "root_node_id": {
+      "$ref": "#/$defs/id"
+    },
+    "slaved_variables": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "free_variables": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/realNode"
+          },
+          {
+            "$ref": "#/$defs/complexNode"
+          }
+        ]
+      }
+    },
+    "global_columns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/globalColumn"
+      }
+    },
+    "root_front": {
+      "$ref": "#/$defs/rootFront"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rational": {
+      "type": "string",
+      "pattern": "^(?:0|-?[1-9][0-9]*)(?:/[1-9][0-9]*)?$"
+    },
+    "vector": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rational"
+      }
+    },
+    "pivotSlack": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/rational"
+      }
+    },
+    "realYColumn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "vector"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "vector": {
+          "$ref": "#/$defs/vector"
+        }
+      }
+    },
+    "complexYColumn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "vector"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "vector": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["real", "imag"],
+          "properties": {
+            "real": {
+              "$ref": "#/$defs/vector"
+            },
+            "imag": {
+              "$ref": "#/$defs/vector"
+            }
+          }
+        }
+      }
+    },
+    "realNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "pivots", "pivot_slack", "y_columns"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "real"
+        },
+        "pivots": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "pivot_slack": {
+          "$ref": "#/$defs/pivotSlack"
+        },
+        "y_columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/realYColumn"
+          }
+        }
+      }
+    },
+    "complexNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "pivots", "pivot_slack", "y_columns"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "complex"
+        },
+        "pivots": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "pivot_slack": {
+          "$ref": "#/$defs/pivotSlack"
+        },
+        "y_columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/complexYColumn"
+          }
+        }
+      }
+    },
+    "globalColumn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "node_id", "local_id", "component", "vector"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "node_id": {
+          "$ref": "#/$defs/id"
+        },
+        "local_id": {
+          "$ref": "#/$defs/id"
+        },
+        "component": {
+          "enum": ["real", "imag"]
+        },
+        "vector": {
+          "$ref": "#/$defs/vector"
+        }
+      }
+    },
+    "rootFront": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["matrix", "gram_factor"],
+      "properties": {
+        "matrix": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vector"
+          }
+        },
+        "gram_factor": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vector"
+          }
+        }
+      }
+    }
+  }
+}

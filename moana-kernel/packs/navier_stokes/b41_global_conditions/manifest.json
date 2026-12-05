@@ -1,0 +1,50 @@
+{
+  "manifest_version": "1.0",
+  "pack_id": "navier-stokes.b41-global-conditions",
+  "pack_version": "0.1.0",
+  "domain_id": "pde.navier-stokes",
+  "kind": "certificate-verifier",
+  "lifecycle": "experimental",
+  "trust_state": "unsigned-development",
+  "runtime_execution": false,
+  "capabilities": [
+    "read-artifact"
+  ],
+  "resource_profile": {
+    "max_cpu_threads": 1,
+    "max_memory_mib": 128,
+    "max_runtime_seconds": 30,
+    "priority": "low",
+    "network": false,
+    "remote_dispatch": false,
+    "native_build": false
+  },
+  "artifacts": [
+    {
+      "path": "verify.py",
+      "role": "entrypoint",
+      "sha256": "1786d1a38bd0365366751d153447a9b756d5c0bcae568813723557b4cfdc7bee"
+    },
+    {
+      "path": "certificate.schema.json",
+      "role": "input-schema",
+      "sha256": "5b2cb71550d1103f35c02e56347ee4be2d016900004c7f219c764dda30bb80e0"
+    },
+    {
+      "path": "result.schema.json",
+      "role": "output-schema",
+      "sha256": "59b5274c698d44c22daca51d26c1426bfd11bb782ff39a794ae148d943de9b6b"
+    }
+  ],
+  "entrypoint": "verify.py",
+  "input_schema": "certificate.schema.json",
+  "output_schema": "result.schema.json",
+  "description": "Exact-rational reference checker for the global pivot coverage, positive pivot slack, root-front PSD witness, realified global column bijection, and column-count bound used by Appendix B.41. Not mapped to the unpublished upstream certificate.",
+  "metadata": {
+    "reference_schema_only": true,
+    "upstream_certificate_available": false,
+    "upstream_mapping_verified": false,
+    "lean_reference": "lean/Breakdown/CertCell/CertPivotCount.lean",
+    "network_required": false
+  }
+}

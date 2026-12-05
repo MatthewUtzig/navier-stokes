@@ -84,3 +84,40 @@ The certificate is still absent from the upstream repository; the independent ve
 - Lean cell-layer join structure: https://github.com/tristanbuckmaster/navier-stokes/blob/main/lean/CellLayerChallenge.lean
 - Certificate manifest/hash questions: https://github.com/tristanbuckmaster/navier-stokes/issues/8
 - Independent verifier readiness / missing certificate: https://github.com/tristanbuckmaster/navier-stokes/issues/9
+
+
+## 6. B.41 global-condition reference verifier
+
+The Lean side already states the global hypotheses in
+`PassesPivotCount` and proves the conditional orthogonal-complement
+positivity result in `CertPivotCount.lean`. The new Moana pack
+`navier-stokes.b41-global-conditions` supplies an executable, exact-rational
+reference check for those hypotheses:
+
+- Every global variable in (A\sqcup B) is pivoted at some node.
+- Every node/variable pivot has strictly positive rational slack.
+- The root front matrix has an exact Gram witness (V_{root}=GG^T).
+- The global column table is exactly the disjoint union of local (Y_\xi)
+  columns, with each complex column contributing separate real and imaginary
+  columns.
+- The total realified global column count is at most (|B|), the free-variable
+  count. Equal vector values are not deduplicated.
+
+The dimension step is explicit: for the map (F:\mathbb R^{A\sqcup B}\to
+\mathbb R^C) of inner products against global columns,
+[
+\dim\ker F\ge |A|+|B|-|C|\ge |A|.
+]
+On this kernel the column penalty in B.41 vanishes; positive pivot slacks and
+complete pivot coverage then give strict positivity for nonzero vectors,
+assuming the local B.41 inequality.
+
+**Verification boundary:** this pack checks a normalized reference schema.
+The actual numerical certificate is still unavailable, its upstream field
+mapping is not established, and the Gram-witness requirement is sufficient
+rather than necessary for root-front PSD. The pack does not verify local
+B.39/B.40 interval inequalities, C2 joins, or Arb interval semantics. Its
+output always reports `upstream_mapping_verified=false`.
+
+Next step: map the released certificate fields to this reference schema and
+integrate the global gate with the local interval and plane-join verifiers.

@@ -190,3 +190,13 @@ The interval-matrix pack checks both I - V B and I - B V. Either strict contract
 ## Weighted Neumann certificate support
 
 The Navier–Stokes interval-matrix pack accepts an optional positive rational diagonal weight vector. It verifies weighted induced-infinity contractions exactly, converts the result back to the ordinary infinity norm, and compares it with both unweighted and left/right certificates. Weight selection is a supplied witness, not a trusted optimizer.
+
+
+## Appendix B.41 global conditions pack
+
+`packs/navier_stokes/b41_global_conditions` is an experimental, exact-rational
+reference verifier for the global pivot coverage, positive pivot slack,
+root-front PSD Gram witness, real/complex column bijection and global
+column-count bound used by Appendix B.41. It is deliberately marked
+reference-only: no upstream certificate field mapping or numerical data is
+included, and a passing synthetic fixture is not a blowup verification.

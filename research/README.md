@@ -607,3 +607,14 @@ These are coefficient-level ODE and finite-dimensional evolution lemmas. Their a
 - The canonical substitution changes the audited two-mode P3 coefficient to g3 = -a1*(279*a1^2 + 247*a2^2 - 1296*nu*a2)/30. It fixes the pressure dipole rather than treating it as a free harmonic coefficient, but still admits algebraic cancellation branches.
 - Exact-rational checker: check_dss_canonical_pressure_dipole_modes.py. It compares the boundary-flux formula with the global stress-moment formula, checks every degree pair through ten and multi-mode sums through degree twelve, and substitutes the canonical dipole into the previously audited two-mode resonance.
 - Scope: this is a conditional far-field compatibility identity, not a profile construction, certificate validation, or blow-up theorem.
+
+
+### Appendix B.41 global certificate gate
+
+Added the Moana reference pack `navier-stokes.b41-global-conditions`. It
+checks global pivot coverage, positive pivot slacks, an exact Gram witness
+for root-front PSD, real/complex column realification, local/global column
+bijection, and the total-column bound (|C|\le|B|). It is reference-schema
+only; upstream certificate mapping and numerical data remain unavailable.
+See `moana-kernel/packs/navier_stokes/b41_global_conditions/README.md` and
+`research/APPENDIX_B_CERTIFICATE_AND_JOIN_AUDIT_20261205.md`.
