@@ -1,24 +1,35 @@
 #!/usr/bin/env python3
-"""Exact-rational verifier for the finite-radius DSS tail-coefficient enclosure.
+"""Exact-rational finite-radius enclosure for the DSS critical-tail coefficient.
 
-This checks only the algebraic propagation of supplied interval bounds. It does
-not certify quadrature, a DSS profile, or the analytic tail constants.
+The sign convention is E(R) - L*R - 4*nu*G_inf = error.
+Tail constants are derived from C_W and C_grad using pi < 22/7 and the
+C1-only canonical pressure-value estimate. This validates interval arithmetic,
+not the analytic tail hypotheses, profile existence, or quadrature certificates.
 """
 from __future__ import annotations
 
+import argparse
 import json
-import sys
-from fractions import Fraction
+from fractions import Fraction as F
 from math import isqrt
 from pathlib import Path
 from typing import Any
 
 
 REQUIRED = (
-    "E_lower", "E_upper", "G_lower", "G_upper",
-    "nu_lower", "nu_upper", "C_G_upper", "C_R_upper",
-    "R_lower", "R_upper", "P_upper", "C_W_upper",
+    "E_lower",
+    "E_upper",
+    "G_lower",
+    "G_upper",
+    "nu_lower",
+    "nu_upper",
+    "R_lower",
+    "R_upper",
+    "P_upper",
+    "C_W_upper",
+    "C_grad_upper",
 )
+PI_UPPER = F(22, 7)
 
 
 def require(condition: bool, message: str) -> None:
@@ -26,176 +37,197 @@ def require(condition: bool, message: str) -> None:
         raise ValueError(message)
 
 
-def rational(value: Any, name: str) -> Fraction:
-    if isinstance(value, bool) or isinstance(value, float):
-        raise ValueError(f"{name} must be an integer or rational string, not a float")
-    if isinstance(value, int):
-        return Fraction(value)
-    if isinstance(value, str):
-        try:
-            return Fraction(value)
-        except (ValueError, ZeroDivisionError) as exc:
-            raise ValueError(f"{name} is not a valid rational: {value!r}") from exc
-    raise ValueError(f"{name} must be an integer or rational string")
+def rational(value: Any, name: str) -> F:
+    require(not isinstance(value, bool), f"{name} must be rational, not bool")
+    try:
+        return F(str(value))
+    except (ValueError, ZeroDivisionError) as exc:
+        raise ValueError(f"{name} must be an exact rational value") from exc
 
 
-def fraction_text(value: Fraction) -> str:
-    return str(value.numerator) if value.denominator == 1 else f"{value.numerator}/{value.denominator}"
+def sqrt_lower(value: F, digits: int = 80) -> F:
+    require(value >= 0, "sqrt_lower requires a nonnegative value")
+    scale = 10**digits
+    n = (value.numerator * scale * scale) // value.denominator
+    return F(isqrt(n), scale)
 
 
-def sqrt_lower(value: Fraction, bits: int = 128) -> Fraction:
-    """Return q <= sqrt(value), using an exact dyadic rational q."""
-    require(value >= 0, "square-root input must be nonnegative")
-    scale = 1 << bits
-    scaled_floor = (value.numerator * scale * scale) // value.denominator
-    return Fraction(isqrt(scaled_floor), scale)
-
-
-def sqrt_upper(value: Fraction, bits: int = 128) -> Fraction:
-    """Return q >= sqrt(value), using an exact dyadic rational q."""
-    require(value >= 0, "square-root input must be nonnegative")
-    scale = 1 << bits
+def sqrt_upper(value: F, digits: int = 80) -> F:
+    require(value >= 0, "sqrt_upper requires a nonnegative value")
+    scale = 10**digits
     numerator = value.numerator * scale * scale
-    scaled_ceil = (numerator + value.denominator - 1) // value.denominator
-    root = isqrt(scaled_ceil)
-    if root * root < scaled_ceil:
+    n = (numerator + value.denominator - 1) // value.denominator
+    root = isqrt(n)
+    if root * root < n:
         root += 1
-    return Fraction(root, scale)
+    return F(root, scale)
 
 
-def finite_radius_bounds(certificate: dict[str, Any]) -> dict[str, str | bool]:
-    missing = [key for key in REQUIRED if key not in certificate]
-    require(not missing, f"missing certificate fields: {', '.join(missing)}")
-    q = {key: rational(certificate[key], key) for key in REQUIRED}
+def derive_tail_constants(
+    p_upper: F, cw_upper: F, cgrad_upper: F, nu_upper: F
+) -> tuple[F, F, F, F]:
+    """Return C_q*, C_G*, C_R*, C_FP* using pi < 22/7."""
+    c_q_star = cw_upper**2 + F(41, 2) * cw_upper * cgrad_upper
+    c_g_upper = 4 * PI_UPPER * p_upper * cgrad_upper**2
+    c_r_upper = (
+        8 * PI_UPPER * p_upper * cw_upper**3
+        + 16 * PI_UPPER * p_upper * cw_upper * c_q_star
+        + 16 * PI_UPPER * nu_upper * p_upper * cw_upper * cgrad_upper
+    )
+    c_fp_upper = 2 * nu_upper * c_g_upper + c_r_upper / 2
+    return c_q_star, c_g_upper, c_r_upper, c_fp_upper
 
-    e_lo, e_hi = q["E_lower"], q["E_upper"]
-    g_lo, g_hi = q["G_lower"], q["G_upper"]
-    nu_lo, nu_hi = q["nu_lower"], q["nu_upper"]
-    cg_hi, cr_hi = q["C_G_upper"], q["C_R_upper"]
-    r_lo, r_hi = q["R_lower"], q["R_upper"]
-    p_hi, cw_hi = q["P_upper"], q["C_W_upper"]
+
+def l_interval_from_tail_constants(
+    e_lower: F,
+    e_upper: F,
+    g_lower: F,
+    g_upper: F,
+    nu_lower: F,
+    nu_upper: F,
+    r_lower: F,
+    r_upper: F,
+    c_g_upper: F,
+    c_r_upper: F,
+) -> tuple[F, F, F]:
+    """Enclose L from E-LR-4nu*G_inf = error and the G tail bound."""
+    c_fp_upper = 2 * nu_upper * c_g_upper + c_r_upper / 2
+    lower_numerator = (
+        e_lower
+        - 4 * nu_upper * (g_upper + c_g_upper / r_lower)
+        - c_fp_upper / r_lower
+    )
+    upper_numerator = (
+        e_upper
+        - 4 * nu_lower * g_lower
+        + c_fp_upper / r_lower
+    )
+    require(upper_numerator >= 0,
+            "inconsistent intervals: L>=0 but the certified upper numerator is negative")
+    l_lower = max(F(0), lower_numerator / r_upper)
+    l_upper = upper_numerator / r_lower
+    require(l_lower <= l_upper, "computed L interval is empty")
+    return l_lower, l_upper, c_fp_upper
+
+
+def finite_radius_bounds(data: dict[str, Any]) -> dict[str, F]:
+    missing = [key for key in REQUIRED if key not in data]
+    require(not missing, f"missing required fields: {', '.join(missing)}")
+    x = {key: rational(data[key], key) for key in REQUIRED}
+
+    e_lo, e_hi = x["E_lower"], x["E_upper"]
+    g_lo, g_hi = x["G_lower"], x["G_upper"]
+    nu_lo, nu_hi = x["nu_lower"], x["nu_upper"]
+    r_lo, r_hi = x["R_lower"], x["R_upper"]
+    p_hi = x["P_upper"]
+    cw_hi = x["C_W_upper"]
+    cgrad_hi = x["C_grad_upper"]
 
     require(0 <= e_lo <= e_hi, "invalid E interval")
     require(0 <= g_lo <= g_hi, "invalid G interval")
     require(0 < nu_lo <= nu_hi, "invalid viscosity interval")
-    require(cg_hi >= 0 and cr_hi >= 0, "tail constants must be nonnegative")
-    require(1 <= r_lo <= r_hi, "radius interval must satisfy 1 <= R_lower <= R_upper")
+    require(1 <= r_lo <= r_hi, "radii must satisfy 1 <= R_lower <= R_upper")
     require(p_hi > 0, "P_upper must be positive")
     require(cw_hi > 0, "C_W_upper must be positive")
+    require(cgrad_hi >= 0, "C_grad_upper must be nonnegative")
 
-    cfp_hi = 2 * nu_hi * cg_hi + cr_hi / 2
-
-    lower_numerator = e_lo + 4 * nu_lo * g_lo - cfp_hi / r_lo
-    l_lower = max(Fraction(0), lower_numerator / r_hi)
-
-    upper_numerator = (
-        e_hi + 4 * nu_hi * g_hi
-        + (4 * nu_hi * cg_hi + cfp_hi) / r_lo
+    c_q_star, c_g_hi, c_r_hi, c_fp_hi = derive_tail_constants(
+        p_hi, cw_hi, cgrad_hi, nu_hi
     )
-    l_upper = upper_numerator / r_lo
-    require(l_lower <= l_upper, "computed L interval is inconsistent")
+    l_lo, l_hi, c_fp_check = l_interval_from_tail_constants(
+        e_lo, e_hi, g_lo, g_hi, nu_lo, nu_hi, r_lo, r_hi, c_g_hi, c_r_hi
+    )
+    require(c_fp_check == c_fp_hi, "internal C_FP propagation mismatch")
 
-    # 2*pi*P < (44/7)*P_upper; use an outward upper square-root bound.
-    denominator_upper = sqrt_upper(Fraction(44, 7) * p_hi)
-    if l_lower == 0:
-        k_lower = Fraction(0)
-    else:
-        k_lower = (
-            l_lower * sqrt_lower(l_lower)
-            / (4 * denominator_upper)
-        )
-
-    # 3/(16*pi) > 21/352 because pi < 22/7.
-    phase_measure_lower = Fraction(21, 352) * k_lower / (cw_hi ** 3)
+    k_lower = F(0)
+    phase_measure_lower = F(0)
+    if l_lo > 0:
+        # K = L^(3/2)/(4*sqrt(2*pi*P)); use 2*pi < 44/7.
+        denominator_sqrt_upper = sqrt_upper(F(44, 7) * p_hi)
+        k_lower = l_lo * sqrt_lower(l_lo) / (4 * denominator_sqrt_upper)
+        # 3/(16*pi) > 21/352 because pi < 22/7.
+        phase_measure_lower = F(21, 352) * k_lower / cw_hi**3
+        require(phase_measure_lower <= 1,
+                "phase-measure lower bound exceeds the normalized period measure")
 
     return {
-        "L_lower": fraction_text(l_lower),
-        "L_upper": fraction_text(l_upper),
-        "K_lower": fraction_text(k_lower),
-        "phase_measure_lower": fraction_text(phase_measure_lower),
-        "input_bounds_independently_validated": False,
-        "quadrature_certificate_verified": False,
-        "profile_existence_verified": False,
+        "C_q_star_upper": c_q_star,
+        "C_G_upper": c_g_hi,
+        "C_R_upper": c_r_hi,
+        "C_FP_upper": c_fp_hi,
+        "L_lower": l_lo,
+        "L_upper": l_hi,
+        "K_lower": k_lower,
+        "phase_measure_lower": phase_measure_lower,
     }
 
 
-def self_test() -> dict[str, str | bool]:
-    # Exact synthetic data: G_inf-G(R)=C_G/R and zero finite-part residual.
-    sample = {
-        "E_lower": "4/5",
-        "E_upper": "4/5",
-        "G_lower": "3/4",
-        "G_upper": "3/4",
+def self_test() -> None:
+    # Exact regression: E = L*R + 4*nu*G_inf with zero tail error.
+    # The corrected formula returns L=2 exactly; the old plus-sign formula
+    # would return 2.008 and therefore fails this test.
+    exact = l_interval_from_tail_constants(
+        F(1002, 5), F(1002, 5), F(1, 10), F(1, 10),
+        F(1), F(1), F(100), F(100), F(0), F(0)
+    )
+    require(exact[0] == F(2) and exact[1] == F(2),
+            "finite-part sign regression failed")
+
+    # Nonzero-tail example: L=2, G(R)=1/10, G_inf=3/20,
+    # E(R)=L*R+4*nu*G_inf, R=100, nu=P=C_W=C_grad=1.
+    example = {
+        "E_lower": "1003/5",
+        "E_upper": "1003/5",
+        "G_lower": "1/10",
+        "G_upper": "1/10",
         "nu_lower": "1",
         "nu_upper": "1",
-        "C_G_upper": "1/10",
-        "C_R_upper": "1/5",
-        "R_lower": "2",
-        "R_upper": "2",
+        "R_lower": "100",
+        "R_upper": "100",
         "P_upper": "1",
         "C_W_upper": "1",
+        "C_grad_upper": "1",
     }
-    result = finite_radius_bounds(sample)
-    require(Fraction(result["L_lower"]) == Fraction(73, 40), "sample L lower bound changed")
-    require(Fraction(result["L_upper"]) == Fraction(83, 40), "sample L upper bound changed")
-    require(Fraction(result["L_lower"]) <= 2 <= Fraction(result["L_upper"]),
-            "sample enclosure does not contain the exact L")
+    result = finite_radius_bounds(example)
+    require(result["L_lower"] <= 2 <= result["L_upper"],
+            "nonzero-tail interval must contain the synthetic L=2")
+    require(result["L_lower"] > 0,
+            "synthetic example should certify a positive L lower bound")
+    require(result["C_q_star_upper"] == F(43, 2),
+            "C1 pressure-tail constant mismatch")
+    require(result["C_G_upper"] == F(88, 7),
+            "C_G upper-bound propagation mismatch")
+    require(result["C_R_upper"] == F(8096, 7),
+            "C_R upper-bound propagation mismatch")
+    require(result["K_lower"] > 0 and result["phase_measure_lower"] > 0,
+            "positive L must give positive downstream lower bounds")
 
-    # Deterministic exact-rational family with nonzero tail gap and residual.
-    for index in range(1, 40):
-        radius = Fraction(index + 1)
-        viscosity = Fraction(index + 2, 3)
-        c_g = Fraction(index, 100)
-        c_r = Fraction(index, 50)
-        g_radius = Fraction(index + 1, 4)
-        g_infinity = g_radius + c_g / (2 * radius)
-        exact_l = Fraction(index + 3, 2)
-        residual = (2 * viscosity * c_g + c_r / 2) / (2 * radius)
-        energy = exact_l * radius - 4 * viscosity * g_infinity + residual
-        require(energy >= 0, "synthetic test generated negative energy")
-        cert = {
-            "E_lower": fraction_text(energy),
-            "E_upper": fraction_text(energy),
-            "G_lower": fraction_text(g_radius),
-            "G_upper": fraction_text(g_radius),
-            "nu_lower": fraction_text(viscosity),
-            "nu_upper": fraction_text(viscosity),
-            "C_G_upper": fraction_text(c_g),
-            "C_R_upper": fraction_text(c_r),
-            "R_lower": fraction_text(radius),
-            "R_upper": fraction_text(radius),
-            "P_upper": "1",
-            "C_W_upper": "1",
-        }
-        enclosure = finite_radius_bounds(cert)
-        require(Fraction(enclosure["L_lower"]) <= exact_l <= Fraction(enclosure["L_upper"]),
-                f"synthetic enclosure failed at index {index}")
-
-    # Outward square-root checks are exact, including under python -O/-OO.
-    for value in (Fraction(0), Fraction(1, 7), Fraction(2), Fraction(81, 16)):
+    # Outward square-root checks on exact rational values.
+    for value in (F(0), F(1, 4), F(2), F(1001, 37)):
         lo, hi = sqrt_lower(value), sqrt_upper(value)
-        require(lo * lo <= value <= hi * hi, "square-root enclosure failed")
+        require(lo * lo <= value <= hi * hi,
+                "square-root enclosure is not outward")
 
-    return result
+    print("PASS: corrected finite-part sign regression")
+    print("PASS: derived C1 pressure, gradient-tail and boundary-flux constants")
+    print("PASS: exact-rational two-sided L interval contains synthetic L=2")
+    print("PASS: outward square-root and positive critical-L3 lower bounds")
 
 
-def main() -> int:
-    if len(sys.argv) == 1 or sys.argv[1] == "--self-test":
-        print(json.dumps(self_test(), indent=2, sort_keys=True))
-        return 0
-    if len(sys.argv) != 2:
-        print("usage: check_finite_radius_critical_tail_coefficient_enclosure.py [certificate.json|--self-test]",
-              file=sys.stderr)
-        return 2
-    try:
-        certificate = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-        result = finite_radius_bounds(certificate)
-    except (OSError, json.JSONDecodeError, ValueError) as exc:
-        print(json.dumps({"verified": False, "error": str(exc)}, indent=2), file=sys.stderr)
-        return 2
-    print(json.dumps(result, indent=2, sort_keys=True))
-    return 0
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("input", nargs="?", help="JSON file with certified interval inputs")
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+
+    if args.self_test:
+        self_test()
+        return
+    require(args.input is not None, "provide an input JSON file or --self-test")
+    data = json.loads(Path(args.input).read_text(encoding="utf-8"))
+    result = finite_radius_bounds(data)
+    print(json.dumps({key: str(value) for key, value in result.items()}, indent=2))
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

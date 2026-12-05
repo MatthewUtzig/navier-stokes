@@ -310,3 +310,22 @@ Run the regression with:
 - [Time-integrated canonical pressure control for DSS phase tracking](DSS_L3_TIME_INTEGRATED_PRESSURE_VARIATION.md) replaces period-uniform-in-time pressure factors by mixed norms \(L^2_tL^\infty_x\) and \(L^2_tL^3_x\), yielding an \(L^1_tL^3_x\) pressure contribution and a profile-dependent total-variation modulus. Uniform phase windows still require a uniform-integrability hypothesis; this is conditional and does not construct a profile or prove blow-up.
 - The estimate extends to every conjugate pair `1/p + 1/q = 1`; the two factors have compensating Navier–Stokes scaling powers, so their product is critical. One similarity-period bound does not imply finite physical-time Serrin norm across infinitely many periods.
 - Exact-rational regression: `check_dss_time_integrated_pressure_variation.py` verifies finite-sequence Cauchy–Schwarz, mixed-norm control without time-uniform envelopes, and scaling cancellation for conjugate exponents; analytic hypotheses remain external.
+
+
+## Corrected DSS finite-part energy and spherical trace
+
+The finite-part identity is
+\[
+E(R)=R E'(R)+4\nu G(R)+\mathcal R(R),
+\qquad
+E(R)=L R+4\nu G_\infty+O(R^{-1}).
+\]
+The sign is positive. The exact-rational regressions are
+- QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md
+- FINITE_RADIUS_CRITICAL_TAIL_COEFFICIENT_ENCLOSURE_20261205.md
+- WEAK_RADIAL_ENERGY_FLUX_CLOSURE.md
+- check_spherical_trace_tail_rate.py
+- check_finite_radius_critical_tail_coefficient_enclosure.py
+- check_radial_energy_flux_closure.py
+
+The finite-part identity gives \(L\ge0\), not strict positivity by itself. A separate zero-trace exclusion is required before using a positive annular \(L^3\) lower bound.

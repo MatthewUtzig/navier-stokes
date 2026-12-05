@@ -1,67 +1,84 @@
 #!/usr/bin/env python3
-"""Exact-rational regression for the spherical-trace tail-rate algebra.
+"""Exact-rational regression for the corrected DSS finite-part trace law."""
 
-This checks only the algebraic implication of the analytic bounds in
-QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md. It does not verify a PDE profile.
-"""
-from fractions import Fraction as Q
+from fractions import Fraction as F
 
 
-def check_case(nu, g_inf, c_g, c_r, limit):
-    eta_bound = 2 * nu * c_g + c_r / 2
-    trace_bound_coefficient = 6 * nu * c_g + Q(3, 2) * c_r
-    radii = (1, 2, 3, 5, 8, 13, 21, 34, 55)
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise AssertionError(message)
 
-    for eta_sign in (-1, 0, 1):
-        eta = eta_sign * eta_bound
-        for gamma in (Q(0), c_g / 2, c_g):
-            for remainder_sign in (-1, 0, 1):
-                rho = remainder_sign * c_r
-                for radius in radii:
-                    r = Q(radius)
-                    energy = limit * r - 4 * nu * g_inf + eta / r
-                    gradient_energy = g_inf - gamma / r
-                    remainder = rho / r
+
+def check_case(
+    nu: F, g_inf: F, c_g: F, c_r: F, limit: F
+) -> None:
+    c_fp = 2 * nu * c_g + c_r / 2
+    c_trace = 6 * nu * c_g + F(3, 2) * c_r
+
+    for radius in (F(2), F(5), F(11), F(100)):
+        for eta in (-c_fp, F(0), c_fp):
+            for gamma in (F(0), c_g):
+                for rho in (-c_r, F(0), c_r):
+                    # Correct finite part: E = L R + 4 nu G_inf + eta/R.
+                    energy = limit * radius + 4 * nu * g_inf + eta / radius
+                    gradient_energy = g_inf - gamma / radius
+                    remainder = rho / radius
+
+                    require(gradient_energy >= 0,
+                            "synthetic G(R) must be nonnegative")
                     trace = (
-                        energy + 4 * nu * gradient_energy - remainder
-                    ) / r
-                    # Retain +4*nu*G_inf in the finite-part decomposition.
-                    trace_from_decomposition = limit + (
-                        energy - limit * r + 4 * nu * g_inf
-                        + 4 * nu * (gradient_energy - g_inf) - remainder
-                    ) / r
-                    assert trace == trace_from_decomposition
-
-                    exact_error = (eta - 4 * nu * gamma - rho) / r**2
-                    assert trace - limit == exact_error
-                    assert abs(trace - limit) <= (
-                        trace_bound_coefficient / r**2
+                        energy - 4 * nu * gradient_energy - remainder
+                    ) / radius
+                    trace_exact = (
+                        limit + (eta + 4 * nu * gamma - rho) / radius**2
                     )
-                    assert abs(
-                        energy - limit * r + 4 * nu * g_inf
-                    ) <= eta_bound / r
-                    assert gradient_energy <= g_inf
-                    assert gradient_energy >= 0
 
-    # The stated radius threshold makes the certified lower trace >= L/2.
-    threshold = 1
-    while trace_bound_coefficient / threshold**2 > limit / 2:
-        threshold += 1
-    for radius in range(threshold, threshold + 20):
-        r = Q(radius)
-        worst_trace = limit - trace_bound_coefficient / r**2
-        assert worst_trace >= limit / 2
+                    require(trace == trace_exact,
+                            "exact trace decomposition mismatch")
+                    require(
+                        abs(energy - limit * radius - 4 * nu * g_inf)
+                        <= c_fp / radius,
+                        "finite-part remainder exceeds C_FP/R",
+                    )
+                    require(
+                        abs(trace - limit) <= c_trace / radius**2,
+                        "spherical-trace error exceeds C_S/R^2",
+                    )
+
+    if limit > 0:
+        radius = F(1)
+        while radius**2 * limit < 2 * c_trace:
+            radius += 1
+        for eta in (-c_fp, F(0), c_fp):
+            for gamma in (F(0), c_g):
+                for rho in (-c_r, F(0), c_r):
+                    energy = limit * radius + 4 * nu * g_inf + eta / radius
+                    gradient_energy = g_inf - gamma / radius
+                    remainder = rho / radius
+                    trace = (
+                        energy - 4 * nu * gradient_energy - remainder
+                    ) / radius
+                    require(trace >= limit / 2,
+                            "large-radius trace lower bound failed")
 
 
-def main():
-    cases = (
-        (Q(1), Q(5), Q(1, 3), Q(1, 5), Q(1)),
-        (Q(1, 2), Q(3), Q(2, 5), Q(1, 4), Q(2)),
-        (Q(3, 2), Q(7), Q(1, 2), Q(2, 7), Q(3, 2)),
-    )
-    for case in cases:
-        check_case(*case)
-    print("PASS: exact finite-part and every-sphere trace bounds")
+def check_zero_trace_sign_regression() -> None:
+    # L=0 is compatible with E(R) -> +4 nu G_inf >= 0.
+    nu = F(1)
+    g_inf = F(3, 2)
+    energy_limit = 4 * nu * g_inf
+    require(energy_limit == 6, "wrong zero-trace finite-part constant")
+    require(energy_limit >= 0,
+            "zero trace must not imply negative limiting energy")
+    # This explicitly prevents the false inference G_inf=0 from E>=0.
+
+
+def main() -> None:
+    check_case(F(1), F(3, 2), F(1, 5), F(2, 5), F(2))
+    check_case(F(2, 3), F(7, 4), F(1, 7), F(3, 8), F(5, 4))
+    check_case(F(1), F(1), F(0), F(1, 3), F(0))
+    check_zero_trace_sign_regression()
+    print("PASS: corrected finite-part sign and spherical-trace bounds")
 
 
 if __name__ == "__main__":

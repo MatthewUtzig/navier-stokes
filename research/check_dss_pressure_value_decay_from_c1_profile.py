@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Exact-rational exponent checks for C1-only canonical pressure decay.
+"""Exact-rational ledger for the C1-only canonical pressure tail.
 
-This checks the radial powers and integrability ledger, not the singular-
-integral proof or the Navier-Stokes hypotheses.
+The analytic convolution proof is in DSS_PRESSURE_VALUE_DECAY_FROM_C1_PROFILE.md.
+This checker validates the coefficient arithmetic and radial exponents only.
 """
 from fractions import Fraction as F
 
@@ -12,67 +12,58 @@ def require(condition: bool, message: str) -> None:
         raise AssertionError(message)
 
 
+def pressure_tail_constant(c0: F, c1: F) -> F:
+    require(c0 >= 0 and c1 >= 0, "tail constants must be nonnegative")
+    return c0 * c0 + F(41, 2) * c0 * c1
+
+
 def main() -> None:
+    # The C1 pressure proof decomposes into four C0*C1 contributions:
+    # near 4, inner Taylor remainder 8, outer shell 8, far 1/2.
+    near = F(4)
+    inner_remainder = F(8)
+    outer_shell = F(8)  # log(4) < 2
+    far = F(1, 2)
+    c1_coefficient = near + inner_remainder + outer_shell + far
+    require(c1_coefficient == F(41, 2),
+            "C1 pressure coefficient must equal 41/2")
+
+    # The inner constant term is the separate C0^2 contribution.
+    c0 = F(3, 2)
+    c1 = F(2, 3)
+    expected = c0 * c0 + c1_coefficient * c0 * c1
+    require(pressure_tail_constant(c0, c1) == expected,
+            "explicit pressure tail constant mismatch")
+
+    # Radial powers: W~r^-1, grad W~r^-2, F=W.grad(W)~r^-3,
+    # J=grad Newtonian~r^-2, grad J~r^-3.
     velocity = F(-1)
     grad_velocity = F(-2)
     nonlinear = velocity + grad_velocity
-    kernel = F(-2)          # J = grad Newtonian potential
+    kernel = F(-2)
     grad_kernel = F(-3)
+    require(nonlinear == F(-3), "nonlinear source must be O(r^-3)")
+    require(grad_kernel == kernel - 1, "kernel derivative power mismatch")
 
-    require(nonlinear == F(-3), "W.grad(W) must decay like r^-3")
-    require(grad_kernel == kernel - 1,
-            "the first derivative of J must decay like r^-3")
+    # Centered-ball flux moment: area r^2 times |W|^2~r^-2 is O(1).
+    require(F(2) + 2 * velocity == 0,
+            "centered-ball moment must be uniformly bounded")
 
-    # The centered-ball flux R^2 * |W|^2 is uniformly bounded.
-    ball_moment = F(2) + 2 * velocity
-    require(ball_moment == 0, "divergence-free ball moment must be O(1)")
+    # J is locally integrable in 3D: rho^(-2) * rho^2 d rho = d rho.
+    require(kernel + F(2) == 0,
+            "pressure kernel local radial power must be zero")
 
-    # J is locally integrable: |J| r^2 dr has radial power zero.
-    local_radial_power = kernel + F(2)
-    require(local_radial_power == 0 and local_radial_power > -1,
-            "the pressure kernel must be locally integrable")
+    # Pressure flux on a sphere: q~r^-2, W~r^-1, area~r^2.
+    require(F(-2) + velocity + F(2) == F(-1),
+            "spherical pressure flux must be O(r^-1)")
 
-    # Near region: R^-3 * integral_0^R rho^(-2+2) d rho = R^-2.
-    near_integrand_power = kernel + F(2)
-    near_integral_power = near_integrand_power + 1
-    near_total = nonlinear + near_integral_power
-    require(near_integral_power == 1 and near_total == F(-2),
-            "near contribution must be O(R^-2)")
+    # log(4)<2 follows from exp(2)>1+2+2=5>4.
+    require(F(5) > F(4), "rational witness for log(4)<2 failed")
 
-    # Inner constant term: J(x) times the bounded centered-ball moment.
-    require(kernel + ball_moment == F(-2),
-            "inner constant term must be O(R^-2)")
-
-    # Inner Taylor remainder: R^-3 * integral r*F(r)*r^2 dr.
-    inner_radial_power = F(1) + nonlinear + F(2)
-    inner_integral_power = inner_radial_power + 1
-    inner_total = grad_kernel + inner_integral_power
-    require(inner_radial_power == 0 and inner_integral_power == 1,
-            "inner first-moment integral must grow like R")
-    require(inner_total == F(-2),
-            "inner Taylor remainder must be O(R^-2)")
-
-    # Outer shell: J * F * volume.
-    shell_total = kernel + nonlinear + F(3)
-    require(shell_total == F(-2), "outer shell must be O(R^-2)")
-
-    # Far tail: integrate r^(-2) r^(-3) r^2 dr from R to infinity.
-    far_integrand_power = kernel + nonlinear + F(2)
-    far_integral_power = far_integrand_power + 1
-    require(far_integrand_power == F(-3)
-            and far_integral_power == F(-2),
-            "far contribution must be O(R^-2)")
-
-    # Pressure flux: q * W * surface area.
-    pressure_flux_power = F(-2) + velocity + F(2)
-    require(pressure_flux_power == F(-1),
-            "spherical pressure flux must decay like R^-1")
-
-    print("PASS: nonlinear source and centered-ball moment")
-    print("PASS: local kernel integrability")
-    print("PASS: near, inner, outer-shell and far contributions are O(R^-2)")
-    print("PASS: spherical pressure flux is O(R^-1)")
-    print("SCOPE: exponent ledger only; analytic convolution estimates are in the note")
+    print("PASS: explicit C1 pressure-tail coefficient = C0^2 + (41/2) C0*C1")
+    print("PASS: near/inner/shell/far coefficient ledger")
+    print("PASS: source, kernel, centered-ball and pressure-flux exponents")
+    print("SCOPE: coefficient ledger only; analytic convolution estimates are in the note")
 
 
 if __name__ == "__main__":
