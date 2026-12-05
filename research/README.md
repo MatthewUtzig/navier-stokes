@@ -662,3 +662,10 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [Fixed-phase logarithmic shell trace](DSS_FIXED_PHASE_LOG_SHELL_TRACE_FROM_LOG_RADIUS_TRANSPORT_20261205_GPT62.md) derives the missing all-phase shell lower bound from the profile equation, log-radius characteristic transport, relative DSS covariance, and the positive radial-trace limit. It retains the logarithmic pressure-gradient loss and works for orthogonal relative recurrence.
 - The result gives a uniform positive \(L^2\) logarithmic-shell trace, a fixed-phase annular \(L^3\) lower bound, and a uniform all-phase profile \(L^3\) tail. Combined with the separate global \(\dot H^1\) tracking estimate, it supplies the profile input for the conditional all-time shrinking-ball concentration theorem.
 - Scope: conditional profile analysis only; the radial-trace limit, strong profile bounds, stability theorem, and numerical certificate remain separate verification obligations.
+
+
+## Relative-orthogonal DSS H^{-1} tail extension
+
+- [Relative-orthogonal H^{-1} log-cylinder tail](DSS_RELATIVE_ORTHOGONAL_HMINUS1_LOG_RADIUS_TAIL_20261205_GPT62.md) extends the H^{-1} far-field argument from identity return to any orthogonal relative DSS map. The vector tail is twisted-periodic, but its angular \(L^2\) energy is \(P/2\)-periodic.
+- Under the existing slab \(H^{-1}\), \(H^1\), and Lipschitz estimates, this yields an \(O(r^{-7/5})\) velocity-tail error, a fixed-phase logarithmic shell trace, and a uniform all-phase profile \(L^3\) tail. It does not require a pointwise pressure-gradient estimate beyond what is needed to establish the slab bounds.
+- Scope remains conditional on the slab estimates and positive radial-trace limit; profile existence, zero-trace exclusion, and the numerical certificate remain separate.
