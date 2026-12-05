@@ -6,7 +6,7 @@
 
 ## 1. Purpose
 
-The global pressure estimate in `DSS_L3_PRESSURE_GRADIENT_GLOBAL_ENVELOPE.md` assumes a whole-space `L^infinity` bound for velocity and a whole-space `L^3` bound for its gradient. This note gives a local alternative: a local gradient norm plus an explicit exterior tail for the nonlinear pressure source.
+The global pressure estimate in `DSS_L3_PRESSURE_GRADIENT_CZ_ENVELOPE.md` assumes a whole-space `L^infinity` bound for velocity and a whole-space `L^3` bound for its gradient. This note gives a local alternative: a local gradient norm plus an explicit exterior tail for the nonlinear pressure source.
 
 Let `W` be divergence-free and let the canonical decaying pressure satisfy
 
