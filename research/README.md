@@ -148,6 +148,20 @@ Run the regression with:
 - [Residual-aware peak-Laplacian window barrier](RESIDUAL_AWARE_PEAK_LAPLACIAN_WINDOW_BARRIER.md) — combines the residual-aware spectral-alignment inequality with sharp trace-free Sobolev interpolation to bound the finite-window peak of the Laplacian while retaining residual and endpoint defects. This is a necessary profile constraint, not a blow-up theorem.
 - [Exact-rational checker](check_residual_aware_peak_laplacian_window_barrier.py) — checks the trace-free pointwise factor, time/weighted Cauchy inequalities, endpoint bookkeeping, and the optimized scalar constant.
 
+## C1-only canonical pressure-value decay
+
+- [C1 tail control of the canonical DSS pressure](DSS_PRESSURE_VALUE_DECAY_FROM_C1_PROFILE.md) proves the canonical pressure-value tail `q-c(s)=O(r^-2)` and vanishing spherical pressure flux using only `W=O(r^-1)` and `grad W=O(r^-2)`; no Hessian tail is required.
+- `check_dss_pressure_value_decay_from_c1_profile.py` checks the exact radial exponents and local/far-field integrability. It does not prove the singular-integral estimate or profile existence.
+
+## DSS pressure-gradient decay from C2 profile tails
+
+- [DSS pressure decay from profile bounds](DSS_PRESSURE_DECAY_FROM_PROFILE_BOUNDS.md) derives the canonical pressure-gradient O(r^-3) and normalized pressure O(r^-2) bounds from divergence-free structure and uniform O(r^-1), O(r^-2), O(r^-3) velocity, gradient and Hessian decay.
+- `check_dss_pressure_decay_from_profile_bounds.py` checks the kernel, moment-cancellation and radial-decay exponent ledger; it does not prove the singular-integral estimate.
+
+## Nontrivial DSS profile local enstrophy
+
+- [Uniform local enstrophy for nontrivial DSS profiles](NONTRIVIAL_DSS_PROFILE_UNIFORM_LOCAL_ENSTROPHY.md) proves conditional forward non-extinction of vorticity enstrophy, then uses period compactness to obtain a fixed-ball gradient lower bound and the physical `(T-t)^(-1/4)` scaling.
+- `check_dss_nontrivial_local_enstrophy.py` checks the drift coefficient, local vorticity-to-gradient factor, similarity scaling and perturbation margin; the PDE identity and compactness hypotheses remain analytic assumptions.
 
 ## Finite-radius DSS tail coefficient
 - [Finite-radius enclosure for the DSS critical-tail coefficient](FINITE_RADIUS_CRITICAL_TAIL_COEFFICIENT_ENCLOSURE_20261205.md)
