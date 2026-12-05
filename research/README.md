@@ -291,3 +291,5 @@ Run the regression with:
 - Exact-rational sequence checker: `check_dss_pointwise_l3_log_sequence.py`.
 
 - [DSS profile (L^3) tail versus (\dot H^1) stability](DSS_PROFILE_L3_TAIL_VS_H1_STABILITY_20261205.md): quantifies the (O(R^{-1/2})) divergence-free (\dot H^1) cost of truncating a (1/r) profile tail, explaining why profile Lorentz divergence does not automatically transfer through (\dot H^1) stability to the physical solution.
+
+- [DSS translated-annulus nonzero transport tangent](DSS_TRANSLATED_ANNULUS_NONZERO_TRANSPORT_LIMIT_20261205.md): upgrades the positive annular trace to a nonzero strong local L2/L3 tangent and derives its linear transport equation; the DSS twist and spherical solenoidal constraint are the remaining classification problem.
