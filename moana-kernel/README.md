@@ -97,16 +97,18 @@ requires a separate trusted-control-plane attestation digest. Worker receipts
 must echo the roster revision and digest. The roster digest is SHA-256 of
 canonical JSON over exactly `role`, `instance_id`, `instance_type`,
 `architecture`, `vpc_id`, and `availability_zone` for each sorted worker ID;
-extra or missing identity fields are rejected. The planner also checks identity
-attestation, private-route and private-application-handshake flags, no-NAT/IGW
-and transfer-cost-path evidence, telemetry freshness, CPU/I/O PSI, D-state
-count, memory/scratch capacity, root-disk utilization, CPU slots, and active
-jobs. It does not yet verify signed-heartbeat signatures, persistent-scratch
-mount attestation, plugin ABI, or kernel digest. It does not contact hosts,
-verify cryptographic signatures itself, acquire real worker leases, transfer
-artifacts, or dispatch jobs. The roster-attested flag and attestation digest
-are trusted-control-plane outputs, not self-authenticating proof; never copy
-them or other attestation booleans from untrusted worker JSON.
+extra or missing identity fields are rejected. The planner also checks identity and registration attestation, signed-heartbeat
+verification and freshness, private-route and private-application-handshake
+flags, no-NAT/IGW and transfer-cost-path evidence, telemetry freshness, CPU/I/O
+PSI, D-state count, memory/scratch capacity, persistent scratch mount identity
+and evidence digest, root-disk utilization, CPU slots, active jobs, exact plugin
+ABI, and exact Moana kernel digest. These are trusted-control-plane evidence
+fields and digest comparisons: the planner does not itself verify the
+cryptographic signatures behind them. It does not contact hosts, acquire real
+worker leases, transfer artifacts, or dispatch jobs. Roster, registration,
+heartbeat, scratch, ABI, and kernel attestation fields must be populated only
+after trusted verification; never copy them or other attestation booleans from
+untrusted worker JSON.
 
 The example policy caps full I/O PSI avg10 at 5% and D-state processes at
 zero. Its roster is intentionally empty and unattested until the canonical

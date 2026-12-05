@@ -2,9 +2,10 @@
 
 This module is a pure policy evaluator. It never contacts machines, launches
 jobs, or treats self-reported fields as verified. Callers must pass normalized
-worker records produced by trusted identity, route, telemetry, and canonical
-roster-attestation verifiers. A roster digest is an integrity check, not a
-signature; trust in its attestation remains with the host control plane.
+worker records produced by trusted registration, identity, heartbeat, route,
+scratch, ABI, kernel, telemetry, and canonical roster-attestation verifiers.
+Evidence digests are integrity checks, not signatures; trust in their
+attestations remains with the host control plane.
 """
 from dataclasses import asdict, dataclass
 import hashlib

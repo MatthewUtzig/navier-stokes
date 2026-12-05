@@ -64,6 +64,9 @@ def make_policy(**overrides):
         "worker_roster_sha256": TEST_ROSTER_SHA256,
         "worker_roster_attestation_sha256": HASH_A,
         "worker_roster": {worker_id: dict(entry) for worker_id, entry in TEST_ROSTER.items()},
+        "max_heartbeat_age_seconds": 15,
+        "required_plugin_abi": "moana-plugin-abi-v1",
+        "required_kernel_digest_sha256": HASH_C,
         "max_parallel_jobs": 2,
         "max_jobs_per_worker": 1,
         "max_cpu_slots_per_worker": 2,
@@ -102,6 +105,21 @@ def make_worker(worker_id, **overrides):
         **dict(TEST_ROSTER[worker_id]),
         "worker_roster_revision": TEST_ROSTER_REVISION,
         "worker_roster_sha256": TEST_ROSTER_SHA256,
+        "registration_attested": True,
+        "registration_attestation_sha256": HASH_A,
+        "signed_heartbeat_verified": True,
+        "signed_heartbeat_sha256": HASH_B,
+        "heartbeat_age_seconds": 1,
+        "persistent_scratch_verified": True,
+        "scratch_volume_id": "vol-" + worker_id,
+        "scratch_mountpoint": "/mnt/moana-scratch",
+        "scratch_filesystem_uuid": "fs-" + worker_id,
+        "scratch_mount_evidence_sha256": HASH_C,
+        "plugin_abi_verified": True,
+        "plugin_abi": "moana-plugin-abi-v1",
+        "plugin_abi_sha256": HASH_A,
+        "kernel_digest_verified": True,
+        "kernel_digest_sha256": HASH_C,
         "status": "ready",
         "identity_attested": True,
         "identity_attestation_sha256": HASH_A,
@@ -291,6 +309,51 @@ class MoanaAdmissionTests(unittest.TestCase):
         reversed_roster = dict(reversed(list(TEST_ROSTER.items())))
         self.assertEqual(canonical_worker_roster_sha256(TEST_ROSTER), canonical_worker_roster_sha256(reversed_roster))
 
+    def test_registration_attestation_is_required(self):
+        decision = evaluate_worker(make_worker("x24-01", registration_attested=False), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("registration_attested_missing", decision.reasons)
+
+    def test_signed_heartbeat_must_be_verified_and_fresh(self):
+        missing = evaluate_worker(make_worker("x24-01", signed_heartbeat_verified=False), make_policy())
+        stale = evaluate_worker(make_worker("x24-01", heartbeat_age_seconds=20), make_policy())
+        self.assertFalse(missing.admitted)
+        self.assertIn("signed_heartbeat_verified_missing", missing.reasons)
+        self.assertFalse(stale.admitted)
+        self.assertIn("stale_signed_heartbeat", stale.reasons)
+
+    def test_persistent_scratch_requires_verified_mount_identity(self):
+        missing_flag = evaluate_worker(make_worker("x24-01", persistent_scratch_verified=False), make_policy())
+        missing_mount = evaluate_worker(make_worker("x24-01", scratch_filesystem_uuid=""), make_policy())
+        self.assertFalse(missing_flag.admitted)
+        self.assertIn("persistent_scratch_verified_missing", missing_flag.reasons)
+        self.assertFalse(missing_mount.admitted)
+        self.assertIn("missing_scratch_filesystem_uuid", missing_mount.reasons)
+
+    def test_plugin_abi_must_match_required_runtime_abi(self):
+        decision = evaluate_worker(make_worker("x24-01", plugin_abi="moana-plugin-abi-v0"), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("plugin_abi_mismatch", decision.reasons)
+
+    def test_kernel_digest_must_match_required_runtime_digest(self):
+        decision = evaluate_worker(make_worker("x24-01", kernel_digest_sha256=HASH_B), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("kernel_digest_mismatch", decision.reasons)
+
+    def test_policy_requires_plugin_abi_and_kernel_digest(self):
+        missing_abi = evaluate_worker(make_worker("x24-01"), make_policy(required_plugin_abi=""))
+        missing_digest = evaluate_worker(make_worker("x24-01"), make_policy(required_kernel_digest_sha256=""))
+        self.assertIn("required_plugin_abi_missing", missing_abi.reasons)
+        self.assertIn("required_kernel_digest_missing", missing_digest.reasons)
+
+    def test_registration_attestation_hash_must_be_valid(self):
+        decision = evaluate_worker(
+            make_worker("x24-01", registration_attestation_sha256="not-a-sha256"),
+            make_policy(),
+        )
+        self.assertFalse(decision.admitted)
+        self.assertIn("missing_or_invalid_registration_attestation_sha256", decision.reasons)
+
     def test_cross_vpc_is_blocked_by_default(self):
         decision = evaluate_worker(
             make_worker("x24-01", vpc_id="vpc-b", network_path_kind="vpc_peering"),
@@ -400,6 +463,9 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(policy["worker_roster_attested"])
         self.assertEqual(policy["worker_roster"], {})
         self.assertEqual(policy["worker_roster_sha256"], "")
+        self.assertEqual(policy["max_heartbeat_age_seconds"], 15)
+        self.assertEqual(policy["required_plugin_abi"], "moana-plugin-abi-v1")
+        self.assertEqual(policy["required_kernel_digest_sha256"], "")
         self.assertFalse(policy["coordinator"]["identity_attested"])
         self.assertIsNone(policy["coordinator"]["telemetry_age_seconds"])
 
