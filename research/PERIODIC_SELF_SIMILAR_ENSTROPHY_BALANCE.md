@@ -14,11 +14,16 @@ calculation gives
 `+ (1/2)(y dot nabla)W + (1/2)W + nabla q = 0`,
 `div W = 0`.
 
-Assume for this note that `W` is smooth, periodic in `s` with period `S>0`,
-and has sufficient spatial decay (for example, Schwartz decay uniformly in
-`s`) to justify all integrations by parts and eliminate boundary terms.
-Assume `q` is the associated smooth pressure with compatible decay. These
-are hypotheses for the identity, not consequences proved here.
+Assume `W` is smooth and periodic in `s` with period `S>0`. A convenient
+sufficient critical-tail hypothesis, uniform over one period, is
+
+`|W| <= C r^(-1)`, `|nabla W| <= C r^(-2)`,
+`|nabla^2 W| <= C r^(-3)`, `|partial_s W| <= C r^(-1)`,
+`|partial_s nabla W| <= C r^(-2)`, and `|q| <= C r^(-2)` for `r>=1`,
+with the corresponding local smoothness on bounded sets. Here `q` is the
+associated pressure. These are sufficient decay assumptions for the
+integrations by parts below; they are not asserted to follow from the
+preprint's profile construction. Schwartz decay is stronger than necessary.
 
 ## 2. Pair with minus the Laplacian
 
@@ -117,3 +122,18 @@ This calculation does not construct a profile, establish its periodicity,
 prove the required decay, verify any unpublished certificate, or show that a
 profile generates a solution from smooth finite-energy initial data. It does
 not prove blow-up or global regularity for the original equation.
+
+## 8. Critical-tail boundary audit
+
+The Schwartz assumption is unnecessary for this enstrophy identity. Under the uniform critical-tail bounds in Section 1, the quantities in the identity are integrable at infinity:
+
+- `|nabla W|^2` and `|Delta W|^2` have radial tails bounded by integrals of `r^(-4) r^2` and `r^(-6) r^2`, respectively.
+- The cubic form is bounded by `|nabla W|^3 = O(r^(-6))`, which is integrable in three dimensions.
+- The time pairing `|partial_s W| |Delta W| = O(r^(-4))` is integrable.
+- The drift integration-by-parts boundary flux on `|y|=R` is `O(R * R^(-4) * R^2)=O(R^(-1))`.
+- The transport remainder flux is `O(R^(-1) * R^(-4) * R^2)=O(R^(-3))`.
+- The pressure boundary pairing is `O(R^(-2) * R^(-3) * R^2)=O(R^(-3))`.
+
+The time-pairing boundary term is also `O(R^(-1))`, since `|partial_s W| |nabla W|` is `O(R^(-3))` on a sphere of area `O(R^2)`. The boundary term in the first nonlinear integration by parts is `O(R^(-3))`, since `|(W dot nabla)W| |nabla W|=O(R^(-5))`. All these surface terms vanish as `R` tends to infinity. The identity therefore applies to a profile with the critical `r^(-1)` velocity tail provided the listed derivative and pressure bounds, including the similarity-time bounds, are actually established uniformly. This does **not** follow from the velocity bound alone: the derivative, time-derivative, and pressure estimates must be proved independently. In particular, this enstrophy argument does not require `W` itself to belong to `L2`, unlike the unweighted kinetic-energy identity discussed in `CUTOFF_PROFILE_ENERGY_IDENTITY.md`.
+
+The exponent bookkeeping is executable in `check_enstrophy_critical_tail_boundary.py`, using exact rational powers. This distinction is important for proof audits: the critical tail obstructs the naive global energy argument through its order-`R` dilation flux, but it need not obstruct the enstrophy identity because the latter's boundary flux decays like `R^(-1)` under the stronger derivative bounds.
