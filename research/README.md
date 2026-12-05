@@ -550,3 +550,8 @@ These are coefficient-level ODE and finite-dimensional evolution lemmas. Their a
 - [Simultaneous all-order parity non-cancellation](DSS_SIMULTANEOUS_ALL_ORDER_PARITY_NONCANCELLATION_20261205.md) strengthens the separate-pair calculation for the prescribed tail U + sum a_k V_k: U is inversion-even, each V_k is inversion-odd, and all V_i-V_j pressure sources are even. They therefore cannot cancel the odd L=2k+1 resonant projection, which remains -8 k^2 a_k. The vector convention is V_k = e_2 x grad(g_k); the earlier note and checker are corrected to match the actual exact-rational implementation.
 - Exact-rational polynomial checker: check_dss_simultaneous_parity_noncancellation.py; it checks the complete V_i-V_j source parity for every i+j=k, k=2..8, together with the all-order U-V_k resonant coefficient.
 - Scope: this is a coherent homogeneous-tail algebraic lemma, not a profile satisfying the full Navier–Stokes recurrence, not a finite-energy construction, and not a blow-up theorem.
+
+## Quantitative DSS terminal-window L3 modulus
+
+- [DSS terminal-window L3 modulus](DSS_TERMINAL_WINDOW_L3_MODULUS.md) strengthens the conditional inverse-radius-tail endpoint obstruction to a logarithmic L3 lower bound on a time set of measure at least a fixed positive fraction of every terminal interval.
+- Exact-rational checker: `check_dss_terminal_window_l3_modulus.py`; it verifies the recurrence-window index inequalities, not the profile tail or solution-to-profile estimate.
