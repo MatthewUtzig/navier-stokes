@@ -1,58 +1,55 @@
 # Simplified exact amplitude threshold
 
-**Date:** 2026-12-05  
+**Date:** 2026-12-05
+
 **Status:** algebraic simplification of the conditional periodic-profile bound; not a blow-up theorem.
 
-The periodic-profile enstrophy estimate gives, at a period maximum and with
-(r=Y_*/X_*>0),
+The periodic-profile enstrophy estimate, evaluated at a similarity-time maximum, gives
+\[
+X_* \ge C_{GN}^{-3}
+\left(\nu r^{1/2}+\frac14r^{-3/2}\right),
+\qquad r=\frac{Y_*}{X_*}>0,
+\]
+where \(X_*=\max_s\|\nabla W(s)\|_2\), \(Y_*=\|\Delta W(s_*)\|_2\), and \(C_{GN}\) is the constant in the stated Gagliardo–Nirenberg inequality.
 
-[
-X_* ge C_{GN}^{-3}
-left(
-u r^{1/2}+rac14r^{-3/2}ight).
-]
+Define
+\[
+f(r)=\nu r^{1/2}+\frac14r^{-3/2}.
+\]
+Then
+\[
+f'(r)=\frac{\nu}{2}r^{-1/2}-\frac38r^{-5/2}.
+\]
+The unique critical point satisfies
+\[
+r_*^2=\frac{3}{4\nu}.
+\]
+It is the global minimum because \(f(r)\) diverges as \(r\downarrow0\) and as \(r\to\infty\), and
+\[
+f''(r_*)>0.
+\]
 
-The derivative of the expression in parentheses is
-
-[
-rac{
-u}{2}r^{-1/2}-rac38r^{-5/2}.
-]
-
-It vanishes exactly when (r^2=3/(4
-u)). Its second derivative at this
-point is positive, so this is the unique global minimum (the expression
-diverges at both endpoints (r\downarrow0) and (r\to\infty)).
-
-Put (x=sqrt r). At the minimizer,
-[
-
-u=rac{3}{4x^4},qquad
-
-u r^{1/2}+rac14r^{-3/2}
-=rac{3}{4x^3}+rac{1}{4x^3}
-=x^{-3}.
-]
-Since (x^{-3}=(4
-u/3)^{3/4}), the threshold in the previous note has the
-simpler exact form
-
-[
-oxed{
-max_s|
-abla W(s)|_2
-ge
-rac{1}{C_{GN}^3}left(rac{4
-u}{3}ight)^{3/4}.
+Set \(x=\sqrt{r_*}\). The stationary relation is
+\[
+\nu=\frac{3}{4x^4}.
+\]
+Therefore
+\[
+f(r_*)=\nu x+\frac{1}{4x^3}
+=\frac{3}{4x^3}+\frac{1}{4x^3}
+=x^{-3}
+=\left(\frac{4\nu}{3}\right)^{3/4}.
+\]
+The threshold consequently has the simpler exact form
+\[
+\boxed{
+\max_s\|\nabla W(s)\|_2
+\ge
+\frac{1}{C_{GN}^{3}}
+\left(\frac{4\nu}{3}\right)^{3/4}.
 }
-]
+\]
 
-This is algebraically identical to the expanded coefficient in
-`PERIODIC_PROFILE_AMPLITUDE_THRESHOLD.md`. It is easier to audit and makes
-the viscosity dependence transparent.
+This is algebraically identical to the expanded coefficient in PERIODIC_PROFILE_AMPLITUDE_THRESHOLD.md. The simplification makes the viscosity dependence transparent and is easier to audit.
 
-The result remains conditional on the smoothness, periodicity, decay,
-integration-by-parts hypotheses and the stated Gagliardo–Nirenberg inequality.
-It does not construct a profile. In particular, the numerical value of
-(C_{GN}) must be rigorously fixed in the exact vector/Hessian norm
-convention before this becomes a numerical exclusion threshold.
+The result remains conditional on the profile smoothness, similarity-time periodicity, spatial decay, integration-by-parts hypotheses, and the stated Gagliardo–Nirenberg inequality. It does not construct a profile. A numerical exclusion threshold additionally requires a rigorous value of \(C_{GN}\) for the exact vector and full-Hessian norm convention used.

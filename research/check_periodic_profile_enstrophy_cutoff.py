@@ -54,6 +54,19 @@ def main() -> None:
         assert power < 0, (name, power)
         print(f"{name}: annular integral O(R^{power})")
 
+    # Uniform C^1 convergence of G_R(s)=int chi_R |grad W|^2:
+    # G-G_R has tail |grad W|^2=O(R^-4), and
+    # G_R' bulk tail is Delta W * ds W=O(R^-3 R^-1).
+    derivative_tails = {
+        "G tail": (-2, -2),
+        "G_R_prime bulk tail": (-3, -1),
+        "G_R_prime cutoff term": (-1, -2, -1),
+    }
+    for name, factors in derivative_tails.items():
+        power = shell_power(*factors)
+        assert power < 0, (name, power)
+        print(f"{name}: O(R^{power})")
+
     # The profile equation gives ds W = O(R^-1):
     # max(Delta W, W.grad W, y.grad W, W, grad q) = max(-3,-3,-1,-1,-3).
     assert max((-3, -3, -1, -1, -3)) == -1

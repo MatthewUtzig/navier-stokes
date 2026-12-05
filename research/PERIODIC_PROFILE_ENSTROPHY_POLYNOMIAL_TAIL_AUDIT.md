@@ -1,7 +1,7 @@
 # Enstrophy balance under the theorem's polynomial profile decay
 
 **Date:** 2026-12-05
-**Status:** conditional period-averaged identity proved by cutoff under the stated profile bounds; not an existence or blow-up theorem.
+**Status:** conditional pointwise and period-averaged identities proved by cutoff under the stated profile bounds; not an existence or blow-up theorem.
 **Target:** the unforced three-dimensional incompressible Navier–Stokes similarity-profile class.
 
 ## 1. Exact profile hypotheses
@@ -144,3 +144,46 @@ For a candidate profile or certificate, evaluate the period averages of \(N(W)\)
 would rule out that candidate in this profile class. Agreement with zero is only a necessary-condition check; it does not construct a profile.
 
 This cutoff extension makes the enstrophy identity applicable under the polynomial decay bounds recorded for the formal PeriodicSimilarityProfileExists hypothesis, rather than relying on Schwartz decay. It does not supply the missing certificate, prove the profile exists, establish the profile-to-smooth-data implication, or prove blow-up or global regularity.
+
+## 7. The pointwise identity is also justified by the same tails
+
+The cutoff argument above gives more than the period average. Define
+\[
+G(s)=\|\nabla W(s)\|_2^2,\qquad
+G_R(s)=\int\chi_R|\nabla W(s,y)|^2\,dy.
+\]
+For finite \(R\), smoothness gives \(G_R\in C^1\). Integration by parts gives
+\[
+G_R'(s)
+=-2\int\chi_R\,\Delta W\cdot\partial_sW\,dy
+-2\int\nabla\chi_R\cdot(\nabla W\,\partial_sW)\,dy.
+\]
+The convergence \(G_R\to G\) is uniform, with tail \(O(R^{-1})\), because
+\(|\nabla W|^2=O(r^{-4})\). Also \(G_R'\) converges uniformly to
+\[
+H(s)=-2\int\Delta W\cdot\partial_sW\,dy:
+\]
+the omitted tail has integrand \(O(r^{-3}r^{-1})=O(r^{-4})\), and the cutoff
+term has annular size
+\(O(R^{-1}R^{-2}R^{-1}R^3)=O(R^{-1})\). The limit \(H\) is continuous by
+dominated convergence. Uniform convergence of \(G_R\) and \(G_R'\) therefore
+shows that \(G\in C^1\) and
+\[
+\frac12G'(s)=\int\partial_sW\cdot(-\Delta W)\,dy.
+\]
+
+Now perform the spatial cutoff pairing at each fixed \(s\), rather than first
+integrating over a period. The same boundary estimates in Sections 2–5 apply
+uniformly in \(s\); the time term converges to \(G'(s)/2\). Thus
+\[
+\boxed{\;
+\frac12G'(s)+\nu\|\Delta W(s)\|_2^2
++N(W(s))+\frac14G(s)=0
+\quad\text{for every }s.
+\;}
+\]
+Since \(G(s+S)=G(s)\) under the orthogonal similarity-periodicity, \(G\) attains
+a maximum at some \(s_*\), and \(G'(s_*)=0\). This validates pointwise-at-the-
+maximum arguments, including the peak-amplitude estimate, under the exact
+polynomial profile bounds. No separate decay assumption on
+\(\nabla\partial_sW\) is needed.

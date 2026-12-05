@@ -1,114 +1,147 @@
-# A necessary amplitude threshold for periodic self-similar profiles
+# Explicit peak-enstrophy threshold for periodic self-similar profiles
 
 **Date:** 2026-12-05  
-**Status:** conditional analytic consequence of the periodic profile enstrophy identity and the 3D Gagliardo–Nirenberg inequality  
-**Scope:** smooth, unforced 3D Navier–Stokes profile on R^3; not a blow-up construction.
+**Status:** explicit conditional analytic lower bound for the formal polynomial-tail profile class; not an existence or blow-up theorem.
+**Scope:** smooth unforced 3D Navier–Stokes profiles on \(\mathbb R^3\).
 
-## 1. Hypotheses and notation
+## 1. Hypotheses and pointwise identity
 
-Let W(s,y) solve the backward self-similar profile equation
-
+Let \(W(s,y)\) solve
 \[
-\partial_s W-\nu\Delta W+(W\cdot\nabla)W+
-\tfrac12(y\cdot\nabla)W+\tfrac12W+\nabla q=0,
-\qquad \nabla\cdot W=0.
+\partial_s W-\nu\Delta W+(W\cdot\nabla)W
++\frac12(y\cdot\nabla)W+\frac12W+\nabla q=0,
+\qquad \nabla\cdot W=0,
 \]
-
-Assume W is smooth, periodic in s, and decays sufficiently rapidly in y for all integrations by parts below. Define
-
+with \(\nu>0\). Suppose that for some period \(P>0\) and orthogonal map \(Q\),
 \[
-X(s)=\|\nabla W(s)\|_{L^2(\mathbb R^3)},\qquad
-Y(s)=\|\Delta W(s)\|_{L^2(\mathbb R^3)}.
+W(s+P,y)=QW(s,Q^{-1}y),
 \]
-
-The already-derived exact enstrophy identity is
-
+and, uniformly in \(s\),
 \[
-\tfrac12\frac{d}{ds}X(s)^2+\nu Y(s)^2+
-N(W(s))+\tfrac14X(s)^2=0,
+|\nabla^jW(s,y)|\le C(1+|y|)^{-1-j},\quad j=0,1,2,
+\qquad
+|\nabla q(s,y)|\le C(1+|y|)^{-3}.
 \]
+These are the stronger polynomial bounds recorded for the formal PeriodicSimilarityProfileExists hypothesis in lean/README.md.
 
-where
-
+Set
+\[
+X(s)=\|\nabla W(s)\|_2,\qquad
+Y(s)=\|\Delta W(s)\|_2,\qquad
+G(s)=X(s)^2.
+\]
+The cutoff argument in PERIODIC_PROFILE_ENSTROPHY_POLYNOMIAL_TAIL_AUDIT.md
+proves that \(G\in C^1\), and that the pointwise identity
+\[
+\frac12G'(s)+\nu Y(s)^2+N(W(s))+\frac14X(s)^2=0
+\]
+holds for every \(s\), where
 \[
 N(W)=\int_{\mathbb R^3}
 \partial_jW_k\,\partial_kW_i\,\partial_jW_i\,dy.
 \]
+In particular, this pointwise identity is justified under the polynomial tails above; it is not being inferred merely from its period average. The similarity-periodicity makes \(G\) periodic, so it attains a maximum.
 
-## 2. Estimate the stretching term
+## 2. Stretching estimate with the sharp Sobolev constant
 
-Pointwise in s,
-
+Write \(A=\nabla W\) as a \(3\times3\) matrix field with Frobenius norm. Pointwise,
 \[
-|N(W)|\leq \int |\nabla W|^3\,dy
-=\|\nabla W\|_3^3.
+N\text{'s integrand}
+=\langle A,A^{\mathsf T}A\rangle_F.
+\]
+Since
+\[
+\|A^{\mathsf T}A\|_F
+\le \|A\|_{\mathrm{op}}\|A\|_F
+\le \|A\|_F^2,
+\]
+we have
+\[
+|N(W)|\le \int_{\mathbb R^3}|A|^3\,dy=\|A\|_3^3.
 \]
 
-The 3D Gagliardo–Nirenberg inequality gives a constant C_GN, independent of W and s, such that
-
+The sharp scalar Sobolev inequality in \(\mathbb R^3\) is
 \[
-\|\nabla W\|_3
-\leq C_{GN}\|\nabla W\|_2^{1/2}
-\|\nabla^2 W\|_2^{1/2}.
+\|f\|_6\le C_S\|\nabla f\|_2,
+\qquad
+C_S=\frac{2^{2/3}}{\sqrt3\,\pi^{2/3}}.
+\]
+For a matrix field \(A\), Kato's inequality
+\(|\nabla|A||\le|\nabla A|\) gives the same constant:
+\[
+\|A\|_6\le C_S\|\nabla A\|_2.
+\]
+Interpolating \(L^2\) and \(L^6\),
+\[
+\|A\|_3^3
+\le \|A\|_2^{3/2}\|A\|_6^{3/2}
+\le C_S^{3/2}\|A\|_2^{3/2}\|\nabla A\|_2^{3/2}.
+\]
+Plancherel gives \(\|\nabla A\|_2=\|\nabla^2W\|_2=\|\Delta W\|_2\)
+for the full Hessian norm. Consequently,
+\[
+|N(W(s))|
+\le C_S^{3/2}X(s)^{3/2}Y(s)^{3/2},
+\qquad
+C_S^{3/2}=\frac{2}{3^{3/4}\pi}.
 \]
 
-For rapidly decaying fields, the Fourier identity
-\(\|\nabla^2 W\|_2=\|\Delta W\|_2\) holds (with the full Hessian norm). Thus
+## 3. Evaluate at maximum enstrophy
 
+Choose \(s_*\) where the periodic \(C^1\) function \(G=X^2\) attains its
+maximum. Then \(G'(s_*)=0\). For a nonzero decaying profile, \(X_*>0\);
+also \(Y_*>0\), since \(\Delta W(s_*)=0\) and decay would otherwise force
+\(W(s_*)=0\). The pointwise identity yields
 \[
-|N(W(s))|\leq C_{GN}^3 X(s)^{3/2}Y(s)^{3/2}.
-\]
-
-For notational convenience set C=C_GN^3.
-
-## 3. Evaluate at the maximum of enstrophy over one period
-
-Since X(s)^2 is smooth and periodic, it attains a maximum at some s_*. At this point its derivative vanishes. If W is nontrivial, X_*=X(s_*)>0; the identity also forces Y_*=Y(s_*)>0. Consequently,
-
-\[
-\nu Y_*^2+\tfrac14X_*^2
+\nu Y_*^2+\frac14X_*^2
 =-N(W(s_*))
-\leq C X_*^{3/2}Y_*^{3/2}.
+\le |N(W(s_*))|
+\le C_S^{3/2}X_*^{3/2}Y_*^{3/2}.
 \]
-
-Put r=Y_*/X_*>0 and divide by X_*^2:
-
+Put \(r=Y_*/X_*>0\) and divide by \(X_*^2\):
 \[
-\nu r^2+\tfrac14\leq C X_* r^{3/2}.
+X_*\ge C_S^{-3/2}
+\left(\nu r^{1/2}+\frac14r^{-3/2}\right).
 \]
-
-Therefore
-
+The expression in parentheses has its unique minimum where
 \[
-X_*\geq \frac1C
-\left(\nu r^{1/2}+\tfrac14r^{-3/2}\right).
+\frac{\nu}{2}r^{-1/2}-\frac38r^{-5/2}=0,
+\qquad
+r_*^2=\frac{3}{4\nu}.
 \]
-
-The expression in parentheses has its unique minimum at
-\(r^2=3/(4\nu)\), as follows by differentiating with respect to r. Substitution yields
-
+At this minimizer,
 \[
-\boxed{
-\max_s\|\nabla W(s)\|_2
-\geq
-\frac{\nu^{3/4}}{C_{GN}^3}
-\left[
+\nu r_*^{1/2}+\frac14r_*^{-3/2}
+=\nu^{3/4}\left[
 \left(\frac34\right)^{1/4}
 +\frac{1}{\sqrt2\,3^{3/4}}
 \right].
-}
 \]
-
-This is a necessary lower bound on the peak profile enstrophy amplitude, conditional on the stated profile hypotheses and the chosen Gagliardo–Nirenberg constant.
+Using \(C_S^{-3/2}=3^{3/4}\pi/2\), the two bracket terms simplify exactly:
+\[
+\frac{3^{3/4}\pi}{2}
+\left[
+\frac{3^{1/4}}{4^{1/4}}
++\frac{1}{\sqrt2\,3^{3/4}}
+\right]
+=\frac{3\pi}{2\sqrt2}+\frac{\pi}{2\sqrt2}
+=\sqrt2\,\pi.
+\]
+Therefore every nontrivial profile in this class satisfies the explicit bound
+\[
+\boxed{\displaystyle
+\max_s\|\nabla W(s)\|_{L^2(\mathbb R^3)}
+\ge \sqrt2\,\pi\,\nu^{3/4}.}
+\]
 
 ## 4. Interpretation and limitations
 
-- The identity rules out a nonzero periodic profile whose maximum \(\|\nabla W\|_2\) lies below this threshold.
-- It does **not** rule out large profiles, prove that any profile exists, or establish that a profile generates a solution from smooth finite-energy initial data.
-- The constant C_GN must be stated for the exact vector/Hessian norm convention used. The displayed threshold is not a numerical certified constant until a rigorous value of C_GN is supplied.
-- This is a pointwise-at-maximum argument. It does not infer a pointwise estimate from the period-averaged identity.
-- The result is complementary to the period-averaged negative-stretching condition: a candidate profile must both have sufficiently strong negative stretching and reach a minimum peak gradient amplitude.
+- This is a necessary lower bound on the peak profile enstrophy amplitude. A certified upper bound below \(\sqrt2\pi\nu^{3/4}\) rules out a candidate in this profile class.
+- The constant uses the sharp scalar Sobolev inequality and Kato's inequality for the tensor field \(\nabla W\); no unspecified Gagliardo–Nirenberg constant remains.
+- The cutoff proof is needed because \(W=O(|y|^{-1})\) need not belong to \(L^2\). The required \(L^2\) quantities are \(\nabla W\) and \(\nabla^2W\).
+- This does not show that a profile exists, that the bound is attained, or that the profile generates smooth finite-energy initial data. Passing the threshold is necessary, not sufficient.
 
-## 5. Falsification/reproduction checklist
+## 5. Reproduction
 
-For a candidate profile, rigorously bound X(s), Y(s), and the cubic N(W(s)) over a full period. Verify periodic closure and the exact enstrophy identity. A certified upper bound for max_s X(s) below the displayed threshold, using a certified upper bound for C_GN in the same norm convention, would contradict the assumed nontrivial profile hypotheses. A profile above the threshold is not thereby validated.
+Run research/check_periodic_profile_amplitude_threshold.py.
+The script checks the one-variable minimizer, the sharp Sobolev constant against its Aubin–Talenti extremizer, and the simplification to \(\sqrt2\pi\nu^{3/4}\). It does not compute or certify a Navier–Stokes profile.
