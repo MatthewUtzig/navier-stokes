@@ -28,6 +28,8 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 - REGULARLY_VARYING_DSS_TAIL_SELECTION.md — extends the tail classification to positive slowly varying amplitudes, including logarithmic powers; excludes nonzero \(r^{-3/2}L(r)\) tails under uniform asymptotic hypotheses.
 - check_regularly_varying_dss_tail_selection.py — exact-rational scaling regression for the slowly varying normalization and residual budget.
 - DSS_VORTICITY_QUADRATIC_PEAK_CAP.md — retains the positive H1 vorticity dissipation term to derive a second, period-independent upper bound for peak enstrophy dissipation; check_dss_vorticity_quadratic_peak_cap.py verifies the quadratic root and the combined minimum with exact rational arithmetic.
+- WEAK_L2_ANNULAR_DSS_TAIL_RIGIDITY.md — replaces uniform pointwise angular asymptotics by a full-scale weak space-time \(L^2_{\mathrm{loc}}\) annular limit, proves homogeneity by scale coherence, and retains the DSS vorticity/monodromy and zero-flux classification.
+- check_weak_l2_annular_dss_tail_rigidity.py — exact-rational regression for Potter decay, weak-limit residual scaling, monodromy exponents, and harmonic-mode exceptions; it does not verify the analytic weak-limit argument.
 
 The global DSS plus uniform \(L^2\cap\dot H^1\) profile scenario would imply strong \(L^3\) control by interpolation and trigger the Escauriaza–Seregin–Šverák endpoint criterion. This is a conditional compatibility check, not a refutation: the exact spatial scope, profile norms, periodicity, and perturbation argument must be audited.
 
@@ -45,6 +47,12 @@ From the repository root:
     python3 -B research/test_dss_enstrophy_balance_check.py
 
 Latest recorded result: 102/102 synthetic tests pass.
+
+## Run the weak-L2 annular tail checker
+
+    python3 -B research/check_weak_l2_annular_dss_tail_rigidity.py
+
+This standalone exact-rational checker is not included in the 102-test count. It checks scaling and spectral bookkeeping only; it does not verify the weak-PDE limit, scale-coherent convergence, distributional monodromy, or the harmonic-potential proof.
 
 ## Evidence boundary
 
@@ -83,3 +91,5 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 - [Nonzero tangent (L^3) obstruction](NONZERO_DSS_TANGENT_L3_OBSTRUCTION.md) — a nonzero weak-* velocity tangent forces essential unboundedness of the profile strong-(L^3) norm; the nonzero tangent and transfer estimates still require certification.
 
 - [DSS logarithmic critical-L3 tail threshold](DSS_CRITICAL_L3_TAIL_OBSTRUCTION_20261205.md) — exact (1/3) logarithmic decay threshold separating a sufficient strong-(L^3) endpoint obstruction from tails compatible with nonzero blow-down mass.
+
+- research/MOMENT_BASED_WEIGHTED_KORN_BETCHOV_CLOSURE.md replaces pointwise derivative-tail constants with direct weighted Korn correction moments and retains the exact weighted drift-diffusion and Betchov defects, yielding a certificate-ready scalar profile constraint; research/check_moment_based_weighted_korn_closure.py checks the rational dissipation optimizer.
