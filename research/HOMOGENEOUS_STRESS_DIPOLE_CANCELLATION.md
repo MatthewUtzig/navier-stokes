@@ -135,7 +135,17 @@ For \(\ell=1\), the multiplier is
 
 Therefore a smooth, untwisted log-periodic leading stress also produces no forced \(r^{-2}\log r\) degree-one pressure term. The nonzero log-frequency modes are nonresonant; the only resonant zero mode is removed by the homogeneous-stress lemma.
 
-The inverse multiplier is not uniform as \(L\to\infty\): the lowest nonzero frequency \(2\pi/L\) becomes small. This result removes the exact resonance, not all possible pressure amplification.
+For fixed \(L\), the mode multiplier is
+\[
+D_{n,\ell}=2-\ell(\ell+1)-k_n^2-3ik_n.
+\]
+For \(n\ne0\), \(|D_{n,\ell}|\geq3|k_n|\geq6\pi/L\). For \(n=0\) and \(\ell\ne1\), \(|D_{0,\ell}|=|2-\ell(\ell+1)|\geq2\). The zero-mode \(\ell=1\) source vanishes by the lemma; fix its free harmonic pressure coefficient to zero. Parseval therefore gives the crude coefficient estimate
+\[
+\|P\|_{L^2(\mathbb T_L\times S^2)}
+\leq C_L\|F\|_{L^2(\mathbb T_L\times S^2)},
+\qquad C_L=\max\left\{\frac12,\frac{L}{6\pi}\right\}.
+\]
+This is an \(L^2\) bound for the angular/log-periodic pressure coefficient, not a pointwise pressure estimate. The inverse multiplier is not uniform as \(L\to\infty\): the lowest nonzero frequency \(2\pi/L\) becomes small. This result removes the exact resonance, not all possible pressure amplification.
 
 ## 5. What this resolves—and what it does not
 
