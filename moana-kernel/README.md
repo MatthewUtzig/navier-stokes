@@ -90,16 +90,28 @@ Run from the repository root:
 
 The repository's current pure fleet planner is research/moana_admission.py,
 with its example policy in research/moana-kernel-policy.example.json. It
-checks worker records for authenticated-registration, identity-attestation,
-signed-heartbeat, private-route, private application-handshake,
-transfer-cost-path, telemetry freshness, persistent scratch, CPU and I/O PSI,
-full I/O PSI, D-state process count, resource limits, plugin ABI, and
-kernel-digest evidence. The current example policy caps full I/O PSI avg10 at
-5% and D-state processes at two. It does not contact hosts, verify
-cryptographic signatures itself, acquire real worker leases, transfer
-artifacts, or dispatch jobs. Its attestation booleans must be populated only by the
-authenticated control plane after trusted verification; never copy them from
-an untrusted worker JSON payload.
+checks the worker ID against a four-entry, revision-pinned canonical roster;
+compares each worker's role, instance ID/type, architecture, VPC, and
+availability zone with that roster; verifies the roster content digest and
+requires a separate trusted-control-plane attestation digest. Worker receipts
+must echo the roster revision and digest. The roster digest is SHA-256 of
+canonical JSON over exactly `role`, `instance_id`, `instance_type`,
+`architecture`, `vpc_id`, and `availability_zone` for each sorted worker ID;
+extra or missing identity fields are rejected. The planner also checks identity
+attestation, private-route and private-application-handshake flags, no-NAT/IGW
+and transfer-cost-path evidence, telemetry freshness, CPU/I/O PSI, D-state
+count, memory/scratch capacity, root-disk utilization, CPU slots, and active
+jobs. It does not yet verify signed-heartbeat signatures, persistent-scratch
+mount attestation, plugin ABI, or kernel digest. It does not contact hosts,
+verify cryptographic signatures itself, acquire real worker leases, transfer
+artifacts, or dispatch jobs. The roster-attested flag and attestation digest
+are trusted-control-plane outputs, not self-authenticating proof; never copy
+them or other attestation booleans from untrusted worker JSON.
+
+The example policy caps full I/O PSI avg10 at 5% and D-state processes at
+zero. Its roster is intentionally empty and unattested until the canonical
+x24-coordinator board supplies the authoritative revision and worker identity
+mapping. The example keeps dispatch and operator approval false.
 
 M1 runtime leases are local accounting records, not Moana worker leases.
 They must not be used to bypass the fleet planner or the installed
