@@ -147,3 +147,9 @@ Run the regression with:
 
 - [Residual-aware peak-Laplacian window barrier](RESIDUAL_AWARE_PEAK_LAPLACIAN_WINDOW_BARRIER.md) — combines the residual-aware spectral-alignment inequality with sharp trace-free Sobolev interpolation to bound the finite-window peak of the Laplacian while retaining residual and endpoint defects. This is a necessary profile constraint, not a blow-up theorem.
 - [Exact-rational checker](check_residual_aware_peak_laplacian_window_barrier.py) — checks the trace-free pointwise factor, time/weighted Cauchy inequalities, endpoint bookkeeping, and the optimized scalar constant.
+
+## Profile-decay envelope and strain-moment obstruction
+
+- [Profile-decay envelope strain-moment obstruction](PROFILE_DECAY_ENVELOPE_STRAIN_MOMENT_OBSTRUCTION.md) converts the formal profile's uniform first- and second-derivative decay envelope into explicit enstrophy and vorticity-gradient suprema, then combines Hardy, Jensen, and the sharp Sobolev strain-moment bound. For viscosity one, every nonzero strong profile must have a common derivative-decay constant \(K>0.677121\).
+- [Exact-rational threshold checker](check_profile_decay_envelope_strain_obstruction.py) verifies the radial integrals, the Sobolev-prefactor simplification, and the strict rational interval bracket \(0.677121<K_{\min}<0.677122\). It does not verify the PDE identities or a blow-up theorem.
+- Certificate use: a validated global upper bound \(K_{\mathrm{cert}}<0.677121\) rejects this strong profile class; a larger bound is only compatible with the necessary condition.
