@@ -29,19 +29,27 @@ The right side is maximized at \(\delta=\nu A/B\). Hence
 \boxed{\overline{\int(\lambda-\tfrac14)_+^p|\Omega|^2}
 \geq \frac{(\nu A)^p}{B^{p-1}},\qquad p\geq2.}\tag{1}
 \]
-The cubic estimate is \(p=3\); the quadratic estimate is \(p=2\).
 
-## 2. Pointwise strain and vorticity control
+## 2. Sharp algebraic pointwise factor from strain/vorticity splitting
 
-For trace-free symmetric \(S\),
+Write \(s=|S|_F^2\), \(k=|K|_F^2=|\Omega|^2/2\), and \(G^2=|\nabla W|_F^2=s+k\). Trace-freeness gives \(\lambda_+^2\leq(2/3)s\). Thus
 \[
-(\lambda)_+^2\leq\tfrac23|S|_F^2.
+(\lambda)_+^p|\Omega|^2
+\leq 2(2/3)^{p/2}s^{p/2}k.
 \]
-With \(|\Omega|^2=2|K|_F^2\leq2|\nabla W|_F^2\), and \(|S|_F\leq|\nabla W|_F\),
+For fixed \(G\), maximize \(s^{p/2}k\) over \(s,k\geq0\), \(s+k=G^2\). Setting \(x=s/G^2\), the maximum of \(x^{p/2}(1-x)\) occurs at \(x=p/(p+2)\), with value
 \[
+\left(\frac p{p+2}\right)^{p/2}\frac2{p+2}.
+\]
+Therefore
+\[
+\boxed{
 (\lambda-\tfrac14)_+^p|\Omega|^2
-\leq 2(2/3)^{p/2}|\nabla W|_F^{p+2}.\tag{2}
+\leq C_p|\nabla W|_F^{p+2},\quad
+C_p=\frac4{p+2}\left(\frac{2p}{3(p+2)}\right)^{p/2}.
+}\tag{2}
 \]
+This recovers the sharper quadratic coefficient \(C_2=1/3\), rather than the coarser curl-only bound.
 
 ## 3. Sobolev closure for 2 <= p <= 4
 
@@ -63,25 +71,25 @@ via Kato's inequality and Plancherel for divergence-free decaying fields, (1) an
 \[
 \boxed{
 \frac{(\nu A)^p}{B^{p-1}}
-\leq 2(2/3)^{p/2}C_S^{3p/2}
+\leq C_p C_S^{3p/2}
 X_*^{(4-p)/2}Y_*^{3p/2},\quad 2\leq p\leq4.
 }\tag{3}
 \]
-
 At \(p=4\), the low-order factor disappears:
 \[
 \boxed{
 \frac{\nu^4A^4}{B^3}
-\leq \frac89 C_S^6Y_*^6.
+\leq \frac{32}{243} C_S^6Y_*^6.
 }\tag{4}
 \]
-This is the strongest endpoint in this family with respect to eliminating \(X_*\), but it does not automatically give a stronger obstruction: the left side and profile assumptions must be compared on the same normalization.
+
+The p=4 endpoint is the strongest endpoint in this family with respect to eliminating \(X_*\), but it does not automatically give a stronger obstruction: the left side and profile assumptions must be compared on the same normalization.
 
 ## 4. Interpretation and limitations
 
 - These are necessary inequalities conditional on the smoothness, decay, periodicity, and averaged enstrophy identity assumed above.
 - The threshold integration is valid even when \(\nu A-sB\) becomes negative; the pointwise inequality remains true and is integrated as written.
-- The Sobolev inequality is applied to the scalar magnitude \(|\nabla W|\), using Kato's inequality. The endpoint \(p=4\) uses only the \(L^6\) Sobolev bound.
+- The Sobolev inequality is applied to the scalar magnitude \(|\nabla W|\), using Kato's inequality. The endpoint p=4 uses only the \(L^6\) Sobolev bound.
 - The exact-rational checker verifies algebraic optimization and interpolation exponents for p=2,3,4. It does not verify the PDE identity, profile hypotheses, sharp Sobolev theorem, or existence of a profile.
 - No conclusion about finite-time blow-up follows without constructing an admissible profile and proving the nonlinear perturbation and initial-data matching steps.
 
