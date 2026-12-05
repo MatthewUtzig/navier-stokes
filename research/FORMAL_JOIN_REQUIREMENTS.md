@@ -72,3 +72,21 @@ The generic IsAdmissibleWeak structure in lean/ExtendedCoerciveChallenge.lean al
 The cell-layer source also defines IsJoinedSpline a b (around lines 2649-2655), with separate time-join order a and spatial-join order b, and IsStepProfile (around lines 3799-3805), which matches polynomial derivatives through order two at internal breaks. These are distinct predicates and must be traced to their concrete data fields. Do not collapse them into the IsJoinedScalar condition.
 
 This makes the formal join assumptions materially stronger than a bare cellwise Hessian bound. The remaining concern is artifact-level: show that the PDF assumptions and the external certificate/verifier instantiate and check precisely these same global and interface conditions.
+
+## 8. Derivative usage cross-check
+
+The source definitions narrow the interface question beyond the join predicates alone.
+
+- WeightValues.pieces maps strainWeight to PieceWeights.convD and vorticityWeight to PieceWeights.convZ.
+- IsAdmissibleWeak requires convD_smooth and convZ_smooth, each ContDiff R 2.
+- ModeWeights.secondDerivNorm is the norm of the second iterated Frechet derivative, and baseDensity uses this quantity for both convD and convZ.
+- pieceEpsBlock and pieceMuBlock use the auxiliary weights through PieceWeights.wtGrad, which is the norm of the first Frechet derivative.
+- IsAdmissibleWeak separately requires LipschitzWith K for every epsilon and mu weight.
+
+Thus the main strain/vorticity weights have both order-two chart joins and a global C2 hypothesis in the coercivity instance. The auxiliary epsilon/mu weights have order-zero joins plus a Lipschitz hypothesis, and the displayed block formulas use only their first derivative. Continuity removes the delta term in the first distributional derivative; Lipschitz control supplies the required weak first derivative. No Hessian interface claim for epsilon/mu is needed unless another proof step differentiates those weights a second time.
+
+The source-level consequence is positive but conditional: the formal hypotheses appear to close the distributional interface gap for the multiplier uses visible in the definitions. This does not verify the paper-to-Lean translation or the unavailable certificate bytes.
+
+A trace-only regression tool is provided in research/interface_join_audit.py. It checks exact rational trace arrays, including the mirrored-plane (-1)^o parity, and deliberately reports full_certificate_verified=false. Run its tests with:
+
+    python3 -B -m unittest discover -s research -p 'test_interface_join_audit.py' -v
