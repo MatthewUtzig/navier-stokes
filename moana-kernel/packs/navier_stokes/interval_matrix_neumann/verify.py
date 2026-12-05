@@ -232,6 +232,20 @@ def interval_norm_inf_upper(matrix: list[list[Interval]]) -> Fraction:
     return max(sum(entry.abs_upper() for entry in row) for row in matrix)
 
 
+def weighted_interval_norm_inf_upper(
+    matrix: list[list[Interval]],
+    weights: list[Fraction],
+) -> Fraction:
+    """Upper bound for the induced weighted infinity norm ||D^-1 M D||_inf."""
+    n = len(matrix)
+    if len(weights) != n or any(weight <= 0 for weight in weights):
+        raise ValueError("weighted norm requires one strictly positive weight per row")
+    return max(
+        sum(matrix[i][j].abs_upper() * weights[j] for j in range(n)) / weights[i]
+        for i in range(n)
+    )
+
+
 def rational_norm_inf(matrix: list[list[Fraction]]) -> Fraction:
     return max(sum(abs(entry) for entry in row) for row in matrix)
 
@@ -249,7 +263,8 @@ def validate_certificate(data: Any) -> dict[str, Any]:
         "dimension", "matrix_interval", "approx_inverse", "evidence",
         "example_only",
     }
-    data = _exact_keys(data, expected, "certificate")
+    optional = {"weights"} if isinstance(data, dict) and "weights" in data else set()
+    data = _exact_keys(data, expected | optional, "certificate")
     if data["schema_version"] != SCHEMA_VERSION:
         raise ValueError("unsupported schema_version")
     if data["certificate_id"] != CERTIFICATE_ID:
@@ -263,6 +278,21 @@ def validate_certificate(data: Any) -> dict[str, Any]:
     n = data["dimension"]
     if type(n) is not int or not 1 <= n <= MAX_DIMENSION:
         raise ValueError(f"dimension must be an integer in [1, {MAX_DIMENSION}]")
+
+    if "weights" in data:
+        raw_weights = data["weights"]
+        if not isinstance(raw_weights, list) or len(raw_weights) != n:
+            raise ValueError("weights must contain exactly one value per matrix dimension")
+        weights = [
+            parse_rational(value, f"weights[{index}]")
+            for index, value in enumerate(raw_weights)
+        ]
+        if any(weight <= 0 for weight in weights):
+            raise ValueError("all weights must be strictly positive")
+        weights_supplied = True
+    else:
+        weights = [Fraction(1) for _ in range(n)]
+        weights_supplied = False
     if type(data["example_only"]) is not bool:
         raise ValueError("example_only must be boolean")
 
@@ -303,10 +333,13 @@ def verify_certificate(data: Any) -> dict[str, Any]:
     parsed = validate_certificate(data)
     matrix = parsed["matrix"]
     approximate_inverse = parsed["approx_inverse"]
+    weights = parsed["weights"]
+    weights_supplied = parsed["weights_supplied"]
 
-    # A square approximate inverse can be checked from either side. The two
-    # induced infinity-norm residual bounds need not be equal for nonnormal
-    # matrices, so checking both can certify cases where one side is weak.
+    # Check both matrix-product orientations in the ordinary and (if supplied)
+    # weighted infinity norms. For D=diag(weights), the weighted norm is
+    # ||D^-1 R D||_infinity. A positive rational weight vector is a certificate
+    # witness; no numerical optimizer is trusted by the verifier.
     right_residual = identity_minus(
         interval_matrix_product(matrix, approximate_inverse)
     )
@@ -315,38 +348,74 @@ def verify_certificate(data: Any) -> dict[str, Any]:
     )
     right_q = interval_norm_inf_upper(right_residual)
     left_q = interval_norm_inf_upper(left_residual)
+    right_weighted_q = weighted_interval_norm_inf_upper(right_residual, weights)
+    left_weighted_q = weighted_interval_norm_inf_upper(left_residual, weights)
     inverse_approx_norm = rational_norm_inf(approximate_inverse)
+    weight_condition = max(weights) / min(weights)
 
-    right_bound = inverse_approx_norm / (1 - right_q) if right_q < 1 else None
-    left_bound = inverse_approx_norm / (1 - left_q) if left_q < 1 else None
-    candidates: list[tuple[Fraction, str, Fraction]] = []
-    if right_bound is not None:
-        candidates.append((right_bound, "right", right_q))
-    if left_bound is not None:
-        candidates.append((left_bound, "left", left_q))
+    right_candidates: list[tuple[Fraction, str, Fraction]] = []
+    left_candidates: list[tuple[Fraction, str, Fraction]] = []
 
+    if right_q < 1:
+        right_candidates.append(
+            (inverse_approx_norm / (1 - right_q), "unweighted-infinity", right_q)
+        )
+    if left_q < 1:
+        left_candidates.append(
+            (inverse_approx_norm / (1 - left_q), "unweighted-infinity", left_q)
+        )
+
+    if weights_supplied:
+        if right_weighted_q < 1:
+            right_weighted_bound = inverse_approx_norm * (
+                1 + weight_condition * right_weighted_q / (1 - right_weighted_q)
+            )
+            right_candidates.append(
+                (right_weighted_bound, "weighted-infinity", right_weighted_q)
+            )
+        if left_weighted_q < 1:
+            left_weighted_bound = inverse_approx_norm * (
+                1 + weight_condition * left_weighted_q / (1 - left_weighted_q)
+            )
+            left_candidates.append(
+                (left_weighted_bound, "weighted-infinity", left_weighted_q)
+            )
+
+    all_candidates = [
+        (bound, orientation, norm_kind, q)
+        for orientation, candidates in (
+            ("right", right_candidates),
+            ("left", left_candidates),
+        )
+        for bound, norm_kind, q in candidates
+    ]
+    right_bound = min((item[0] for item in right_candidates), default=None)
+    left_bound = min((item[0] for item in left_candidates), default=None)
     example_only = parsed["example_only"]
-    if candidates:
-        selected_bound, selected_orientation, selected_q = min(
-            candidates, key=lambda candidate: candidate[0]
+
+    if all_candidates:
+        selected_bound, selected_orientation, selected_norm_kind, selected_q = min(
+            all_candidates, key=lambda candidate: candidate[0]
         )
         status = "example-only-invertible" if example_only else "conditional-invertibility-certified"
         inverse_bound: str | None = str(selected_bound)
         proof_statement = (
             "Every real matrix in the supplied interval box is invertible. "
-            f"The {selected_orientation}-preconditioned Neumann residual has norm "
-            f"at most {selected_q}, giving the reported inverse-norm bound."
+            f"The {selected_orientation} {selected_norm_kind} Neumann residual has norm "
+            f"at most {selected_q}, giving the reported ordinary infinity-norm inverse bound."
         )
         contraction_margin: str | None = str(1 - selected_q)
     else:
-        selected_q = min(right_q, left_q)
+        selected_q = min(right_q, left_q, right_weighted_q, left_weighted_q)
         selected_orientation = "none"
+        selected_norm_kind = "none"
         status = "inconclusive"
         inverse_bound = None
         contraction_margin = None
         proof_statement = (
-            "Neither I - V B nor I - B V has a certified infinity-norm bound below one. "
-            "This is inconclusive and does not imply that any matrix in the interval box is singular."
+            "Neither matrix-product orientation has a certified unweighted or supplied weighted "
+            "infinity-norm residual bound below one. This is inconclusive and does not imply "
+            "that any matrix in the interval box is singular."
         )
 
     return {
@@ -358,9 +427,15 @@ def verify_certificate(data: Any) -> dict[str, Any]:
         "neumann_residual_norm_inf_upper": str(selected_q),
         "right_residual_norm_inf_upper": str(right_q),
         "left_residual_norm_inf_upper": str(left_q),
+        "right_weighted_residual_norm_inf_upper": str(right_weighted_q),
+        "left_weighted_residual_norm_inf_upper": str(left_weighted_q),
         "right_inverse_norm_inf_upper": str(right_bound) if right_bound is not None else None,
         "left_inverse_norm_inf_upper": str(left_bound) if left_bound is not None else None,
         "selected_orientation": selected_orientation,
+        "selected_norm_kind": selected_norm_kind,
+        "weight_vector": [str(weight) for weight in weights],
+        "weight_condition_ratio": str(weight_condition),
+        "weights_supplied": weights_supplied,
         "contraction_margin_lower": contraction_margin,
         "approx_inverse_norm_inf": str(inverse_approx_norm),
         "inverse_norm_inf_upper": inverse_bound,
@@ -371,10 +446,13 @@ def verify_certificate(data: Any) -> dict[str, Any]:
         "evidence_hashes_rehashed": False,
         "notes": [
             "The result is conditional on matrix_interval enclosing the intended real matrix.",
-            "Both I - V B (right) and I - B V (left) are checked; the tightest certified inverse bound is selected.",
+            "Both I - V B (right) and I - B V (left) are checked.",
+            "If weights are supplied, they are strictly positive rationals and define ||D^-1 R D||_infinity.",
+            "For weighted residual q and condition ratio kappa, ||(I-R)^-1||_infinity <= 1 + kappa*q/(1-q).",
+            "The tightest certified ordinary infinity-norm inverse bound is selected.",
             "The source of the enclosure and its mapping to any paper/Lean field are not verified.",
             "Evidence hashes are syntax-checked only and are not rehashed.",
-            "If both residual bounds are at least one, the result is inconclusive, not a singularity certificate.",
+            "If no residual bound is below one, the result is inconclusive, not a singularity certificate.",
         ],
     }
 

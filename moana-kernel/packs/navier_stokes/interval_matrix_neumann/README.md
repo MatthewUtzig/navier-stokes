@@ -75,3 +75,7 @@ The reference Interval type also exposes explicit zero-containment/exclusion, ex
 ## Two-sided Neumann check
 
 The verifier computes both right and left residuals, I - V B and I - B V. Either strict infinity-norm bound below one certifies invertibility. If both pass, the smaller resulting inverse-norm bound is selected. This can certify nonnormal matrices for which one orientation has a large residual and the other a small one. See research/TWO_SIDED_NEUMANN_INTERVAL_MATRIX_CERTIFICATE_20261205.md for the proof and exact example.
+
+## Weighted infinity-norm certificates
+
+Certificates may optionally supply a strictly positive rational weight vector. The checker evaluates the induced norm ||D^-1 R D||_infinity for both product orientations and converts the weighted Neumann estimate back to the ordinary infinity norm using the exact weight condition ratio. Unweighted tests are always retained, so a poor weight vector cannot invalidate an existing unweighted certificate. See research/WEIGHTED_NEUMANN_INTERVAL_MATRIX_CERTIFICATE_20261205.md.

@@ -186,3 +186,7 @@ The Navier–Stokes Neumann pack uses separate predicates for zero containment, 
 ## Two-sided Neumann certificates
 
 The interval-matrix pack checks both I - V B and I - B V. Either strict contraction is sufficient; the pack selects the tighter certified inverse bound and reports both residuals for audit. This avoids false inconclusiveness caused solely by the asymmetry of the induced infinity norm.
+
+## Weighted Neumann certificate support
+
+The Navier–Stokes interval-matrix pack accepts an optional positive rational diagonal weight vector. It verifies weighted induced-infinity contractions exactly, converts the result back to the ordinary infinity norm, and compares it with both unweighted and left/right certificates. Weight selection is a supplied witness, not a trusted optimizer.
