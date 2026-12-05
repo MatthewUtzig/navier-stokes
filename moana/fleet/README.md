@@ -36,9 +36,9 @@ python3 -B -m unittest moana.tests.test_admission -v
 python3 -B -m moana.fleet.admission --manifest moana/fleet/fleet.example.json --require-all
 ```
 
-The checked-in example intentionally has unverified/null device IDs and addresses. It must admit zero workers and exit nonzero. This prevents accidental dispatch before the fleet is actually configured.
+The checked-in example intentionally has unverified/null device IDs and addresses. It must produce zero preflight-eligible workers, zero admitted workers, dispatch_permitted=false, and a nonzero preflight exit. A valid-looking manifest may pass preflight but still cannot authorize dispatch.
 
-`admission.py` is a fail-closed validator only. It does not launch jobs or perform network probes. The X48 scheduler must separately verify bidirectional private-VPC reachability, acquire a worker lease, enforce cgroup CPU/memory quotas, and record the probe result in the manifest.
+`admission.py` is schema/telemetry preflight only. Its `preflight_eligible_workers` are self-reported candidates, not admitted workers. The compatibility field `dispatch_permitted` is always false and `admitted_workers` is always empty. The module does not authenticate workers, perform network probes, launch jobs, or authorize dispatch. A trusted X48 control plane must separately verify signed registration and heartbeat evidence, bidirectional private-VPC reachability and transfer-cost path, acquire a fenced worker lease, enforce cgroup CPU/memory quotas, consume explicit operator approval, and only then call a distinct scheduler. A preflight success is never a dispatch token.
 
 ## Work distribution
 
