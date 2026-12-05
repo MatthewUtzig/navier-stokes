@@ -100,6 +100,17 @@ class MoanaContractTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(classify_claim(RESULT, errors), "numerical-only")
 
+    def test_numerical_result_with_failed_test_stays_numerical_only(self):
+        result = dict(RESULT)
+        result["tests"] = [{"name": "exploratory-check", "status": "fail"}]
+        errors = validate_result_manifest(result, TASK)
+        self.assertEqual(errors, [])
+        self.assertEqual(classify_claim(result, errors), "numerical-only")
+
+    def test_claim_classification_requires_explicit_validation(self):
+        with self.assertRaises(TypeError):
+            classify_claim({"proof_status": "lean-kernel-checked"})
+
     def test_result_rejects_mismatched_task_kernel_and_input(self):
         result = dict(RESULT)
         result["task_id"] = "different-task"
@@ -109,6 +120,51 @@ class MoanaContractTests(unittest.TestCase):
         self.assertIn("task_id_mismatch", errors)
         self.assertIn("kernel_digest_mismatch", errors)
         self.assertIn("input_digest_mismatch", errors)
+
+    def test_result_rejects_nonzero_exit_code(self):
+        result = dict(RESULT, exit_code=1)
+        errors = validate_result_manifest(result, TASK)
+        self.assertIn("execution_failed:exit_code", errors)
+        self.assertEqual(classify_claim(result, errors), "rejected")
+
+    def test_proof_grade_result_requires_nonempty_passing_tests(self):
+        for tests in (
+            [],
+            [{"name": "certificate-check", "status": "fail"}],
+            [{"name": "certificate-check", "status": "skip"}],
+        ):
+            with self.subTest(tests=tests):
+                result = dict(RESULT)
+                result["proof_status"] = "interval-validated"
+                result["proof_artifacts"] = {
+                    "interval_certificate_sha256": SHA_D,
+                    "interval_precision_bits": 256,
+                }
+                result["tests"] = tests
+                errors = validate_result_manifest(result, TASK)
+                self.assertTrue(errors)
+                self.assertEqual(classify_claim(result, errors), "rejected")
+
+    def test_non_mapping_records_fail_closed(self):
+        self.assertEqual(validate_result_manifest(None, TASK), ["invalid:result"])
+        self.assertEqual(validate_result_manifest(RESULT, None), ["invalid:task"])
+        self.assertEqual(validate_task_manifest(None), ["invalid:task"])
+        self.assertEqual(validate_task_manifest(TASK, []), ["invalid:policy"])
+
+    def test_malformed_nested_task_and_policy_records_fail_closed(self):
+        task = dict(TASK, inputs=42)
+        errors = validate_result_manifest(RESULT, task)
+        self.assertTrue(any(error.startswith("invalid_task:invalid:inputs") for error in errors))
+        policy = dict(POLICY, worker_pool=[])
+        self.assertIn("invalid:policy.worker_pool", validate_task_manifest(TASK, policy))
+
+    def test_unhashable_proof_and_test_statuses_fail_closed(self):
+        result = dict(RESULT, proof_status=[])
+        result["tests"] = [{"name": "bad-status", "status": []}]
+        errors = validate_result_manifest(result, TASK)
+        self.assertIn("invalid:proof_status", errors)
+        self.assertIn("invalid:tests[0].status", errors)
+        self.assertEqual(classify_claim(result, errors), "rejected")
 
     def test_lean_result_requires_kernel_checked_artifacts(self):
         result = dict(RESULT)

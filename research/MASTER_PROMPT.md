@@ -282,3 +282,110 @@ A staged v91 role snapshot failed an import-coverage check because observation-o
 ## Execution and publication protocol update
 
 Continue in the authorized chat-connected Remote Desktop Commander environment; do not request a Work-mode handoff for this research. Before compute, inspect CPU/load, disk, processes, network route, and worker admission. Use Kukulu/Moana only through their documented coordinator and signed admission path. If Python reaches sustained CPU saturation, profile first and port only a stable hot loop to Zig; do not introduce speculative assembly or runtime kernel swapping before a tested performance need exists. When the user explicitly authorizes pushing and merging, create small reviewable branches, run targeted tests, verify mergeability, and record the merge commit. Never claim a push, merge, sync, or dispatch until its success is confirmed.
+
+
+## 2026-12-05 mathematical progress: first higher pressure resonance
+
+A conditional asymptotic calculation for the normalized axisymmetric non-tangential critical tail
+\[
+a=r^{-1}\alpha\left(\cos\theta\,e_r-\tfrac12\sin\theta\,e_\theta\right)
+\]
+identifies the first higher pressure resonance. With the canonical leading pressure coefficient and the stationary \(r^{-3}\) correction, the cross-interaction pressure source has
+\[
+G_1(c)=\tfrac{39}{4}\alpha^3c+18\nu\alpha^2c^2-\tfrac{93}{4}\alpha^3c^3.
+\]
+Its \(l=3\) component is \(-93\alpha^3P_3/10\), independent of viscosity. Since \(r^{-4}P_3\) is harmonic in three dimensions, the nonzero \(r^{-6}P_3\) source forces
+\[
+q_1^{\log}=-\tfrac{93}{70}\alpha^3r^{-4}\log r\,P_3.
+\]
+The associated divergence-free velocity log coefficient is
+\[
+r^{-5}\log r\,\alpha^3\left(\tfrac{93}{35}P_3e_r-\tfrac{93}{140}\nabla_{S^2}P_3\right).
+\]
+
+**Evidence classification:** conditional formal asymptotic coefficient calculation, checked by exact-rational polynomial arithmetic. The note is research/DSS_PRESSURE_L3_LOG_RESONANCE_20261205.md; the companion checker is research/check_pressure_l3_log_resonance.py. It checks the leading pressure source, first correction, cross-interaction source, resonance, log-velocity divergence/momentum cancellation, and invariance under an axisymmetric l=1 pressure dipole.
+
+**Hypotheses and limitations:** the calculation assumes the stated differentiated axisymmetric expansion, no \(r^{-2}\) velocity term, a stationary leading velocity tail, and a stationary non-dipole part of the first correction. The leading pressure may contain a periodic axisymmetric \(l=1\) harmonic; its induced \(r^{-3}\) velocity correction changes the next pressure source only by an \(l=0,2\) term, leaving the \(l=3\) resonance unchanged. This result does not show that the Alpöge–Buckmaster profile has this angular tail, does not verify the missing certificate, and is not a blow-up theorem.
+
+**Next falsifiable tasks:** (1) derive the general resonance selection rule for non-axisymmetric and other leading angular modes; (2) determine whether other subleading angular modes can contribute to or cancel the l=3 source; (3) compare any released certificate tail data with the l=3 logarithmic observable; (4) keep the profile-to-localized-solution transfer separate from this far-field asymptotic calculation.
+
+
+## 2026-12-05 session correction: radial energy sign, zero trace, and fleet gate
+
+This section supersedes earlier repository notes wherever they assert that the radial finite-part identity alone forces a strictly positive trace for every nonzero profile.
+
+### Correct radial energy identity
+
+For the smooth periodic backward profile
+\[
+\partial_s W+\frac12W+\frac12(y\cdot\nabla)W
++(W\cdot\nabla)W+\nabla q=\nu\Delta W,
+\qquad \nabla\cdot W=0,
+\]
+with the stated pressure normalization and orthogonal period matching, integration against W on [0,P]×B_R gives
+\[
+\boxed{E(R)-4\nu G(R)=R E'(R)+\mathcal R(R),}
+\]
+not E(R)+4νG(R)=R E'(R)+Remainder. The sign follows from
+\[
+\nu\int_{B_R}\Delta W\cdot W
+=-\nu\int_{B_R}|\nabla W|^2
++\nu\int_{\partial B_R}W\cdot\partial_nW.
+\]
+If G(R) tends to G_infty and Remainder(R)=O(R^-1), then
+\[
+\boxed{E(R)=LR+4\nu G_\infty+O(R^{-1}),\qquad L\ge0.}
+\]
+In particular, L=0 gives E(R)→4νG_infty and is compatible with G_infty>0. The radial identity alone does not prove L>0 for nonzero profiles.
+
+The corrected every-sphere law is
+\[
+S(R)=E'(R)=L+O(R^{-2}).
+\]
+If L>0 is independently established, this yields a positive spherical trace lower bound. If L=0, it gives S(R)=O(R^-2).
+
+### Conditional zero-trace route
+
+The anisotropic phase-interpolation/Kato route is retained as a separate conditional argument. Under its six explicit gates (uniform H^-1 time-Lipschitz control, H^1 slice bounds, spatial Lipschitz control, pressure-tail control, exact profile-to-physical solution correspondence, and applicable mild-L3 continuation class), S(R)=O(R^-2) improves the angular peak estimate to
+\[
+|R W(s,R\theta)|=O(R^{-2/9}),\qquad
+|W(s,R\theta)|=O(R^{-11/9}),
+\]
+so the radial L3 tail has integrand O(R^-5/3), which is integrable. This can contradict a genuine singular solution only after all six gates are independently verified. It is not an unconditional proof that L>0.
+
+### Finite-radius coefficient enclosure
+
+The corrected finite-radius bounds are
+\[
+L_-(R)=\max\left\{0,
+\frac{E(R)-4\nu G(R)-(4\nu C_G+C_{\rm FP})/R}{R}\right\},
+\]
+\[
+L_+(R)=\frac{E(R)-4\nu G(R)+C_{\rm FP}/R}{R},
+\qquad C_{\rm FP}=2\nu C_G+C_{\mathcal R}/2.
+\]
+A positive certified lower endpoint proves L>0. A zero lower endpoint leaves the zero-trace branch open. The updated exact-rational checker includes a synthetic L=0, G_infty>0 regression so that the earlier false positivity inference cannot silently return.
+
+### Independent cutoff improvements
+
+The repository also contains three separate conditional analytical improvements:
+1. A finite-annulus Bogovskii cutoff has interior pressure defect O(R^-2) and pressure-gradient defect O(R^-3) under inverse-radius velocity and L2 correction bounds.
+2. The moving-cutoff similarity-time derivative has L2 size O((A+B)(R_s/R)R^1/2); for R=R0 exp(2κs), its unweighted similarity-L2 bound grows like exp(κs).
+3. Pulling the Bogovskii correction to one fixed reference annulus proves a C1 dilation-family estimate under |W|≤A0/r and |∇W|≤A1/r^2.
+
+These are cutoff/estimate results, not an unforced blow-up construction.
+
+### GitHub merges from this session
+
+- PR #358: Bogovskii pressure-tail estimate and Moana X24 admission recheck; merge bad3335214bd79c4c2c8cf4e6656313cd78b9089.
+- PR #359: moving-cutoff similarity-time derivative budget; merge 793be8b723ce0b25569889d8cf8c76ed899e9fb4.
+- PR #360: fixed-annulus C1 Bogovskii dilation bound; merge af603c4ce7f0f61172e6e49ba6fca9306be4bda0.
+- PR #368: radial-energy sign correction, finite-radius enclosure, corrected checkers, and dependent conditionality updates; merge 59d7be42ac82c7e5e9e600cd756547b6c5187e01.
+
+Targeted exact-rational and exponent checkers passed for the corrected spherical trace law, finite-radius coefficient enclosure, anisotropic phase interpolation, critical-L3 lower bound under L>0, and period-averaged Lp transition. These tests verify algebra and exponents only, not a PDE profile or blow-up theorem.
+
+### Moana / X24 deployment status
+
+The logical roster remains x24-01, x24-02, x24-i8g, and lanai2; the original sparking-x24-spares alias is control-plane only. Current connected IP endpoints are not cryptographically mapped to those canonical identities. The four candidates lack complete signed worker configuration/heartbeat evidence; persistent scratch and private VPC routes have not been verified. The role-roster conflict between the logical allowlist and legacy policy remains unresolved by the canonical coordinator board. Dispatch remains disabled. No subagent-spawn endpoint is exposed by the current tool surface, so do not claim delegation. The Moana Kernel remains a user-space modular research runtime, not a self-modifying OS kernel.
+
+**Next smallest falsifiable tasks:** independently verify the six zero-trace/Kato gates; review every downstream use of L>0; obtain and independently verify the Alpöge–Buckmaster numerical certificate; resolve the canonical Moana role roster from the coordinator board; restore signed worker admission and private-route attestations before dispatch.

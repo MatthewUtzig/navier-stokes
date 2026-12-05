@@ -22,11 +22,11 @@ The initial policy mirrors the observed four-host candidate policy:
 - Keep x48 coordinator work to one job and one CPU slot; use it for scheduling, provenance, tests, and Git integration rather than heavy numerical work.
 - Refuse public-network egress. Accept either same-VPC private addressing or an explicitly verified private VPC-peering / transit-gateway route.
 - Require unique worker IDs, private IPs, fresh heartbeats, and secret references. Never put tokens or private keys in the manifest or repository.
-- Gate dispatch on CPU and I/O PSI plus available memory on both coordinator and workers.
+- Gate dispatch on CPU PSI, I/O-some PSI, full-I/O PSI, D-state process count, and available memory on both coordinator and every worker. Missing or malformed worker observations fail closed; the example policy caps full-I/O PSI avg10 at 5% and D-state processes at two.
 
 The PSI thresholds in workers.template.json are conservative starting values and must be reconciled with the installed Moana policy before live dispatch. The preflight is an additional guard, not a replacement for the fleet scheduler.
 
-The preflight rejects non-finite or negative numeric telemetry and policy values (including NaN and infinities), rejects booleans where numeric values are expected, and requires exact integer types for schema/count fields. Its private-path allowlist must contain exactly the supported private route kinds. These checks prevent malformed telemetry from passing comparisons such as NaN > limit, which is false in IEEE-754 arithmetic.
+The preflight rejects non-finite or negative numeric telemetry and policy values (including NaN and infinities), rejects booleans where numeric values are expected, and requires exact integer types for schema/count fields. D-state counts are mandatory for the coordinator and every worker; an unreadable or partial local /proc process table also blocks the coordinator preflight. Its private-path allowlist must contain exactly the supported private route kinds. These checks prevent malformed telemetry from passing comparisons such as NaN > limit, which is false in IEEE-754 arithmetic.
 
 ## Proposed role split
 
