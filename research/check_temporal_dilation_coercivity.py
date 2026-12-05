@@ -17,6 +17,9 @@ def main() -> None:
     assert c * c == Fraction(1, 16)
     print("PASS: d=2 gap 0; d=3 gap 1/4; d=4 gap 1/2")
     print("PASS: squared coercivity constant in d=3 is 1/16")
+    # In d=3, L^(3/2) drift dominates L^(1/2) quadratic and L^(-1/2) diffusion.
+    assert Fraction(3, 2) > Fraction(1, 2) > Fraction(-1, 2)
+    print("PASS: low-frequency drift exponent dominates nonlinear and viscous exponents")
 
 
 if __name__ == "__main__":

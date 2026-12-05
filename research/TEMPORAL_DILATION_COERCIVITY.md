@@ -78,3 +78,37 @@ To turn this into a profile obstruction, estimate the pairing of the nonlinear a
 under explicitly justified profile bounds. No such inequality is asserted here; proving or disproving it is the next task.
 
 **Evidence classification:** exact integration-by-parts identity on the stated domain; operator coercivity for the linear drift-time operator. No numerical evidence, no full profile estimate, no existence result, and no blow-up claim.
+
+## 6. Exclusion of uniformly controlled time-dependent low-frequency families
+
+The coercivity identity gives a stronger statement than the stationary test in the parent note. Let (\Phi(s,z)) be divergence-free, smooth, compactly supported in (z\in\mathbb R^3), and periodic in (s) with period (T). Set
+\[
+W_L(s,y)=\Phi(s,y/L).
+\]
+Assume the rescaled family is nonzero and its norms below are finite. The exact profile equation would imply
+\[
+(\partial_s+\mathcal D)W_L
+=\nu\Delta W_L-\mathbb P\nabla\cdot(W_L\otimes W_L).
+\]
+The left-hand side obeys
+\[
+\| (\partial_s+\mathcal D)W_L\|_{L^2_{s,y}}
+\ge \tfrac14 L^{3/2}\|\Phi\|_{L^2_{s,z}}.
+\]
+The right-hand side obeys, by scaling and the (L^2)-contraction of (\mathbb P\),
+\[
+\|\nu\Delta W_L-\mathbb P\nabla\cdot(W_L\otimes W_L)\|_2
+\le \nu L^{-1/2}\|\Delta_z\Phi\|_2
+ + L^{1/2}\|\nabla_z\cdot(\Phi\otimes\Phi)\|_2.
+\]
+Hence any exact profile in this rescaled class must satisfy
+\[
+\boxed{\tfrac14 L^{3/2}\|\Phi\|_2
+\le L^{1/2}\|\nabla_z\cdot(\Phi\otimes\Phi)\|_2
+ +\nu L^{-1/2}\|\Delta_z\Phi\|_2.}
+\]
+For a fixed nonzero (\Phi), this fails for all sufficiently large (L). More generally, it excludes any sequence (L_n\to\infty) with a uniform positive lower bound on (\|\Phi_n\|_2) and uniform upper bounds on the displayed nonlinear and Laplacian norms.
+
+**Interpretation:** no exact discretely/continuously time-periodic similarity profile can be obtained by a pure large-scale dilation of a fixed nonzero compactly supported shape with uniformly bounded rescaled nonlinear and Laplacian norms. Time dependence cannot rescue that particular low-frequency scaling family.
+
+**Limitations:** this does not cover profiles whose rescaled shape develops unbounded gradients/nonlinear norm, loses compactness, changes amplitude so that its (L^2) mass vanishes, has nonperiodic modulation outside the operator domain, or uses a different multi-scale tail. It is not a universal nonexistence theorem for self-similar profiles.
