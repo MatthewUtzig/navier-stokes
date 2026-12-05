@@ -224,5 +224,7 @@ theorem; the current `PassesPivotCount` development still uses the raw count.
 four X24 workers. It requires a manually approved canonical roster, verified
 private-VPC routing, same-VPC/same-AZ placement, no public bulk egress, fresh
 health probes, CPU/memory/I/O PSI limits, zero D-state processes, adequate
-memory/scratch, and one thread/job per worker. It is a validator only: it
-never dispatches or starts remote work. See `FLEET_ADMISSION.md`.
+memory/scratch, and one thread/job per worker. It validates declarations only;
+`preflight_passed` is diagnostic and all dispatch authorization fields remain
+false/empty. Authenticated control-plane admission and a fenced lease are
+separate requirements. See `FLEET_ADMISSION.md`.

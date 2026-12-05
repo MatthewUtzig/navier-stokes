@@ -372,16 +372,22 @@ def validate_fleet(
             }
         )
 
-    admitted = not reasons
+    preflight_passed = not reasons
     return {
-        "schema_version": "moana-x24-fleet-admission-result-v1",
-        "status": "admitted" if admitted else "rejected",
-        "admitted": admitted,
-        "dispatch_ready": admitted,
+        "schema_version": "moana-x24-fleet-preflight-result-v2",
+        "status": "preflight-passed" if preflight_passed else "rejected",
+        "preflight_passed": preflight_passed,
+        # These legacy authorization fields are permanently fail-closed.
+        "admitted": False,
+        "dispatch_ready": False,
         "dispatch_started": False,
+        "eligible_worker_ids": [],
+        "roster_authenticated": False,
+        "private_route_authenticated": False,
+        "fenced_lease_verified": False,
         "worker_count": len(workers),
-        # Never expose a partial dispatch set after any global rejection.
-        "eligible_worker_ids": eligible_workers if admitted else [],
+        # Self-reported candidates, never an authenticated dispatch set.
+        "preflight_eligible_worker_ids": eligible_workers if preflight_passed else [],
         "probe_age_seconds": age_seconds,
         "private_vpc_only": (
             network["transport"] == "private-vpc"
@@ -437,12 +443,17 @@ def main(argv: list[str] | None = None) -> int:
         probe = _load_json(args.probe)
         report = validate_fleet(roster, probe)
     except (OSError, ValueError, OverflowError, RecursionError) as exc:
-        print(json.dumps({"status": "rejected", "admitted": False,
-                          "dispatch_ready": False, "dispatch_started": False,
-                          "eligible_worker_ids": [], "error": str(exc)}, indent=2))
+        print(json.dumps({"schema_version": "moana-x24-fleet-preflight-result-v2",
+                          "status": "rejected", "preflight_passed": False,
+                          "admitted": False, "dispatch_ready": False,
+                          "dispatch_started": False, "eligible_worker_ids": [],
+                          "preflight_eligible_worker_ids": [],
+                          "roster_authenticated": False,
+                          "private_route_authenticated": False,
+                          "fenced_lease_verified": False, "error": str(exc)}, indent=2))
         return 2
     print(json.dumps(report, indent=2, sort_keys=True))
-    return 0 if report["admitted"] else 2
+    return 0 if report["preflight_passed"] else 2
 
 
 if __name__ == "__main__":
