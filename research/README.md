@@ -111,3 +111,8 @@ Run the regression with:
 
 - [Fractional Betchov time-supremum closure](BETCHOV_FRACTIONAL_TIME_SUPREMUM_CLOSURE.md) combines the fractional-Sobolev nonlinear estimate with the period-averaged vorticity-enstrophy identity. It derives separate necessary essential-supremum lower bounds for \(\|\nabla W\|_2\) and \(\|\Delta W\|_2\), plus their product bound.
 - The exact-rational checker validates the scalar optimizer locations, coefficient ratios, and AM–GM product floor. These are conditional profile obstructions, not profile existence or blow-up results.
+
+## Fractional-Betchov to physical \dot H^1 transfer
+
+- [Fractional-Betchov profile floor to physical blow-up](BETCHOV_FRACTIONAL_DOT_H1_BLOWUP_TRANSFER.md) combines the new periodic-profile amplitude floor with the exact similarity scaling and global \dot H^1 tracking lemma. It gives an explicit \((T-t)^{-1/4}\) physical gradient lower bound along a recurrent sequence, conditional on existence and global tracking.
+- The companion checker validates the exact coefficient powers and similarity exponent. This is a conditional corollary, not a profile construction or unconditional blow-up theorem.
