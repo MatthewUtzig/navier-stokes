@@ -81,4 +81,6 @@ For normalized swirl amplitude g=1 and b nonzero, the degree-three equation has 
 \]
 As b tends to zero, the branch with the plus sign has \(\alpha_+(b)=-45b/56+O(b^3)\), while the other has \(\alpha_-(b)=-168/(25b)+O(b)\). Substituting the plus branch into the degree-five gauge formula gives \(h=-2408/(135b)+O(b)\); the minus branch gives \(h=-8288/(325b)+O(b)\). Thus neither branch approaches the pure-swirl point with bounded leading pressure gauge. Whether global pressure matching enforces such boundedness is a separate unresolved issue.
 
+The two branch asymptotics can be independently checked without floating point by `python3 -B research/check_l5_gauge_branch_asymptotics.py`. It verifies the leading coefficients `b h -> -2408/135` on the finite branch and `b h -> -8288/325` on the singular branch. Thus both L3-compatible branches force an unbounded degree-one pressure gauge as `b -> 0`; if global matching requires bounded `h`, neither branch can approach the pure-swirl point under that requirement. This is a conditional matching obstruction, not an unconditional exclusion of the mixed family.
+
 This remains a finite-dimensional asymptotic diagnostic. Passing the degree-three and degree-five pressure conditions does not establish the remaining vector equations, convergence of the expansion, stability, or blow-up.
