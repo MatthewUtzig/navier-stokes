@@ -85,3 +85,16 @@ Add tests for:
 ## 5. Consequence and limitation
 
 The public verifier's current B4 sign/weight pass is not a rigorous certificate of these equality/nonzero predicates. This is an implementation-level verification gap. It does not show that the authors' unpublished certificate has a bad d_j, does not refute their theorem, and does not imply that the other interval inequalities are invalid. The actual certificate, its hash serialization, and complete structural data are still needed before an end-to-end independent verification can be attempted.
+
+
+## 6. Exact finite-grid regression — 2026-12-05
+
+The companion script `check_verifier_interval_equality_audit.py` now exhausts all 153 closed intervals whose endpoints lie on the quarter-grid in \\([-2,2]\\). It finds 81 intervals containing zero. The legacy predicate `I != [0,0]` returns true for 80 of those 81 intervals (all except the exact point interval), even though none of those 81 intervals proves nonzero. The strict-separation predicate
+
+\\[
+I>0\\quad\\text{or}\\quad I<0
+\\]
+
+rejects all 81 zero-containing intervals and accepts all 72 intervals that exclude zero.
+
+The same regression retains the exact \\(2^{-100}\\) binary64 collision. These are exact-rational source-semantics tests; they do not execute python-flint/Arb or establish the behavior of an unavailable certificate. They make the logical zero-exclusion obligation and the binary64 equality failure reproducible without external dependencies.
