@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "G",
+    "R",
+    "metric_diagonal",
+    "eta",
+    "max_block_tests"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "b41-dual-graph-margin-v1"
+    },
+    "G": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 12,
+        "items": {
+          "type": "string",
+          "pattern": "^(?:0|-?[1-9][0-9]{0,23})(?:/[1-9][0-9]{0,23})?$",
+          "maxLength": 50
+        }
+      }
+    },
+    "R": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 24,
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 12,
+        "items": {
+          "type": "string",
+          "pattern": "^(?:0|-?[1-9][0-9]{0,23})(?:/[1-9][0-9]{0,23})?$",
+          "maxLength": 50
+        }
+      }
+    },
+    "metric_diagonal": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "pattern": "^(?:0|-?[1-9][0-9]{0,23})(?:/[1-9][0-9]{0,23})?$",
+        "maxLength": 50
+      }
+    },
+    "eta": {
+      "type": "string",
+      "pattern": "^(?:0|-?[1-9][0-9]{0,23})(?:/[1-9][0-9]{0,23})?$",
+      "maxLength": 50
+    },
+    "max_block_tests": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128
+    }
+  }
+}
