@@ -252,3 +252,8 @@ Run the regression with:
 ## Explicit physical gradient blow-up rate
 - [Explicit two-sided physical gradient blow-up rate from a DSS profile witness](DSS_EXPLICIT_PHYSICAL_GRADIENT_BLOWUP_RATE_20261205.md) combines the explicit profile enstrophy floor with the exact similarity change of variables to produce conditional lower and upper `(T-t)^(-1/4)` constants.
 - Exact-rational/dyadic checker: `check_dss_explicit_physical_gradient_rate.py`.
+
+
+## Divergence-free curl/gradient identity
+- [Cutoff proof of the divergence-free curl/gradient L2 identity](DIVERGENCE_FREE_CURL_GRADIENT_L2_IDENTITY_20261205.md) proves ||grad W||₂ = ||curl W||₂ for divergence-free W in L6 with grad W in L2, without assuming W itself is L2. The critical DSS tail also yields an explicit O(R^-1/2) homogeneous-H1 cutoff rate.
+- Exact-rational cutoff exponent checker: `check_divfree_curl_gradient_cutoff.py`.
