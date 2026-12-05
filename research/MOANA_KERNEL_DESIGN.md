@@ -113,3 +113,20 @@ An additional host, ip-10-75-48-125, has 64 CPUs and ARM64 architecture, but loa
 The topology record places the X24 workers in a shared VPC and the X48 coordinator in a separate VPC, but route tables, security groups, network ACLs, DNS, and the private inter-VPC path were not verified during this snapshot. Keep all X48↔X24 bulk transfer disabled until that path and its cost are verified. The shared Moana tracker runtime and signed worker configs were absent on the inspected hosts. No worker job, subagent task, or VPC artifact transfer was launched.
 
 **Conclusion:** preserve the X48-as-hub / X24-as-workers design, but keep dispatch fail-closed until authenticated Moana/Kūkülü admission is restored. The Moana Kernel remains a modular, versioned scientific runtime design; the Navier–Stokes proof remains the primary objective.
+
+## 2026-12-05 admission hardening: fail-closed four-worker federation
+
+The reference admission planner now enforces the operational constraints below. It is a pure policy evaluator and planner; it does not contact instances, spawn processes, or launch jobs.
+
+- The worker roster must contain exactly four unique, pinned x24 identities. All four must pass admission before any task is assigned; partial-pool dispatch is forbidden.
+- Each worker must present a verified instance identity, attestation digest, private application handshake, route-evidence digest, and fresh telemetry snapshot.
+- Required resource evidence includes load per vCPU, CPU PSI, I/O PSI (some and full), D-state count, available memory, scratch free space, root-disk utilization, CPU slots, active-job count, and telemetry age. Missing, malformed, non-finite, or stale metrics fail closed.
+- Default worker limits are load1/vCPU <= 0.5, CPU PSI <= 5%, I/O PSI some/full <= 5%, D-state processes = 0, available memory >= 64 GiB, scratch >= 32 GiB, root-disk use <= 85%, telemetry age <= 15 seconds, two CPU slots, and one active job per worker.
+- The x48 coordinator is control-plane only: one CPU slot, at most one control job, at most 8 GiB job memory budget, and its own fresh resource/identity evidence must pass the coordinator envelope.
+- The dispatch cap is two concurrent jobs across the four workers. The coordinator is never counted as a compute worker.
+- Same-VPC private transport is the default. Cross-VPC sync remains disabled unless an operator explicitly enables it and the worker supplies verified private route evidence, same-AZ placement, no NAT/IGW data path, a private application handshake, no public route, and explicit transfer-cost approval.
+- The checked-in example policy intentionally has dispatch disabled and operator approval disabled. Placeholder identities and null telemetry values are not admissible.
+
+The current fleet has not produced a complete four-worker attested roster and the x48-to-x24 private data path has not been approved by the admission evidence. Therefore this change does not authorize dispatch. It hardens the planner so that incomplete registration, pressure, stale telemetry, or unverified VPC routing cannot silently become a job assignment.
+
+The planner coordinates deterministic compute-task manifests; it does not expose an LLM subagent-spawn API. No subagent or worker job is claimed to have been launched by this documentation or code change.

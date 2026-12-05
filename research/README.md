@@ -142,3 +142,13 @@ Run the regression with:
 
 - [Lp fractional DSS dilation-duality coercivity](LP_FRACTIONAL_DSS_DILATION_DUALITY_COERCIVITY.md) extends the fractional temporal-dilation identity to \(L^p\)-based homogeneous Sobolev spaces. It gives the exact shift \((\sigma-(d/p-1))/2\), identifying both critical \(L^3\) and \(\dot H^{1/2}\) in three dimensions as zero-gap endpoints.
 - `check_lp_dss_dilation_coercivity.py` checks rational critical indices, duality shifts, endpoint examples, and the \(L^{-2}\) large-scale residual/profile scaling. It does not prove the continuum duality identity or a blow-up theorem.
+
+## Moana research orchestration and admission
+
+- MOANA_KERNEL_DESIGN.md — control-plane/worker-plane architecture, federation boundaries, and the fail-closed four-x24 admission policy.
+- moana_admission.py — pure admission evaluator and deterministic dispatch planner; requires four unique attested x24 workers and a healthy x48 control plane before planning any assignment.
+- test_moana_admission.py — unit tests for missing/stale telemetry, CPU/I/O pressure, D-state, scratch/disk/memory limits, identity evidence, VPC policy, coordinator health, and all-or-nothing four-worker admission.
+- moana-kernel-policy.example.json — intentionally disabled policy template with conservative resource limits and placeholder identity/telemetry fields.
+- MOANA_KERNEL_FEDERATED_RESEARCH_RUNTIME.md — federated research runtime design and worker/coordinator responsibilities.
+
+The reference planner does not launch processes or LLM subagents. Dispatch remains disabled until the four-worker roster, signed identity/route evidence, resource telemetry, and private network path are verified.

@@ -1,29 +1,70 @@
 {
-  "schema": "moana.policy.v1",
-  "deployment_state": {
-    "dispatch_enabled": false,
-    "operator_approval": false
+  "schema_version": "moana-admission-policy-v2",
+  "dispatch_enabled": false,
+  "operator_approval": false,
+  "required_worker_role": "x24-compute",
+  "required_worker_count": 4,
+  "min_ready_workers": 4,
+  "required_worker_ids": [
+    "x24-01",
+    "x24-02",
+    "x24-03",
+    "x24-04"
+  ],
+  "max_parallel_jobs": 2,
+  "max_jobs_per_worker": 1,
+  "max_cpu_slots_per_worker": 2,
+  "max_load1_per_vcpu": 0.5,
+  "max_cpu_psi_some_avg10_pct": 5.0,
+  "max_io_psi_some_avg10_pct": 5.0,
+  "max_io_psi_full_avg10_pct": 5.0,
+  "max_d_state_processes": 0,
+  "min_available_memory_gib": 64.0,
+  "min_scratch_free_gib": 32.0,
+  "max_root_disk_used_pct": 85.0,
+  "max_telemetry_age_seconds": 15.0,
+  "require_same_availability_zone": true,
+  "require_same_vpc": true,
+  "allow_cross_vpc_private_sync": false,
+  "allowed_network_path_kinds": [
+    "same_vpc",
+    "vpc_peering",
+    "transit_gateway"
+  ],
+  "allowed_cross_vpc_private_path_kinds": [
+    "vpc_peering",
+    "transit_gateway"
+  ],
+  "coordinator": {
+    "role": "x48-coordinator",
+    "instance_id": "REPLACE_WITH_VERIFIED_X48_INSTANCE_ID",
+    "vpc_id": "REPLACE_WITH_VERIFIED_X48_VPC_ID",
+    "availability_zone": "REPLACE_WITH_VERIFIED_X48_AZ",
+    "identity_attested": false,
+    "identity_attestation_sha256": "",
+    "telemetry_snapshot_sha256": "",
+    "max_jobs": 1,
+    "cpu_slots": 1,
+    "memory_budget_gib": 8,
+    "active_jobs": null,
+    "cpu_slots_available": null,
+    "load1_per_vcpu": null,
+    "cpu_psi_some_avg10_pct": null,
+    "io_psi_some_avg10_pct": null,
+    "io_psi_full_avg10_pct": null,
+    "d_state_processes": null,
+    "memory_available_gib": null,
+    "scratch_free_gib": null,
+    "root_disk_used_pct": null,
+    "telemetry_age_seconds": null
   },
-  "admission": {
-    "require_private_application_handshake": true,
-    "require_verified_transfer_cost_path": true,
-    "require_same_availability_zone": true,
-    "max_load1_per_vcpu": 0.75,
-    "min_available_memory_gib": 8,
-    "require_cpu_pressure_telemetry": true,
-    "max_cpu_psi_some_avg10_percent": 10
-  },
-  "transport": {
-    "allow_public_worker_hub_traffic": false
-  },
-  "worker_pool": {
-    "require_authenticated_registration": true,
-    "max_jobs_per_worker": 1,
-    "max_cpu_slots_per_worker": 1
-  },
-  "control_plane": {
-    "max_parallel_workers_initial": 2,
-    "max_parallel_workers_active": 2,
-    "max_parallel_workers_absolute": 4
-  }
+  "max_coordinator_load1_per_vcpu": 0.5,
+  "max_coordinator_cpu_psi_some_avg10_pct": 5.0,
+  "max_coordinator_io_psi_some_avg10_pct": 5.0,
+  "max_coordinator_io_psi_full_avg10_pct": 5.0,
+  "max_coordinator_d_state_processes": 0,
+  "min_coordinator_memory_available_gib": 64.0,
+  "min_coordinator_scratch_free_gib": 32.0,
+  "max_coordinator_root_disk_used_pct": 85.0,
+  "max_coordinator_telemetry_age_seconds": 15.0
 }
