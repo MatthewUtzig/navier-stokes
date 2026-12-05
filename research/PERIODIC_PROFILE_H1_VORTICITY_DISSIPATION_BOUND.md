@@ -1,7 +1,7 @@
 # Periodic-profile H1 vorticity estimate and dissipation supremum
 
-**Date:** 2026-12-05  
-**Status:** conditional a priori estimate for smooth whole-space backward self-similar profiles.  
+**Date:** 2026-12-05
+**Status:** conditional a priori estimate for smooth whole-space backward self-similar profiles.
 **Objective:** convert a certified strain supremum and mean enstrophy dissipation into a bound on the temporal peak of the dissipation. This addresses the \(L_s^{3/2}\) gap in the enstrophy-weighted strain second-moment estimate.
 
 ## 1. Profile equation and notation
