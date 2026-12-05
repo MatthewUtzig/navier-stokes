@@ -11,6 +11,8 @@ The distributional identity in `INTERFACE_JUMP_AUDIT.md` is correct: for a conti
 \]
 The explicit witness \(a(x)=|x_3|\) and divergence-free compactly supported test field therefore correctly show why an argument that uses only the a.e. piecewise Hessian can fail.
 
+**Regularity qualification for the exact-rational witness.** The zero-extended polynomial bump \(g_m\) is \(C^{m-1}\), its vector potential is \(C^{m-1}\), and its curl velocity is \(C^{m-2}\). Thus the minimal \(m=4\) case gives a \(C_c^2\) divergence-free witness. If one insists on \(C_c^\infty\) test fields, convolve that velocity with a compactly supported smooth mollifier. Divergence-free and compact support are preserved, the velocities converge in \(C^1\), and both the weighted volume integral and interface trace converge. The strictly positive limiting interface term therefore persists for sufficiently small mollification scales.
+
 However, this witness does **not** by itself identify a defect in the checked-in Appendix-B formal statement. The formal definitions impose explicit derivative matching at internal cell interfaces:
 
 - `SplineJoins a` matches normal-coordinate derivatives of orders \(0,\ldots,a\) across every internal time and space mesh face (`lean/CellLayerChallenge.lean:2363-2370`).
