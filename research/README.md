@@ -10,3 +10,4 @@
 Research notes are evidence-led. They do not replace the source paper, formal code, numerical certificate, or an independent mathematical review.
 - [Strain superlevel moment sharpness](STRAIN_SUPERLEVEL_MOMENT_SHARPNESS.md) — exact first-moment enstrophy-tail bound and proof that the lower q-moment hierarchy does not improve it; includes an exact-rational regression checker.
 - [Weak-Lorentz pressure flux](PRESSURE_FLUX_WEAK_LORENTZ.md) — replaces a pointwise pressure-tail assumption in the DSS cutoff identity with a conditional canonical Riesz-pressure estimate and exact-rational scaling checks.
+- [Betchov strain-weighted peak/superlevel bound](BETCHOV_STRAIN_WEIGHTED_PEAK_SUPERLEVEL.md) — sharp trace-free spectral inequality yields a stronger necessary peak-strain floor and a strain-energy-weighted superlevel constraint; includes exact-rational checks.

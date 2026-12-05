@@ -38,9 +38,11 @@ Phi_c(Q)le R_c(Q_*)Q^2
 alpha(c,Q_*)=rac{Phi_c(Q_*)}{Q_*^2}.
 ]
 If (Q_*le3c^2/2), then (alpha=0): the shifted excess vanishes
-pointwise, contradicting any strictly positive lower moment constraint.
-If (Q_*>3c^2/2), then (0<alpha<1/3), a strict improvement over the
-unshifted (Q^2/3) envelope.
+pointwise. This is a contradiction when a strictly positive lower bound
+for that same threshold is independently available. In the present
+enstrophy argument, the established positive lower bound is specifically
+for (c=1/4). If (Q_*>3c^2/2), then (0<alpha<1/3), a strict improvement
+over the unshifted (Q^2/3) envelope.
 
 Using the sharp scalar Sobolev inequality and Kato interpolation,
 [

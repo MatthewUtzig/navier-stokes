@@ -29,7 +29,47 @@ with the Riesz-transform convention giving multiplier
 \int c(s)W\cdot\nabla\chi_R^2
 =-c(s)\int\chi_R^2\nabla\cdot W=0.
 ]
-A nonconstant harmonic addition is not covered; the pressure normalization must exclude it or its flux must be estimated separately.
+The profile class used by the Lean theorem also supplies a pressure-gradient bound
+\[
+|\nabla q(s,y)|\le C(1+|y|)^{-3},
+\]
+uniformly in similarity time (see `lean/README.md`, Theorem 1.1). This bound identifies the actual pressure with the canonical Riesz pressure up to a spatial constant; the harmonic ambiguity is not an extra assumption in this profile class.
+
+For fixed \(s\) and each \(\theta\in\mathbb S^2\), radial integration gives a limit
+\[
+q_\infty(s,\theta)=\lim_{r\to\infty}q(s,r\theta),
+\qquad
+|q(s,r\theta)-q_\infty(s,\theta)|
+\le C\int_r^\infty(1+\rho)^{-3}\,d\rho
+\le \frac{C}{2(1+r)^2}.
+\]
+The limit is independent of direction: the shorter great-circle arc between
+\(r\theta\) and \(r\phi\) has length at most \(\pi r\), so
+\[
+|q(s,r\theta)-q(s,r\phi)|
+\le \pi r C(1+r)^{-3}\longrightarrow0.
+\]
+Write the common limit as \(q_\infty(s)\). Then
+\(q(s,\cdot)-q_\infty(s)\in L^{3/2,\infty}(\mathbb R^3)\).
+The canonical \(Q\) also belongs to this space by (2.1), and
+\(h=q-q_\infty-Q\) is distributionally harmonic. By Weyl's lemma and the
+mean-value property, the local weak-Lorentz \(L^1\) estimate (3.1) gives
+\[
+|h(x)|
+=\left|\fint_{B_R(x)}h\right|
+\le |B_R|^{-1}\int_{B_R(x)}|h|
+\le C\|h\|_{L^{3/2,\infty}}R^{-2}
+\longrightarrow0.
+\]
+Thus \(h=0\), and
+\[
+\boxed{q(s,y)=q_\infty(s)+\mathcal R_i\mathcal R_j(W_iW_j)(s,y).}
+\]
+The spatially constant, possibly time-dependent gauge cancels from the cutoff
+flux as shown above. This proves that the profile pressure-gradient hypothesis
+excludes every nonconstant harmonic addition. Outside this pressure-gradient
+class, the canonical normalization must still be imposed or the harmonic part
+estimated separately.
 
 ## 2. Weak-Lorentz pressure bound
 
@@ -150,7 +190,7 @@ For a three-dimensional (r^{-1}) velocity envelope and canonical Riesz pressure,
 
 1. a uniform global (L^{3,\infty}) bound for (W);
 2. the pointwise (O(r^{-1})) envelope for (W) on the annulus;
-3. canonical Riesz pressure normalization.
+3. the profile pressure-gradient bound in `lean/README.md`, which identifies the pressure with the canonical Riesz pressure up to a spatial constant.
 
 This removes one independent pointwise pressure-tail obligation from the (alpha=1) cutoff audit. For comparison, the pointwise velocity envelope alone gives the nonlinear transport-flux bound (O(R^{d-1-3\alpha})), the same power as (4.1). Thus in three dimensions both pressure and nonlinear transport fluxes vanish at the candidate (alpha=1) tail. This does **not** remove the leading similarity-drift/amplitude terms, whose individual sizes are (O(R)) and whose combined cancellation requires the renormalized radial-mass analysis in `TWO_TERM_RENORMALIZED_CUTOFF_ASYMPTOTICS.md`. Nor does it establish the velocity profile, control every other cutoff term, or prove blow-up.
 
@@ -163,7 +203,7 @@ Run:
 python3 research/test_pressure_flux_scaling.py
 ```
 
-The regression checks exact rational exponents in dimensions 2–5, the three-dimensional (\alpha=1) case, the threshold (\alpha=2/3), and rejection of the (p\le1) range. It does not numerically verify the Calderón–Zygmund theorem, certify a candidate profile's global weak-Lorentz norm, fix a nonconstant harmonic pressure component, or validate the profile certificate.
+The regression checks exact rational exponents in dimensions 2–5, the three-dimensional (\alpha=1) case, the threshold (\alpha=2/3), threshold characterization in dimensions 2–8, and rejection of the (p\le1) range. It does not numerically verify the Calderón–Zygmund theorem, certify a candidate profile's global weak-Lorentz norm, or validate the profile certificate. The pressure-gauge identification in Section 1 is conditional on the profile pressure-gradient bound recorded in `lean/README.md`.
 
 **Conclusion:** under the stated canonical-pressure and velocity hypotheses, the DSS pressure cutoff flux is (O(R^{-1})) at the candidate (r^{-1}) tail. This is a useful proof-audit improvement, not a profile-existence result or an unforced blow-up theorem.
 

@@ -12,7 +12,7 @@ B=\int_0^T\|\Omega(s)\|_2^2\,ds>0,
 \qquad
 Q=B^{-1}\int_0^T\int_{\mathbb R^3}|\Omega|^2\lambda_{\max}(S)^2\,dy\,ds.
 \]
-Since \(\lambda_{\max}(S)^2\le |S|_F^2\), it is enough to control \(\int |\Omega|^2|S|_F^2\).
+Since the incompressible strain is symmetric and trace-free in three dimensions, its sharp spectral bound is \(\lambda_{\max}(S)^2\le \tfrac23|S|_F^2\). Apply this pointwise before Hölder to gain the sharp algebraic factor \(2/3\).
 
 ## 2. Fixed-time estimate
 
@@ -32,9 +32,10 @@ where \(C_{CZ}\) includes the finite-dimensional tensor/operator constants. Höl
 \[
 \begin{aligned}
 \int_{\mathbb R^3}|\Omega|^2\lambda_{\max}(S)^2\,dy
-&\le \|\Omega\|_4^2\|S\|_4^2\\
-&\le C_{GN}^4C_{CZ}^2\|\Omega\|_2\|\nabla\Omega\|_2^3\\
-&=C_* B_s^{1/2}D_s^{3/2}.
+&\le \tfrac23\int_{\mathbb R^3}|\Omega|^2|S|_F^2\,dy\\
+&\le \tfrac23\|\Omega\|_4^2\|S\|_4^2\\
+&\le \tfrac23 C_{GN}^4C_{CZ}^2\|\Omega\|_2\|\nabla\Omega\|_2^3\\
+&=\tfrac23 C_* B_s^{1/2}D_s^{3/2}.
 \end{aligned}
 \]
 This estimate is scale-consistent in three dimensions.
@@ -44,7 +45,7 @@ This estimate is scale-consistent in three dimensions.
 If \(B_s\le B_*<\infty\) for every \(s\in[0,T]\) and \(D_s^{3/2}\) is integrable in similarity time, then
 \[
 \boxed{
-Q\le C_*\frac{B_*^{1/2}}{B}\int_0^T D_s^{3/2}\,ds<\infty.
+Q\le \tfrac23 C_*\frac{B_*^{1/2}}{B}\int_0^T D_s^{3/2}\,ds<\infty.
 }
 \]
 A convenient stronger sufficient hypothesis is \(\sup_sD_s<\infty\), in which case
@@ -55,6 +56,7 @@ These are genuine upper bounds, unlike the lower moment inequalities in the exis
 
 ## 4. What this does and does not close
 
+- The factor \(2/3\) is sharp among all symmetric trace-free 3-by-3 matrices, attained by eigenvalues \((2a,-a,-a)\), \(a>0\); see TRACEFREE_STRAIN_SPECTRAL_FACTOR.md and its exact-rational checker.
 - This supplies a rigorous route to finiteness of the enstrophy-weighted second strain moment for profiles with uniform-in-time enstrophy and the stated time-integrable derivative control.
 - It does **not** derive \(B_*\) or \(\int D_s^{3/2}\,ds\) from the averaged profile enstrophy identity alone. In particular, an average bound on \(D_s\) does not control its time \(L^{3/2}\) norm.
 - It does not provide a numerical value for \(C_*\). A computer-assisted certificate would need explicit constants for the chosen domain, Fourier convention and Riesz-transform norm.

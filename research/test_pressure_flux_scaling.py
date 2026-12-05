@@ -43,6 +43,24 @@ class PressureFluxScalingTests(unittest.TestCase):
                     F(dimension - 1) - 3 * alpha,
                 )
 
+    def test_threshold_characterization_across_dimensions(self):
+        delta = F(1, 12)
+        for dimension in range(2, 9):
+            threshold = pressure_flux_decay_threshold(dimension)
+            with self.subTest(dimension=dimension):
+                self.assertEqual(
+                    pressure_cutoff_flux_exponent(threshold, dimension), F(0)
+                )
+                self.assertFalse(
+                    pressure_cutoff_flux_vanishes(threshold, dimension)
+                )
+                self.assertFalse(
+                    pressure_cutoff_flux_vanishes(threshold - delta, dimension)
+                )
+                self.assertTrue(
+                    pressure_cutoff_flux_vanishes(threshold + delta, dimension)
+                )
+
     def test_local_l1_embedding_exponent(self):
         self.assertEqual(lorentz_local_l1_volume_exponent(F(3, 2), 3), F(1))
         self.assertEqual(lorentz_local_l1_volume_exponent(2, 4), F(2))
