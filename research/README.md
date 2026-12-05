@@ -334,3 +334,8 @@ The finite-part identity gives \(L\ge0\), not strict positivity by itself. A sep
 ## DSS zero-trace exclusion
 
 DSS_ZERO_TRACE_EXCLUSION_FROM_SHELL_AVERAGE_AND_TIME_REGULARITY.md combines the weak radial shell-average rate \(N(\rho)=L+O(e^{-2\rho})\) with the annular \(H^{-1}\)-to-\(L^\infty\) time modulus. An anisotropic cap-time argument gives \(W=O(r^{-11/9})\) if \(L=0\), hence a bounded \(L^3\) mild solution and a continuation contradiction. The exact-rational exponent and cap-constant audit is check_dss_zero_trace_exclusion.py. This is conditional on the canonical-pressure and profile hypotheses; it is not a profile-existence result.
+
+
+## Nonzero log-annular tangent
+
+DSS_NONZERO_LOG_ANNULAR_TANGENT_FROM_POSITIVE_TRACE.md extracts a locally uniform far-field tangent from the positive shell-average limit \(N(\rho)\to L>0\), using radial/angular Lipschitz bounds and the annular time modulus. Every log-annular slice of the tangent has squared \(L^2([0,P]\times S^2)\) norm \(PL\), so the tangent is nonzero. The theorem deliberately makes no limiting-PDE claim; pressure and profile scaling must be audited separately. Its rational constant checker is check_dss_nonzero_log_annular_tangent.py.
