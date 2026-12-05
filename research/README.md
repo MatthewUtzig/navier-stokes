@@ -21,3 +21,9 @@ Research notes are evidence-led. They do not replace the source paper, formal co
 
 - `WEAK_ANNULAR_SUBLEADING_TAIL_GAP.md` — removes differentiated asymptotic and pointwise pressure-gradient assumptions from the (1<\beta<3) DSS subleading-tail exclusion by weak annular rescaling; includes the global-flux elimination of the β=2 monopole.
 - `check_weak_annular_subleading_tail_gap.py` — exact-rational audit of the normalized annular powers, harmonic exception, and monopole flux coefficient.
+
+- `WEAK_RIESZ_PRESSURE_SCALING_AND_CUBIC_DSS_COEFFICIENT.md` — obtains the homogeneous pressure limit and cubic (r^{-3}) DSS coefficient from uniform velocity tails using Riesz-transform scaling and weak annular limits, without derivative-tail or pointwise pressure-gradient bounds.
+- `check_weak_riesz_pressure_scaling_and_cubic_dss_coefficient.py` — exact-rational audit of pressure-tail integrability, cubic scaling powers, DSS drift, and an axisymmetric pressure-dipole example.
+
+- `WEAK_RIESZ_PRESSURE_SCALING_AND_CUBIC_DSS_COEFFICIENT.md` — obtains the homogeneous pressure limit and cubic (r^{-3}) DSS coefficient from uniform velocity tails using Riesz-transform scaling and weak annular limits, without derivative-tail or pointwise pressure-gradient bounds.
+- `check_weak_riesz_pressure_scaling_and_cubic_dss_coefficient.py` — exact-rational audit of pressure-tail integrability, cubic scaling powers, DSS drift, and an axisymmetric pressure-dipole example.
