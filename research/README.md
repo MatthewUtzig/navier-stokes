@@ -81,3 +81,5 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 - [Weak DSS vorticity blow-down](DSS_VORTICITY_WEAK_BLOWDOWN_LIMIT.md) — distributional transport of far-field vorticity tangents under first-derivative decay.
 - [Velocity tangent Liouville lemma](DSS_VELOCITY_TANGENT_LIOUVILLE.md) — harmonic Liouville upgrade from vorticity transport to velocity transport.
 - [Nonzero tangent (L^3) obstruction](NONZERO_DSS_TANGENT_L3_OBSTRUCTION.md) — a nonzero weak-* velocity tangent forces essential unboundedness of the profile strong-(L^3) norm; the nonzero tangent and transfer estimates still require certification.
+
+- [Log-periodic l=1 pressure flux identity](RESONANT_R3_LOG_PERIODIC_PRESSURE_FLUX_IDENTITY.md) — exact source projection and periodic pressure response for smooth log-periodic tails; conditional analysis, not a profile construction or blow-up proof.
