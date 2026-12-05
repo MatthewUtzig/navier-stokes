@@ -41,6 +41,15 @@ Evidence levels are deliberately distinct:
 
 A successful numerical experiment is never promoted automatically to a theorem. A Lean-checked artifact must still correspond to the intended theorem statement and hypotheses.
 
+The result validator also requires a zero process exit code. Proof-grade
+statuses (interval-validated, Lean-kernel-checked, independently-proved)
+require at least one test and all listed tests to pass; failed or skipped
+checks block promotion. Numerical-only results may preserve failed exploratory
+tests but cannot be upgraded by classification. The classifier requires the
+explicit output of result validation and fails closed when it is omitted.
+These gates establish result-record integrity only; they do not independently
+verify numerical certificates or paper-to-formalization correspondence.
+
 ## Admission and resource policy
 
 The planner in `moana_admission.py` is a pure function: it does not contact hosts, launch jobs, transfer artifacts, or acquire leases. It fails closed when dispatch is disabled, operator approval is absent, identity attestation or a signed heartbeat is missing, the private route/handshake/transfer-cost path is unverified, telemetry is missing/stale/non-finite/over limits, persistent scratch is unavailable, a worker is busy, worker IDs are duplicated or their signed roles do not match the coordinator's exact canonical roster, or the kernel ABI/digest is unverified. The user-confirmed logical compute roster is `x24-01`, `x24-02`, `x24-i8g`, and `lanai2`; the separate `sparking-x24-spares` registration is a control-plane alias, not a compute worker. Each logical worker still requires an exact signed role match and independent physical identity, route, heartbeat, scratch, telemetry, and ABI attestations. The currently reachable lanai2 endpoint is x86_64, so its task ABI must be checked separately. A reachable IP or Desktop Commander device label is not an enrolled identity.

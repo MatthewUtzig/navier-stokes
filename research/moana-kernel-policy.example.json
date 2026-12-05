@@ -1,5 +1,5 @@
 {
-  "schema_version": "moana-admission-policy-v3",
+  "schema_version": "moana-admission-policy-v4",
   "dispatch_enabled": false,
   "operator_approval": false,
   "required_worker_role": "x24-compute",
@@ -16,6 +16,9 @@
   "worker_roster_sha256": "",
   "worker_roster_attestation_sha256": "",
   "worker_roster": {},
+  "max_heartbeat_age_seconds": 15,
+  "required_plugin_abi": "moana-plugin-abi-v1",
+  "required_kernel_digest_sha256": "",
   "max_parallel_jobs": 2,
   "max_jobs_per_worker": 1,
   "max_cpu_slots_per_worker": 2,

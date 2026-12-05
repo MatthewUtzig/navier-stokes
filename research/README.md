@@ -6,6 +6,8 @@ This directory contains independent reference checks and analytical audits suppo
 - [MOVING_LATTICE_PROFILE_RIGIDITY.md](MOVING_LATTICE_PROFILE_RIGIDITY.md) — a continuous-period group argument ruling out nonconstant stationary spatial profiles on an expanding lattice.
 - [BETCHOV_L2_PERIOD_AVERAGED_RESIDUAL_FLOOR.md](BETCHOV_L2_PERIOD_AVERAGED_RESIDUAL_FLOOR.md) — explicit peak-strain lower bound from a period-averaged residual budget.
 
+- [DSS periodic-coefficient Fourier resolvent](DSS_PERIODIC_COEFFICIENT_FOURIER_RESOLVENT.md) — proves the full Fourier multiplier formula for periodic coefficient ODEs, including resonant mean compatibility and a sharp Sobolev multiplier bound; exact-rational regression included.
+
 ## Reference certificate checks
 
 | Area | Implementation | Tests | Scope |
@@ -17,7 +19,19 @@ This directory contains independent reference checks and analytical audits suppo
 
 The B.39 diagonal-dominance condition is sufficient, not necessary. A failed sufficient witness is inconclusive. The bundle deliberately does not assume the B.41 global \(N\) matrix equals a sum of node \(N_\xi\) matrices until the exact theorem/certificate mapping establishes that identity.
 
+## Master baseline and state survey
+
+- [Master research prompt](MASTER_PROMPT.md) — governing branch instructions, including the 5 December radial-energy sign correction and Moana fleet admission gates.
+- [State of research survey](STATE_OF_RESEARCH_2026-12-05.md) — public research landscape plus the internal 13:15 UTC proof-audit update.
+
 ## DSS analytical audits
+
+- [Finite-radius critical-tail coefficient enclosure](FINITE_RADIUS_CRITICAL_TAIL_COEFFICIENT_ENCLOSURE_20261205.md) — corrected sign; lower/upper L bounds use E-4 nu G and explicitly retain the zero-trace branch when the certified lower endpoint is zero.
+
+- [Radial energy and spherical-trace sign correction](CRITICAL_TAIL_ENERGY_FLUX_IDENTITY.md) and [quantitative corrected trace law](QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md) correct the viscous term to E-4 nu G=R S+remainder. The radial identity proves L>=0, not L>0; downstream critical-L3 tail claims require an independent positive-trace argument. The zero-trace interpolation/Kato route is conditional on its six explicit gates.
+- [Zero-trace exclusion from the phase-resolved global energy ODE](DSS_ZERO_TRACE_GLOBAL_ENERGY_ODE.md) derives S(R)=O(R^-2) in the L=0 branch, passes the local energy identity to a periodic scalar ODE, and obtains uniform profile L2/H1/L3 bounds; Kato continuation then excludes a singular zero-trace profile under the stated strong-tail and reconstruction hypotheses.
+- check_dss_zero_trace_global_energy_ode.py checks the local-energy coefficients, radial decay powers, periodic-kernel normalization, and L2/L6-to-L3 interpolation with exact rational arithmetic; it does not verify the PDE passage or profile hypotheses.
+- The exact-rational spherical-trace regression now checks the corrected sign and an algebraically admissible L=0, G_infty>0 branch.
 
 - DSS_LOGARITHMIC_PHASE_WINDOW_FROM_POINTWISE_TAILS.md — sharpens the local similarity-time derivative envelope from a crude O(R) drift bound to O((log R)^(1/3)) under uniform pointwise velocity, derivative, Laplacian, and pressure-gradient tails; at the logarithmic radius R(M), this gives L_R=O(M) and a uniform positive phase-window lower bound. Conditional on all four tail hypotheses.
 - check_dss_logarithmic_phase_window.py and test_dss_logarithmic_phase_window.py — exact beta-integral and scaling regressions; they do not certify the profile tails or construct a DSS profile.
@@ -42,6 +56,8 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 - check_dss_subleading_tail_laplacian_l2.py — exact-rational regression for the radial integrability threshold \(\delta>1/2\), the leading \(r^{-1}\) nonintegrable tail, and the derivative/cutoff terms.
 - DSS_TAIL_TO_LAPLACIAN_L2_WITHOUT_TIME_DERIVATIVE_ASSUMPTION.md — an annular distributional test forces the leading homogeneous coefficient to be stationary without a bound on the time derivative of the remainder or exact DSS closure; heat-equation maximal regularity then yields local L2 control of the Laplacian for a subleading exponent delta>1/2.
 - check_dss_tail_annular_separation.py — exact-rational regression for the annular scaling exponents and the delta=1/2 endpoint; not a PDE proof.
+- DSS_GRADIENT_ENERGY_ZERO_SLICE_RIGIDITY.md — extends zero-slice uniqueness to non-L2 velocity profiles with finite L2 gradient/Laplacian; a trace-free gradient-energy identity plus relative DSS gives a positive uniform dot-H1 profile norm. Conditional on the subleading-tail and canonical-pressure bounds.
+- check_dss_gradient_energy_zero_slice_rigidity.py — exact-rational regression for the gradient-energy coefficients, Gagliardo–Nirenberg/Young exponents, and the sharp trace-free cubic matrix inequality; it does not prove the PDE identity or tail hypotheses.
 
 The global DSS plus uniform \(L^2\cap\dot H^1\) profile scenario would imply strong \(L^3\) control by interpolation and trigger the Escauriaza–Seregin–Šverák endpoint criterion. This is a conditional compatibility check, not a refutation: the exact spatial scope, profile norms, periodicity, and perturbation argument must be audited.
 
@@ -59,6 +75,12 @@ From the repository root:
     python3 -B research/test_dss_enstrophy_balance_check.py
 
 Latest recorded result: 146/146 synthetic tests pass (2026-12-05, after rebase onto current main).
+
+## Run the gradient-energy zero-slice checker
+
+    python3 -B research/check_dss_gradient_energy_zero_slice_rigidity.py
+
+This standalone exact-rational checker is not included in the 146-test suite. It checks algebraic coefficients and the trace-free cubic inequality on a finite exact test set; it does not verify the PDE integrations by parts, the tail lemma, or a DSS profile.
 
 ## Run the weak-L2 annular tail checker
 
@@ -108,7 +130,7 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 - [Weak DSS vorticity blow-down](DSS_VORTICITY_WEAK_BLOWDOWN_LIMIT.md) — distributional transport of far-field vorticity tangents under first-derivative decay.
 - [Velocity tangent Liouville lemma](DSS_VELOCITY_TANGENT_LIOUVILLE.md) — harmonic Liouville upgrade from vorticity transport to velocity transport.
 - [Floquet–Hodge gap for log-periodic velocity tails](DSS_FLOQUET_HODGE_GAP_FOR_LOG_PERIODIC_TAILS.md) — extends the sharp (4/3) spherical Hodge inequality to twisted log-periodic tangents, with explicit control of logarithmic oscillation and distance from the rotation-invariant Stokeslet subspace; conditional kinematic result, not a profile-existence or blow-up proof.
-- [DSS period-averaged critical-L3 tail lower bound](DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md) — derives logarithmically divergent profile L3 mass from the positive spherical energy-trace limit.
+- [DSS period-averaged critical-L3 tail lower bound](DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md) — derives logarithmically divergent profile L3 mass conditional on an independently established positive spherical energy-trace limit L>0; the corrected radial finite-part identity alone proves only L>=0.
 - [DSS profile-to-physical L3 growth](DSS_PROFILE_TO_PHYSICAL_L3_GROWTH_RATE.md) — transfers that profile lower bound to the localized whole-space solution using exponential similarity-variable L6 stability; conditionally gives an n^(1/3) L3 lower bound on a positive-measure subset of every sufficiently late similarity period.
 - [DSS critical-norm nonextendibility gate](DSS_L3_NONEXTENDIBILITY_FINAL_GATE_20261205.md) — records the precise suitable-weak-solution and finite-energy hypotheses under which terminal essential-unboundedness of the physical L3 norm rules out smooth continuation by the Escauriaza–Seregin–Šverák endpoint criterion; conditional, not a profile construction.
 - [Quantitative L3 transfer with vanishing tracking error on shrinking annuli](DSS_L3_QUANTITATIVE_VANISHING_ERROR_SHRINKING_ANNULI.md) — removes the prescribed exponential rate, selects each period's annulus from its actual L6 error envelope, and obtains a diverging positive-measure L3 lower bound while the physical annuli shrink to the singular point.
@@ -121,7 +143,10 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 - [DSS profile-to-physical finite-Lorentz growth](DSS_PROFILE_TO_PHYSICAL_FINITE_LORENTZ_GROWTH.md) — combines the nonzero radial velocity-tangent shell obstruction with exponential similarity-time L6 tracking; conditionally proves unbounded physical L^{3,q} norms for every finite q>=1 on a common positive-measure phase set.
 - [DSS physical finite-Lorentz checker](check_dss_profile_to_physical_finite_lorentz_growth.py) — exact-rational phase, shell-count, exponential-enclosure, and finite-volume stability-error checks using a synthetic fixture; it does not verify the profile or PDE hypotheses.
 - [Nonzero tangent (L^3) obstruction](NONZERO_DSS_TANGENT_L3_OBSTRUCTION.md) — a nonzero weak-* velocity tangent forces essential unboundedness of the profile strong-(L^3) norm; the nonzero tangent and transfer estimates still require certification.
+- [Positive trace forces a nonzero blow-down tangent](DSS_NONZERO_TANGENT_FROM_TRACE.md) — canonical Riesz pressure decay plus a profile-equation H^-1 time estimate yields uniform time Hölder control; Arzelà–Ascoli then passes the every-sphere trace lower bound to a nonzero tangent. The profile-to-solution L6 transfer and numerical certificate remain separate gates.
 - [DSS logarithmic critical-L3 tail threshold](DSS_CRITICAL_L3_TAIL_OBSTRUCTION_20261205.md) — exact (1/3) logarithmic decay threshold separating a sufficient strong-(L^3) endpoint obstruction from tails compatible with nonzero blow-down mass.
+- [Asymptotically DSS critical mixed-norm accumulation](ASYMPTOTIC_DSS_CRITICAL_MIXED_NORM_ACCUMULATION_20261205.md) — extends exact DSS period accumulation to profiles whose period translates converge in a nonzero critical Bochner norm; proves linear divergence of the physical critical mixed norm, conditional on that strong convergence.
+- [Asymptotically DSS accumulation checker](check_asymptotic_dss_critical_accumulation.py) — exact-rational checks of the positive period lower bound, linear partial-sum growth, and geometric noncritical weights; does not establish PDE profile convergence.
 
 - research/MOMENT_BASED_WEIGHTED_KORN_BETCHOV_CLOSURE.md replaces pointwise derivative-tail constants with direct weighted Korn correction moments and retains the exact weighted drift-diffusion and Betchov defects, yielding a certificate-ready scalar profile constraint; research/check_moment_based_weighted_korn_closure.py checks the rational dissipation optimizer.
 
@@ -286,7 +311,7 @@ Run the regression with:
 
 - The pure planner checks a four-worker, revision-pinned canonical roster; exact worker role, instance ID/type, architecture, VPC, and availability-zone matches; identity attestation; private-route and private-application-handshake evidence; no-NAT/IGW and transfer-cost-path evidence; fresh telemetry; CPU/I/O PSI; D-state count; memory/scratch capacity; root-disk utilization; CPU slots; and active jobs.
 - The v3 roster contract requires a canonical JSON SHA-256 digest, a non-empty board revision, a separate attestation digest from the trusted control plane, and worker receipts echoing the revision and roster digest. The digest covers exactly `role`, `instance_id`, `instance_type`, `architecture`, `vpc_id`, and `availability_zone` for each worker ID.
-- The planner does not itself verify cryptographic signatures, signed heartbeats, persistent-scratch mount attestation, plugin ABI, or kernel digest. Those remain host-control-plane prerequisites; the example policy leaves the roster empty/unattested and keeps dispatch disabled.
+- The planner now requires trusted-control-plane evidence for registration, signed-heartbeat freshness, persistent scratch mount identity, exact plugin ABI, and exact kernel digest, including SHA-256 evidence fields. It validates presence, freshness, and digest equality but does not itself verify the cryptographic signatures behind those attestations; the host control plane must do that. The example policy leaves the roster empty/unattested and kernel digest unset, and keeps dispatch disabled.
 - Dispatch requires explicit operator approval. The planner does not itself spawn LLM subagents or establish remote sessions; no such launch API is exposed by the connected tool surface.
 - `test_moana_admission_strict_numeric.py` adds fail-closed validation for malformed numeric telemetry, huge integer overflow, negative policy limits, and invalid PSI percentage thresholds.
 
@@ -319,6 +344,10 @@ Run the regression with:
 - [Exponential physical-time measure floor for DSS L3 blow-up windows](DSS_PHYSICAL_L3_WINDOW_MEASURE_FLOOR_20261205.md) converts the similarity phase-set measure into an exponential physical-time lower bound and an exact-rational enclosure. It corrects the reversed e^-x inequality; no polynomial 1/n duration claim is made.
 - Exact-rational checker: `check_dss_physical_l3_window_measure.py`.
 
+
+## Global pressure matching
+
+- [Global Riesz-pressure matching for log-periodic dipole tails](DSS_LOG_PERIODIC_GLOBAL_PRESSURE_DIPOLE_MATCHING.md) — computes the degree-one pressure kernel constant from a renormalized core stress moment and gives the Floquet multiplier and integrable-error extension.
 ## Endpoint uniform-integrability criterion for DSS L3 tracking
 - [Endpoint uniform-integrability criterion for DSS critical-L3 phase overlap](DSS_L3_ENDPOINT_UNIFORM_INTEGRABILITY.md) weakens the bounded `L^q_t H^1_x`, `q>3`, tracking hypothesis to uniform integrability of the cubic local-H1 envelope. It supplies an explicit tail-modulus inequality, recovers the previous power-moment rate, and shows why a bounded cubic moment without uniform integrability is insufficient.
 - Exact-rational checker: `check_dss_l3_endpoint_uniform_integrability.py`. Scalar checks only; the PDE derivation of uniform integrability remains open.
@@ -339,3 +368,84 @@ Run the regression with:
 ## Quantitative pressure resolvent bounds
 
 - [Quantitative Mellin resolvent bounds for nonresonant DSS pressure modes](DSS_PRESSURE_MELLIN_H2_ESTIMATES.md) — gives sharp uniform \(L^2\), logarithmic-derivative, angular-derivative and spectral-\(H^2\) constants for all pressure modes \(\ell\ge2\), with the degree-one core dipole treated separately.
+## Pressure Mellin multipoles
+
+- [Mellin filters and core multipoles for all DSS pressure harmonics](DSS_PRESSURE_MELLIN_MULTIPOLE_FILTERS.md) — gives the two-sided exponential filters for all \(\ell\ge2\), isolates the unique \(\ell=1,k=0\) persistent dipole resonance, and records the \(\ell=0\) global monopole compatibility.
+## Energy-class convergence-in-measure bridge for DSS L3 phase overlap
+- [Energy-class convergence-in-measure bridge for DSS L3 phase overlap](DSS_L3_ENERGY_CLASS_MEASURE_OVERLAP.md) proves that vanishing periodwise local `L^2` tracking plus a bounded periodwise local `L^2_t H^1_x` moment forces the set of times with large local `L^3` error to have measure tending to zero. This is sufficient for positive-measure high-profile phase overlap and removes the `q>3`/cubic-UI requirements from that specific nonextendibility gate; it does not prove full space-time `L^3` convergence.
+- Exact-rational checker: `check_dss_l3_energy_class_measure_overlap.py`.
+
+## Dual-lattice annihilator criterion for moving-period rigidity
+- **MOVING_LATTICE_DUAL_ANNIHILATOR_CRITERION.md** gives the exact closure of the additive period group generated by two full-rank lattices, in terms of integer dual resonances. It distinguishes full density from partial directional density and identifies the surviving characters.
+- Exact-rational/Pell companion: **check_moving_lattice_dual_annihilator.py**; unit tests: **test_moving_lattice_dual_annihilator.py**. These check rational residue-class kernels and small-period witnesses, not the double-annihilator theorem or any PDE statement.
+
+
+## Log-periodic pressure oscillation controlled by the Hodge defect
+- **DSS_LOG_PERIODIC_PRESSURE_OSCILLATION_HODGE_BOUND.md** derives the exact flux decomposition \(H=S'-T\) and bounds the nonzero log-frequency degree-one pressure coefficient by the Floquet–Hodge defect in the untwisted periodic case \(Q=I\). The zero-frequency harmonic dipole remains a separate global pressure-matching problem.
+- Algebraic regression: **check_dss_log_periodic_pressure_hodge_bound.py**; unit tests: **test_dss_log_periodic_pressure_hodge_bound.py**. These verify Fourier-multiplier inequalities and the manufactured-example norm ratio, not the PDE estimate itself.
+## First higher pressure resonance in an axisymmetric DSS tail
+
+- [First higher pressure resonance](DSS_PRESSURE_L3_LOG_RESONANCE_20261205.md) computes the first \(r^{-6}\) cross-interaction pressure source for the normalized axisymmetric non-tangential \(r^{-1}\) tail \(A_r=\alpha\cos\theta\), \(A_\theta=-\alpha\sin\theta/2\). Its \(l=3\) coefficient is \(-93\alpha^3/10\), independent of viscosity, and resonates with the \(r^{-4}P_3\) Laplacian kernel.
+- The resonance forces \(q_1^{\log}=-(93/70)\alpha^3r^{-4}\log r\,P_3\) and the divergence-free velocity log coefficient \(r^{-5}\log r\,\alpha^3((93/35)P_3e_r-(93/140)\nabla_{S^2}P_3)\), under the stated differentiated expansion. The \(l=3\) coefficient is unchanged by an arbitrary axisymmetric \(l=1\) pressure-dipole contribution.
+- research/check_pressure_l3_log_resonance.py uses exact rational polynomial arithmetic to check the leading pressure source, first correction, cross-interaction source, resonant coefficient, log-velocity divergence/momentum cancellation, and invariance under an axisymmetric l=1 pressure dipole.
+- Evidence boundary: this is a conditional asymptotic calculation for one angular mode. It does not establish that the claimed profile has this tail, verify the missing certificate, or prove blow-up. The differentiated expansion and particular leading angular mode remain explicit hypotheses; the axisymmetric l=1 pressure dipole is shown not to affect the l=3 resonance.
+
+## Riesz pressure trace: corrected outward dilation limit
+- **RESONANT_R3_RIESZ_PRESSURE_TRACE_OUTWARD_LIMIT_CORRECTION.md** corrects the direction of the discrete dilation iteration for lambda=e^L>1, proves uniform Cauchy convergence along r_n=lambda^n rho, and obtains the periodic trace with O(r^-1) error, conditional on the established uniform increment estimate.
+- Exact-rational regression: **check_resonant_r3_riesz_pressure_trace_outward_limit.py**; unit tests: **test_resonant_r3_riesz_pressure_trace_outward_limit.py**.
+
+
+## Moana result evidence promotion gate
+- [Moana result-evidence gate hardening](MOANA_RESULT_EVIDENCE_GATE_HARDENING_20261205.md) records fail-closed validation for nonzero exit codes, proof-grade test completion, malformed nested records, and mandatory explicit validation before claim classification.
+- Regression coverage: `research/test_moana_contracts.py`. Structural result integrity does not replace independent certificate, Lean, or theorem-correspondence verification.
+
+## Moana live fleet recheck
+- [Live X48/X24 recheck at 12:55 UTC](MOANA_LIVE_FLEET_RECHECK_20261205T1255Z.md) records current resource pressure, scratch observations, coordinator timeouts, and the continuing no-dispatch decision.
+
+
+## DSS global H1 tracking to BKM divergence
+- [Global DSS H1 tracking to BKM transfer](DSS_GLOBAL_H1_TRACKING_TO_BKM_TRANSFER.md) proves a positive BKM contribution on every sufficiently late similarity period from global homogeneous-H1 tracking and nonzero local vorticity mass. Its hypotheses remain conditional on the exact profile and stability theorem.
+- Exact-rational checker and regression: `check_dss_h1_tracking_to_bkm.py`, `test_dss_h1_tracking_to_bkm.py`. The regression's spatial tail-radius check uses the spatial-decay constant, not the independent time-derivative bound.
+
+## DSS BKM Sobolev and Besov hierarchy
+- [DSS-to-BKM Sobolev/Besov hierarchy](DSS_BKM_SOBOLEV_BESOV_HIERARCHY.md) extends the H^{8/3} corollary to every homogeneous H^s order s>5/2 and gives the homogeneous Besov endpoint embedding bound. It is conditional on the BKM slab lower bound and does not certify the DSS profile.
+- Exact-rational checker and tests: `check_dss_bkm_sobolev_besov_hierarchy.py`, `test_dss_bkm_sobolev_besov_hierarchy.py`.
+
+## Uniform all-late-time physical critical-L3 growth
+- [Uniform physical L3 logarithmic growth from growing-radius DSS tracking](DSS_UNIFORM_PHYSICAL_L3_LOG_RATE_20261205.md) uses the paper's uniform profile log-tail lower bound and exponential homogeneous-H1 tracking. Taking a similarity radius that grows exponentially more slowly than the inverse tracking error gives an all-sufficiently-late-times physical bound, rather than only a high-norm sequence or positive-measure windows.
+- The note includes a rational onset inequality and the coefficient/onset tradeoff as the radius-growth rate approaches twice the stability rate.
+- Exact-rational checker: `check_dss_uniform_physical_l3_log_rate.py`; unit tests: `test_dss_uniform_physical_l3_log_rate.py`. The checker validates scaling, Hölder loss, and rational onset only; profile and stability constants remain externally certified inputs.
+
+
+## Exact divergence-free Hodge sharpening for DSS-to-BKM transfer
+- The global tracking-to-BKM estimate uses the homogeneous Hodge identity to obtain `||curl E||_2 = ||grad E||_2` for divergence-free tracking error, replacing the previous coarse `sqrt(2)`/`3/2` constant by `1`.
+- The exact-rational checker bounds the per-period curl-error integral from the tracking constant, period and exponential-decay envelope; regression tests verify the improved `2/3` error-budget factor.
+
+## Physical DSS mixed-norm period-sum audit
+
+- [DSS_PHYSICAL_MIXED_NORM_PERIOD_SUM_20261205.md](DSS_PHYSICAL_MIXED_NORM_PERIOD_SUM_20261205.md) — exact period decomposition of physical mixed norms under backward similarity variables; classifies terminal-time integrability by the scaling exponent and includes relative periodicity under orthogonal spatial monodromy.
+- [check_dss_physical_mixed_norm_period_sum.py](check_dss_physical_mixed_norm_period_sum.py) — exact-rational regression for critical velocity/gradient exponents, geometric period sums, and orthogonal invariance. It does not verify a PDE profile or construct blow-up.
+
+## DSS gradient blow-up phase audit
+
+- [DSS_GRADIENT_BLOWUP_PHASE_LOWER_BOUND_20261205.md](DSS_GRADIENT_BLOWUP_PHASE_LOWER_BOUND_20261205.md) — distinguishes a positive period-averaged profile gradient from a strict positive all-phase minimum; the former gives a repeated phase-window/subsequence lower bound, the latter a full-time two-sided rate; includes the reverse-triangle perturbation step for vanishing \\dot H^1 profile error.
+- [check_dss_gradient_blowup_phase_lower_bound.py](check_dss_gradient_blowup_phase_lower_bound.py) — synthetic rational regression for the logical distinction. It does not evaluate trigonometric functions or verify a PDE profile.
+## Physical mixed-norm scaling clarification (2026-12-05)
+
+- `DSS_PHYSICAL_MIXED_NORM_CRITICALITY_LEMMA_20261205T1145Z_GPT62.md` derives the exact physical-time weight for arbitrary spatial derivative order and dimension, distinguishing scale-critical physical norms from one-period profile norms. Its exact-rational checker covers dimensions 2–8 and derivative orders 0–3; this is a scaling identity, not a regularity theorem.
+- `DSS_PRESSURE_PROFILE_PHYSICAL_SCALING_AUDIT_20261205.md` derives the similarity-time translation induced by physical dilation, the exact pressure-gradient/time-Jacobian identity, and the exponential weights in physical mixed norms.
+- `DSS_L3_TIME_INTEGRATED_PRESSURE_VARIATION.md` and `check_dss_time_integrated_pressure_variation.py` now distinguish similarity-profile norms from physical-field norms and test phase-shift invariance and scaling exponents exactly.
+
+## Complete resonant pressure logarithm recursion
+
+- [Complete triangular inversion of the resonant radial pressure operator](D19_COMPLETE_RESONANT_LOG_RECURSION.md) derives the full lower-log polynomial particular solution for the decaying spherical-harmonic resonance, not only the leading logarithmic coefficient. For a polynomial source S(z), it gives an exact finite sum for every coefficient and keeps the Poisson sign convention explicit.
+- Exact rational checker: `check_d19_resonant_log_recursion.py`; regression: `test_d19_resonant_log_recursion.py`. These validate the radial ODE identity for one resonant angular channel; they do not compute the candidate profile's source projection or establish blow-up.
+
+## Nonresonant radial Floquet polynomial inverse
+
+- [Finite polynomial inverse for nonresonant radial Floquet modes](D19_NONRESONANT_FLOQUET_POLYNOMIAL_INVERSE.md) gives the exact finite Neumann inverse of the conjugated radial Laplacian on polynomial-log amplitudes whenever the radial indicial multiplier is nonzero. Resonant exponents are explicitly excluded and handled by the separate logarithmic recursion.
+- Exact rational checker: `check_d19_nonresonant_floquet_inverse.py`; regression: `test_d19_nonresonant_floquet_inverse.py`. This is a modewise operator identity, not a DSS profile calculation or blow-up result.
+## One-sign-swirl exclusion of the full leading toroidal DSS tangent
+- [Full toroidal-tail exclusion from angular momentum](DSS_AXISYMMETRIC_SWIRL_L1_TOROIDAL_EXCLUSION.md) first uses finite conserved axial angular momentum to force the periodic \(l=1\) projection to vanish, then uses strong local \(L^6\) tracking and the closed one-sign cone to show the entire leading \(F_\theta(\xi,\theta)\) vanishes. Under odd axisymmetric symmetry, the \(36/7\) Hodge gap follows from the remaining poloidal modes; higher-order/subleading swirl is not excluded.
+- Exact-rational scaling/spectral regression: **check_dss_axisymmetric_swirl_l1_toroidal_exclusion.py**; run in normal, **-O**, and **-OO** modes. The full sign-inheritance corollary is an analytic argument, not a finite-grid numerical check.
+- Evidence boundary: conditional on the profile's uniform far-field tangent expansion, periodicity, strict \(L^6\) tracking, one-sign swirl, and finite angular momentum. It excludes the complete leading toroidal tail; it does not construct a profile or prove blow-up.

@@ -252,3 +252,77 @@ This audit is explicitly static and does not refute the blow-up theorem. Reprodu
 - Córdoba–Martínez-Zoroa–Zheng (2026): https://doi.org/10.1007/s00205-026-02198-0
 
 **Bottom line:** the immediate high-value task is not to assume the unforced claim is true or false. It is to complete the end-to-end certificate → profile → exact solution → blow-up audit, while maintaining an independent construction and regularity track.
+
+
+## 8. Internal repository audit and research progress (5 December 2026, 13:15 UTC)
+
+A proof audit corrected a sign error in the repository's period-averaged radial energy identity. The correct finite-radius law is
+\[
+E(R)-4\nu G(R)=R E'(R)+\mathcal R(R),
+\]
+which implies
+\[
+E(R)=LR+4\nu G_\infty+O(R^{-1}),\qquad L\ge0,
+\]
+not a negative finite part and not automatic positivity of L. The case L=0 is compatible with G_infty>0 at the level of this identity. Consequently all critical-L3 tail lower bounds that require L>0 are now explicitly conditional on an independent positive-trace argument.
+
+The corrected trace estimate is S(R)=L+O(R^-2). The conditional anisotropic phase-interpolation/Kato route now uses this stronger decay and obtains |RW|=O(R^-2/9), |W|=O(R^-11/9), with an integrable radial L3 tail O(R^-5/3). Its six solution-class and regularity gates remain to be verified; it does not yet establish L>0 unconditionally.
+
+The finite-radius coefficient enclosure, its exact-rational verifier, and its example data were corrected. The verifier now tests both a positive-L enclosure and an algebraically admissible L=0, G_infty>0 case. Additional exact-rational checks passed for the spherical trace, finite-radius enclosure, anisotropic interpolation, critical-L3 estimate under L>0, and period-averaged Lp transition.
+
+Three independent cutoff estimates were also merged: interior pressure defect O(R^-2), pressure-gradient defect O(R^-3), a moving-cutoff similarity-time derivative budget, and a C1 dilation-family bound for the fixed-annulus Bogovskii correction. They are conditional estimates, not a solution of the PDE.
+
+GitHub merges: PR #358 (bad3335), #359 (793be8b), #360 (af603c4), and #368 (59d7be4). See the master prompt's dated session-correction section for the complete merge SHAs and assumptions.
+
+The Moana fleet audit remains fail-closed: four logical worker identities are recorded, but no complete signed worker enrollment, canonical endpoint mapping, persistent scratch attestation, or private VPC path has been verified. No worker or subagent was dispatched. The x48 coordinator had high load and I/O pressure during inspection. The one-hour work target was not completed in this chat block; continue the research cycle rather than treating this session as a completed hour.
+
+
+## 10. One-sign-swirl exclusion of the lowest toroidal DSS mode (5 December 2026)
+
+A new conditional obstruction links the physical angular-momentum invariant to the axisymmetric DSS far-field tangent.
+
+For \(\Gamma=r u_\theta\), the swirl equation is
+\[
+\partial_t\Gamma+u_r\partial_r\Gamma+u_z\partial_z\Gamma
+=\nu(\partial_{rr}-r^{-1}\partial_r+\partial_{zz})\Gamma.
+\]
+The equivalent \(\eta=u_\theta/r\) equation and the parabolic maximum principle preserve the sign of \(\Gamma\) when its initial sign is fixed. Under the stated decay, the finite axial angular momentum
+\[
+L_z=\int_{\mathbb R^3}\Gamma\,dx
+\]
+is conserved.
+
+Assume a backward-DSS profile tracks the physical rescaling globally in \(L^6\) at rate \(e^{-\kappa s}\) with the strict condition \(\kappa>1/4\), and has a uniform axisymmetric cylinder-tangent expansion. The \(l=1\) toroidal coefficient \(a(\xi)\), periodic in logarithmic radius, reconstructs a physical \(r^{-1}a(\log r)\sin\theta\) swirl tail. Local \(L^6\) convergence transfers the sign of the physical angular-momentum density to this tail. Thus \(a\) must have the sign of the physical swirl. If nonzero, its periodicity makes the angular momentum in a sequence of growing annuli increase like \(R^3\), contradicting the finite conserved total angular momentum. Therefore \(a\equiv0\).
+
+The first result removes the toroidal \(l=1\) projection. A subsequent sign-inheritance corollary (Section 11) strengthens this: under the same hypotheses the entire leading toroidal tangent \(F_\theta\) vanishes. Higher-order/subleading swirl is not excluded. Combining the full leading-tail exclusion with the odd-symmetry poloidal estimate gives the \(36/7\) gap for the leading odd axisymmetric tangent.
+
+Files added:
+- **research/DSS_AXISYMMETRIC_SWIRL_L1_TOROIDAL_EXCLUSION.md**
+- **research/check_dss_axisymmetric_swirl_l1_toroidal_exclusion.py**
+- Index entry in **research/README.md**
+
+Verification: the new exact-rational checker and the existing symmetry-Hodge checker both pass in normal, **-O**, and **-OO** modes; **git diff --check** passes. The checker covers transfer exponents, angular projection normalization, logarithmic shell scaling, and a finite exact-rational modal grid; the all-mode lower bounds follow from the displayed closed-form inequalities. It does not verify the PDE maximum principle or the profile/tracking hypotheses.
+
+Evidence status: **conditional analytic theorem**, not a profile construction and not a blow-up proof. The strict \(L^6\) tracking rate, uniform far-field tangent expansion, odd symmetry, one-sign swirl, and finite angular momentum must all be established for any proposed solution before the improved Hodge gap can be used.
+
+
+## 11. Full leading toroidal-tail exclusion by sign inheritance (5 December 2026)
+
+The angular-momentum theorem in Section 10 forces the periodic \(l=1\) projection
+\[
+a(\xi)=\frac{3}{8\pi}\int_{\mathbb S^2}\sin\theta\,F_\theta(\xi,\theta)\,d\omega
+\]
+to vanish. A further consequence of the same hypotheses is stronger than the original spectral statement: the entire leading toroidal coefficient \(F_\theta\) vanishes.
+
+On every compact physical annulus \(A\), sign preservation gives \(\sigma u_\theta(t)\ge0\). The strong local \(L^6\) tracking estimate implies
+\[
+\|(\sigma u_{{\rm prof},\theta}(t))_-\|_{L^6(A)}
+\le \|u_\theta(t)-u_{{\rm prof},\theta}(t)\|_{L^6(A)}\to0.
+\]
+The uniform far-field expansion then transfers this one-sign property to \(F_\theta(\log r,\theta)\) almost everywhere. Since \(a(\xi)=0\), the nonnegative weighted spherical integral of \(\sigma F_\theta\) is zero. Because \(\sin\theta>0\) off the measure-zero axis, \(F_\theta=0\) almost everywhere on the cylinder tangent (and pointwise for a continuous representative).
+
+Thus no toroidal harmonic survives at the leading \(\rho^{-1}\) order, including higher odd angular degrees. This does not exclude subleading swirl in the \(o(\rho^{-1})\) remainder or swirl confined to the physical core. Under the odd-axisymmetric symmetry hypotheses, the \(36/7\) Hodge gap follows from the remaining poloidal modes alone.
+
+The proof note was extended with the sign-inheritance lemma and the revised Hodge-gap consequence. The exact-rational checker remains a scaling/spectral regression; it does not numerically prove the sign-inheritance lemma. The latter is an analytic consequence of the strong local \(L^6\) limit, the uniform tangent expansion, and positivity of the angular weight.
+
+Evidence boundary remains unchanged: finite conserved angular momentum, one-sign swirl, strict \(\kappa>1/4\) global \(L^6\) tracking, and the uniform periodic far-field tangent expansion are hypotheses, not yet established for the candidate profile. This is a stronger conditional obstruction, not a profile construction or blow-up theorem.
