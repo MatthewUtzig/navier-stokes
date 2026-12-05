@@ -39,3 +39,20 @@ Fourier identities for fields on a fixed T^3 remain valid as standalone spatial 
 ## 4. Scope
 
 This is a coordinate/domain compatibility obligation, not a theorem excluding blow-up on T^3. It does not contradict a construction that separately handles the expanding torus or the periodic-domain problem by another method.
+
+## 5. Moving-lattice time derivative
+
+If a smooth profile is represented on the expanding torus, its periodicity condition is
+\[
+W(s,y+\ell(s)e_j)=W(s,y).
+\]
+Differentiating this identity at fixed y gives the compatibility relation
+\[
+\partial_sW(s,y+\ell e_j)
++\ell'(s)\partial_jW(s,y+\ell e_j)
+=\partial_sW(s,y),
+\qquad \ell'(s)=\tfrac12\ell(s).
+\]
+Thus \(\partial_sW\) is not itself periodic in the naive fixed-coordinate sense unless the spatial derivative term vanishes. A correct moving-lattice formulation must retain this transport term (or pull back to a fixed reference torus and derive the corresponding drift/metric terms). This is the concrete boundary-condition term that is lost by simply reusing a fixed-T3 profile equation.
+
+The relation is a chain-rule identity, not a contradiction: it does not force an s-dependent profile to be spatially constant.
