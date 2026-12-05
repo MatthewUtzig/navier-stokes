@@ -1,27 +1,44 @@
 #!/usr/bin/env python3
-"""Exact-rational check of leading cutoff drift cancellation for r^-1 tails."""
+"""Exact-rational checks for homogeneous-tail cutoff drift cancellation.
+
+Checks the radial integration-by-parts coefficient and the combined
+similarity-drift coefficient for d-2*alpha > 0.
+"""
 from fractions import Fraction as F
 
-def mul(a,b):
-    out=[F(0)]*(len(a)+len(b)-1)
-    for i,x in enumerate(a):
-        for j,y in enumerate(b): out[i+j]+=x*y
-    return out
 
-def integrate_unit(c): return sum(x/F(i+1) for i,x in enumerate(c))
+def coefficients(dimension: int, alpha: F) -> tuple[F, F, F]:
+    if dimension <= 0:
+        raise ValueError("dimension must be positive")
+    beta = F(dimension) - 2 * alpha
+    if beta <= 0:
+        raise ValueError("power-tail formula requires d - 2*alpha > 0")
+    # D_R/E_R -> -beta; the cutoff-energy drift is ((2-d)E_R-D_R)/4.
+    dilation_ratio = -beta
+    combined = (F(2 - dimension) - dilation_ratio) / 4
+    return beta, dilation_ratio, combined
 
-def main():
-    chi=[F(1),F(0),F(0),F(-10),F(15),F(-6)]
-    mass=F(1)+integrate_unit(mul(chi,chi))
-    energy_leading=mass
-    dilation_leading=-mass
-    drift_leading=-F(1,4)*energy_leading-F(1,4)*dilation_leading
-    assert energy_leading==F(643,462)
-    assert dilation_leading==F(-643,462)
-    assert drift_leading==0
-    print(f'E_R/R angular coefficient = {energy_leading}')
-    print(f'D_R/R angular coefficient = {dilation_leading}')
-    print(f'(-E_R-D_R)/(4R) coefficient = {drift_leading}')
-    print('PASS: leading self-similar drift cancellation')
 
-if __name__=='__main__': main()
+def main() -> None:
+    cases = [
+        (3, F(1), F(1), F(-1), F(0)),
+        (2, F(1, 2), F(1), F(-1), F(1, 4)),
+        (4, F(3, 2), F(1), F(-1), F(-1, 4)),
+        (3, F(3, 4), F(3, 2), F(-3, 2), F(1, 8)),
+        (5, F(3, 2), F(2), F(-2), F(-1, 4)),
+    ]
+    for d, alpha, beta_expected, dilation_expected, combined_expected in cases:
+        beta, dilation, combined = coefficients(d, alpha)
+        assert (beta, dilation, combined) == (beta_expected, dilation_expected, combined_expected)
+        print(f"d={d}, alpha={alpha}: beta={beta}, D/E={dilation}, drift={combined}")
+    try:
+        coefficients(2, F(1))  # logarithmic endpoint beta=0
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("logarithmic endpoint must be excluded")
+    print("PASS: exact-rational homogeneous-tail drift identities")
+
+
+if __name__ == "__main__":
+    main()

@@ -28,3 +28,31 @@ This is a structural consistency check for a candidate profile, not a blow-up co
 
 ## Reproduction
 Run `python3 research/check_cutoff_drift_cancellation.py`. Exact Fraction arithmetic verifies the cutoff mass 643/462, the opposite dilation coefficient, and exact cancellation of the leading drift contribution.
+
+## General dimension and homogeneous-tail check
+
+The same radial calculation gives a useful parameterized identity. In dimension
+`d`, suppose `W(r theta)=r^(-alpha) A(theta)+o(r^(-alpha))` with enough
+uniformity and domination for the rescaled annular integrals, and assume
+`beta=d-2 alpha>0` so the rescaled radial mass is integrable at the origin.
+Writing
+
+`M_R = R^beta (integral_0^infinity rho^(beta-1) chi(rho)^2 d rho)
+       (integral_S^(d-1) |A|^2 dtheta)`,
+
+we obtain `E_R=M_R+o(R^beta)` and, by integration by parts,
+`D_R=-beta M_R+o(R^beta)`. The similarity-drift contribution to the
+cutoff energy identity is `(2-d) E_R/4 - D_R/4`; its leading coefficient is
+
+`(2-d+beta)/4 = (1-alpha)/2`.
+
+Thus the critical velocity tail `alpha=1` cancels the leading drift term in
+**every dimension** for which the above power-tail integral applies. In 3D this
+is the familiar `r^(-1)` tail and `beta=1`, giving `D_R/E_R -> -1`. For
+`alpha != 1`, the leading drift has the sign and size prescribed by
+`(1-alpha)/2`; it must not be dropped. The endpoint `beta=0` is logarithmic
+and is not covered by this power-law rescaling formula.
+
+This is only a necessary asymptotic bookkeeping identity. It does not imply
+that such a tail solves the profile PDE, is divergence-free with admissible
+pressure, or generates a finite-energy initial-value blow-up.
