@@ -365,6 +365,9 @@ Run the regression with:
 - Exact-rational bound checker: `check_dss_l3_periodic_shear_energy_ui_obstruction.py`.
 
 
+## Quantitative pressure resolvent bounds
+
+- [Quantitative Mellin resolvent bounds for nonresonant DSS pressure modes](DSS_PRESSURE_MELLIN_H2_ESTIMATES.md) — gives sharp uniform \(L^2\), logarithmic-derivative, angular-derivative and spectral-\(H^2\) constants for all pressure modes \(\ell\ge2\), with the degree-one core dipole treated separately.
 ## Pressure Mellin multipoles
 
 - [Mellin filters and core multipoles for all DSS pressure harmonics](DSS_PRESSURE_MELLIN_MULTIPOLE_FILTERS.md) — gives the two-sided exponential filters for all \(\ell\ge2\), isolates the unique \(\ell=1,k=0\) persistent dipole resonance, and records the \(\ell=0\) global monopole compatibility.
