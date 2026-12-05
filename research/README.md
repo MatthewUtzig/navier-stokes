@@ -63,3 +63,5 @@ All fixtures are synthetic. The checkers validate only the supplied reference sc
 Never mark the Navier–Stokes problem proved based solely on a passing synthetic test, a numerical plot, or a Lean kernel check whose formal statement has not been matched to the paper.
 
 - research/RESIDUAL_AWARE_BETCHOV_TALENTI_PEAK_FLOOR.md derives a residual-aware Betchov–Talenti peak-enstrophy floor for smooth approximate DSS profiles under a uniform scalar residual-pairing margin; research/check_residual_aware_betchov_peak_floor.py checks the exact-rational minimization and constants. This is a conditional necessary bound, not a profile construction or blow-up theorem.
+
+- SPECTRAL_ALIGNMENT_STRAIN_SECOND_MOMENT.md now includes a whole-space direct Sobolev alternative for the enstrophy-weighted principal-strain second moment, with a sharp pointwise 1/3 factor and explicit scalar Sobolev constant; check_direct_sobolev_strain_second_moment.py checks the exact-rational matrix algebra and interpolation exponents. The bound remains conditional on uniform-in-time profile norms; periodic profiles require a separate torus estimate.

@@ -96,6 +96,63 @@ Q\leq\widehat Q_{\rm cap}
 \]
 If both enclosures are certified, use the smaller upper bound. The local route (3) does not require a global cap on \(\lambda_1\), but it does require a validated enclosure of the weighted local-eigenvalue integral \(\mathcal E\).
 
+### Direct Sobolev alternative without a Calderón–Zygmund constant
+
+There is a second analytic route to an upper bound for \(Q\) that avoids the Riesz-transform constant in the Gagliardo–Nirenberg/Calderón–Zygmund estimate.
+
+Write the antisymmetric part of the velocity gradient as
+\[
+K=\frac12(\nabla W-\nabla W^{\mathsf T}).
+\]
+For a divergence-free three-dimensional field,
+\[
+|\Omega|^2=2|K|_{\mathrm F}^2,\qquad
+|\nabla W|_{\mathrm F}^2=|S|_{\mathrm F}^2+|K|_{\mathrm F}^2.
+\]
+The trace-free spectral inequality \(\lambda_1^2\le\frac23|S|_{\mathrm F}^2\) and \(4ab\le(a+b)^2\) give the pointwise estimate
+\[
+\boxed{
+\lambda_1^2|\Omega|^2
+\le\frac43|S|_{\mathrm F}^2|K|_{\mathrm F}^2
+\le\frac13\bigl(|S|_{\mathrm F}^2+|K|_{\mathrm F}^2\bigr)^2
+=\frac13|\nabla W|_{\mathrm F}^4.
+}
+\tag{8}
+\]
+The factor \(1/3\) is sharp as a pointwise algebraic constant: equality is attained by \(S=\operatorname{diag}(1,-1/2,-1/2)\) and a skew matrix whose three independent entries have magnitude \(1/2\).
+
+For \(F=\nabla W\), scalar Sobolev applied to \(|F|\), the Kato inequality, and the Fourier identity \(\|\nabla^2W\|_2=\|\Delta W\|_2\) imply
+\[
+\|\nabla W\|_6\le C_S\|\Delta W\|_2,\qquad
+C_S=\frac{2^{2/3}}{\sqrt3\,\pi^{2/3}}.
+\]
+Interpolation between \(L^2\) and \(L^6\) gives
+\[
+\|\nabla W\|_4^4
+\le\|\nabla W\|_2\|\nabla W\|_6^3
+\le C_S^3\|\nabla W\|_2\|\Delta W\|_2^3.
+\]
+Consequently, if
+\[
+G_*=\sup_{s\in[0,P]}\|\nabla W(s)\|_2<\infty,\qquad
+H_*=\sup_{s\in[0,P]}\|\Delta W(s)\|_2<\infty,
+\]
+then
+\[
+\boxed{
+Q\le\widehat Q_{\mathrm{Sob}}
+:=\frac{C_S^3G_*H_*^3}{3\mathcal B},
+\qquad
+\frac{C_S^3}{3}=\frac{4}{9\sqrt3\,\pi^2}.
+}
+\tag{9}
+\]
+The displayed \(C_S\) is the Euclidean \(\mathbb R^3\) Sobolev constant; on \(\mathbb T^3\), replace it with a torus Sobolev estimate and retain the low-frequency term. Bound (9) is not asserted for periodic profiles as written.
+
+For divergence-free decaying fields, \(\|\nabla W\|_2=\|\Omega\|_2\) and \(\|\Delta W\|_2=\|\nabla\Omega\|_2\). Thus the required inputs are uniform-in-similarity-time enstrophy and enstrophy-dissipation bounds. A conditional route to such a uniform bound is being developed in PR #141 (periodic-profile H1-vorticity dissipation); its stronger profile hypotheses must be independently certified and do not follow from the averaged enstrophy identity alone.
+
+When available, use the minimum of the local spectral, cap-based, and direct Sobolev upper bounds. The Sobolev route replaces the unspecified Calderón–Zygmund operator constant by an explicit scalar Sobolev constant, but it requires uniform-in-time \(G_*\) and \(H_*\). The companion exact-rational checker, research/check_direct_sobolev_strain_second_moment.py, verifies the pointwise matrix inequality, its equality case, and the interpolation exponents; it does not verify the continuum Sobolev inequality or the profile hypotheses.
+
 The new observable \(\mathcal C\) is quartic in first derivatives of \(W\). It avoids the \(D_s^{3/2}\) similarity-time quantity required by the previous Sobolev route. This is a different certificate target, not a derivation of a bound for \(\mathcal C\) from the averaged enstrophy identity.
 
 ## 3. Alignment-improved mean
