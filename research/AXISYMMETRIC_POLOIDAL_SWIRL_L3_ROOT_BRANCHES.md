@@ -1,7 +1,7 @@
 # Axisymmetric poloidal–swirl L3 gate: exact root branches and degeneracy
 
-**Date:** 2026-12-05  
-**Parent:** `AXISYMMETRIC_POLOIDAL_SWIRL_L3_CONDITION.md`  
+**Date:** 2026-12-05
+**Parent:** `AXISYMMETRIC_POLOIDAL_SWIRL_L3_CONDITION.md`
 **Status:** exact algebraic refinement of the finite-dimensional compatibility condition; not a Navier–Stokes profile or blow-up construction.
 
 ## 1. Compatibility polynomial
