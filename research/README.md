@@ -322,3 +322,8 @@ Run the regression with:
 
 - [Exponential profile-error to critical-observable accumulation](DSS_EXPONENTIAL_PROFILE_DEFECT_TO_CRITICAL_NORM_20261205.md) gives an explicit sufficient condition: uniform boundedness plus exponential convergence in the relevant profile norm makes the powered observable defect integrable, with error at most `a K^(a-1) C exp(-delta s0)/delta`. This supplies a quantitative route to the preceding asymptotic-periodicity lemma, but proving the PDE provides that decay remains open.
 - Exact-rational regression: `check_dss_exponential_profile_defect.py` checks the bounded-interval power inequality and integrated prefactor; it does not establish any PDE stability estimate.
+
+## Finite-rotation-group DSS spectral gaps
+
+- [Finite-rotation symmetry gaps for DSS radial tails](DSS_FINITE_ROTATION_GROUP_SPECTRAL_GAPS_20261205.md) classifies the first invariant spherical-harmonic degree for all finite rotation groups in three dimensions: cyclic, dihedral, tetrahedral, octahedral, and icosahedral. It converts each exact gap into the sharp quintic-cutoff energy coefficient. Application to the published profile remains conditional on its actual certificate symmetry group.
+- Exact-integer/Fraction checker: `check_finite_rotation_group_spectral_gaps.py`; no floating-point trigonometry or external packages are used.
