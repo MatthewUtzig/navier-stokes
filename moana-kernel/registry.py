@@ -35,21 +35,80 @@ def safe_artifact_path(root: Path, value: Any) -> Path:
     if not isinstance(value, str) or not value or "\\" in value:
         raise ValueError("artifact path must be a nonempty POSIX relative path")
     rel = PurePosixPath(value)
-    if rel.is_absolute() or ".." in rel.parts or "." in rel.parts:
+    raw_parts = value.split("/")
+    if (rel.is_absolute() or not rel.parts
+            or any(part in {"", ".", ".."} for part in raw_parts)):
         raise ValueError(f"unsafe artifact path: {value}")
-    target = (root / Path(*rel.parts)).resolve()
+
+    # Reject symlinks in every path component, not merely escapes after resolve().
+    # This keeps a pack from aliasing files outside its declared artifact tree.
+    root_resolved = root.resolve()
+    candidate = root_resolved
+    for index, part in enumerate(rel.parts):
+        candidate = candidate / part
+        try:
+            mode = candidate.lstat().st_mode
+        except OSError as exc:
+            raise ValueError(f"artifact is missing or inaccessible: {value}") from exc
+        if stat.S_ISLNK(mode):
+            raise ValueError(f"symlink artifact paths are not allowed: {value}")
+        if index < len(rel.parts) - 1:
+            if not stat.S_ISDIR(mode):
+                raise ValueError(f"artifact path component is not a directory: {value}")
+        elif not stat.S_ISREG(mode):
+            raise ValueError(f"artifact is not a regular file: {value}")
+
+    target = candidate.resolve(strict=True)
     try:
-        target.relative_to(root.resolve())
+        target.relative_to(root_resolved)
     except ValueError as exc:
         raise ValueError(f"artifact escapes pack root: {value}") from exc
-    if not target.is_file():
-        raise ValueError(f"artifact is missing or not a regular file: {value}")
     return target
 
 
-def sha256_file(path: Path) -> str:
+def open_regular_file_beneath(root: Path, value: Any):
+    """Open a regular pack file without following symlinks in any component."""
+    if not isinstance(value, str) or not value or "\\" in value:
+        raise ValueError("artifact path must be a nonempty POSIX relative path")
+    raw_parts = value.split("/")
+    rel = PurePosixPath(value)
+    if (rel.is_absolute() or not rel.parts
+            or any(part in {"", ".", ".."} for part in raw_parts)):
+        raise ValueError(f"unsafe artifact path: {value}")
+
+    nofollow = getattr(os, "O_NOFOLLOW", None)
+    directory = getattr(os, "O_DIRECTORY", None)
+    if nofollow is None or directory is None or os.open not in os.supports_dir_fd:
+        raise ValueError("platform lacks safe dirfd/O_NOFOLLOW support; refusing artifact read")
+    cloexec = getattr(os, "O_CLOEXEC", 0)
+    dir_flags = os.O_RDONLY | directory | nofollow | cloexec
+    file_flags = os.O_RDONLY | nofollow | cloexec
+    root_path = root.resolve(strict=True)
+    root_fd = os.open(root_path, dir_flags)
+    current_fd = root_fd
+    try:
+        for part in rel.parts[:-1]:
+            next_fd = os.open(part, dir_flags, dir_fd=current_fd)
+            if current_fd != root_fd:
+                os.close(current_fd)
+            current_fd = next_fd
+        file_fd = os.open(rel.parts[-1], file_flags, dir_fd=current_fd)
+        try:
+            if not stat.S_ISREG(os.fstat(file_fd).st_mode):
+                raise ValueError(f"not a regular artifact file: {value}")
+            return os.fdopen(file_fd, "rb")
+        except Exception:
+            os.close(file_fd)
+            raise
+    finally:
+        if current_fd != root_fd:
+            os.close(current_fd)
+        os.close(root_fd)
+
+
+def sha256_file(root: Path, value: Any) -> str:
     digest = hashlib.sha256()
-    with path.open("rb") as stream:
+    with open_regular_file_beneath(root, value) as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
@@ -59,21 +118,21 @@ def validate_pack(pack_root: str | Path) -> dict[str, Any]:
     root = Path(pack_root).resolve()
     errors: list[str] = []
     warnings: list[str] = []
-    manifest_path = root / "manifest.json"
-    if not manifest_path.is_file():
+    try:
+        with open_regular_file_beneath(root, "manifest.json") as stream:
+            manifest = json.loads(stream.read().decode("utf-8"))
+    except FileNotFoundError:
         return {
             "manifest_valid": False, "artifact_hashes_valid": False,
             "trusted": False, "execution_allowed": False,
             "dispatch_authorized": False, "errors": ["manifest.json is missing"],
             "warnings": [],
         }
-    try:
-        manifest = json.loads(manifest_path.read_text())
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         return {
             "manifest_valid": False, "artifact_hashes_valid": False,
             "trusted": False, "execution_allowed": False,
-            "dispatch_authorized": False, "errors": [f"cannot read manifest: {exc}"],
+            "dispatch_authorized": False, "errors": [f"cannot read manifest safely: {exc}"],
             "warnings": [],
         }
     if not isinstance(manifest, dict):
@@ -163,7 +222,7 @@ def validate_pack(pack_root: str | Path) -> dict[str, Any]:
             continue
         try:
             artifact = safe_artifact_path(root, path_value)
-            actual_hash = sha256_file(artifact)
+            actual_hash = sha256_file(root, path_value)
         except (OSError, ValueError) as exc:
             errors.append(str(exc))
             hashes_valid = False
@@ -173,8 +232,9 @@ def validate_pack(pack_root: str | Path) -> dict[str, Any]:
             hashes_valid = False
         if role in {"input-schema", "output-schema"}:
             try:
-                json.loads(artifact.read_text())
-            except (OSError, json.JSONDecodeError) as exc:
+                with open_regular_file_beneath(root, path_value) as stream:
+                    json.loads(stream.read().decode("utf-8"))
+            except (OSError, ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
                 errors.append(f"invalid JSON schema artifact {path_value}: {exc}")
         artifact_map[path_value] = {"sha256": expected_hash, "role": role}
 
