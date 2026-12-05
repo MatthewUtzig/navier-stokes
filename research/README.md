@@ -352,3 +352,7 @@ Run the regression with:
 - The resonance forces \(q_1^{\log}=-(93/70)\alpha^3r^{-4}\log r\,P_3\) and the divergence-free velocity log coefficient \(r^{-5}\log r\,\alpha^3((93/35)P_3e_r-(93/140)\nabla_{S^2}P_3)\), under the stated differentiated expansion. The \(l=3\) coefficient is unchanged by an arbitrary axisymmetric \(l=1\) pressure-dipole contribution.
 - research/check_pressure_l3_log_resonance.py uses exact rational polynomial arithmetic to check the leading pressure source, first correction, cross-interaction source, resonant coefficient, log-velocity divergence/momentum cancellation, and invariance under an axisymmetric l=1 pressure dipole.
 - Evidence boundary: this is a conditional asymptotic calculation for one angular mode. It does not establish that the claimed profile has this tail, verify the missing certificate, or prove blow-up. The differentiated expansion and particular leading angular mode remain explicit hypotheses; the axisymmetric l=1 pressure dipole is shown not to affect the l=3 resonance.
+
+## Riesz pressure trace: corrected outward dilation limit
+- **RESONANT_R3_RIESZ_PRESSURE_TRACE_OUTWARD_LIMIT_CORRECTION.md** corrects the direction of the discrete dilation iteration for lambda=e^L>1, proves uniform Cauchy convergence along r_n=lambda^n rho, and obtains the periodic trace with O(r^-1) error, conditional on the established uniform increment estimate.
+- Exact-rational regression: **check_resonant_r3_riesz_pressure_trace_outward_limit.py**; unit tests: **test_resonant_r3_riesz_pressure_trace_outward_limit.py**.
