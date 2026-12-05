@@ -85,3 +85,40 @@ The convection and pressure bounds in Section 3 are intentionally conservative; 
 5. Compare the resulting boundary-flux conditions with the certificate's decay and symmetry constraints.
 
 **Conclusion:** the compact-cutoff energy identity is rigorous at finite radius and shows exactly where a naive global energy contradiction fails. The critical $r^{-1}$ velocity tail makes the dilation boundary flux potentially order $R$, so the far-field flux is a substantive part of the profile problem.
+
+
+## 7. Leading dilation flux from a critical far-field profile
+
+The potentially linear cutoff term can be sharpened if the profile has a uniform angular asymptotic expansion
+
+$$
+W(s,r\theta)=r^{-1}A(s,\theta)+o(r^{-1})
+$$
+
+on the cutoff annulus, with an error uniform enough in $(s,\theta)$ to pass through the annular integral. For the dilation flux appearing in Section 2,
+
+$$
+D_R(s)=\int |W|^2 y\cdot\nabla(\chi_R^2)\,dy,
+$$
+
+write $r=R\rho$. Since $y\cdot\nabla(\chi_R^2)=\rho(\chi^2)'(\rho)$ and $dy=r^2dr\,d\theta$, the leading term is
+
+$$
+D_R(s)=R\left(\int_0^\infty \rho(\chi^2)'(\rho)\,d\rho\right)
+\left(\int_{\mathbb S^2}|A(s,\theta)|^2\,d\theta\right)+o(R).
+$$
+
+Because $\chi$ is compactly supported and equals one near zero, integration by parts yields
+
+$$
+\boxed{D_R(s)=-R\left(\int_0^\infty\chi(\rho)^2\,d\rho\right)
+\left(\int_{\mathbb S^2}|A(s,\theta)|^2\,d\theta\right)+o(R).}
+$$
+
+Thus the leading dilation flux is nonpositive and is strictly negative at order $R$ whenever the leading angular profile is nonzero. If the profile is periodic in $s$, the same formula can be averaged over one period, provided the asymptotic remainder is uniform and integrable in $s$. This coefficient depends on the cutoff through $\int\chi^2$ and on the profile through its angular $L^2$ mass; it is not determined by the pointwise upper bound $|W|\lesssim r^{-1}$ alone.
+
+For comparison, if $|W|=O(r^{-1})$, $|q|=O(r^{-2})$, and $|\nabla W|=O(r^{-2})$, the convection, pressure and diffusion-cross annular terms are each $O(R^{-1})$ (not merely $O(1)$). Hence they cannot cancel a nonzero order-$R$ dilation coefficient under these stronger asymptotics. This observation does not rule out a profile: it shows that any profile satisfying the full localized identity must have additional structure, a different asymptotic regime, or compensating terms not covered by these pointwise estimates. The conclusion is conditional on the stated uniform asymptotic expansion and the other bounds.
+
+### Exact cutoff coefficient check
+
+For the compactly supported quintic cutoff $\chi(\rho)=1$ for $\rho\le1$, $\chi(\rho)=1-10z^3+15z^4-6z^5$ for $z=\rho-1\in[0,1]$, and $\chi=0$ for $\rho\ge2$, direct polynomial integration gives $\int_0^\infty\chi^2\,d\rho=643/462$. Therefore the coefficient in $D_R$ is $-643R/462$ times the angular mass. The value is cutoff-specific; the sign and linear scaling are not.
