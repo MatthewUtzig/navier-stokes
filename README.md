@@ -95,3 +95,4 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 - research/STRAIN_TIME_SUPREMUM_PRODUCT_OBSTRUCTION.md derives the necessary condition \(\sqrt{A_*B_*}\ge 9\sqrt3\pi^2\nu/4\) by optimizing the Jensen/Sobolev/trace-free-strain combination (PR #98); its exact-rational companion checks the optimizing ratio and constants.
 - research/SESSION_HANDOFF_20261205_0840.md records the 08:40 UTC continuation, merged result, regression suite, and unresolved certificate/fleet blockers.
+- `research/QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md` sharpens the critical-tail radial energy identity to the pointwise-in-radius estimate `S(R)=L+O(R^-2)` for the period-integrated spherical velocity trace, with explicit constants from the profile decay bounds. `research/check_spherical_trace_tail_rate.py` checks the finite-part-to-trace algebra with exact rational arithmetic. This is a conditional necessary profile diagnostic.
