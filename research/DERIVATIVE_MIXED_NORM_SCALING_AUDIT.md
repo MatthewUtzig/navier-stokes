@@ -1,7 +1,7 @@
 # Derivative mixed-norm scaling: higher-order criticality audit
 
-**Date:** 2026-12-05  
-**Status:** exact dimensional calculation with rational regression tests; conditional on profile bounds  
+**Date:** 2026-12-05
+**Status:** exact dimensional calculation with rational regression tests; conditional on profile bounds
 **Scope:** extend the existing zeroth-order mixed-norm scaling audit to arbitrary spatial derivative order.
 
 ## 1. Similarity ansatz

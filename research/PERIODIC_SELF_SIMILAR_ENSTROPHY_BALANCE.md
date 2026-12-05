@@ -1,7 +1,7 @@
 # Necessary enstrophy balance for a periodic self-similar profile
 
-**Date:** 2026-12-05  
-**Status:** exact conditional identity; not an existence or blow-up theorem  
+**Date:** 2026-12-05
+**Status:** exact conditional identity; not an existence or blow-up theorem
 **Target:** smooth unforced 3D incompressible Navier–Stokes on `R^3`.
 
 ## 1. Profile equation and hypotheses

@@ -1,6 +1,6 @@
 # Exact audit: leading dilation flux for the quintic cutoff
 
-**Date:** 2026-12-05  
+**Date:** 2026-12-05
 **Status:** exact rational calculation; corrects a coefficient in the prior cutoff-energy note.
 
 ## Setup
