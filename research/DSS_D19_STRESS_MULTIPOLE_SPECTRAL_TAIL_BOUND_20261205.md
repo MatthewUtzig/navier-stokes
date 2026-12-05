@@ -2,9 +2,9 @@
 
 **Date:** 2026-12-05
 
-**Classification:** rigorous conditional truncation bounds for the exact stress-multipole functional, with an explicit uniform Hessian constant for the unnormalized \((\ell,m)=(39,38)\) harmonic. The bounds require certified Sobolev norms of the exact profile coefficients; those norms are not currently available from the public certificate.
+**Evidence class:** R2 for the exact Hessian maximization; the resulting spectral truncation estimate is conditional on certified Sobolev norms of the exact profile coefficients, which are not currently available from the public certificate.
 
-## 1. Uniform Hessian bound
+## 1. Sharpened uniform Hessian bound
 
 Use the unnormalized solid harmonic
 \[
@@ -20,23 +20,48 @@ H_{yy}=-1406\,z\,w^{36},
 H_{xz}=38\,w^{37},\qquad
 H_{yz}=i38\,w^{37},
 \]
-together with the symmetric entries; \(H_{zz}=0\). Since \(|z|\leq1\) and \(|w|\leq1\) on \(S^2\),
+together with the symmetric entries; \(H_{zz}=0\). Hence
 \[
-\|D^2H(\omega)\|_F^2
-=4\left(1406^2|z|^2|w|^{72}+38^2|w|^{74}\right)
-\leq4(1406^2+38^2)
-=76^2\cdot1370.
+\|D^2H\|_F^2
+=4\left(1406^2|z|^2|w|^{72}+38^2|w|^{74}\right).
 \]
-The same bound holds for \(\overline H\). Thus the explicit safe constant
+The sphere constraint is important: with \(t=|z|^2\in[0,1]\), one has
+\(|w|^2=1-t\). Set \(A=1406^2=37^2\,38^2\) and \(B=38^2\). Then
 \[
-\boxed{C_H=76\sqrt{1370}}
+\frac14\|D^2H\|_F^2
+=f(t):=(1-t)^{36}\bigl(B+(A-B)t\bigr).
 \]
-satisfies
+An exact differentiation and the identity \(A=37^2B\) give
+\[
+f'(t)
+=(1-t)^{35}\bigl(A-37B-37(A-B)t\bigr)
+=(1-t)^{35}\,37(A-B)\left(\frac1{38}-t\right).
+\]
+Thus \(f\) increases up to \(t=1/38\) and decreases thereafter. At this maximizer,
+\[
+f(1/38)=37\,38^2\left(\frac{37}{38}\right)^{36}.
+\]
+Consequently the exact maximum of the Frobenius norm on \(S^2\) is
+\[
+\boxed{
+C_H^\sharp
+=76\sqrt{37}\left(\frac{37}{38}\right)^{18}
+=\sqrt{\frac{4\,37^{37}}{38^{34}}}
+<287.
+}
+\]
+The same bound holds for \(\overline H\). For all complex vectors \(F,G\), Cauchy--Schwarz and \(\|D^2H\|_{op}\leq\|D^2H\|_F\) imply
 \[
 |F_jG_i\,\partial_i\partial_j\overline H(\omega)|
-\leq C_H|F(\omega)|\,|G(\omega)|
+\leq C_H^\sharp |F(\omega)|\,|G(\omega)|.
 \]
-for all complex vectors \(F,G\).
+This improves the previous safe constant \(76\sqrt{1370}\) by a factor
+\[
+\frac{76\sqrt{1370}}{C_H^\sharp}
+=\sqrt{\frac{1370}{37}}\left(\frac{38}{37}\right)^{18}
+>9.8.
+\]
+The angular and Fourier tail bounds below therefore use \(C_H^\sharp\) in place of the previous \(C_H\); every resulting truncation error is reduced by the same factor. The constant is the exact Frobenius maximum, not a claim that the bilinear operator norm itself is optimal.
 
 ## 2. Angular spectral truncation
 
@@ -60,7 +85,7 @@ bilinearity, the Hessian bound and Cauchy--Schwarz give
 \[
 \boxed{
 |\mathcal M(F,G)-\mathcal M(P_NF,P_NG)|
-\leq C_H(N+1)^{-\alpha}
+\leq C_H^\sharp(N+1)^{-\alpha}
 \left(
 \|F\|_{H^\alpha}\|G\|_{L^2}
 +\|F\|_{L^2}\|G\|_{H^\alpha}
@@ -86,7 +111,7 @@ F_{a,n,j}F_{b,-n,i}\,
 \partial_i\partial_j\overline H\,d\omega
 \right|
 \leq
-C_H(1+\xi_{M+1}^2)^{-\alpha/2}
+C_H^\sharp(1+\xi_{M+1}^2)^{-\alpha/2}
 \|F_a\|_{H^\alpha_sL^2_\omega}
 \|F_b\|_{L^2_sL^2_\omega}.
 }
@@ -102,14 +127,14 @@ The full zero-frequency coefficient is an ordered sum over the 20 radial pairs \
 \]
 One explicit combined bound is
 \[
-E_{\rm ang}(N)=C_H(N+1)^{-\alpha}
+E_{\rm ang}(N)=C_H^\sharp(N+1)^{-\alpha}
 \sum_{a+b=19}\left(
 \|F_a\|_{L^2_sH^\alpha_\omega}\|F_b\|_{L^2_sL^2_\omega}
 +\|F_a\|_{L^2_sL^2_\omega}\|F_b\|_{L^2_sH^\alpha_\omega}
 \right),
 \]
 \[
-E_{\rm time}(M)=C_H(1+\xi_{M+1}^2)^{-\alpha/2}
+E_{\rm time}(M)=C_H^\sharp(1+\xi_{M+1}^2)^{-\alpha/2}
 \sum_{a+b=19}
 \|F_a\|_{H^\alpha_sL^2_\omega}\|F_b\|_{L^2_sL^2_\omega}.
 \]
@@ -132,3 +157,14 @@ For a real-valued pressure, the \(m=-38\) coefficient is the complex conjugate o
 The bound is rigorous and converts infinite angular/Fourier sums into a finite calculation plus a quantified tail. It does not supply the missing Sobolev norms, the exact profile coefficients, or the finite truncated coefficient. Therefore it does not yet determine whether the actual order-19 resonance is nonzero.
 
 The next certificate-facing task is to extract or certify the coefficient-field Sobolev norms and then evaluate \(\mathcal R_{N,M}\) with outward-rounded interval arithmetic. The sign/nonvanishing conclusion is valid only if the certified finite part exceeds the complete tail bound.
+
+## 6. Reproducibility
+
+Run from the repository root:
+
+    python3 -B -W error research/check_dss_d19_stress_hessian_sharp_constant.py
+    PYTHONPATH=research python3 -B -W error -m unittest -v research.test_dss_d19_stress_hessian_sharp_constant
+
+The standard-library checker uses exact `fractions.Fraction` arithmetic. It verifies the derivative factorization, the critical point (t=1/38), the exact maximum (4\,37^{37}/38^{34}), the integer cap (C_H^\sharp<287), and the strict (>9.8) improvement over the previous envelope. The analytic derivative factorization in Section 1 proves the global maximum; the 1,004-point rational grid is an additional regression check, not a substitute for that proof.
+
+The six regression tests pass. This contribution improves the coefficient in the existing conditional D19 truncation bounds; it does not supply the missing profile coefficient norms or Appendix B certificate.
