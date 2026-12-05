@@ -1,7 +1,7 @@
 # Enstrophy balance under the theorem's polynomial profile decay
 
-**Date:** 2026-12-05  
-**Status:** conditional period-averaged identity proved by cutoff under the stated profile bounds; not an existence or blow-up theorem.  
+**Date:** 2026-12-05
+**Status:** conditional period-averaged identity proved by cutoff under the stated profile bounds; not an existence or blow-up theorem.
 **Target:** the unforced three-dimensional incompressible Navier–Stokes similarity-profile class.
 
 ## 1. Exact profile hypotheses
