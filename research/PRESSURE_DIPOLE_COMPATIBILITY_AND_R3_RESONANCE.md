@@ -1,0 +1,155 @@
+# Degree-one pressure compatibility and the resonant r^-3 profile coefficient
+
+**Date:** 2026-12-05
+**Status:** exact angular identity and conditional coefficient calculation
+**Scope:** unforced 3D Navier–Stokes similarity profiles; this is not a profile-existence or blow-up theorem.
+
+## 1. Leading homogeneous field and pressure equation
+
+Let
+\[
+a(y)=r^{-1}A(\theta),\qquad
+A=A_r\theta+A_T,\qquad \theta=y/r,
+\]
+where \(A_T\cdot\theta=0\). The divergence formula gives
+\[
+\nabla\cdot a=r^{-2}\big(A_r+\operatorname{div}_{S^2}A_T\big),
+\]
+so incompressibility is exactly
+\[
+A_r+\operatorname{div}_{S^2}A_T=0. \tag{1}
+\]
+
+Set \(b=(a\cdot\nabla)a=r^{-3}B(\theta)\) and
+\[
+H_A(\theta)=r^4\nabla\cdot b.
+\]
+For \(q=r^{-2}Q(\theta)\), the scalar polar Laplacian gives
+\[
+\Delta q=r^{-4}(\Delta_{S^2}+2)Q.
+\]
+Taking the divergence of the profile equation yields \(\Delta q=-\nabla\cdot b\), hence
+\[
+(\Delta_{S^2}+2)Q=-H_A. \tag{2}
+\]
+
+The operator \(\Delta_{S^2}+2\) has kernel exactly the degree-one spherical harmonics \(\operatorname{span}\{\theta_1,\theta_2,\theta_3\}\). Thus (2) is solvable only if the degree-one projection of \(H_A\) vanishes.
+
+## 2. Automatic cancellation of the degree-one obstruction
+
+Write \(B=B_r\theta+B_T\). The divergence formula for a degree-\(-3\) vector field gives
+\[
+H_A=-B_r+\operatorname{div}_{S^2}B_T.
+\]
+For each Cartesian coordinate \(\theta_k\), integration by parts on \(S^2\) gives
+\[
+\begin{aligned}
+\int_{S^2}\theta_k H_A
+&=-\int_{S^2}\big(\theta_kB_r+B_T\cdot\nabla_{S^2}\theta_k\big)\\
+&=-\int_{S^2}B_k.
+\end{aligned} \tag{3}
+\]
+Here \(\nabla_{S^2}\theta_k=e_k-\theta_k\theta\).
+
+The Cartesian component of the convective coefficient is
+\[
+B_k=-A_rA_k+A_T\cdot\nabla_{S^2}A_k.
+\]
+Using (1) once more,
+\[
+\begin{aligned}
+\int_{S^2}B_k
+&=-\int_{S^2}A_rA_k
+  -\int_{S^2}A_k\operatorname{div}_{S^2}A_T\\
+&=-\int_{S^2}A_rA_k+\int_{S^2}A_kA_r=0.
+\end{aligned}
+\]
+Consequently,
+\[
+\boxed{\int_{S^2}\theta H_A(\theta)\,d\theta=0.} \tag{4}
+\]
+
+This proves that the degree-one compatibility condition for (2) is automatic for every smooth divergence-free homogeneous degree-\(-1\) leading field. It is not an additional obstruction on \(A\).
+
+## 3. Pressure normalization and logarithms
+
+For spherical harmonic degree \(\ell\ne1\), equation (2) determines
+\[
+Q_\ell=\frac{(H_A)_\ell}{\ell(\ell+1)-2}.
+\]
+The degree-one component \(Q_1\) is not fixed by the exterior angular Poisson equation: it is a harmonic dipole term. Its value must be determined by the global pressure representation and any imposed symmetries; it must not be silently set to zero as a mere additive pressure constant.
+
+If the source had a nonzero degree-one component \(h_1\), a logarithmic pressure term could compensate for it because
+\[
+\Delta\big(r^{-2}\log r\,Y_1(\theta)\big)
+=-3r^{-4}Y_1(\theta).
+\]
+But (4) gives \(h_1=0\). Thus no degree-one logarithmic pressure correction is required at this order. This does not rule out logarithms generated at other orders or by weaker asymptotic hypotheses.
+
+## 4. Divergence closure of the r^-3 forcing
+
+Define
+\[
+F_A=-\nabla(r^{-2}Q)+\Delta a-b.
+\]
+It is homogeneous of degree \(-3\). Equation (2), equivalently \(\Delta q=-\nabla\cdot b\), and \(\nabla\cdot a=0\) imply
+\[
+\nabla\cdot F_A=-\Delta q+\Delta(\nabla\cdot a)-\nabla\cdot b=0. \tag{5}
+\]
+Thus, if \(F_A=r^{-3}\mathcal F_A(\theta)\), its angular coefficient satisfies the correct degree-\(-3\) constraint
+\[
+-\mathcal F_{A,r}+\operatorname{div}_{S^2}\mathcal F_{A,T}=0. \tag{6}
+\]
+This is precisely the constraint required of the degree-\(-3\) velocity coefficient; it is not the degree-\(-1\) constraint in (1).
+
+Assume the differentiated far-field expansion
+\[
+W=r^{-1}A(\theta)+r^{-3}C(s,\theta)+o(r^{-3}),
+\quad q=r^{-2}Q(\theta)+o(r^{-2}),
+\]
+with all remainders controlled strongly enough to match the \(r^{-3}\) terms. The similarity equation then gives
+\[
+(\partial_s-1)C=F_A. \tag{7}
+\]
+If \(F_A\) is independent of \(s\), the general solution is
+\[
+C(s)=-F_A+e^sD.
+\]
+A discrete twisted-periodicity condition whose spatial action is an \(L^2(S^2)\)-isometry forces \(D=0\), since \(e^P\|D\|_2=\|D\|_2\) for period \(P>0\). Therefore the formal coefficient is \(C=-F_A\), and (5) guarantees its divergence constraint.
+
+A velocity correction \(r^{-3}\log r\,D(s,\theta)\) has logarithmic coefficient \((\partial_s-1)D\) under the linear similarity drift. In the absence of a logarithmic forcing, twisted periodicity again forces \(D=0\). This excludes a log-velocity term at this order under the stated expansion assumptions; it is not a statement about the full asymptotic series.
+
+## 5. Exact worked regression example
+
+Take
+\[
+A(\theta)=(\theta_2,-\theta_1,0),\qquad
+a(x,y,z)=\left(\frac{y}{r^2},-\frac{x}{r^2},0\right).
+\]
+This is smooth on \(S^2\), tangential, divergence-free, and homogeneous of degree \(-1\). Direct differentiation gives
+\[
+b=(a\cdot\nabla)a=\left(-\frac{x}{r^4},-\frac{y}{r^4},0\right),
+\quad
+\nabla\cdot b=\frac{2(x^2+y^2-z^2)}{r^6}.
+\]
+The pressure
+\[
+q=-\frac{z^2}{r^4},\qquad Q=-\theta_3^2
+\]
+satisfies
+\[
+\Delta q=-\frac{2(x^2+y^2-z^2)}{r^6}=-\nabla\cdot b.
+\]
+In angular harmonics,
+\[
+H_A=2(1-2\theta_3^2)
+=\frac23-\frac83P_2(\theta_3),\qquad
+Q=-\frac13-\frac23P_2(\theta_3),
+\]
+so the pressure source has only degrees zero and two, with no degree-one component. The scalar polar Laplacian gives \(\Delta a=(-2y/r^4,2x/r^4,0)=-2a/r^2\), not zero. Including this term in \(F_A\) is necessary for the coefficient itself, while the pressure equation still guarantees \(\nabla\cdot F_A=0\). This gives an exact nontrivial check of the signs, radial powers, pressure equation, and divergence closure in (2)–(6).
+
+## 6. Scope and remaining obligations
+
+**Established:** the degree-one pressure-source cancellation (4), the pressure Poisson compatibility, the degree-\(-3\) divergence closure, and the conditional coefficient identities follow from exact spherical calculus and incompressibility.
+
+**Not established:** that an actual Alpöge–Buckmaster profile has the assumed differentiated expansion; that its global pressure has a particular dipole coefficient; that the expansion can be differentiated termwise; or that the profile exists. The certificate and its interval-arithmetic verification remain separate obligations. These identities do not prove finite-time blow-up or global regularity.
