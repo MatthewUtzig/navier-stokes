@@ -72,10 +72,36 @@ Run from the repository root:
     python3 moana-kernel/registry.py moana-kernel/packs/navier_stokes/finite_window_enstrophy
     python3 moana-kernel/packs/navier_stokes/finite_window_enstrophy/verify.py --self-test
 
+## Fleet admission and deployment status
+
+The repository's current pure fleet planner is research/moana_admission.py,
+with its example policy in research/moana-kernel-policy.example.json. It
+checks worker records for authenticated-registration, identity-attestation,
+signed-heartbeat, private-route, private application-handshake,
+transfer-cost-path, telemetry freshness, persistent scratch, resource limits,
+plugin ABI, and kernel-digest evidence. It does not contact hosts, verify
+cryptographic signatures itself, acquire real leases, transfer artifacts, or
+dispatch jobs. Its attestation booleans must be populated only by the
+authenticated control plane after trusted verification; never copy them from
+an untrusted worker JSON payload.
+
+M1 runtime leases are local accounting records, not Moana worker leases.
+They must not be used to bypass the fleet planner or the installed
+Kūkülü/Moana scheduler.
+
+At the 2026-12-05 review, the design identifies gary-i8g48 as the X48
+coordinator and three canonical X24 candidates. The fourth canonical X24
+identity, signed worker configurations, authenticated subagent endpoint, and
+verified X48-to-X24 private route were not available in the connected
+environment. The example policy keeps dispatch and operator approval false.
+Therefore the fleet remains observation-only; no worker dispatch or bulk
+artifact transfer is authorized by M1.
+
 ## Future stages
 
-- M2: authenticated X48 coordinator / four-X24 enrollment, signed leases,
-  private-VPC route verification, live telemetry, and bounded dispatch.
+- M2: connect the pure admission planner to the authoritative signed
+  X48/four-X24 enrollment and lease service, verify private-VPC routes and
+  transfer-cost paths, and add bounded dispatch only after operator approval.
 - M3: sandboxed plugin ABI and native module loading.
 - M4: Python-to-Zig differential kernels, ARM64 feature detection, and
   task-boundary plugin replacement.

@@ -114,13 +114,25 @@ def sha256_file(root: Path, value: Any) -> str:
     return digest.hexdigest()
 
 
+def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key in manifest: {key}")
+        result[key] = value
+    return result
+
+
 def validate_pack(pack_root: str | Path) -> dict[str, Any]:
     root = Path(pack_root).resolve()
     errors: list[str] = []
     warnings: list[str] = []
     try:
         with open_regular_file_beneath(root, "manifest.json") as stream:
-            manifest = json.loads(stream.read().decode("utf-8"))
+            manifest = json.loads(
+                stream.read().decode("utf-8"),
+                object_pairs_hook=_unique_json_object,
+            )
     except FileNotFoundError:
         return {
             "manifest_valid": False, "artifact_hashes_valid": False,
