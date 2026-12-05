@@ -657,10 +657,15 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - Run: `python3 -B research/test_dss_local_period_error_to_bkm_transfer.py`.
 
 
+## Candidate half-period rotational symmetry and critical-L3 transfer
+
+- [Half-period rotation doubles the DSS critical-L3 shell density](DSS_HALF_PERIOD_ROTATION_DOUBLES_L3_SHELL_DENSITY.md) uses the exact profile symmetry (W(s+S/2,y)=QW(s,Q^{-1}y)), with (Q) the candidate's (pi/19) rotation, to show that the far-field angular mass is (S/4)-periodic. This halves the log-radius shell spacing and doubles the profile's logarithmic (L^3)-mass coefficient. Combined with the single (kappain(0,1/4)) supplied by Theorem 1.1, it gives an all-time lower bound (8kappa m_0/S) for the scale-invariant physical (L^3) norm cubed divided by (log(T/(T-t))). Conditional on the far-field tail, positive trace, exact symmetry and stability hypotheses; it does not verify the missing certificate.
+- Exact-rational regression: **check_dss_half_period_rotation_l3_shell_density.py**. It checks cap/patch constants, the tail-radius threshold, the factor-of-two shell density, and the fixed-(kappa) transfer coefficient; it does not verify any PDE or certificate hypothesis.
+
 ## Fixed-phase log-shell trace from log-radius transport
 
 - [Fixed-phase logarithmic shell trace](DSS_FIXED_PHASE_LOG_SHELL_TRACE_FROM_LOG_RADIUS_TRANSPORT_20261205_GPT62.md) derives the missing all-phase shell lower bound from the profile equation, log-radius characteristic transport, relative DSS covariance, and the positive radial-trace limit. It retains the logarithmic pressure-gradient loss and works for orthogonal relative recurrence.
-- The result gives a uniform positive \(L^2\) logarithmic-shell trace, a fixed-phase annular \(L^3\) lower bound, and a uniform all-phase profile \(L^3\) tail. Combined with the separate global \(\dot H^1\) tracking estimate, it supplies the profile input for the conditional all-time shrinking-ball concentration theorem.
+- The result gives a uniform positive (L^2) logarithmic-shell trace, a fixed-phase annular (L^3) lower bound, and a uniform all-phase profile (L^3) tail. Combined with the separate global (dot H^1) tracking estimate, it supplies the profile input for the conditional all-time shrinking-ball concentration theorem.
 - Scope: conditional profile analysis only; the radial-trace limit, strong profile bounds, stability theorem, and numerical certificate remain separate verification obligations.
 
 
