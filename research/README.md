@@ -29,6 +29,9 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 
 ## DSS analytical audits
 
+- [DSS_QUANTITATIVE_LOCAL_SERRIN_MASS_FROM_PROFILE_ENSTROPHY_20261205.md](DSS_QUANTITATIVE_LOCAL_SERRIN_MASS_FROM_PROFILE_ENSTROPHY_20261205.md) — converts the uniform profile enstrophy floor and pointwise first/second derivative decay into an explicit fixed ball with a uniform positive velocity L^4^8 mass floor, strengthening the qualitative local Serrin obstruction.
+- [check_dss_quantitative_local_serrin_mass.py](check_dss_quantitative_local_serrin_mass.py) — exact-rational checks for the tail radius, volume bound, gradient-to-velocity witness, and positive local mass floor.
+
 - [THEOREM11_LOCAL_SERRIN_NORM_DIVERGENCE_20261205.md](THEOREM11_LOCAL_SERRIN_NORM_DIVERGENCE_20261205.md) — derives divergence of the velocity Serrin-critical L^8_t L^4_x norm from Theorem 1.1 using only global dot-H1 convergence, local Sobolev embedding, and positive periodic profile mass; gives an explicit NM+O(1) local-ball accumulation remainder without assuming global L^4 convergence.
 - [check_theorem11_local_serrin_norm_divergence.py](check_theorem11_local_serrin_norm_divergence.py) — exact-rational scaling, local embedding, eighth-power remainder, positive-mass, and exponential-summability checks.
 
