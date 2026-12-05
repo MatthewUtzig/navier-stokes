@@ -181,3 +181,49 @@ The companion checker verifies the trace-free eigenvalue factorization,
 the cap-to-frequency ratio algebra, and the branch point and matching of
 the amplitude-cap envelope. It does not compute a profile or prove the PDE
 identities.
+
+
+## 8. Quantitative strain-superlevel mass
+
+The same peak-time argument gives more than a supremum obstruction. For any
+threshold \(\theta<M_{\rm cap}\), the pointwise inequality
+\[
+\lambda_{\max}(S)\leq\theta+
+(\lambda_{\max}(S)-\theta)_+
+\]
+and (1) imply
+\[
+\int (\lambda_{\max}(S)-\theta)_+|S|^2\,dy
+\geq
+\frac34\nu Y_*^2+
+\left(\frac{3}{16}-\frac{\theta}{2}\right)X_*^2.
+\tag{7}
+\]
+If the right side is positive, the cap gives
+\[
+\boxed{
+\frac{\displaystyle\int_{\{\lambda_{\max}(S)>\theta\}}|S|^2\,dy}
+{\displaystyle\|S\|_2^2}
+\geq
+\frac{\left(\frac38+\frac32\nu r^2-\theta\right)_+}
+{M_{\rm cap}-\theta}.
+}
+\tag{8}
+\]
+In particular, at the universal threshold \(\theta=3/8\),
+\[
+\boxed{
+\int_{\{\lambda_{\max}(S)>3/8\}}|S|^2\,dy
+\geq\frac{3\nu Y_*^2}{4(M_{\rm cap}-3/8)},
+\qquad
+\frac{\int_{\{\lambda_{\max}(S)>3/8\}}|S|^2}
+{\|S\|_2^2}
+\geq\frac{3\nu r^2}{2(M_{\rm cap}-3/8)}.
+}
+\tag{9}
+\]
+Thus a candidate cannot satisfy the peak-time identity by concentrating an
+arbitrarily small amount of strain energy above \(3/8\) while keeping a
+fixed global strain cap. This is a strain-energy-weighted concentration
+condition, complementary to the vorticity-weighted tail estimates elsewhere
+in the repository.

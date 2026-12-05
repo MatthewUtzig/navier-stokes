@@ -34,3 +34,17 @@ Observed: 61 exact trace-free eigenvalue cases, 15 cap/frequency-ratio reduction
 ## Limits
 
 The checker verifies algebra only. It does not prove the profile PDE identities, the missing interval certificate, profile existence, or finite-time blow-up. A sampled strain maximum is not a certified global cap; candidate rejection requires rigorous enclosures.
+
+
+## Additional concentration consequence
+
+At the same peak time, for every threshold \(\theta\) below a certified
+global cap \(M_{cap}\),
+`integral (lambda_max(S)-theta)_+ |S|^2`
+is bounded below by
+`(3/4) nu Y_*^2 + (3/16-theta/2) X_*^2`.
+At \(\theta=3/8\), this reduces to
+`(3/4) nu Y_*^2`. Hence the fraction of strain energy in
+\(\{\lambda_{max}>3/8\}\) is at least
+`3 nu r^2 / (2(M_cap-3/8))`.
+The exact-rational checker now also verifies the superlevel-mass reductions.
