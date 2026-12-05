@@ -40,3 +40,20 @@ The repository's concrete `IsWeightValues` predicate (summarized in `FORMAL_JOIN
 ## Scope
 
 This audit does not establish or refute the claimed Navier–Stokes blow-up theorem. It narrows one potential interface-term objection and specifies the remaining certificate-to-formalization checks.
+
+
+## 8. Derivative-order trace for auxiliary epsilon/mu weights (2026-12-05)
+
+A source-level trace narrows the remaining auxiliary-weight interface question. `PieceWeights.wtGrad` is defined in `lean/CoerciveChallenge.lean:771` as
+
+```lean
+def wtGrad (f : Space → ℝ) (y : Space) : ℝ := ‖fderiv ℝ f y‖
+```
+
+The `IsWeightValues` hypotheses require `IsJoinedScalar 0` for epsilon and mu weights, i.e. continuity-level joins in the chart representation. A repository-wide Lean-source search for second-derivative operators applied to `m.epsP` or `m.muP` found no such use. Their explicit derivative-sensitive appearances in the cell-layer bounds are through `wtGrad` (for example `CellLayerChallenge.lean:3012`, `3363`, `3371`, `3388`, `3399`), which is first-order only. The remaining epsilon/mu occurrences in the set-piece coefficients use weight values, shares, speeds, or certificate bounds.
+
+Distributionally, a continuous piecewise-C1 scalar has a first weak derivative given by its piecewise classical first derivatives, with no surface delta: the delta appears upon taking a second derivative and is proportional to the jump in the first normal derivative. Thus the order-zero joins are consistent with the derivative order visible in these auxiliary-weight expressions; they do not by themselves support a second-derivative estimate for epsilon/mu weights.
+
+This is a scoped source audit, not a complete paper/certificate equivalence proof. Before upgrading the conclusion, reconcile the corresponding Appendix-B estimates and the external verifier's certificate fields, and ensure no omitted generated or external proof artifact differentiates these weights twice.
+
+**Updated conclusion:** the earlier auxiliary-weight concern is narrowed: within the checked-in Lean source, epsilon/mu weights are used with at most their first derivative, while the second-order multiplier fields `convD`/`convZ` separately carry global `ContDiff ℝ 2` hypotheses. No interface-jump counterexample to the encoded hypotheses has been found.
