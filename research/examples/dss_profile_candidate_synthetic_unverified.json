@@ -1,0 +1,9 @@
+{
+  "provenance": "synthetic template only; not a profile certificate",
+  "all_bounds_certified": false,
+  "cap_scope": "global",
+  "nu": {"lo": "1", "hi": "1"},
+  "X_peak": {"lo": "100", "hi": "101"},
+  "Y_peak": {"lo": "1", "hi": "2"},
+  "lambda_max_global_cap": {"lo": "10", "hi": "11"}
+}

@@ -61,3 +61,13 @@ least the fraction
 of the strain energy must lie in this biaxial-extension region. The
 algebraic checker now tests this fraction and its equality case at the
 minimal cap.
+
+
+## Certificate interval-audit utility
+
+Added `dss_profile_obstruction_audit.py` and its schema/interpretation
+note. The CLI uses exact rational input endpoints and dyadic integer-root
+enclosures for irrational constants. It reports REJECT only when certified
+intervals contradict a necessary inequality; otherwise it distinguishes
+PASS, INCONCLUSIVE, and NOT_REJECTED_BY_NECESSARY_TESTS. Its synthetic
+self-tests pass. No actual Appendix B certificate was available or evaluated.
