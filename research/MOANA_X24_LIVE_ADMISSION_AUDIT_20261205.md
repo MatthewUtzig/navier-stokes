@@ -66,3 +66,15 @@ The updated policy now requires:
 - unique worker IDs, nonnegative counters, finite telemetry, and exact Boolean policy flags.
 
 **Decision remains: dispatch disabled.** The current X24-D host is usable for local, low-footprint research in its existing checkout, but it is not an authenticated Moana worker. No inter-host artifact transfer or remote job dispatch was performed.
+
+## Fresh connected-device and worker-config probe — 2026-12-05 14:05 UTC
+
+This follow-up checked the current Desktop Commander device registry and bounded host configuration probes. It is intentionally conservative: a connected remote desktop is not an authenticated Kūkülü worker.
+
+- X48 `gary-i8g48` is online, ARM64, 192 CPUs. `~/.config/kukulu-fleet` contains only `coordinator-ca.crt`; `/mnt/voltmp` is mounted from `x48scratch[/megamauix-kukulu-worker]`. No signed worker config or approved `kukulu-fleet` wrapper was found in the bounded probe. Coordinator-only.
+- `ip-10-74-16-152` is online, ARM64, 96 CPUs. Its Kūkülü config directory likewise contains only `coordinator-ca.crt`; `/voltmp` is mounted from `/dev/nvme1n1[/megamauix-kukulu-worker]`. No worker identity/config was found. The mount alone is not enrollment or a lease.
+- `ip-10-74-16-123`, `ip-10-74-16-24`, and `ip-10-75-48-125` are online, ARM64; no Kūkülü worker config or Moana/Kūkülü mount was found in the bounded probes.
+- `lanai2` is online, x86_64, 16 CPUs; no Kūkülü worker config or Moana/Kūkülü mount was found. Do not assume its endpoint identity is interchangeable with a canonical X24 spare.
+- The canonical registrations `sparking-dev-spare-secondary-x24-01`, `sparking-dev-spare-secondary-x24-02`, and `sparking-x24-spares-i8g` were offline in the device registry. The fourth worker identity is not authenticated by the connected aliases.
+
+**Decision:** no X24 worker is currently admitted. No job was dispatched, no subagent delegation was performed, and no X48↔X24 bulk data was transferred. Do not infer same-VPC/private routing or zero AWS transfer cost from hostnames, RFC1918 addresses, or scratch mount labels. Continue only with low-priority coordinator-side review and local proof checks until canonical identity, signed enrollment, fresh health/lease, persistent scratch, and route/cost verification all pass.
