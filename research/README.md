@@ -38,6 +38,8 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 - check_weak_l2_subleading_dss_tail_gap.py — exact-rational regression for the slowly varying background, cross-interaction and self-interaction powers, residual scaling, DSS monodromy, and the \(\beta=2\) monopole exception.
 - DSS_SUBLEADING_TAIL_TO_LAPLACIAN_L2.md — combines leading weak-annular stationarity with a differentiated subleading tail to derive \(\Delta W\in L^2\) without a pointwise second-derivative hypothesis; explicitly avoids the invalid inference that an \(L^2\) combination separates into two \(L^2\) summands.
 - check_dss_subleading_tail_laplacian_l2.py — exact-rational regression for the radial integrability threshold \(\delta>1/2\), the leading \(r^{-1}\) nonintegrable tail, and the derivative/cutoff terms.
+- DSS_TAIL_TO_LAPLACIAN_L2_WITHOUT_TIME_DERIVATIVE_ASSUMPTION.md — an annular distributional test forces the leading homogeneous coefficient to be stationary without a bound on the time derivative of the remainder or exact DSS closure; heat-equation maximal regularity then yields local L2 control of the Laplacian for a subleading exponent delta>1/2.
+- check_dss_tail_annular_separation.py — exact-rational regression for the annular scaling exponents and the delta=1/2 endpoint; not a PDE proof.
 
 The global DSS plus uniform \(L^2\cap\dot H^1\) profile scenario would imply strong \(L^3\) control by interpolation and trigger the Escauriaza–Seregin–Šverák endpoint criterion. This is a conditional compatibility check, not a refutation: the exact spatial scope, profile norms, periodicity, and perturbation argument must be audited.
 
