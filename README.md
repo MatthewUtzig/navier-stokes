@@ -63,3 +63,5 @@ These notes are diagnostics, not claims that the announced theorem is false or i
 - `research/RESONANT_CUBIC_FAR_FIELD_EQUATION.md` derives the degree-`-3` resonant coefficient equation where pressure, viscosity, and quadratic convection enter at the same order.
 - `research/PRESSURE_RESONANCE_FAR_FIELD_COMPATIBILITY.md` derives the degree-one pressure resonance and proves its source orthogonality for a homogeneous divergence-free leading velocity; `research/check_pressure_resonance.py` checks the exact spectral and logarithmic coefficients.
 - `research/BORDERLINE_LOGLOG_REMAINDER_SHARPNESS.md` shows that a bare little-o two-term tail yields only an o(log R) remainder, not O(1); `research/check_borderline_loglog_remainder.py` illustrates the log-log counterexample.
+- `research/RENORMALIZED_REMAINDER_L1_CRITERION.md` states a direct L1 condition on the angularly integrated renormalized density that suffices for bounded (convergent) renormalized cutoff energy.
+- `research/DIVERGENCE_FREE_LOGLOG_TAIL_OBSTRUCTION.md` realizes the log-log obstruction with a smooth globally divergence-free kinematic field; it is not a Navier–Stokes profile.
