@@ -1,6 +1,6 @@
 # Global pressure-dipole matching at cubic far-field order
 
-**Date:** 2026-12-05  
+**Date:** 2026-12-05
 **Status:** conditional asymptotic lemma extending the resonant \(r^{-3}\) coefficient equation; no profile construction or blow-up theorem.
 
 ## 1. Setup
