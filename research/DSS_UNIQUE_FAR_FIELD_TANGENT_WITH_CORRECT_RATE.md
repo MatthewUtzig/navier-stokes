@@ -26,7 +26,7 @@ Assume:
    \[
    Z(s+P,\rho,\theta)=OZ(s,\rho,O^{-1}\theta).
    \]
-4. **Positive shell trace:** let L_E be the unnormalized trace coefficient lim E(R)/R > 0 and define Lambda_tr = L_E/P; the preceding positive-trace theorem supplies
+4. **Positive shell trace:** let E_int(R) denote the period-integrated energy, L_E := lim E_int(R)/R > 0, and Lambda_tr := L_E/P. This equals the normalized coefficient L_av in the zero-trace theorem because E_av = E_int/P; the preceding positive-trace theorem supplies
    \[
    N(\rho):=\frac1P\int_0^P\int_{S^2}|Z(s,\rho,\theta)|^2\,d\theta\,ds
    \longrightarrow \Lambda_{\rm tr}>0.
