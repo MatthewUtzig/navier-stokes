@@ -13,7 +13,7 @@
         },
         {
           "id": "interval_verifier_soundness",
-          "status": "partial"
+          "status": "partial_PR744_adapter_and_PR751_weighted_Neumann_primitive"
         },
         {
           "id": "appendix_B_predicate_coverage",
@@ -26,6 +26,14 @@
         {
           "id": "independent_certificate_reproduction",
           "status": "unproved"
+        },
+        {
+          "id": "weighted_interval_Neumann_primitive",
+          "status": "merged_PR751_exact_rational_regression_coverage"
+        },
+        {
+          "id": "V_matrix_companion_adapter",
+          "status": "merged_PR744_adapter"
         }
       ],
       "edges": [
@@ -44,6 +52,14 @@
         [
           "formal_theorem_hypothesis_match",
           "independent_certificate_reproduction"
+        ],
+        [
+          "weighted_interval_Neumann_primitive",
+          "interval_verifier_soundness"
+        ],
+        [
+          "V_matrix_companion_adapter",
+          "interval_verifier_soundness"
         ]
       ]
     },
@@ -53,23 +69,23 @@
       "nodes": [
         {
           "id": "similarity_time_convention_consistency",
-          "status": "partial"
+          "status": "corrected_merged_PR646_PR491"
         },
         {
-          "id": "a.e.-to-every-phase_equicontinuity_lemma",
-          "status": "derived_conditional"
+          "id": "a.e.-to-every-phase_Fatou_bound",
+          "status": "conditional_merged_PR491"
         },
         {
           "id": "uniform_phase_modulus_for_actual_energy",
-          "status": "unproved"
+          "status": "not_required_by_Fatou_argument"
         },
         {
           "id": "zero_trace_ESS_exclusion",
-          "status": "conditional_open_PR_491"
+          "status": "conditional_merged_PR491"
         },
         {
           "id": "nonzero_trace_necessary_condition",
-          "status": "conditional"
+          "status": "conditional_merged_PR491_PR717"
         }
       ],
       "edges": [
@@ -78,11 +94,7 @@
           "zero_trace_ESS_exclusion"
         ],
         [
-          "a.e.-to-every-phase_equicontinuity_lemma",
-          "zero_trace_ESS_exclusion"
-        ],
-        [
-          "uniform_phase_modulus_for_actual_energy",
+          "a.e.-to-every-phase_Fatou_bound",
           "zero_trace_ESS_exclusion"
         ],
         [
@@ -200,6 +212,106 @@
         [
           "coupled_Riccati_Fisher_feedback",
           "actual_PDE_blowup"
+        ]
+      ]
+    },
+    {
+      "id": "DSS-weak-profile-trace-ESS",
+      "priority": "P0",
+      "nodes": [
+        {
+          "id": "weak_profile_existence",
+          "status": "unproved"
+        },
+        {
+          "id": "literal_weak_profile_predicate",
+          "status": "defined_in_Lean_Challenge"
+        },
+        {
+          "id": "canonical_pressure_reconstruction",
+          "status": "conditional_merged_PR717"
+        },
+        {
+          "id": "local_energy_equality_at_weak_regularity",
+          "status": "conditional_merged_PR717"
+        },
+        {
+          "id": "weak_radial_trace_law",
+          "status": "conditional_merged_PR717"
+        },
+        {
+          "id": "zero_trace_implies_space_time_L2",
+          "status": "conditional_merged_PR717"
+        },
+        {
+          "id": "periodic_global_energy_ODE",
+          "status": "conditional_merged_PR717"
+        },
+        {
+          "id": "ESS_endpoint_contradiction",
+          "status": "conditional_merged_PR717"
+        },
+        {
+          "id": "strict_positive_radial_trace",
+          "status": "conditional_merged_PR717"
+        },
+        {
+          "id": "local_L3_essential_sup_divergence",
+          "status": "conditional_merged_PR717"
+        },
+        {
+          "id": "q6_time_concentration_logR_over_R7_2",
+          "status": "conditional_merged_PR717"
+        },
+        {
+          "id": "Appendix_B_certificate_replay",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "weak_profile_existence",
+          "literal_weak_profile_predicate"
+        ],
+        [
+          "literal_weak_profile_predicate",
+          "canonical_pressure_reconstruction"
+        ],
+        [
+          "canonical_pressure_reconstruction",
+          "local_energy_equality_at_weak_regularity"
+        ],
+        [
+          "local_energy_equality_at_weak_regularity",
+          "weak_radial_trace_law"
+        ],
+        [
+          "weak_radial_trace_law",
+          "zero_trace_implies_space_time_L2"
+        ],
+        [
+          "zero_trace_implies_space_time_L2",
+          "periodic_global_energy_ODE"
+        ],
+        [
+          "periodic_global_energy_ODE",
+          "ESS_endpoint_contradiction"
+        ],
+        [
+          "ESS_endpoint_contradiction",
+          "strict_positive_radial_trace"
+        ],
+        [
+          "strict_positive_radial_trace",
+          "local_L3_essential_sup_divergence"
+        ],
+        [
+          "strict_positive_radial_trace",
+          "q6_time_concentration_logR_over_R7_2"
+        ],
+        [
+          "Appendix_B_certificate_replay",
+          "weak_profile_existence"
         ]
       ]
     }
