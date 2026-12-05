@@ -1,0 +1,61 @@
+# Independent audit note: distributional interface terms in Appendix B
+
+**Date:** 2026-12-05  
+**Scope:** Piecewise-smooth multipliers across Sigma = {x3 = 0}.  
+**Status:** Exact distributional calculation; conditional diagnostic only. This note does not establish or refute the main blow-up theorem.
+
+## 1. Jump formula
+
+Let a be continuous and piecewise C2 on the two closed half-spaces, with one-sided traces of its first derivatives. Write [a] = a+|Sigma - a-|Sigma and [d3 a] = d3 a+|Sigma - d3 a-|Sigma. For continuous a, distributional differentiation gives
+
+    d_ij a = (d_ij a)_pw + [d3 a] delta_i3 delta_j3 delta_Sigma.
+
+Continuity removes the [a] d3(delta_Sigma) term. In invariant notation the singular Hessian is [d_n a] n tensor n delta_Sigma. Replacing the distributional Hessian by its almost-everywhere piecewise value loses this surface measure.
+
+## 2. Weighted curl identity and sign
+
+For v smooth, compactly supported and divergence-free, and smooth scalar a,
+
+    integral a (|grad v|^2 - |curl v|^2) dx
+      = integral d_i d_j a v_i v_j dx.
+
+Indeed, the pointwise difference is d_i v_j d_j v_i. Integrate first in i, then in j; terms containing div(v) vanish and the remaining term is the Hessian pairing. For continuous piecewise-C2 a, the correct right side is
+
+    integral_{R3 minus Sigma} (D2 a)_pw[v,v] dx
+      + integral_Sigma [d3 a] v3^2 dS.
+
+A positive normal-derivative jump contributes a nonnegative surface term. It cannot be bounded by an L-infinity bound on the piecewise Hessian alone.
+
+## 3. Explicit divergence-free witness
+
+Take a(x) = |x3|, so [d3 a] = 2 and the piecewise classical Hessian is zero. Choose nonzero phi in C_c^infinity(R2) with d1(phi) not identically zero, and chi in C_c^infinity(R) with chi(0)=1. Set
+
+    A = (0, phi(x1,x2) chi(x3), 0)
+    v = curl(A) = (-phi chi', 0, d1(phi) chi).
+
+Then v is smooth, compactly supported and divergence-free, while v3|Sigma = d1(phi) is not identically zero. Consequently,
+
+    integral a (|grad v|^2 - |curl v|^2) dx
+      = 2 integral_R2 |d1(phi)|^2 dx1 dx2 > 0,
+
+although the piecewise Hessian vanishes identically. This directly disproves any identity/inequality that drops the interface term while retaining only the piecewise Hessian.
+
+## 4. Relevance to the Appendix B multiplier audit
+
+Apply the jump formula separately to every multiplier used in the paper and formalization, including the Z- and D-weights. For each one, record: (1) continuity across every interface; (2) one-sided normal derivative traces; (3) sign and exact coefficient of each surface term; (4) whether the hypothesis imposes matching normal derivatives or stronger global C2 regularity; and (5) whether the certificate/verifier checks matching rather than merely cellwise bounds.
+
+A piecewise formula is safe only if the interface measure is included explicitly or the joins make its coefficient vanish. This witness diagnoses the missing-term mechanism; it does not show that a theorem with stronger global matching assumptions is false.
+
+## 5. Next verification steps
+
+- Transcribe exact multiplier definitions and interface partitions from the pinned paper revision.
+- Compare Appendix B hypotheses with PieceMultiplierDensityWeakHolds and the cell-layer declarations.
+- Check whether the certificate schema records one-sided derivative traces and enforces equality.
+- Add an exact symbolic or interval test for the witness to any independent verifier.
+- Do not mark the main theorem refuted or verified on the basis of this local diagnostic.
+
+## References and provenance
+
+- Alpoge-Buckmaster, Finite-time blow-up for the Navier-Stokes equations, 20 November 2026, Appendix B.
+- Lean declarations: lean/ExtendedCoerciveChallenge.lean, lean/CellLayerChallenge.lean, and corresponding lean/Breakdown/Cert/ proofs.
+- This note records an elementary distributional calculation and explicit test field; it is not a replacement for the complete theorem audit.
