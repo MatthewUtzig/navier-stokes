@@ -91,3 +91,9 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 - `research/BETCHOV_TALENTI_EXPLICIT_PEAK_ENSTROPHY_FLOOR.md` combines the integrated Betchov identity, the sharp trace-free strain cubic bound, and Talenti's scalar Sobolev constant to obtain the stronger conditional peak floor `max_s ||grad W||_2 >= 3 sqrt(6) pi nu^(3/4)`; `research/check_betchov_talenti_explicit_peak_floor.py` checks the exact coefficient algebra. This is a necessary profile constraint, not a blow-up theorem.
 - `research/VORTICITY_SOBOLEV_MOMENT_HIERARCHY.md` derives cap-free mixed-moment lower bounds from the period-averaged vorticity identity, Jensen, and sharp 3D Sobolev interpolation for `1 <= q <= 4`; `research/check_vorticity_sobolev_moment_hierarchy.py` checks cutoff powers, exponents, algebraic Sobolev constants, Jensen examples, and the temporal-spike obstruction using exact rational arithmetic. These are necessary profile constraints, not a profile construction or blow-up theorem.
+
+
+## Relative-periodic tail rigidity
+
+- research/RELATIVE_PERIODIC_TAIL_EXPONENT_RIGIDITY.md proves conditional far-field restrictions for unforced relative-periodic profiles: the leading algebraic exponent must be 1, intermediate powers r^(-beta) with 1 < beta < 3 are excluded under the stated two-term expansion, and the r^(-3) coefficient is forced. Its new logarithmic refinement also excludes a nonzero log-power modulation of the leading r^(-1) tail under stronger derivative and pressure hypotheses.
+- research/check_relative_periodic_tail_exponent_rigidity.py checks exact rational drift/Floquet coefficients, the logarithmic period-pairing obstruction, and representative O(3) pairing invariance. These are conditional asymptotic constraints, not a construction or proof of blow-up.
