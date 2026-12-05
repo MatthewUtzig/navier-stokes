@@ -120,3 +120,9 @@ This continuation did not run for a full hour. No claim of one-hour execution is
 - PR #22 merged as `52685c3`; the gradient-cap bridge is now in fork main.
 - A concurrent PR #24 was merged as `c7ca593`, adding the logarithmic homogeneous-tail endpoint audit. Its exact-rational regression `research/check_logarithmic_tail_endpoint.py` passed for dimensions 1–4 and the annular coefficient check.
 - The session log itself was pushed to fork main in commit `a7dadeb`. Latest fork main at this check: `a7dadeb`.
+
+
+### Concurrent research merge — 2026-12-05 08:22 UTC
+
+- Concurrent PR #23 merged upstream-to-fork as `ff7a81e`, adding `SHARP_STRAIN_SUPERLEVEL_MASS_BOUND.md` and its exact-rational checker. `research/check_sharp_strain_superlevel_mass.py` passed: sharp first-moment tail inequality and exact two-point extremizers.
+- A concurrent update raced with the handoff push; it was reconciled by fetching `fork/main`, merging the remote commit, and pushing merge commit `c9661b7`. No force push was used. Fork main is synchronized at `c9661b7`; the local tree is clean.
