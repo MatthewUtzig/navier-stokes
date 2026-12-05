@@ -39,7 +39,15 @@
       "depends_on": [
         "Q5-04"
       ],
-      "status": "blocked_unadmitted"
+      "status": "blocked_unadmitted",
+      "budget": {
+        "cpu_slots": 1,
+        "io_slots": 1,
+        "memory_gib": 8,
+        "cpu_seconds": 600,
+        "wall_seconds": 900,
+        "output_mib": 64
+      }
     },
     {
       "id": "Q5-02",
@@ -85,7 +93,6 @@
   "resource_policy": {
     "x24_root_used_max_percent": 90,
     "max_cpu_utilization_percent": 70,
-    "max_cpu_psi_percent": 20,
     "max_io_psi_some_percent": 10,
     "max_io_psi_full_percent": 5,
     "min_memory_gib": 16,
