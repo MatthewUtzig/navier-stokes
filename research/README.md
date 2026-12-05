@@ -655,3 +655,10 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - [Local period-error stability implies BKM divergence](DSS_LOCAL_PERIOD_ERROR_TO_BKM_TRANSFER.md) weakens global homogeneous-\dot H^1 tracking to an eventual per-period local curl-error budget on the finite ball carrying positive profile vorticity mass. The exact-rational checker and unit tests certify only the scalar bound propagation; the profile mass and local error receipt remain analytic inputs. This is a conditional transfer theorem, not a blow-up construction.
 - Run: `python3 -B research/test_dss_local_period_error_to_bkm_transfer.py`.
+
+
+## Fixed-phase log-shell trace from log-radius transport
+
+- [Fixed-phase logarithmic shell trace](DSS_FIXED_PHASE_LOG_SHELL_TRACE_FROM_LOG_RADIUS_TRANSPORT_20261205_GPT62.md) derives the missing all-phase shell lower bound from the profile equation, log-radius characteristic transport, relative DSS covariance, and the positive radial-trace limit. It retains the logarithmic pressure-gradient loss and works for orthogonal relative recurrence.
+- The result gives a uniform positive \(L^2\) logarithmic-shell trace, a fixed-phase annular \(L^3\) lower bound, and a uniform all-phase profile \(L^3\) tail. Combined with the separate global \(\dot H^1\) tracking estimate, it supplies the profile input for the conditional all-time shrinking-ball concentration theorem.
+- Scope: conditional profile analysis only; the radial-trace limit, strong profile bounds, stability theorem, and numerical certificate remain separate verification obligations.
