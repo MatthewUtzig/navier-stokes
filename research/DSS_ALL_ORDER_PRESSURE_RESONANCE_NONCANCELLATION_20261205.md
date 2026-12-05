@@ -11,7 +11,7 @@ H_{2k}(x,y)=\operatorname{Re}(x+iy)^{2k},\qquad
 U(\mathbf x)=\frac{e_3}{r}+\frac{z\mathbf x}{r^3},
 \]
 \[
-V_k(\mathbf x)=\nabla\!\left(\frac{H_{2k}(x,y)}{r^{4k}}\right)\times e_2.
+V_k(\mathbf x)=e_2\times\nabla\!\left(\frac{H_{2k}(x,y)}{r^{4k}}\right).
 \]
 Then:
 - \(U\) and \(V_k\) are divergence-free;
@@ -47,7 +47,7 @@ For \(U=e_3/r+z\mathbf x/r^3\),
 \]
 so \(\nabla\cdot U=0\).
 
-Put \(g_k=H_{2k}/r^{4k}\). Since \(V_k=\nabla g_k\times e_2\),
+Put \(g_k=H_{2k}/r^{4k}\). Since \(V_k=e_2\times\nabla g_k\),
 \[
 \nabla\cdot V_k=0.
 \]

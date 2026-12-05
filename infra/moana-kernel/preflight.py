@@ -100,7 +100,7 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         "per_job_memory_gib": 8,
         "coordinator_max_jobs": 1,
         "coordinator_cpu_slots": 1,
-        "worker_min_cpu_cores": 24,
+        "worker_min_cpu_cores": 64,
     }
     for key, expected in required_policy.items():
         if type(policy.get(key)) is not int or policy.get(key) != expected:
@@ -211,7 +211,9 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
             errors.append(f"{label}: network_path object is missing")
             path = {}
         kind = path.get("kind")
-        if not isinstance(kind, str) or kind not in {"same_vpc", "vpc_peering", "transit_gateway"}:
+        if kind == "unverified_cross_vpc":
+            errors.append(f"{label}: cross-VPC route is unverified")
+        elif not isinstance(kind, str) or kind not in {"same_vpc", "vpc_peering", "transit_gateway"}:
             errors.append(f"{label}: network path must be same_vpc, vpc_peering, or transit_gateway")
         if path.get("private_route_verified") is not True:
             errors.append(f"{label}: private route has not been verified")

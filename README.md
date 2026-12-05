@@ -58,6 +58,7 @@ The `research/` directory contains supplementary audit notes that do not alter t
 - `research/SELF_SIMILAR_BLOWUP_SCALING_AUDIT.md` derives the gradient blow-up exponent and general critical-norm scaling, while recording the additional profile nonvanishing and existence obligations.
 - `research/SIMILARITY_PROFILE_EQUATION_AUDIT.md` derives the rescaled unforced PDE and checks the chain-rule signs.
 - `research/INDEPENDENT_VERIFIER_AUDIT.md` statically audits the separate certificate verifier and documents what it does not currently prove.
+- `research/ALPOGE_VERIFIER_REAUDIT_20261205.md` updates that audit for verifier revision `6a7d031`: the Arb endpoint-constructor defect is fixed and tests/coverage labels improved, while float-based interval equality, endpoint-ordering semantics, and uncovered Appendix B predicates remain unresolved. No certificate was available for an end-to-end run.
 
 These notes are diagnostics, not claims that the announced theorem is false or independently verified. The verifier audit records coverage limitations and interval-arithmetic concerns; it does not evaluate the unavailable proof certificate. The [claim-to-artifact verification matrix](research/ALPOGE_BUCKMASTER_VERIFICATION_MATRIX.md) separates the paper, Lean, certificate, interval-verifier and reconstruction obligations.
 - `research/CRITICAL_MIXED_NORM_SCALING_AUDIT.md` derives the mixed space-time norm scaling of discretely self-similar profiles, identifies the critical Serrin line and distinguishes the `L^3` endpoint. `research/check_critical_mixed_norm_scaling.py` provides exact-rational regression checks for the exponents and integrability thresholds.
@@ -173,3 +174,12 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 
 - `research/RADIAL_PROFILE_ALGEBRAIC_FAR_FIELD.md` derives the conditional algebraic tail for the separable symmetry-plane profile, with exact-rational checks. `research/RADIAL_PROFILE_FAR_FIELD_STABLE_MANIFOLD_WKB_20261205.md` adds the formal four-mode WKB count: one algebraic and one stretched-exponential decaying mode, plus two growing modes. The resulting two-dimensional stable-manifold picture motivates two-parameter axis shooting; `verify_radial_profile_wkb_mode_balance.py` checks six coefficient balances exactly. These are reduced-ODE asymptotics, not a global profile or Navier–Stokes blow-up proof.
+
+
+### Moana per-worker resource governor
+
+- `research/MOANA_RESOURCE_GOVERNOR.md` documents the non-authorizing resource governor. `research/moana_resource_governor.py` recommends CPU/I/O budgets for new work only, fails closed on stale or malformed telemetry, pauses on hard pressure, throttles soft pressure, accounts for active jobs, and requires three clean samples before resuming normal capacity. `research/moana-resource-governor-policy.example.json` is the typed policy template; `research/test_moana_resource_governor.py` covers its behavior. The governor does not enroll workers or enable dispatch.
+
+- `research/DSS_TERMINAL_WINDOW_L3_MODULUS.md` derives a quantitative terminal-window L3 blow-up modulus from a DSS inverse-radius tail and a critical-rate solution-to-profile transfer estimate. The conclusion is conditional on those analytic hypotheses; `research/check_dss_terminal_window_l3_modulus.py` checks the exact-rational recurrence-window arithmetic.
+
+- `research/DSS_RATE_FREE_CESARO_PROFILE_OBSERVABLE.md` strengthens the exponential profile-defect lemma: bounded convergence of a profile to a periodic reference in the critical spatial norm, with positive reference period mass, gives accumulated critical observable `NM+o(N)`. Integrable defect is needed only for the stronger `NM+O(1)` remainder. `research/check_dss_rate_free_cesaro_profile_observable.py` checks the power-observable Lipschitz inequality and exact-rational non-summable vanishing-defect examples. This remains conditional on PDE profile convergence and uniform bounds.

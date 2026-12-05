@@ -34,6 +34,8 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 
 - [THEOREM11_LOCAL_SERRIN_NORM_DIVERGENCE_20261205.md](THEOREM11_LOCAL_SERRIN_NORM_DIVERGENCE_20261205.md) — derives divergence of the velocity Serrin-critical L^8_t L^4_x norm from Theorem 1.1 using only global dot-H1 convergence, local Sobolev embedding, and positive periodic profile mass; gives an explicit NM+O(1) local-ball accumulation remainder without assuming global L^4 convergence.
 - [check_theorem11_local_serrin_norm_divergence.py](check_theorem11_local_serrin_norm_divergence.py) — exact-rational scaling, local embedding, eighth-power remainder, positive-mass, and exponential-summability checks.
+- [THEOREM11_POINTWISE_SERRIN_L4_LOWER_BOUND_20261205.md](THEOREM11_POINTWISE_SERRIN_L4_LOWER_BOUND_20261205.md) — combines the uniform fixed-ball profile L4^8 floor with global dot-H1 convergence to prove a pointwise physical lower bound: liminf (T-t)||u(t)||_4^8 >= Lambda.
+- [check_theorem11_pointwise_serrin_l4_lower_bound.py](check_theorem11_pointwise_serrin_l4_lower_bound.py) — exact-rational checks for the onset absorption, physical similarity exponents, and Serrin-critical relation.
 
 - [DSS_VANISHING_PROFILE_DEFECT_SUBLINEAR_ACCUMULATION_20261205.md](DSS_VANISHING_PROFILE_DEFECT_SUBLINEAR_ACCUMULATION_20261205.md) — proves that blockwise L^a_s convergence of the profile defect to zero preserves positive periodic critical-observable mass with cumulative error o(N), even with nonsummable global error and growing temporal spikes; gives algebraic-rate bounds and an exact-rational checker. This is conditional and does not construct a Navier–Stokes profile.
 - [DSS_PROFILE_DECAY_CRITICAL_PERIOD_MASSES_20261205.md](DSS_PROFILE_DECAY_CRITICAL_PERIOD_MASSES_20261205.md) — derives finite, strictly positive period masses for three critical observables (u in L^8_s L^4_y, gradient in L^2_s L^3_y, Hessian in L^2_s L^{3/2}_y) from the formal DSS profile's decay, smoothness, nontriviality, and isometric relative periodicity. The separate L^4_s L^2_y gradient bridge supplied by Theorem 1.1 is audited in the following note.
@@ -356,9 +358,12 @@ Run the regression with:
 
 ## Time-integrated canonical pressure variation
 
-- [Time-integrated canonical pressure control for DSS phase tracking](DSS_L3_TIME_INTEGRATED_PRESSURE_VARIATION.md) replaces period-uniform-in-time pressure factors by mixed norms \(L^2_tL^\infty_x\) and \(L^2_tL^3_x\), yielding an \(L^1_tL^3_x\) pressure contribution and a profile-dependent total-variation modulus. Uniform phase windows still require a uniform-integrability hypothesis; this is conditional and does not construct a profile or prove blow-up.
-- The estimate extends to every conjugate pair `1/p + 1/q = 1`; the two factors have compensating Navier–Stokes scaling powers, so their product is critical. One similarity-period bound does not imply finite physical-time Serrin norm across infinitely many periods.
-- Exact-rational regression: `check_dss_time_integrated_pressure_variation.py` verifies finite-sequence Cauchy–Schwarz, mixed-norm control without time-uniform envelopes, and scaling cancellation for conjugate exponents; analytic hypotheses remain external.
+- [Time-integrated canonical pressure control for DSS phase tracking](DSS_L3_TIME_INTEGRATED_PRESSURE_VARIATION.md) replaces period-uniform pressure factors by profile mixed norms \(L^2_sL^\infty_y\) and \(L^2_sL^3_y\) over one similarity period, yielding an \(L^1_sL^3_y\) pressure contribution and a profile-dependent total-variation modulus. Uniform phase windows still require a uniform-integrability hypothesis; this is conditional and does not construct a profile or prove blow-up.
+- The estimate extends to every conjugate pair `1/a + 1/b = 1`; conjugacy is the Hölder condition, while physical dilation acts on a DSS profile by a similarity-time shift. A single-period bound does not imply finite physical-time norms across infinitely many periods.
+- [Profile versus physical scaling audit](DSS_PRESSURE_PROFILE_PHYSICAL_SCALING_AUDIT_20261205.md) derives the profile shift, exact pressure-gradient/time-Jacobian identity, and exponential weights in physical mixed norms.
+- [Exact periodic weighted-tail identity](DSS_PERIODIC_PROFILE_WEIGHTED_TAIL_SUM_IDENTITY_20261205.md) gives the exact geometric accumulation of a nonzero periodic profile's physical mixed norm: finite for negative weight, linear at criticality, and geometric for positive weight. It is conditional on the profile ansatz and is not a blow-up theorem.
+- [Asymptotically periodic critical-norm accumulation](DSS_ASYMPTOTIC_PERIODIC_CRITICAL_NORM_ACCUMULATION_20261205.md) extends the critical linear divergence law to an observable with an L1 similarity-time defect from a nonzero periodic reference; its exact-rational regression is `check_dss_asymptotic_periodic_critical_accumulation.py`. Proving the PDE supplies this quantitative defect remains open.
+- Exact-rational regression: `check_dss_time_integrated_pressure_variation.py` verifies Cauchy–Schwarz, unbounded time-envelope examples, physical scaling cancellation, periodic profile-shift invariance, and similarity-time Jacobian exponents; analytic hypotheses remain external.
 
 ## Exponential physical-time measure floor for DSS L3 windows
 - [Exponential physical-time measure floor for DSS L3 blow-up windows](DSS_PHYSICAL_L3_WINDOW_MEASURE_FLOOR_20261205.md) converts the similarity phase-set measure into an exponential physical-time lower bound and an exact-rational enclosure. It corrects the reversed e^-x inequality; no polynomial 1/n duration claim is made.
@@ -524,19 +529,68 @@ Run the regression with:
 - Exact-rational checker: check_dss_pressure_l3_resonance_two_mode.py; it verifies the leading pressure source, pressure solve, divergence constraints, cross-interaction, and P3 projection using only fractions.Fraction.
 - Independent cylindrical-coordinate regression: check_dss_pressure_l3_resonance_cylindrical.py re-derives the vector Laplacian and quadratic cross-interaction from cylindrical derivatives and compares them with the spherical formulas over 226 exact-rational parameter cases. This is a coordinate-level algebra check, not a profile or blow-up proof.
 
-## L=3 pressure-resonance selection rules
-- [DSS pressure L3 selection rules](DSS_PRESSURE_L3_SELECTION_RULES_20261205.md) gives parity, SO(3) triangle, azimuthal-index, and C_N necessary conditions for the first r^-4 P3 pressure logarithm. For N>=4, a C_N-symmetric profile can source only the axisymmetric pressure component M=0, although non-axisymmetric velocity modes can contribute through cancelling m-indices.
-- Integer-only checker: `check_dss_pressure_l3_selection_rules.py`. It tests pair/triad selection predicates and the N=38 examples; allowed couplings are not asserted to have nonzero coefficients.
+## Axisymmetric pressure-dipole coupling and L=3 selection rules
+- [Axisymmetric poloidal pressure-dipole coupling](DSS_AXISYMMETRIC_POLOIDAL_PRESSURE_DIPOLE_L2_L4_20261205.md) derives the exact degree-ell source and adjacent Legendre expansion. Its P3 projection receives only ell=2 and ell=4 contributions, with coefficients `-6 beta a2` and `-20 beta a4`; the dipole part cancels when `a4=-3a2/10`, without implying cancellation of the full resonance.
+- [Axisymmetric toroidal-dipole cancellation](DSS_AXISYMMETRIC_TOROIDAL_DIPOLE_CANCELLATION_20261205.md) shows that the axisymmetric pure-azimuthal toroidal cross term is divergence-free and contributes no scalar pressure source.
+- [DSS pressure L3 selection rules](DSS_PRESSURE_L3_SELECTION_RULES_20261205.md) records inversion parity, SO(3) triangle and azimuthal-index, and cyclic-symmetry necessary conditions for pressure-resonance channels. Its exact checker includes the intermediate azimuthal coupling and verifies the sign of -Delta(r^-4 P_L), whose coefficient is L(L+1)-12, together with the +7 logarithmic normalization at L=3.
+- [Toroidal parity in the DSS pressure L3 resonance](DSS_PRESSURE_L3_TOROIDAL_PARITY_20261205.md) extends the necessary selection rules to toroidal vector spherical harmonics and distinguishes permitted channels from nonzero coefficients.
+- Exact-rational/integer-only checkers: `check_dss_axisymmetric_poloidal_pressure_dipole_l2_l4.py`, `check_dss_axisymmetric_toroidal_dipole_cancellation.py`, `check_dss_pressure_l3_selection_rules.py`, and `check_dss_pressure_l3_toroidal_parity.py`.
 
-## Toroidal-mode pressure-resonance parity
-- [Toroidal parity in the DSS pressure L=3 resonance](DSS_PRESSURE_L3_TOROIDAL_PARITY_20261205.md) extends the poloidal-only selection rules to toroidal vector spherical harmonics. It identifies additional parity-permitted channels; the companion [axisymmetric toroidal–dipole cancellation](DSS_AXISYMMETRIC_TOROIDAL_DIPOLE_CANCELLATION_20261205.md) shows that the T30 pressure-dipole cross term is nevertheless divergence-free.
-- Integer-only checker: `check_dss_pressure_l3_toroidal_parity.py`; it validates poloidal/toroidal parity, triangle, and C_38 azimuthal filters. Permitted channels still require exact coefficient evaluation.
+These are outer-tail coefficient and selection-rule calculations only. They do not certify a global DSS profile, close the profile equations, establish stability, or prove finite-time blow-up.
 
-## Axisymmetric toroidal–dipole cancellation
-- [Axisymmetric toroidal–pressure-dipole cancellation](DSS_AXISYMMETRIC_TOROIDAL_DIPOLE_CANCELLATION_20261205.md) computes the exact cross term between an axisymmetric toroidal mode and the harmonic pressure dipole. It is purely azimuthal and divergence-free, so the parity-permitted T30 dipole channel produces no scalar pressure source.
-- Exact-rational checker: `check_dss_axisymmetric_toroidal_dipole_cancellation.py`; it reconstructs Legendre polynomials and verifies the T3 angular factor.
+## Periodic DSS coefficient resolvents and monodromy
+- [Periodic coefficient forcing audit](DSS_PERIODIC_COEFFICIENT_FORCING_AUDIT.md) records why periodicity alone does not imply coefficient stationarity: a nonconstant periodic forcing generally produces a nonconstant periodic response.
+- [Quantitative periodic coefficient resolvent](DSS_PERIODIC_COEFFICIENT_RESOLVENT_LEMMA_20261205.md) gives the exact Fourier-mode inverse and separates the resonant mean from nonzero modes.
+- [Mean-zero periodic Sobolev bound](DSS_PERIODIC_RESOLVENT_SOBOLEV_BOUND_20261205.md) establishes the sharp nonzero-mode (H^r) resolvent constant and the derivative multiplier bound.
+- [Floquet-shifted resolvent](DSS_FLOQUET_SHIFTED_RESOLVENT_20261205.md) incorporates constant skew-adjoint angular phase generators; the correct gap is measured against the shifted spectrum, not the untwisted temporal frequency.
+- [Periodic monodromy resolvent](DSS_PERIODIC_MONODROMY_RESOLVENT_20261205.md) handles time-dependent, potentially noncommuting skew-adjoint generators through the one-period unitary evolution and its fixed space.
+- Exact-rational finite-mode checkers: `check_dss_periodic_coefficient_resolvent.py`, `check_dss_periodic_resolvent_sobolev.py`, `check_dss_floquet_shifted_resolvent.py`, and `check_dss_periodic_monodromy.py`.
 
-## Poloidal pressure-dipole L=3 coefficients
-- [Axisymmetric poloidal pressure-dipole coupling](DSS_AXISYMMETRIC_POLOIDAL_PRESSURE_DIPOLE_L2_L4_20261205.md) derives the exact general degree-ell source, reduces it to adjacent Legendre degrees `ell±1`, and shows the only axisymmetric poloidal dipole contributions to P3 are `-6 beta a2` and `-20 beta a4`. It matches the earlier P2 coefficient and adds the P4 channel.
-- Exact-rational checker: `check_dss_axisymmetric_poloidal_pressure_dipole_l2_l4.py`; it compares direct and Legendre-ODE-simplified sources for ell=1..10 and computes exact P3 projections.
+These are coefficient-level ODE and finite-dimensional evolution lemmas. Their application to a Navier–Stokes DSS profile remains conditional on deriving the coefficient equations, co-moving frame, pressure matching, and controlled asymptotic remainder from the PDE.
 
+
+## Simultaneous all-order pressure-resonance parity
+- [Simultaneous all-order parity non-cancellation](DSS_SIMULTANEOUS_ALL_ORDER_PARITY_NONCANCELLATION_20261205.md) strengthens the separate-pair calculation for the prescribed tail U + sum a_k V_k: U is inversion-even, each V_k is inversion-odd, and all V_i-V_j pressure sources are even. They therefore cannot cancel the odd L=2k+1 resonant projection, which remains -8 k^2 a_k. The vector convention is V_k = e_2 x grad(g_k); the earlier note and checker are corrected to match the actual exact-rational implementation.
+- Exact-rational polynomial checker: check_dss_simultaneous_parity_noncancellation.py; it checks the complete V_i-V_j source parity for every i+j=k, k=2..8, together with the all-order U-V_k resonant coefficient.
+- Scope: this is a coherent homogeneous-tail algebraic lemma, not a profile satisfying the full Navier–Stokes recurrence, not a finite-energy construction, and not a blow-up theorem.
+
+## Quantitative DSS terminal-window L3 modulus
+
+- [DSS terminal-window L3 modulus](DSS_TERMINAL_WINDOW_L3_MODULUS.md) strengthens the conditional inverse-radius-tail endpoint obstruction to a logarithmic L3 lower bound on a time set of measure at least a fixed positive fraction of every terminal interval.
+- Exact-rational checker: `check_dss_terminal_window_l3_modulus.py`; it verifies the recurrence-window index inequalities, not the profile tail or solution-to-profile estimate.
+
+## Exact-rational Neumann certificate for matrix invertibility
+
+- [Interval-matrix Neumann invertibility certificate](NEUMANN_INTERVAL_MATRIX_INVERTIBILITY_CERTIFICATE_20261205.md) proves that an outward interval bound `q >= ||I - V B||_infinity < 1` certifies every matrix in the supplied interval box is invertible, with `||V^-1||_infinity <= ||B||_infinity/(1-q)`. The exact-rational Moana pack computes the residual and bound itself; it rejects `q >= 1` as inconclusive. This is a reusable finite-dimensional certificate primitive, not a validation of the missing Alpöge–Buckmaster certificate or a blow-up theorem.
+
+## Momentum-parity obstruction for the prescribed U + sum a_k V_k tail
+- [Momentum-parity obstruction](DSS_MOMENTUM_PARITY_OBSTRUCTION_U_V_TAIL_20261205.md) computes the even U-V_k cross-convection and shows its curl is nonzero at k=1: curl(C_1)_x(1,1,1) = -2 a_1/(3 sqrt(3)). The subleading V_i-V_j convection is odd and cannot cancel this even term; pressure can cancel it only if the cross convection is a gradient. This rules out the prescribed parity-restricted tail when a_1 is nonzero, not a general DSS profile.
+- Exact-rational polynomial checker: check_dss_momentum_parity_obstruction.py; it verifies the nonzero curl witness and the parity of all subleading cross terms through k=8.
+
+## Exponential profile-error to critical-observable accumulation
+
+- [Exponential profile-error to critical-observable accumulation](DSS_EXPONENTIAL_PROFILE_DEFECT_TO_CRITICAL_NORM_20261205.md) gives an explicit sufficient condition: uniform boundedness plus exponential convergence in the relevant profile norm makes the powered observable defect integrable, with error at most `a K^(a-1) C exp(-delta s0)/delta`. Proving the PDE provides that decay remains open.
+- Exact-rational regression: `check_dss_exponential_profile_defect.py` checks the bounded-interval power inequality and integrated prefactor; it does not establish a PDE stability estimate.
+
+
+## Parity closure of the DSS velocity recurrence
+- [Parity closure of the velocity-coefficient recurrence](DSS_PARITY_CLOSURE_OF_VELOCITY_RECURRENCE_20261205.md) derives the inversion-parity rules for the projected similarity recurrence. It explains why the leading even U is admissible at the first projected order because Delta U = 2 grad(z/r^3) is a pure gradient, then shows the prescribed even/odd U+sum a_k V_k pattern fails at the next order because the even U-V_1 solenoidal interaction has nonzero curl.
+- Exact-rational checker: check_dss_parity_recurrence.py; it verifies the leading gradient identity, harmonicity, and first-order curl witness. The conclusion excludes only the stated single-parity tail; mixed-parity coefficient families remain open.
+
+## Exact interval equality and separation audit
+
+- [Exact interval equality, separation, and ordering audit](INTERVAL_EQUALITY_AND_SEPARATION_AUDIT_20261205.md) gives a concrete binary64 collision witness (1 versus 1 + 2^-60) and supplies exact-rational reference predicates for equality of singleton enclosures, zero exclusion, and definite ordering/disjointness. It complements the Neumann invertibility pack; it does not validate Arb inputs or the missing DSS certificate.
+
+
+## First velocity-recurrence mismatch for the proposed V1 correction
+- [First velocity-recurrence mismatch](DSS_FIRST_VELOCITY_RECURRENCE_MISMATCH_20261205.md) derives the first coefficient equation and shows the candidate W1=a1(s)V1 cannot satisfy it: curl((U·grad)U) has a nonzero x^4*y*z coefficient absent from curl(V1). The leading viscous term Delta U is a pure harmonic-pressure gradient and does not alter this curl comparison.
+- Exact-rational checker: check_dss_first_recurrence_mismatch.py. The constructive follow-up is to compute the full Leray projection P((U·grad)U) and decompose it into vector spherical harmonics.
+
+
+## Exact first-correction L=3 pressure resonance for the axisymmetric U profile
+- [First-correction L=3 pressure resonance](DSS_FIRST_CORRECTION_L3_PRESSURE_RESONANCE_20261205.md) derives the actual first velocity coefficient W1=P((U·grad)U), rather than the guessed single V1 mode, and computes the complete U-W1 pressure source. Its zonal L=3 coefficient is -372/5, forcing the secular pressure term -372/35 eta P3; this excludes a periodic pressure expansion for this specified leading U.
+- Exact-rational checker: check_dss_first_correction_pressure_resonance.py. It verifies the first recurrence, W1, full source polynomial, Legendre projection, and secular coefficient.
+
+## Two-sided Neumann interval-matrix certificate
+
+- [Two-sided Neumann certificate](TWO_SIDED_NEUMANN_INTERVAL_MATRIX_CERTIFICATE_20261205.md) proves that either strict contraction of I - V B or I - B V certifies invertibility, with the corresponding inverse-norm bound. It includes an exact rational example where the right residual is 10 but the left residual is 1/10, so a one-sided check would miss a valid certificate.

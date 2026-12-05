@@ -153,6 +153,7 @@ In parallel with auditing the existing claim, explore independent routes:
 - validated spectral/Fourier approximations to the profile equation;
 - interval Newton/Krawczyk or other rigorous fixed-point validation;
 - rigorous far-field and pressure estimates;
+- quantitative terminal-window critical-norm lower bounds from any certified inverse-radius DSS tail, with exact recurrence-window selection and an explicit solution-to-profile transfer rate;
 - perturbation stability and the exact solution map;
 - alternative geometries, symmetries, and vorticity-stretching mechanisms.
 

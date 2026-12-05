@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """Integer-only necessary selection rules for the DSS L=3 pressure resonance.
 
-These tests encode SO(3) triangle/parity rules and C_N azimuthal invariance.
+These tests encode SO(3) angular-momentum coupling, inversion parity, and C_N azimuthal invariance.
 They do not compute differential coupling coefficients; allowed != nonzero.
 """
 
 
-def negative_laplacian_power_coefficient(k, ell):
-    """Coefficient of -Delta(r^k Y_ell) in front of r^(k-2) Y_ell."""
-    return ell * (ell + 1) - k * (k + 1)
-
-
 def c_n_allowed(m, n):
     return n is None or (n >= 1 and m % n == 0)
+
+
+def negative_laplacian_log_coefficients(alpha, degree):
+    """Coefficients of -Delta(r^alpha log(r) Y_degree) in R^3."""
+    log_coefficient = degree * (degree + 1) - alpha * (alpha + 1)
+    constant_coefficient = -(2 * alpha + 1)
+    return log_coefficient, constant_coefficient
 
 
 def pair_allowed(l1, m1, l2, m2, L, M, n=None):
@@ -40,7 +42,12 @@ def triple_allowed(l1, m1, l2, m2, l3, m3, L, M, n=None):
         return False
     if not all(c_n_allowed(m, n) for m in (m1, m2, m3, M)):
         return False
+    m12 = m1 + m2
     for J in range(abs(l1 - l2), l1 + l2 + 1):
+        if abs(m12) > J:
+            continue
+        if (l1 + l2 + J) % 2 or (J + l3 + L) % 2:
+            continue
         if abs(J - l3) <= L <= J + l3:
             return True
     return False
@@ -54,13 +61,13 @@ def pressure_harmonic_pair_allowed(l_velocity, m_velocity, l_pressure, m_pressur
 
 
 def main():
-    N = 38
+    # In R^3, -Delta(r^-4 Y_L) has coefficient L(L+1)-12.
+    assert [L * (L + 1) - 12 for L in (2, 3, 4)] == [-6, 0, 8]
+    assert negative_laplacian_log_coefficients(-4, 2) == (-6, 7)
+    assert negative_laplacian_log_coefficients(-4, 3) == (0, 7)
+    assert negative_laplacian_log_coefficients(-4, 4) == (8, 7)
 
-    # At radial exponent k=-4, -Delta has coefficient L(L+1)-12.
-    # The degree-three channel is resonant; neighboring degrees are not.
-    assert negative_laplacian_power_coefficient(-4, 2) == -6
-    assert negative_laplacian_power_coefficient(-4, 3) == 0
-    assert negative_laplacian_power_coefficient(-4, 4) == 8
+    N = 38
 
     # For L=3 and N>=4, the only C_N-invariant output azimuth is M=0.
     allowed_outputs = [M for M in range(-3, 4) if c_n_allowed(M, N)]
@@ -91,7 +98,7 @@ def main():
                             assert (l1 + l2 + L) % 2 == 0
                             assert abs(l1 - l2) <= L <= l1 + l2
 
-    print("PASS: L=3 parity, triangle, azimuthal, and C_38 selection-rule checks")
+    print("PASS: radial pressure resonance sign, L=3 parity, triangle, and C_38 selection rules")
     print("Note: allowed couplings are necessary conditions, not nonzero coefficients.")
 
 

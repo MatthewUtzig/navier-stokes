@@ -177,7 +177,7 @@ def main():
         Hx = pdiff(H, 0)
         g = {e + (4 * k,): c for e, c in H.items()}
 
-        # V_k = grad(g_k) x e2 = (g_z, 0, -g_x).
+        # V_k = e2 x grad(g_k) = (g_z, 0, -g_x).
         grad_g = [rdiff(g, axis) for axis in range(3)]
         Vk = [grad_g[2], {}, rscale(grad_g[0], -1)]
         assert homogeneous_degrees(Vk) == {-1 - 2 * k}
