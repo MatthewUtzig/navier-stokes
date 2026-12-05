@@ -90,3 +90,17 @@ deny every claimant, including otherwise unhealthy or offline claimants.
 The entire roster is checked independently of input order. These checks prevent
 ambiguous task destinations at preflight; they do not establish task ownership,
 a fenced lease, a private route, or any authority to dispatch.
+
+## Route receipt contract
+
+Each worker's route_attestation object must contain:
+- receipt_sha256: exactly 64 hexadecimal characters;
+- exact true flags: same_vpc, same_region, same_az, direct_private_ip, bidirectional;
+- exact false flags: cross_vpc, cross_az, cross_region, nat_gateway, internet_gateway, public_ip_fallback;
+- estimated_egress_usd_per_gb: a finite numeric value equal to zero.
+
+All flags are exact Booleans; missing, string-valued, numeric, or unknown flags fail closed. The digest is only a content pin. It does not prove who signed the receipt or whether the receipt matches live AWS configuration.
+
+## Validation
+
+See [VALIDATION.md](VALIDATION.md) for the normal, `-O`, and `-OO` test results and the limits of the preflight checks.
