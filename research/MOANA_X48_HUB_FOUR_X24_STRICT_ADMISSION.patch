@@ -1,0 +1,50 @@
+--- a/federation_coordinator.py
++++ b/federation_coordinator.py
+@@ -75,1 +75,3 @@
+ CONTROL_PLANE_ONLY_WORKERS = frozenset({"x24-original"})
++# X48 is coordinator-only; these four X24 identities are the only compute roles.
++X48_HUB_FOUR_X24_WORKER_IDS = frozenset({"x24-01", "x24-02", "x24-03", "x24-04"})
+@@ -161,2 +163,5 @@ def validate_policy(policy):
+-    if set(policy) != required or policy["coordinator_id"] != "x24":
++    coordinator_id = policy.get("coordinator_id")
++    if set(policy) != required or coordinator_id not in {"x24", "x48"}:
+         raise ValueError("fleet policy fields are missing, unknown, or unsupported")
++    if coordinator_id == "x48" and version != "moana.federation.policy.v2":
++        raise ValueError("x48 coordinator requires schema v2")
+@@ -209,6 +214,36 @@ def validate_policy(policy):
+     for name, floor in minima.items():
+         if _finite(admission[name], name) < floor:
+             raise ValueError("policy weakens admission reserve: " + name)
++    # X48/four-X24 research is deliberately more conservative than the
++    # generic coordinator policy. Keep this fail-closed even if a template
++    # or caller supplies weaker values that remain valid under generic caps.
++    if coordinator_id == "x48":
++        strict_maxima = {
++            "max_load_per_cpu": 0.5,
++            "max_cpu_psi": 5.0,
++            "max_io_psi": 5.0,
++            "max_root_used_percent": 85.0,
++        }
++        strict_minima = {
++            "min_available_memory_gib": 32.0,
++            "min_scratch_free_gib": 128.0,
++        }
++        for name, cap in strict_maxima.items():
++            if _finite(admission[name], name) > cap:
++                raise ValueError("x48 policy exceeds conservative admission ceiling: " + name)
++        for name, floor in strict_minima.items():
++            if _finite(admission[name], name) < floor:
++                raise ValueError("x48 policy weakens conservative admission reserve: " + name)
++        per_job = policy["per_job_limits"]
++        if per_job["cpu_slots"] > 1 or per_job["memory_gib"] > 4:
++            raise ValueError("x48 policy exceeds one-CPU/four-GiB per-job budget")
++        if (capacity.get("global_active_job_cap") is None
++                or capacity["global_active_job_cap"] > 2
++                or capacity.get("per_worker_active_job_cap") is None
++                or capacity["per_worker_active_job_cap"] > 1):
++            raise ValueError("x48 policy exceeds two-global/one-per-worker concurrency budget")
+     workers = policy["workers"]
+     if not isinstance(workers, dict) or not workers:
+         raise ValueError("policy must declare at least one physical worker")
++    if coordinator_id == "x48" and set(workers) != X48_HUB_FOUR_X24_WORKER_IDS:
++        raise ValueError("x48 coordinator requires exactly the four X24 compute workers")
