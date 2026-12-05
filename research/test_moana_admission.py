@@ -10,7 +10,7 @@ POLICY_PATH = Path(__file__).with_name("moana-kernel-policy.example.json")
 POLICY = json.loads(POLICY_PATH.read_text())
 
 
-def ready_worker(worker_id="x24-01", load=0.25, role="compute"):
+def ready_worker(worker_id="x24-01", load=0.25, role="conditional-compute"):
     return {
         "worker_id": worker_id,
         "role": role,
@@ -46,11 +46,27 @@ class MoanaAdmissionTests(unittest.TestCase):
         policy["deployment_state"]["operator_approval"] = True
         return policy
 
-    def test_example_policy_has_exact_user_confirmed_four_worker_roster(self):
+    def test_example_policy_has_exact_pinned_four_x24_roles(self):
         self.assertEqual(
             POLICY["worker_pool"]["worker_roster"],
-            {"x24-01": "compute", "x24-02": "compute", "x24-i8g": "compute", "lanai2": "compute"},
+            {
+                "x24-01": "conditional-compute",
+                "x24-02": "observer-only",
+                "x24-i8g": "repository-observation",
+                "x24-original": "control-plane-witness",
+            },
         )
+        self.assertEqual(
+            POLICY["worker_pool"]["auxiliary_nodes"],
+            {"lanai2": "auxiliary-coordinator-compute"},
+        )
+        self.assertEqual(
+            POLICY["worker_pool"]["control_plane_aliases"],
+            {"sparking-x24-spares": "x24-original"},
+        )
+        self.assertEqual(POLICY["control_plane"]["max_parallel_workers_initial"], 1)
+        self.assertEqual(POLICY["control_plane"]["max_parallel_workers_active"], 1)
+        self.assertEqual(POLICY["control_plane"]["max_parallel_workers_absolute"], 1)
 
     def test_ready_worker_is_admitted(self):
         decision = evaluate_worker(ready_worker(), self.policy_enabled())
@@ -209,29 +225,48 @@ class MoanaAdmissionTests(unittest.TestCase):
                 self.assertFalse(decision["admitted"])
                 self.assertIn("invalid_policy:worker_roster", decision["blockers"])
 
+    def test_plan_dispatch_rejects_any_pinned_roster_drift(self):
+        policy = self.policy_enabled()
+        policy["worker_pool"]["worker_roster"]["lanai2"] = "conditional-compute"
+        plan = plan_dispatch([ready_worker()], policy)
+        self.assertEqual(plan["assignments"], [])
+        self.assertEqual(plan["reason"], "pinned_worker_roster_mismatch")
+
     def test_role_mismatch_fails_closed(self):
         worker = ready_worker("x24-01", role="observer")
         decision = evaluate_worker(worker, self.policy_enabled())
         self.assertFalse(decision["admitted"])
         self.assertIn("worker_role_mismatch", decision["blockers"])
 
-    def test_noncompute_signed_role_is_rejected_for_canonical_workers(self):
+    def test_noncompute_signed_roles_are_never_compute_admitted(self):
         for worker_id, role in (
-            ("x24-02", "observer"),
-            ("x24-i8g", "repository-observer"),
-            ("lanai2", "observer"),
+            ("x24-02", "observer-only"),
+            ("x24-i8g", "repository-observation"),
+            ("x24-original", "control-plane-witness"),
         ):
             with self.subTest(worker_id=worker_id):
                 decision = evaluate_worker(ready_worker(worker_id, role=role), self.policy_enabled())
                 self.assertFalse(decision["admitted"])
-                self.assertIn("worker_role_mismatch", decision["blockers"])
+                self.assertIn("worker_role_not_compute", decision["blockers"])
 
-    def test_superseded_or_control_plane_aliases_are_not_compute_workers(self):
-        for worker_id in ("x24-coordinator-compute", "x24-original", "sparking-x24-spares"):
+    def test_lanai2_is_auxiliary_and_never_an_x24_worker(self):
+        decision = evaluate_worker(
+            ready_worker("lanai2", role="auxiliary-coordinator-compute"),
+            self.policy_enabled(),
+        )
+        self.assertFalse(decision["admitted"])
+        self.assertIn("auxiliary_node_not_x24_worker", decision["blockers"])
+
+    def test_superseded_and_control_plane_aliases_are_not_compute_workers(self):
+        for worker_id, role, blocker in (
+            ("x24-coordinator-compute", "conditional-compute", "worker_identity_not_allowlisted"),
+            ("sparking-x24-spares", "control-plane-witness", "control_plane_alias_not_worker_identity"),
+            ("x24-original", "control-plane-witness", "worker_role_not_compute"),
+        ):
             with self.subTest(worker_id=worker_id):
-                decision = evaluate_worker(ready_worker(worker_id), self.policy_enabled())
+                decision = evaluate_worker(ready_worker(worker_id, role=role), self.policy_enabled())
                 self.assertFalse(decision["admitted"])
-                self.assertIn("worker_identity_not_allowlisted", decision["blockers"])
+                self.assertIn(blocker, decision["blockers"])
 
     def test_negative_active_jobs_are_rejected(self):
         worker = ready_worker()
@@ -241,7 +276,10 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertIn("active_job_count_missing_or_invalid", decision["blockers"])
 
     def test_dispatch_disabled_returns_no_assignments(self):
-        workers = [ready_worker("x24-01"), ready_worker("x24-02")]
+        workers = [
+            ready_worker("x24-01"),
+            ready_worker("x24-02", role="observer-only"),
+        ]
         plan = plan_dispatch(workers, POLICY)
         self.assertEqual(plan["assignments"], [])
         self.assertEqual(plan["reason"], "dispatch_disabled")
@@ -250,39 +288,41 @@ class MoanaAdmissionTests(unittest.TestCase):
         policy = self.policy_enabled()
         workers = [
             ready_worker("x24-01", load=0.1),
-            ready_worker("x24-02", load=0.2),
-            ready_worker("x24-i8g", load=0.3),
-            ready_worker("lanai2", load=0.4),
+            ready_worker("x24-02", load=0.2, role="observer-only"),
+            ready_worker("x24-i8g", load=0.3, role="repository-observation"),
+            ready_worker("x24-original", load=0.4, role="control-plane-witness"),
         ]
         plan = plan_dispatch(workers, policy)
-        self.assertEqual(plan["assignments"], ["x24-01", "x24-02"])
-        self.assertEqual(plan["eligible"], ["x24-01", "x24-02", "x24-i8g", "lanai2"])
-        self.assertEqual(plan["parallel_cap"], 2)
+        self.assertEqual(plan["assignments"], ["x24-01"])
+        self.assertEqual(plan["eligible"], ["x24-01"])
+        self.assertEqual(plan["parallel_cap"], 1)
 
     def test_running_jobs_reduce_available_slots(self):
         policy = self.policy_enabled()
         workers = [
             ready_worker("x24-01", load=0.1),
-            ready_worker("x24-02", load=0.2),
-            ready_worker("x24-i8g", load=0.3),
-            ready_worker("lanai2", load=0.4),
+            ready_worker("x24-02", load=0.2, role="observer-only"),
+            ready_worker("x24-i8g", load=0.3, role="repository-observation"),
+            ready_worker("x24-original", load=0.4, role="control-plane-witness"),
         ]
         workers[0]["active_jobs"] = 1
         plan = plan_dispatch(workers, policy, current_running_jobs=1)
-        self.assertEqual(plan["assignments"], ["x24-02"])
+        self.assertEqual(plan["assignments"], [])
 
     def test_parallel_cap_never_overrides_pinned_worker_roles(self):
         policy = self.policy_enabled()
         policy["control_plane"]["max_parallel_workers_active"] = 4
+        policy["control_plane"]["max_parallel_workers_absolute"] = 4
         workers = [
             ready_worker("x24-01", load=0.1),
-            ready_worker("x24-02", load=0.2),
-            ready_worker("x24-i8g", load=0.3),
-            ready_worker("lanai2", load=0.4),
+            ready_worker("x24-02", load=0.2, role="observer-only"),
+            ready_worker("x24-i8g", load=0.3, role="repository-observation"),
+            ready_worker("x24-original", load=0.4, role="control-plane-witness"),
         ]
         plan = plan_dispatch(workers, policy)
-        self.assertEqual(plan["assignments"], ["x24-01", "x24-02", "x24-i8g", "lanai2"])
-        self.assertEqual(plan["parallel_cap"], 4)
+        self.assertEqual(plan["assignments"], ["x24-01"])
+        self.assertEqual(plan["eligible"], ["x24-01"])
+        self.assertEqual(plan["parallel_cap"], 1)
 
     def test_dispatch_requires_operator_approval(self):
         policy = json.loads(json.dumps(POLICY))

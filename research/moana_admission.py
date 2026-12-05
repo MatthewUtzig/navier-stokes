@@ -13,6 +13,22 @@ import math
 from typing import Any, Mapping, Sequence
 
 
+# Canonical fleet identities and roles are pinned independently of endpoint
+# hostnames/IPs. Only x24-01 may receive bounded compute work.
+PINNED_X24_ROLE_MAP = {
+    "x24-01": "conditional-compute",
+    "x24-02": "observer-only",
+    "x24-i8g": "repository-observation",
+    "x24-original": "control-plane-witness",
+}
+PINNED_X24_AUXILIARY_NODES = {
+    "lanai2": "auxiliary-coordinator-compute",
+}
+PINNED_X24_CONTROL_PLANE_ALIASES = {
+    "sparking-x24-spares": "x24-original",
+}
+
+
 def _is_finite_nonnegative(value: Any) -> bool:
     if isinstance(value, bool):
         return False
@@ -114,27 +130,28 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> dic
         worker_id = worker_id.strip()
 
     worker_roster = pool.get("worker_roster")
-    valid_roles = {"compute", "observer", "repository-observer", "control-plane-witness"}
-    if (
-        not isinstance(worker_roster, Mapping)
-        or not worker_roster
-        or any(
-            not isinstance(key, str) or not key.strip()
-            or not isinstance(value, str) or value not in valid_roles
-            for key, value in worker_roster.items()
-        )
-    ):
+    if not isinstance(worker_roster, Mapping) or dict(worker_roster) != PINNED_X24_ROLE_MAP:
         blockers.append("invalid_policy:worker_roster")
     else:
         expected_role = worker_roster.get(worker_id)
         if expected_role is None:
-            blockers.append("worker_identity_not_allowlisted")
+            if worker_id in PINNED_X24_AUXILIARY_NODES:
+                blockers.append("auxiliary_node_not_x24_worker")
+            elif worker_id in PINNED_X24_CONTROL_PLANE_ALIASES:
+                blockers.append("control_plane_alias_not_worker_identity")
+            else:
+                blockers.append("worker_identity_not_allowlisted")
         else:
             supplied_role = worker.get("role")
             if supplied_role != expected_role:
                 blockers.append("worker_role_mismatch")
-            if expected_role != "compute":
+            if expected_role != "conditional-compute":
                 blockers.append("worker_role_not_compute")
+
+    if pool.get("auxiliary_nodes") != PINNED_X24_AUXILIARY_NODES:
+        blockers.append("invalid_policy:auxiliary_nodes")
+    if pool.get("control_plane_aliases") != PINNED_X24_CONTROL_PLANE_ALIASES:
+        blockers.append("invalid_policy:control_plane_aliases")
 
     dispatch_enabled = _policy_bool(deployment, "dispatch_enabled", False, blockers)
     if not dispatch_enabled:
@@ -277,8 +294,16 @@ def plan_dispatch(
 
     deployment = policy.get("deployment_state", {})
     control = policy.get("control_plane", {})
-    if not isinstance(deployment, Mapping) or not isinstance(control, Mapping):
+    pool = policy.get("worker_pool", {})
+    if not isinstance(deployment, Mapping) or not isinstance(control, Mapping) or not isinstance(pool, Mapping):
         return {"assignments": [], "eligible": [], "reason": "invalid_policy"}
+    if (
+        not isinstance(pool.get("worker_roster"), Mapping)
+        or dict(pool["worker_roster"]) != PINNED_X24_ROLE_MAP
+        or pool.get("auxiliary_nodes") != PINNED_X24_AUXILIARY_NODES
+        or pool.get("control_plane_aliases") != PINNED_X24_CONTROL_PLANE_ALIASES
+    ):
+        return {"assignments": [], "eligible": [], "reason": "pinned_worker_roster_mismatch"}
     dispatch_enabled = deployment.get("dispatch_enabled", False)
     operator_approval = deployment.get("operator_approval", False)
     if type(dispatch_enabled) is not bool or type(operator_approval) is not bool:
@@ -296,7 +321,13 @@ def plan_dispatch(
     if initial_cap > absolute_cap or active_cap > absolute_cap:
         return {"assignments": [], "eligible": [], "reason": "invalid_policy_parallel_cap"}
 
-    cap = min(active_cap, absolute_cap)
+    # The initial cap is a hard ceiling until an explicit policy revision
+    # changes it. Also cap by the number of canonical compute-role identities;
+    # observer and control-plane roles can never increase compute parallelism.
+    compute_role_count = sum(
+        1 for role in PINNED_X24_ROLE_MAP.values() if role == "conditional-compute"
+    )
+    cap = min(initial_cap, active_cap, absolute_cap, compute_role_count)
     free_slots = max(0, cap - current_running_jobs)
 
     decisions = [evaluate_worker(worker, policy) for worker in workers]

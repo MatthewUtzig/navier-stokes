@@ -96,3 +96,12 @@ The runtime serves the Navier–Stokes blow-up research program. It must not div
 ## Current deployment gate
 
 This specification does not enroll workers, establish VPC routes, authorize transfers, or start jobs. Until all four canonical worker identities and their private routes are verified and the operator approves dispatch, the fleet remains observation-only.
+
+
+## Amendment — pinned X24 roles (2026-12-05)
+
+This amendment supersedes any earlier description of all four X24 identities as interchangeable compute workers, any roster that includes lanai2, or any roster that excludes x24-original.
+
+The canonical roles are: x24-01 = conditional-compute; x24-02 = observer-only; x24-i8g = repository-observation; x24-original = control-plane-witness. The sparking-x24-spares name is an alias for the x24-original control-plane witness, not a compute worker. lanai2 is an auxiliary coordinator-compute node outside the four-X24 roster and cannot replace x24-original.
+
+Only x24-01 may receive bounded compute assignments after full admission. The example policy keeps dispatch and operator approval disabled and caps initial, active, and absolute parallel compute at one. Do not infer canonical identity from hostnames or IP addresses. See MOANA_X24_PINNED_ROLE_POLICY_20261205.md for the authoritative role and admission rules.

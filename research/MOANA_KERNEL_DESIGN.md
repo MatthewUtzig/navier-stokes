@@ -117,3 +117,12 @@ The X24-A, X24-B, and X24-D endpoints were observed on 10.74.16.0/24; the additi
 The Moana/Kūkülü runtime executable and signed worker configurations were not found on the inspected X24-D host. The approved dispatch path and a subagent-spawn endpoint are not available in the current tool surface. No worker job, subagent task, or VPC artifact transfer was launched.
 
 **Conclusion:** preserve the X48-as-hub / X24-as-workers design, but keep dispatch fail-closed until authenticated Moana/Kūkülü admission is restored. Use X24-D for local low-cost proof work only while its active Git jobs remain healthy; use X48 only for light coordination. The Moana Kernel remains a modular, versioned user-space research runtime, not an OS-kernel patching system. The Navier–Stokes blow-up proof remains the primary objective.
+
+
+## Amendment — pinned X24 roles (2026-12-05)
+
+This amendment supersedes any earlier description of all four X24 identities as interchangeable compute workers, any roster that includes lanai2, or any roster that excludes x24-original.
+
+The canonical roles are: x24-01 = conditional-compute; x24-02 = observer-only; x24-i8g = repository-observation; x24-original = control-plane-witness. The sparking-x24-spares name is an alias for the x24-original control-plane witness, not a compute worker. lanai2 is an auxiliary coordinator-compute node outside the four-X24 roster and cannot replace x24-original.
+
+Only x24-01 may receive bounded compute assignments after full admission. The example policy keeps dispatch and operator approval disabled and caps initial, active, and absolute parallel compute at one. Do not infer canonical identity from hostnames or IP addresses. See MOANA_X24_PINNED_ROLE_POLICY_20261205.md for the authoritative role and admission rules.

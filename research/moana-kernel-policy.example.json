@@ -33,15 +33,21 @@
     "max_jobs_per_worker": 1,
     "max_cpu_slots_per_worker": 1,
     "worker_roster": {
-      "x24-01": "compute",
-      "x24-02": "compute",
-      "x24-i8g": "compute",
-      "lanai2": "compute"
+      "x24-01": "conditional-compute",
+      "x24-02": "observer-only",
+      "x24-i8g": "repository-observation",
+      "x24-original": "control-plane-witness"
+    },
+    "auxiliary_nodes": {
+      "lanai2": "auxiliary-coordinator-compute"
+    },
+    "control_plane_aliases": {
+      "sparking-x24-spares": "x24-original"
     }
   },
   "control_plane": {
-    "max_parallel_workers_initial": 2,
-    "max_parallel_workers_active": 2,
-    "max_parallel_workers_absolute": 4
+    "max_parallel_workers_initial": 1,
+    "max_parallel_workers_active": 1,
+    "max_parallel_workers_absolute": 1
   }
 }
