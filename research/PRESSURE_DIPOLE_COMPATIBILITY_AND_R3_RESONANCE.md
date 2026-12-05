@@ -310,3 +310,29 @@ Q_\perp=-\frac{14}{15}+\frac{46}{21}P_2
 This is an exact pressure-matching example, not a solution of the profile PDE and not a finite-energy velocity field. It demonstrates why the degree-one source compatibility condition must not be confused with setting the degree-one pressure coefficient to zero.
 
 The identity and example are covered by the companion exact-rational regression script check_pressure_dipole_boundary_moment.py. They still do not prove that the Alpöge–Buckmaster profile satisfies the differentiated tail hypothesis or that such a profile exists.
+
+### Exact Fourier-mode regression for the bounded coefficient solver
+
+For a real Fourier mode
+\[
+F(s)=a\cos(\omega s)+b\sin(\omega s),
+\]
+the unique bounded periodic solution of \((\partial_s-1)C=F\) is
+\[
+C(s)=c\cos(\omega s)+d\sin(\omega s),
+\quad
+c=\frac{-a-\omega b}{1+\omega^2},
+\quad
+d=\frac{\omega a-b}{1+\omega^2}.
+\]
+Indeed, matching cosine and sine coefficients in \(C'-C=F\) gives
+\(\omega d-c=a\) and \(-\omega c-d=b\). The denominator is strictly
+positive for real \(\omega\), so no periodic resonance occurs at this
+linear drift eigenvalue. The homogeneous solution is \(e^sD\), which is
+unbounded unless \(D=0\); this gives uniqueness among bounded periodic
+solutions. The companion script
+check_twisted_periodic_coefficient.py checks these identities exactly
+over rational test data. Finite Fourier sums follow by linearity; the
+integral formula (8) supplies the bounded solution for general bounded
+periodic forcing. This validates the coefficient ODE only, not existence
+of the underlying Navier–Stokes profile.
