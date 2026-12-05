@@ -48,6 +48,11 @@ def main():
     # Phase-averaged tail remainder: sqrt(tau) * (sqrt(tau)/rho)=tau/rho.
     assert Q(1, 2) + Q(1, 2) == Q(1)
 
+    # M_inf>0 gives angular L3 lower tail r^2*(r^-2)^(3/2)=r^-1.
+    assert Q(2) + Q(3, 2) * Q(-2) == Q(-1)
+    # Critical L3 norm is scale invariant: tau^(-3/2)*tau^(3/2)=1.
+    assert Q(-3, 2) + Q(3, 2) == Q(0)
+
     # The cutoff identity is integral Phi = [rho chi(rho)^2]_0^infinity = 0.
     chi_at_zero = Q(1)
     endpoint_zero = Q(0) * chi_at_zero**2
@@ -63,6 +68,7 @@ def main():
     print("PASS: exact 3D drift cancellation in the radial shell equation")
     print(f"PASS: radial flux exponents {flux_exponents}; dissipation exponent -2")
     print("PASS: L4 interpolation, pressure scaling, and phase-energy remainder")
+    print("PASS: critical L3 scaling and logarithmic tail exponent")
     print("PASS: cutoff boundary term and radial integrability exponents")
     print("SCOPE: algebraic regression only; no profile or blow-up claim")
 
