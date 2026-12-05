@@ -62,14 +62,17 @@ class IntervalMatrixNonsingularity(unittest.TestCase):
         with self.assertRaises(ValueError):
             certify_nonsingular([[(2, 1)]])
 
-    def test_weighted_example_certifies(self):
-        result = certify_nonsingular([[1, -10], ["-1/1000", 1]], [100, 1])
+    def test_weighted_interval_example_certifies(self):
+        a = [[1, (-10, 10)], [("-1/1000", "1/1000"), 1]]
+        result = certify_nonsingular(a, [100, 1])
         self.assertEqual(result["status"], "certified")
         self.assertEqual(result["q"], Q(1, 10))
         self.assertEqual(result["weights"], (Q(100), Q(1)))
+        self.assertEqual(result["preconditioner"], ((Q(1), Q(0)), (Q(0), Q(1))))
 
-    def test_same_example_unweighted_is_inconclusive(self):
-        result = certify_nonsingular([[1, -10], ["-1/1000", 1]])
+    def test_same_interval_example_unweighted_is_inconclusive(self):
+        a = [[1, (-10, 10)], [("-1/1000", "1/1000"), 1]]
+        result = certify_nonsingular(a)
         self.assertEqual(result["status"], "inconclusive")
         self.assertEqual(result["q"], Q(10))
 
