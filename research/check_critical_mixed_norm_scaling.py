@@ -33,6 +33,19 @@ def terminal_integral_status(d: int, p: Exponent, q: Fraction) -> str:
     return "power-divergent"
 
 
+def periodic_profile_mass(segments, q: Fraction, periods: int) -> Fraction:
+    """Exact integral of a nonnegative step profile norm^q over whole periods.
+
+    Each segment is (duration, profile_norm). This helper illustrates that
+    positive mass in a period suffices; the norm may vanish on part of it.
+    """
+    if q <= 0 or periods <= 0:
+        raise ValueError("q and period count must be positive")
+    if not segments or any(width <= 0 or value < 0 for width, value in segments):
+        raise ValueError("segments need positive durations and nonnegative values")
+    return periods * sum((width * value ** q for width, value in segments), Fraction(0))
+
+
 def main() -> None:
     # Three-dimensional velocity scaling and endpoint distinctions.
     assert spatial_velocity_exponent(3, None) == Fraction(-1, 2)
@@ -47,6 +60,16 @@ def main() -> None:
 
     # L^3 is scale invariant: bounded profile norm gives no time divergence.
     assert terminal_integral_status(3, Fraction(3), Fraction(10**6)) == "finite"
+
+    # At the p=6, q=4 Serrin endpoint, a periodic profile need not have a
+    # pointwise positive lower bound: this norm vanishes on half each period
+    # but has positive period mass, so the accumulated integral diverges.
+    mass = periodic_profile_mass(
+        [(Fraction(1, 2), Fraction(0)), (Fraction(1, 2), Fraction(1))],
+        Fraction(4), 20,
+    )
+    assert mass == 10
+    assert periodic_profile_mass([(Fraction(1), Fraction(0))], Fraction(4), 20) == 0
 
     # Other exact borderline and dimension checks.
     assert terminal_integral_status(3, Fraction(4), Fraction(8)) == "log-divergent"

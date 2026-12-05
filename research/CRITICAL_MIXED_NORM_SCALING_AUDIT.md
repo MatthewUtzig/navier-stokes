@@ -77,3 +77,30 @@ The mixed-norm borderline becomes \(2/q+d/p=1\). The gradient exponent in three 
 - [ ] Reconcile every bound with the paper's hypotheses and the formal Lean statements.
 
 **Conclusion:** a discretely self-similar singularity sits exactly at the critical mixed-norm threshold \(2/q+3/p=1\) for each admissible \(p>3\) profile norm. This is a scaling diagnostic, not a contradiction of regularity criteria: the critical norms are not finite in the borderline case. The \(L^3\) endpoint behaves differently and must be checked separately.
+
+
+## 6. Periodic critical-norm divergence without a pointwise lower bound
+
+At the Serrin-critical line, the similarity change of variables gives the exact identity
+
+\[
+\int_{T-\epsilon}^{T}\|u(t)\|_p^q\,dt
+=\int_{s_0}^{\infty}\|W(s)\|_p^q\,ds,
+\qquad \frac{2}{q}+\frac{3}{p}=1,
+\]
+
+where `s_0=-log(epsilon)`. Suppose W is periodic in similarity time up to an Lp-isometry with period `P>0`, and
+
+\[
+0<M_p:=\int_0^P\|W(s)\|_p^q\,ds<\infty.
+\]
+
+Then `||W(s)||_p^q` is P-periodic and the terminal integral diverges as a sum of infinitely many identical positive period masses. No uniform pointwise lower bound on `||W(s)||_p` is needed; the norm may vanish on part of every period. Positive mass over one period suffices.
+
+This applies directly to the weak-profile conditions in `lean/Challenge.lean`: W is uniformly bounded in `L^6_y`, periodic up to a linear isometry, and is not zero almost everywhere in space-time. Since the isometry preserves the L6 norm, the period mass is positive under the natural space-time equivalence-class interpretation of the nonzero condition. For `p=6`, the critical exponent is `q=4`, giving
+
+\[
+\int^{T}\|u(t)\|_6^4\,dt=\infty.
+\]
+
+This is consistent with the Prodi-Serrin criterion: the nonzero periodic profile lies outside the critical `L_t^4 L_x^6` class required for that regularity theorem. It is not, by itself, a blow-up proof; the full profile-to-solution and admissible-data implications remain separate theorem obligations.
