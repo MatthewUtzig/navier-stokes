@@ -1,7 +1,8 @@
 """Exact rectangular polynomial frame and block positive-index lower bound."""
 import json
 import sys
-from bernstein_cell_bound import load, rat, require
+from fractions import Fraction as F
+from bernstein_cell_bound import load, rat, require, power_to_bernstein
 from bernstein_characteristic_bound import add_scaled
 from b41_parametric_signed_tree import pairs, matrix_input
 from b41_polynomial_state_maps import keys, parse_map, pullback
@@ -9,11 +10,14 @@ from b41_bernstein_positive_index import verify as verify_index
 from b41_bernstein_index_replay import replay
 
 SCHEMA = "navier_stokes.polynomial_block_index.v1"
+DEBT_SCHEMA = "navier_stokes.polynomial_block_index_debt.v1"
 
 
 def verify(data):
-    keys(data, "schema dimension frame_dimension form_terms frame_terms threshold blocks max_depth max_cells")
-    require(data["schema"] == SCHEMA, "invalid block index schema")
+    weighted = type(data) is dict and data.get("schema") == DEBT_SCHEMA
+    keys(data, "schema dimension frame_dimension form_terms frame_terms threshold blocks max_depth max_cells"
+         + (" weights" if weighted else ""))
+    require(data["schema"] in (SCHEMA, DEBT_SCHEMA), "invalid block index schema")
     n, k, depth, cells = (data[x] for x in ("dimension", "frame_dimension", "max_depth", "max_cells"))
     require(type(n) is int and 1 <= n <= 16 and type(k) is int and 1 <= k <= n,
             "invalid frame dimensions")
@@ -40,6 +44,11 @@ def verify(data):
     require(sum(sizes) == k and sum(minima) > 0, "invalid block partition or total index")
     R = pullback(C, P)
     owners = [j for j,w in enumerate(sizes) for _ in range(w)]
+    debts = [F(0)]*k
+    if weighted:
+        require(type(data["weights"]) is list and len(data["weights"]) == k, "invalid weights")
+        weights = [rat(v) for v in data["weights"]]
+        require(all(v > 0 for v in weights), "weights must be positive")
     visited = lower = offset = 0
     receipts = []
     def report(status, reason):
@@ -47,9 +56,18 @@ def verify(data):
                     verified_block_receipts=receipts,
                     positive_index_lower_bound=lower if status == "CERTIFIED" else None,
                     upstream_mapping_verified=False, full_certificate_verified=False,
-                    dispatch_authorized=False)
-    if any(p and owners[i] != owners[j] for (i,j),p in R.items()):
-        return report("INCONCLUSIVE", "OFF_BLOCK_COUPLING")
+                    dispatch_authorized=False,
+                    **({"diagonal_debts": [str(v) for v in debts]} if weighted else {}))
+    for (i,j),p in R.items():
+        if not p or owners[i] == owners[j]:
+            continue
+        if not weighted:
+            return report("INCONCLUSIVE", "OFF_BLOCK_COUPLING")
+        magnitude = max(abs(v) for row in power_to_bernstein(p) for v in row)
+        debts[i] += magnitude*weights[j]/weights[i]
+        debts[j] += magnitude*weights[i]/weights[j]
+    for i,d in enumerate(debts):
+        add_scaled(R[i,i], {(0,0): d}, -1)
     for w,r in zip(sizes,minima):
         start = offset
         offset += w
@@ -72,7 +90,7 @@ def verify(data):
         lower += checked["positive_index_lower_bound"]
         receipts.append(dict(offset=start, input=cert, cover=found["cover_receipt"],
                              positive_index_lower_bound=checked["positive_index_lower_bound"]))
-    return report("CERTIFIED", "EXACT_BLOCK_FRAME")
+    return report("CERTIFIED", "WEIGHTED_BLOCK_FRAME" if weighted else "EXACT_BLOCK_FRAME")
 
 
 if __name__ == "__main__":
