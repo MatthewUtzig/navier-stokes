@@ -219,12 +219,51 @@ On the annulus \(R\leq |y|\leq2R\), (3)–(4) imply \(G=O(R^{-3})\) and \(\nabla
 \]
 Combining (17) and (19) gives a cutoff-independent renormalized-energy identity using only the first-derivative velocity tail and the canonical pressure tail.
 
-## 6. Scope and next obstruction
+## 6. Phase-averaged core-energy asymptotic
+
+For \(\rho>0\) and \(\tau>0\), define the profile-phase-averaged kinetic energy in a physical ball of radius \(\rho\) by
+\[
+\mathcal E_{\rm ph}(\rho,\tau)
+=\frac{\sqrt{\tau}}{P}
+\int_{s_0}^{s_0+P}\int_{|y|<\rho/\sqrt{\tau}}|W(s,y)|^2\,dy\,ds.
+\tag{20}
+\]
+This is a phase average over one relative-periodic profile cycle at fixed \(\tau\); it is not asserted to be the instantaneous energy of a particular phase.
+
+By spherical coordinates and (10),
+\[
+\mathcal E_{\rm ph}(\rho,\tau)
+=\sqrt{\tau}\int_0^{\rho/\sqrt{\tau}}N(\log r)\,dr.
+\]
+Let
+\[
+C_*=\int_0^\infty\big(N(\log r)-M_\infty\big)\,dr
+=4\nu\,\overline{\|\nabla W\|_2^2},
+\]
+where the equality follows from (17)–(19). Since \(N(\log r)-M_\infty=O(r^{-2})\),
+\[
+\left|\int_{\rho/\sqrt{\tau}}^\infty
+\big(N(\log r)-M_\infty\big)\,dr\right|
+\leq C\frac{\sqrt{\tau}}{\rho}.
+\]
+Therefore
+\[
+\boxed{
+\mathcal E_{\rm ph}(\rho,\tau)
+=M_\infty\rho
++4\nu\sqrt{\tau}\,\overline{\|\nabla W\|_2^2}
++O\!\left(\frac{\tau}{\rho}\right).
+}
+\tag{21}
+\]
+The leading linear-in-\(\rho\) term is consistent with the physical \(1/|x|\) velocity tail associated with the critical profile decay. The next coefficient is nonnegative and is strictly positive for a nonzero profile with nonzero spatial gradient. This is a conditional phase-averaged energy asymptotic, not a claim of a nonzero energy defect or a blow-up proof.
+
+## 7. Scope and next obstruction
 
 The canonical pressure-tail estimate in PRESSURE_RIESZ_TAIL_BOUND.md discharges the separate \(q=O(r^{-2})\) hypothesis under the \(L^2\) pressure normalization. The remaining major hypothesis is the critical velocity tail \(W=O(r^{-1})\), \(\nabla W=O(r^{-2})\), together with existence and relative periodicity of the profile.
 
 This argument proves neither those profile bounds nor profile existence, nonlinear stability, or finite-time blow-up. It is a scalar averaged energy-flux closure, not a vector log-radius transport theorem.
 
-## 7. Reproducibility
+## 8. Reproducibility
 
 Run python3 -B research/check_radial_energy_flux_closure.py. The checker validates the exact dimension-dependent drift coefficient, radial flux exponents, dissipation exponent, and cutoff boundary cancellation. It does not verify the PDE hypotheses or replace the analytic proof above.
