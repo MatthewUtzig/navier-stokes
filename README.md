@@ -78,3 +78,13 @@ These notes are diagnostics, not claims that the announced theorem is false or i
 - `research/TRACEFREE_STRAIN_SPECTRAL_FACTOR.md` sharpens the conditional enstrophy-weighted strain second-moment estimate by using that the incompressible strain is symmetric and trace-free: `lambda_max(S)^2 <= (2/3)|S|_F^2`. The exact-rational regression `research/check_tracefree_strain_spectral_factor.py` checks 81 trace-free eigenvalue triples and sharp equality. This improves the prior conditional prefactor by one third but does not supply the missing PDE time-integrability bounds or prove blow-up.
 - `research/PRESSURE_RECONSTRUCTION_AND_HARMONIC_MODE_AUDIT.md` derives the whole-space pressure reconstruction from a decaying curl-free profile residual, proves the Leray/curl identity `||P F||_2 = ||curl F||_{dot H^-1}`, and identifies the periodic harmonic mean mode missed by vorticity-only checks. `research/check_pressure_hodge_identity.py` checks the Fourier-mode identity and zero-mode obstruction.
 - `research/SOBOLEV_STRAIN_MOMENT_CLOSURE.md` combines the cap-free optimized strain-excess second-moment lower bound with the trace-free strain decomposition and 3D Sobolev interpolation, yielding `nu^2 A^2/B <= 4 X_* Y_*^3/(9 sqrt(3) pi^2)`; the exact-rational checker validates the algebraic ingredients. This is a necessary profile constraint, not a profile construction or blow-up theorem.
+
+
+## 2026-12-05 continuation — 08:30 UTC
+
+- research/STRAIN_SUPERLEVEL_JOINT_MOMENT_BOUND.md and its exact-rational checker document the sharp joint support/second-moment superlevel estimate (PR #62).
+- research/STRAIN_SECOND_MOMENT_SOBOLEV_CONTROL.md and its checker give a conditional Sobolev upper bound for the enstrophy-weighted strain second moment (PR #72).
+- research/TRACEFREE_STRAIN_SOBOLEV_SHARPENING.md and its checker apply the sharp trace-free spectral factor \(2/3\) to that Sobolev estimate (PR #76).
+- See research/SESSION_HANDOFF_20261205_0830.md for derivations, validation, fleet admission status, and the next certificate/PDE obligations.
+
+These are conditional necessary estimates and algebraic refinements, not a Navier–Stokes blow-up proof.
