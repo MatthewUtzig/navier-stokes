@@ -186,3 +186,11 @@ Run the regression with:
 ## Canonical-pressure zero-trace DSS bridge
 - [Canonical Riesz-pressure control in the zero-trace DSS bootstrap](ZERO_TRACE_CANONICAL_PRESSURE_HMINUS1_20261205.md) proves the canonical pressure estimate in global homogeneous `H^-1` under the stated `W=O(r^-1)` tail and Riesz-pressure gauge, then records its logarithmic-annulus pullback and conditional zero-trace consequences.
 - `check_zero_trace_canonical_pressure_hminus1.py` checks the multiplier normalization, exact rational contraction inequalities, annular scaling, interpolation exponents, and critical `L^3` tail powers. It does not prove the analytic PDE hypotheses or profile existence.
+
+- [Moana fleet integration](MOANA_FLEET_INTEGRATION_20261205.md) — sanitized EC2 identity audit, corrected X48/X24 role map, VPC/billing guardrails, worker admission thresholds, signed enrollment contract, and safe Zig/Python Moana Kernel architecture; no unverified worker dispatch is claimed.
+
+- [DSS L3 endpoint from an r^-1 tail](LOCAL_DSS_L3_ENDPOINT_FROM_RINV_TAIL.md) — derives logarithmic L3 growth on expanding similarity balls and the exact global Lm transfer-rate threshold needed to carry it to fixed physical space; for m=6, kappa≥1/4.
+
+- [Divergence-free cutoff for a 1/r DSS tail](DIVERGENCE_FREE_CUTOFF_FOR_RINV_DSS_TAIL.md) — constructs smooth compactly supported divergence-free finite-energy approximants with O(R^-1/2) homogeneous-H1 error using a right inverse of divergence on a reference annulus; the L2 norm grows like R^1/2 and stable-manifold persistence remains separate.
+
+- [Stable-manifold correction for compact DSS cutoffs](STABLE_MANIFOLD_CORRECTION_FOR_COMPACT_DSS_CUTOFFS.md) — quantitative IFT bridge from the O(R^-1/2) divergence-free cutoff to exact finite-codimension constraints, assuming compactly supported solenoidal transversality.

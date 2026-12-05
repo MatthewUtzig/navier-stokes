@@ -144,3 +144,11 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 - `research/check_zero_trace_pressure_tail_closure.py` checks the radial decay powers and the exact zero-trace interpolation exponents. These are conditional estimates and do not prove existence of the profile or Navier–Stokes blow-up.
 
 - `research/RIESZ_PRESSURE_HMINUS1_FROM_L4_PROFILE.md` proves that the canonical double-Riesz pressure of a divergence-free `L^4` velocity lies in `L^2`, and its gradient lies in homogeneous `H^-1`; a uniform `W=O(r^-1)` tail plus a bounded core supplies the required uniform `L^4` bound. It makes the pressure-gauge identification a separate explicit obligation. `research/check_riesz_pressure_hminus1_from_l4_profile.py` checks the radial tail integrability and exponent bookkeeping; it does not verify the Fourier multiplier proof or a candidate profile.
+
+- research/MOANA_FLEET_INTEGRATION_20261205.md records the sanitized, metadata-verified fleet topology, corrects the X48/X24 instance-class mapping, and defines fail-closed VPC transfer, worker admission, signed enrollment, and the application-level Moana Kernel plugin architecture. It does not claim that the scheduler or four-worker fleet is deployed.
+
+- research/LOCAL_DSS_L3_ENDPOINT_FROM_RINV_TAIL.md gives a conditional endpoint obstruction: a uniform nonzero 1/r velocity tail on an angular patch yields logarithmic profile L3 growth, and a global Lm transfer error closes the p=3 Serrin endpoint when kappa >= (1/2)(1-3/m) (kappa >= 1/4 for m=6). It does not prove profile existence or finite-energy matching.
+
+- research/DIVERGENCE_FREE_CUTOFF_FOR_RINV_DSS_TAIL.md gives a divergence-corrected compact cutoff for smooth divergence-free 1/r-tail profiles: finite-energy compactly supported data, exact agreement on an inner ball, and O(R^-1/2) homogeneous-H1 error via a scaled right inverse of divergence. It does not prove stable-manifold persistence.
+
+- research/STABLE_MANIFOLD_CORRECTION_FOR_COMPACT_DSS_CUTOFFS.md gives a conditional finite-codimension implicit-function theorem: if compactly supported solenoidal directions span the stable-manifold normal space, an O(R^-1/2) divergence-free cutoff can be corrected onto the manifold with O(R^-1/2) coefficients. It does not establish the PDE stable manifold or its transversality.
