@@ -218,7 +218,8 @@ uniformly in (n), then
 int_{E_R}|operatorname{curl}U(s_n+h)|_infty,dh
 &geq |B_{2R}|^{-1/2}
 int_{E_R}|operatorname{curl}U(s_n+h)|_2,dh\
-&geq rac{E_J}{4C_R|B_{2R}|^{1/2}}>0.
+&geq
+rac{E_J}{4C_R|B_{2R}|^{1/2}}>0.
 end{aligned}
 	ag{15}
 ]
