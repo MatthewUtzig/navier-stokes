@@ -282,3 +282,29 @@ A staged v91 role snapshot failed an import-coverage check because observation-o
 ## Execution and publication protocol update
 
 Continue in the authorized chat-connected Remote Desktop Commander environment; do not request a Work-mode handoff for this research. Before compute, inspect CPU/load, disk, processes, network route, and worker admission. Use Kukulu/Moana only through their documented coordinator and signed admission path. If Python reaches sustained CPU saturation, profile first and port only a stable hot loop to Zig; do not introduce speculative assembly or runtime kernel swapping before a tested performance need exists. When the user explicitly authorizes pushing and merging, create small reviewable branches, run targeted tests, verify mergeability, and record the merge commit. Never claim a push, merge, sync, or dispatch until its success is confirmed.
+
+
+## 2026-12-05 mathematical progress: first higher pressure resonance
+
+A conditional asymptotic calculation for the normalized axisymmetric non-tangential critical tail
+\[
+a=r^{-1}\alpha\left(\cos\theta\,e_r-\tfrac12\sin\theta\,e_\theta\right)
+\]
+now identifies the first higher pressure resonance. With the canonical leading pressure coefficient and the stationary \(r^{-3}\) correction, the cross-interaction pressure source has
+\[
+G_1(c)=\tfrac{39}{4}\alpha^3c+18\nu\alpha^2c^2-\tfrac{93}{4}\alpha^3c^3.
+\]
+Its \(l=3\) component is \(-93\alpha^3P_3/10\), independent of viscosity. Since \(r^{-4}P_3\) is harmonic in three dimensions, the nonzero \(r^{-6}P_3\) source forces
+\[
+q_1^{\log}=-\tfrac{93}{70}\alpha^3r^{-4}\log r\,P_3.
+\]
+The associated divergence-free velocity log coefficient is
+\[
+r^{-5}\log r\,\alpha^3\left(\tfrac{93}{35}P_3e_r-\tfrac{93}{140}\nabla_{S^2}P_3\right).
+\]
+
+**Evidence classification:** conditional formal asymptotic coefficient calculation, checked by exact-rational polynomial arithmetic. The new note is research/DSS_PRESSURE_L3_LOG_RESONANCE_20261205.md; the companion checker is research/check_pressure_l3_log_resonance.py. It checks the leading pressure source, first correction, cross-interaction source, resonance, and log-velocity divergence/momentum cancellation.
+
+**Hypotheses and limitations:** the calculation assumes the stated differentiated axisymmetric expansion, no \(r^{-2}\) term, stationary leading coefficients, and the canonical pressure normalization with no added \(l=1\) harmonic. The existing pressure-normalization audit records that this must be derived from the actual profile hypotheses. This result does not show that the Alpöge–Buckmaster profile has this angular tail, does not verify the missing certificate, and is not a blow-up theorem.
+
+**Next falsifiable tasks:** (1) derive the general resonance selection rule for other angular modes; (2) prove or disprove that the canonical Riesz pressure scaling limit fixes the \(l=1\) coefficient under the actual profile bounds; (3) compare any released certificate tail data with the \(l=3\) logarithmic observable; (4) keep the profile-to-localized-solution transfer separate from this far-field asymptotic calculation.

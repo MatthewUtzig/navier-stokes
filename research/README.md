@@ -130,3 +130,11 @@ Run the regression with:
 - [General solenoidal tail cutoff and Laplacian-energy closure](DSS_GENERAL_SOLENOIDAL_TAIL_LAPLACIAN_L2.md) extends the conditional \(\Delta W\in L^2\) reduction to a general critical \(r^{-1}A(\theta)\) tail with radial component. It solves \(\Delta_{S^2}\phi=A_r\) and adds the annular correction \(-\chi'(r)\nabla_{S^2}\phi\), giving an exactly divergence-free cutoff without assuming \(A_r=0\).
 - The proof first freezes \(A\) by the independent homogeneous-tail amplitude equation, then subtracts a stationary cutoff. This avoids inferring \(\partial_s A\in L^2\) from an equation in which the uncontrolled \(\Delta V\) could cancel it. The remainder's \(\partial_sR\in L^2\) bound is derived from the profile equation, so it is not a separate tail hypothesis.
 - check_dss_general_solenoidal_tail_cutoff.py passes 12 exact Legendre eigen identities, 12 mean-zero/Poisson checks, and 972 exact-rational divergence-cancellation cases. This is a regression check, not a verification of the profile's tail hypotheses.
+
+
+## First higher pressure resonance in an axisymmetric DSS tail
+
+- [First higher pressure resonance](DSS_PRESSURE_L3_LOG_RESONANCE_20261205.md) computes the first \(r^{-6}\) cross-interaction pressure source for the normalized axisymmetric non-tangential \(r^{-1}\) tail \(A_r=\alpha\cos\theta\), \(A_\theta=-\alpha\sin\theta/2\). Its \(l=3\) coefficient is \(-93\alpha^3/10\), independent of viscosity, and resonates with the \(r^{-4}P_3\) Laplacian kernel.
+- The resonance forces \(q_1^{\log}=-(93/70)\alpha^3r^{-4}\log r\,P_3\) and the divergence-free velocity log coefficient \(r^{-5}\log r\,\alpha^3((93/35)P_3e_r-(93/140)\nabla_{S^2}P_3)\), under the stated differentiated expansion and canonical pressure normalization.
+- research/check_pressure_l3_log_resonance.py uses exact rational polynomial arithmetic to check the leading pressure source, first correction, cross-interaction source, resonant coefficient, and log-velocity divergence/momentum cancellation.
+- Evidence boundary: this is a conditional asymptotic calculation for one angular mode. It does not establish that the claimed profile has this tail, verify the missing certificate, or prove blow-up. The \(l=1\) pressure normalization and differentiated expansion remain explicit hypotheses.
