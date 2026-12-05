@@ -94,6 +94,41 @@ class ResourceGovernorTests(unittest.TestCase):
         self.assertEqual(result.mode, "paused")
         self.assertIn("inconsistent_load_thresholds", result.reasons)
 
+    def test_throttled_budget_cannot_exceed_normal_policy(self):
+        for policy in (
+            replace(GovernorPolicy(), throttled_cpu_tasks=3),
+            replace(GovernorPolicy(), throttled_io_tasks=2),
+            replace(GovernorPolicy(), max_cpu_tasks=0),
+            replace(GovernorPolicy(), max_io_tasks=0),
+        ):
+            for pressure in (0.0, 12.0):
+                with self.subTest(policy=policy, pressure=pressure):
+                    metrics = healthy_metrics()
+                    metrics["cpu_psi_some_avg10_pct"] = pressure
+                    result = recommend_budget(metrics, policy=policy)
+                    self.assertEqual(result.mode, "paused")
+                    self.assertEqual((result.max_new_cpu_tasks,
+                                      result.max_new_io_tasks), (0, 0))
+                    self.assertIn("inconsistent_throttled_task_caps", result.reasons)
+
+    def test_disabled_task_class_stays_disabled_under_pressure(self):
+        policy = replace(GovernorPolicy(), max_cpu_tasks=0, throttled_cpu_tasks=0)
+        for pressure in (0.0, 12.0):
+            metrics = healthy_metrics()
+            metrics["cpu_psi_some_avg10_pct"] = pressure
+            self.assertEqual(recommend_budget(metrics, policy=policy).max_new_cpu_tasks, 0)
+
+    def test_integer_counter_no_float_rounding(self):
+        # Artificial large counter regression, not a deployment policy.
+        # Before the fix, 2**53+1 rounded down by one and opened a false slot.
+        count = 2**53+1
+        policy = replace(GovernorPolicy(), max_cpu_tasks=count)
+        metrics = healthy_metrics()
+        metrics["active_cpu_jobs"] = count
+        self.assertEqual(recommend_budget(metrics, policy=policy).max_new_cpu_tasks, 0)
+        metrics["active_cpu_jobs"] = count-1
+        self.assertEqual(recommend_budget(metrics, policy=policy).max_new_cpu_tasks, 1)
+
     def test_invalid_prior_state_fails_closed(self):
         state = GovernorState("paused", -1)
         result = recommend_budget(healthy_metrics(), prior_state=state)
