@@ -156,6 +156,42 @@ If a stress remainder has radial degree \(-2-\delta\), with \(\delta>0\), and lo
 \]
 It is nonzero for every real \(k\): at \(k=0\) it equals \(\delta(\delta+3)>0\), and at \(k\ne0\) its imaginary part is nonzero. Thus the exact degree-one resonance is confined to the critical zero-log-frequency mode, which the homogeneous-stress lemma cancels. The inverse constant can deteriorate as \(\delta\downarrow0\), so this is not a uniform endpoint estimate.
 
+## 4.2 Fixed-axis rotational DSS twist
+
+The no-log conclusion also extends to a fixed-axis rotational twist. Suppose the leading stress obeys
+\[
+T(\rho+L,\theta)=Q\,T(\rho,Q^{-1}\theta)\,Q^{\mathsf T},
+\]
+where \(Q\in SO(3)\) is a fixed rotation by angle \(\phi\) about one axis. Let \(R_\rho\) be rotation about that axis by angle \(\rho\phi/L\), so \(R_L=Q\), and set
+\[
+\widetilde T(\rho,\theta)=R_\rho^{-1}T(\rho,R_\rho\theta)R_\rho^{-\mathsf T}.
+\]
+The stated covariance makes \(\widetilde T\) \(L\)-periodic in \(\rho\). Its Fourier modes combine with the rotation weights. In the scalar degree-one pressure sector, those weights are \(m\in\{-1,0,1\}\), so the effective radial frequencies are
+\[
+\kappa_{n,m}=\frac{2\pi n+m\phi}{L}.
+\]
+For a mode with \(\kappa_{n,m}\ne0\), the degree-one pressure multiplier is
+\[
+-\kappa_{n,m}^2-3i\kappa_{n,m}\ne0.
+\]
+If \(\kappa_{n,m}=0\), the corresponding stress mode is homogeneous of degree \(-2\) in the laboratory frame; the annular-flux lemma cancels its degree-one source projection. Thus a fixed-axis rotational twist also creates no forced \(r^{-2}\log r\) degree-one pressure term.
+
+For fixed \(L,\phi\), define
+\[
+\kappa_*=\min\left\{
+|\kappa_{n,m}|:\ n\in\mathbb Z,\ m\in\{-1,0,1\},\
+\kappa_{n,m}\ne0
+\right\}>0.
+\]
+The degree-one inverse multiplier is bounded by \(1/(3\kappa_*)\). The degree-zero sector has the same zero/nonzero radial-frequency structure as before, and degrees \(\ell\ge2\) have real multiplier magnitude at least \(4\). After setting the free zero-frequency degree-one harmonic pressure coefficient to zero, a crude full coefficient bound is therefore
+\[
+\|P\|_{L^2}\le
+\max\left\{\frac12,\frac{1}{3\kappa_*}\right\}\|F\|_{L^2}.
+\]
+This bound depends on the twist angle and log-period. It is not uniform as a nonzero effective frequency approaches zero.
+
+This argument assumes one fixed rotation axis and a constant twist. Time-dependent or noncommuting rotational cocycles require a separate Floquet analysis.
+
 ## 5. What this resolves—and what it does not
 
 This closes the degree-one compatibility question in the homogeneous/log-periodic pressure-tail calculation, provided the leading stress has the structure stated above.
