@@ -24,11 +24,54 @@ and choose the global Riesz pressure
 [
 q(y)=\frac1{4\pi}\int_{\mathbb R^3}\frac{h(z)}{|y-z|}\,dz.
 ]
-Assume the first moment of h is finite. Define the pressure dipole
+Assume the differentiated tail remainder satisfies
 [
-d=\frac1{4\pi}\int_{\mathbb R^3}y\,h(y)\,dy,
+\partial^\alpha(W-a)=O(|y|^{-2-|\alpha|}),\qquad |\alpha|\leq2.
 ]
-so that the degree-one far-field pressure is (d\cdot\theta/|y|^2).
+The first moment below is a **spherical principal value**, not an assertion that
+\(\int |y|\,|h(y)|\,dy\) is finite:
+[
+d=\frac1{4\pi}\lim_{R\to\infty}\int_{|y|<R}y\,h(y)\,dy.
+]
+This is the coefficient of the degree-one far-field pressure,
+[
+q_1(y)=\frac{d\cdot\theta}{|y|^2}+O(|y|^{-3}).
+]
+
+To justify this convention, write
+[
+h_4=\partial_i\partial_j(a_i a_j)=|y|^{-4}H(\theta).
+]
+Apply the stress boundary formula on an annulus
+\(R_1<|y|<R_2\), so no integration through the singular origin is involved.
+For the exactly homogeneous field \(a\), every term on \(|y|=R\) has
+total scaling degree zero and the boundary functional is independent of
+\(R\). Subtracting the inner and outer boundary terms gives
+[
+0=\int_{R_1<|y|<R_2}y\,h_4(y)\,dy
+=\log(R_2/R_1)\int_{S^2}\theta\,H(\theta)\,d\omega.
+]
+Hence
+[
+\int_{S^2}\theta\,H(\theta)\,d\omega=0.
+]
+Thus the degree-one spherical harmonic of the leading \(|y|^{-4}\) source
+vanishes. The differentiated remainder assumption gives
+\(h-h_4=O(|y|^{-5})\), so the degree-one component of \(h\) has an
+absolutely convergent radial first moment. If that component is written
+\(h_1(r,\theta)=g(r)\cdot\theta\), the degree-one part of the global
+Riesz potential is
+[
+q_1(r,\theta)=
+\left[
+\frac1{3r^2}\int_0^r\rho^3g(\rho)\,d\rho
++\frac r3\int_r^\infty g(\rho)\,d\rho
+\right]\cdot\theta.
+]
+The second term is \(O(r^{-3})\), and the first has coefficient
+\(\frac13\int_0^\infty\rho^3g(\rho)\,d\rho=d\). This proves the
+stated pressure-dipole expansion and explains why spherical truncation is
+the correct moment convention for a critical \(|y|^{-1}\) velocity tail.
 
 Define the angular kinetic and vorticity-tail masses
 [

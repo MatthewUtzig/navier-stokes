@@ -66,8 +66,49 @@ def check_constant_conversion():
     assert F(3, 1) ** 2 * 6 / 16 == F(27, 8)
     assert F(8, 27) * F(27, 8) == 1
 
+
+def pderiv(a):
+    return [F(i) * a[i] for i in range(1, len(a))]
+
+
+def check_homogeneous_source_has_zero_dipole_mode():
+    # For psi(mu)=mu+P2(mu), compute h4=div((a.grad)a)*r^4.
+    # Its l=1 coefficient is the exact integral of mu*h4 over [-1,1].
+    mu = [F(0), F(1)]
+    one_minus_mu2 = [F(1), F(0), F(-1)]
+    h = [F(1), F(3)]  # psi'(mu)
+    ar = [F(-3), F(2), F(9)]
+    ar_prime = pderiv(ar)
+    h_prime = pderiv(h)
+
+    ar_squared = pmul(ar, ar)
+    at_squared = pmul(one_minus_mu2, pmul(h, h))
+    br = padd(
+        pscale(F(-1), ar_squared),
+        padd(
+            pmul(one_minus_mu2, pmul(h, ar_prime)),
+            pscale(F(-1), at_squared),
+        ),
+    )
+
+    # b_theta = sin(theta) * G(mu), where
+    # G = mu*h^2 - (1-mu^2)*h*h'.
+    G = padd(
+        pmul(mu, pmul(h, h)),
+        pscale(F(-1), pmul(one_minus_mu2, pmul(h, h_prime))),
+    )
+    div_tangent = padd(
+        pscale(F(2), pmul(mu, G)),
+        pscale(F(-1), pmul(one_minus_mu2, pderiv(G))),
+    )
+    h4 = padd(pscale(F(-1), br), div_tangent)
+    assert pint_m1_1(pmul(mu, h4)) == 0
+
+
 if __name__ == "__main__":
     check_exact_pressure_dipole_example()
     check_stokeslet_pressure_dipole_vanishes()
     check_constant_conversion()
+    check_homogeneous_source_has_zero_dipole_mode()
     print("PASS: exact-rational pressure-dipole/Hodge-defect regression")
+    print("PASS: leading homogeneous r^-4 source has zero l=1 moment")
