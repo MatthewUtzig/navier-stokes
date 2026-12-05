@@ -74,6 +74,12 @@ After substituting the leading field and its forced correction, the axisymmetric
 \]
 The degree-one pressure gauge (h) cancels from this projection.
 
+With the swirl amplitude normalized to g=1, the condition is quadratic in alpha:
+
+25 b alpha^2 + 168 alpha + 135 b - 279 b^3 = 0.
+
+For every nonzero b, its discriminant is D(b)=27900 b^4 - 13500 b^2 + 28224 > 0, since this quadratic in b^2 has positive leading coefficient and negative discriminant. Thus two real alpha values pass this one pressure condition for every nonzero b. At b=0 it reduces to alpha=0. This shows the pure-swirl obstruction is removed by a suitable poloidal component; it is a compatibility surface, not a no-go theorem.
+
 The degree-(-4) pressure equation has kernel at (l=3), so a necessary compatibility condition is
 \[
 \boxed{

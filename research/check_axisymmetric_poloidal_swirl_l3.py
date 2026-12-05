@@ -142,6 +142,9 @@ def main():
     assert l3_projection_over_pi(F(0), F(1), F(1), F(0)) == -F(128, 5)
     # Gauge independence: varying h leaves the l=3 projection unchanged.
     assert l3_projection_over_pi(F(1), F(1), F(1, 2), F(-7)) == l3_projection_over_pi(F(1), F(1), F(1, 2), F(9))
+    # For g=1 and b != 0, the quadratic in alpha has positive discriminant:
+    # D(t)=27900*t^2-13500*t+28224 for t=b^2 >= 0.
+    assert 13500**2 - 4*27900*28224 < 0
     print("PASS: leading angular pressure polynomial solves the degree -2 equation")
     print("PASS: forced degree -3 correction is divergence-free")
     print("PASS: exact l=3 projection equals the stated algebraic parameter condition")
