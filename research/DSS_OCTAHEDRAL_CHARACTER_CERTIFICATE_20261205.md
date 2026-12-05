@@ -52,3 +52,24 @@ This improves the unrestricted degree-one coefficient \(150/7\) by a factor \(25
 ## Verification boundary
 
 The character calculation is exact. It does **not** establish that the Alpöge–Buckmaster profile has octahedral equivariance. That symmetry must be read from the actual construction and certificate, including the induced action on the scalar radial coefficient. No profile coefficients, numerical certificate, stability threshold, or blow-up theorem are supplied here.
+
+## All-degree invariant multiplicities
+
+The character values have common period 12, while the identity character increases by 24 when \(\ell\) increases by 12. Hence
+\[
+d_{\ell+12}^G=d_\ell^G+1.
+\]
+The exact residue table is
+\[
+(d_0^G,\ldots,d_{11}^G)=(1,0,0,0,1,0,1,0,1,1,1,0).
+\]
+Equivalently, for \(\ell=12q+r\), \(0\le r<12\),
+\[
+d_\ell^G=q+d_r^G.
+\]
+The invariant-harmonic generating function is therefore
+\[
+\sum_{\ell\ge0}d_\ell^G t^\ell
+=\frac{1+t^9}{(1-t^4)(1-t^6)}.
+\]
+This gives an all-degree multiplicity formula, not just a finite-degree search. In particular the first positive-degree invariant is degree four, and the degree-four invariant is unique up to scale.
