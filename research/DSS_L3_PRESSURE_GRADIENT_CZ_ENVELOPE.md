@@ -104,7 +104,7 @@ so
 \le 3\sqrt3 C_{R,3}\|W\|_\infty\|\nabla W\|_3.}
 \]
 This improves the sufficient prefactor 6 in the preceding product-rule estimate to \(3\sqrt3\), with the same operator-norm convention. It does not weaken the global \(L^\infty\cap W^{1,3}\) hypotheses or remove the pressure-gauge obligation. The identity applies on \(\mathbb R^3\) and on the torus with the corresponding canonical mean-zero pressure, provided the approximation/decay or periodic assumptions justify the integrations.
-## 4a. Alternative Sobolev-friendly sufficient hypothesis
+## 8. Alternative Sobolev-friendly sufficient hypothesis
 
 There is a second route that makes the pressure itself an ordinary \(L^3\) Riesz-transform expression. Suppose instead that, uniformly for almost every similarity time in one period,
 \[
