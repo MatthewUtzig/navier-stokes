@@ -660,3 +660,9 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - `DSS_PRESSURE_GRADIENT_NOLOG_CANCELLATION_GPT62_20261205.md` gives a conditional whole-space pressure estimate `|∇q(y)| = O((1+|y|)^-3)` for the canonical Riesz pressure, using the vanishing zeroth and first spherical moments of the differentiated pressure kernel. It sharpens the prior logarithmic tail bound and feeds the radial spherical-trace law; it does not construct a profile or prove blow-up.
 - `check_dss_pressure_gradient_nolog_cancellation_gpt62_20261205.py` verifies all 81 exact-rational first-moment index cases and the near/middle/outer radial power ledger. It does not verify the singular-integral theorem, pressure normalization, or PDE hypotheses.
+
+
+## Continuous-scale DSS critical-L3 growth — 2026-12-05
+
+- DSS_CONTINUOUS_SCALE_LOG_TIME_L3_QUADRATIC_LOWER_BOUND_20261205_GPT62.md replaces discrete disjoint-window selection by a continuous annulus-scale/Fubini argument. Conditional on the positive spherical-trace/Type-I profile averages and global expanding-annulus H1 tracking, it proves a quadratic logarithmic-time lower bound with leading coefficient b3/4, independent of the DSS period, and a corresponding critical H^{1/2} lower bound.
+- check_dss_continuous_scale_log_time_l3_quadratic_lower_bound_20261205.py checks exact-rational phase-window geometry, Fubini overlap multiplicity, the cubic reverse-triangle inequality, leading-coefficient algebra, and critical L3 scaling. It does not verify the PDE stability or profile hypotheses.
