@@ -103,16 +103,16 @@ Suppose the period-averaged lower bound is
 \]
 For a target threshold \(2M\), choose the explicit radius
 \[
-R_M=R_*\exp\left(\frac{8P}{K}M^3\right).
+R_M=R_*\exp\left(1+\frac{8P}{K}M^3\right).
 \]
-Then the averaged lower bound is at least \((2M)^3\). For \(M\ge1\),
+The added unit in the exponent is deliberate: it makes the averaged lower bound strictly greater than \((2M)^3\), so a phase with profile norm strictly above \(2M\) exists. For \(M\ge1\),
 \[
 \log(1+R_M)
-\le \left(\log 2+\log R_*+\frac{8P}{K}\right)M^3.
+\le \left(\log 2+\log R_*+1+\frac{8P}{K}\right)M^3.
 \]
 Writing
 \[
-D=\log 2+\log R_*+\frac{8P}{K},
+D=\log 2+\log R_*+1+\frac{8P}{K},
 \qquad
 C_* = C_{\rm fix}+C_{\log}(4\pi D)^{1/3},
 \]
