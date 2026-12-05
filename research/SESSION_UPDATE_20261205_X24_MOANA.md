@@ -39,3 +39,8 @@ This commit is already an ancestor of the published PR #8 head `955e8e56891d99d4
 5. Obtain and independently reproduce the Alpöge–Buckmaster numerical certificate and interval-arithmetic verification; the current cutoff identity is not a blow-up construction.
 
 **Claim limit:** This pass produced a conditional asymptotic identity and reproducible algebraic checks. It did not prove finite-time blow-up or global regularity.
+## Second mathematical improvement
+- Added `CRITICAL_LOG_REMAINDER_ENDPOINT.md` for the endpoint two-term tail `W=r^-1 A+r^-2 B+o(r^-2)`.
+- Derived the logarithmic asymptotic `E_R+D_R = 2 log(R) integral_{S^2} A·B + o(log R)` under explicit uniform remainder and bounded-interior hypotheses.
+- The sign is determined by the angular cross-correlation; if it vanishes, the next asymptotic term is required. This is a conditional lemma, not a blow-up result.
+- Published as commit `7d0be90` on the existing research branch.
