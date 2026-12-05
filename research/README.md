@@ -194,3 +194,8 @@ Run the regression with:
 ## Canonical-pressure zero-trace DSS bridge
 - [Canonical Riesz-pressure control in the zero-trace DSS bootstrap](ZERO_TRACE_CANONICAL_PRESSURE_HMINUS1_20261205.md) proves the canonical pressure estimate in global homogeneous `H^-1` under the stated `W=O(r^-1)` tail and Riesz-pressure gauge, then records its logarithmic-annulus pullback and conditional zero-trace consequences.
 - `check_zero_trace_canonical_pressure_hminus1.py` checks the multiplier normalization, exact rational contraction inequalities, annular scaling, interpolation exponents, and critical `L^3` tail powers. It does not prove the analytic PDE hypotheses or profile existence.
+
+
+## Log-annular similarity-time regularity
+- [Uniform local H^-1 bound for DSS similarity-time derivatives](DSS_LOG_ANNULAR_HMINUS1_TIME_DERIVATIVE_20261205.md) writes the full log-radial profile equation, identifies the quadratic transport term, and bounds diffusion/nonlinearity by `O(R^-2)`, pressure by `O(R^-3/2)`, and drift uniformly.
+- `check_dss_log_annular_hminus1_time_derivative.py` checks the annular powers and the resulting `1/2` and `1/5` time-modulus exponents. The weak-form estimates remain analytical obligations under the stated profile envelope.
