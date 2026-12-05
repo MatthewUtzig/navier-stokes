@@ -28,6 +28,8 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 
 ## DSS analytical audits
 
+- [DSS_VANISHING_PROFILE_DEFECT_SUBLINEAR_ACCUMULATION_20261205.md](DSS_VANISHING_PROFILE_DEFECT_SUBLINEAR_ACCUMULATION_20261205.md) — proves that blockwise L^a_s convergence of the profile defect to zero preserves positive periodic critical-observable mass with cumulative error o(N), even with nonsummable global error and growing temporal spikes; gives algebraic-rate bounds and an exact-rational checker. This is conditional and does not construct a Navier–Stokes profile.
+
 - [BETCHOV_PEAK_TO_PERIOD_ENSTROPHY_FLOOR.md](BETCHOV_PEAK_TO_PERIOD_ENSTROPHY_FLOOR.md) — valid peak-persistence argument converting the pointwise enstrophy peak into a profile-constant-dependent period-integrated floor, without the invalid time-Hölder step.
 
 - [BETCHOV_TIME_HOLDER_OBSTRUCTION.md](BETCHOV_TIME_HOLDER_OBSTRUCTION.md) — exact smooth synchronized-spike counterexample showing that the unweighted time-Hölder step in PR #77 is invalid; records the valid peak-factor repair and the already-merged residual-budget result in PR #230. The checker verifies scaling only, not a Navier–Stokes counterexample.
