@@ -1,0 +1,66 @@
+{
+  "schema_version": "moana-x24-probe-v1",
+  "timestamp_utc": "2026-12-05T19:00:00Z",
+  "nodes": [
+    {
+      "device_id": "x48-hub-placeholder",
+      "online": true,
+      "vcpus": 1,
+      "load_avg1": 0.1,
+      "cpu_psi_avg10": 1,
+      "memory_psi_avg10": 0.5,
+      "io_psi_avg10": 0.5,
+      "d_state_processes": 0,
+      "available_memory_mib": 4096,
+      "scratch_free_mib": 8192
+    },
+    {
+      "device_id": "x24-worker-1-placeholder",
+      "online": true,
+      "vcpus": 1,
+      "load_avg1": 0.1,
+      "cpu_psi_avg10": 1,
+      "memory_psi_avg10": 0.5,
+      "io_psi_avg10": 0.5,
+      "d_state_processes": 0,
+      "available_memory_mib": 4096,
+      "scratch_free_mib": 8192
+    },
+    {
+      "device_id": "x24-worker-2-placeholder",
+      "online": true,
+      "vcpus": 1,
+      "load_avg1": 0.1,
+      "cpu_psi_avg10": 1,
+      "memory_psi_avg10": 0.5,
+      "io_psi_avg10": 0.5,
+      "d_state_processes": 0,
+      "available_memory_mib": 4096,
+      "scratch_free_mib": 8192
+    },
+    {
+      "device_id": "x24-worker-3-placeholder",
+      "online": true,
+      "vcpus": 1,
+      "load_avg1": 0.1,
+      "cpu_psi_avg10": 1,
+      "memory_psi_avg10": 0.5,
+      "io_psi_avg10": 0.5,
+      "d_state_processes": 0,
+      "available_memory_mib": 4096,
+      "scratch_free_mib": 8192
+    },
+    {
+      "device_id": "x24-worker-4-placeholder",
+      "online": true,
+      "vcpus": 1,
+      "load_avg1": 0.1,
+      "cpu_psi_avg10": 1,
+      "memory_psi_avg10": 0.5,
+      "io_psi_avg10": 0.5,
+      "d_state_processes": 0,
+      "available_memory_mib": 4096,
+      "scratch_free_mib": 8192
+    }
+  ]
+}
