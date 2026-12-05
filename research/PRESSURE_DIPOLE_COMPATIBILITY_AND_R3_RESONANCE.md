@@ -222,6 +222,91 @@ Q_1(s,\theta)=\frac{M(s)}{4\pi}\cdot\theta.
 
 A sufficient tail hypothesis for \(g=O(r^{-5})\) is a differentiated expansion \(W=a+R\), \(a=r^{-1}A\), with \(|\nabla^jR|\le C r^{-2-j}\) for \(j=0,1,2\). It gives \(h=r^{-4}H_A+O(r^{-5})\); the degree-one projection of \(H_A\) vanishes by (4). The stronger tail hypothesis is essential: the paper's bare \(O(r^{-1})\) decay bound alone does not imply convergence of the first moment in (10).
 
-If \(W(s+P,y)=R W(s,R^{-1}y)\), then \(h(s+P,y)=h(s,R^{-1}y)\), and a change of variables gives \(M(s+P)=R M(s)\). The global pressure dipole therefore has exactly the twist needed in Section 7. It need not be constant in similarity time.
+If \(W(s+P,y)=R W(s,R^{-1}y)\), then \(h(s+P,y)=h(s,R^{-1}y)\), and a change of variables gives \(M(s+P)=R M(s)\). The global pressure dipole therefore has exactly the twist needed in Section 7. Under only the radial moment hypothesis it can be time-dependent; under the stronger differentiated O(r^-2) tail hypothesis and boundary identity (12) below, it is determined by A and is constant when A is.
 
-This identifies the missing global matching datum under an explicit tail expansion. It does not prove that the Alpöge–Buckmaster profile has that expansion, and it does not determine \(M(s)\) without the full profile.
+The preceding formula can be sharpened under the same differentiated tail hypothesis. Suppose
+\[
+W(s,y)=a(y)+R(s,y),\qquad a=r^{-1}A(\theta),
+\]
+with
+\[
+|\nabla^j R(s,y)|\le C r^{-2-j},\qquad j=0,1,2,
+\]
+uniformly in \(s\). Since \(\nabla\cdot W=0\),
+\[
+h=\nabla\cdot((W\cdot\nabla)W)
+=\partial_i\partial_j(W_iW_j).
+\]
+For each \(k\), two integrations by parts on \(B_R\) give
+\[
+\int_{B_R} y_k h\,dy
+=\int_{\partial B_R}y_k n_i\partial_j(W_iW_j)\,dS
+-\int_{\partial B_R}n_jW_kW_j\,dS. \tag{11}
+\]
+The remainder bounds make the error in these boundary integrals \(O(R^{-1})\). Their limit therefore depends only on \(a\):
+\[
+M_k=\int_{S^2}\big(\theta_k B_r-A_kA_r\big)\,d\theta,
+\]
+where \(B_r\) is the radial component of \(r^3(a\cdot\nabla)a\). In spherical components,
+\[
+B_r=-A_r^2+A_T\cdot\nabla_{S^2}A_r-|A_T|^2.
+\]
+Using
+\[
+\operatorname{div}_{S^2}(\theta_kA_T)
+=A_{T,k}-\theta_kA_r
+\]
+and integrating by parts on the sphere yields the explicit identity
+\[
+\boxed{
+M=-\int_{S^2}\left(\theta\,|A|^2+2A_rA_T\right)\,d\theta.
+} \tag{12}
+\]
+Consequently, under this stronger tail hypothesis the degree-one pressure coefficient is determined by the leading angular field:
+\[
+\boxed{
+c=-\frac1{4\pi}\int_{S^2}
+\left(\theta\,|A|^2+2A_rA_T\right)\,d\theta,
+\qquad Q_1(\theta)=c\cdot\theta.
+} \tag{13}
+\]
+In particular, if \(A\) is independent of similarity time, then \(c\) is also independent of similarity time. Without the differentiated \(O(r^{-2})\) remainder, the global moment may depend on the full profile and need not be determined by \(A\) alone. The paper's bare \(O(r^{-1})\) decay bound does not supply this stronger hypothesis.
+
+### Exact nonzero-dipole tail check
+
+Let \(\mu=\theta_3\), \(P_2(\mu)=(3\mu^2-1)/2\), and
+\[
+Y(\mu)=\mu+P_2(\mu),\qquad
+A_r=2\mu+6P_2(\mu)=9\mu^2+2\mu-3,\qquad
+A_T=\nabla_{S^2}Y.
+\]
+Then \(A_r+\operatorname{div}_{S^2}A_T=0\). This angular field has a smooth divergence-free global extension with the same exterior tail: set
+\[
+V=\sin\theta(1+3\mu)e_\phi
+=(1+3z/r)(-y/r,x/r,0)
+\]
+and \(W=\nabla\times(\chi(r)V)\), where \(\chi\) is smooth, zero near the origin, and one for \(r\ge2\). Then \(W\) is smooth and divergence-free and equals \(a=r^{-1}A\) for \(r\ge2\).
+
+Direct spherical differentiation gives
+\[
+H_A(\mu)=2(108\mu^4+45\mu^3-86\mu^2-27\mu+8),
+\]
+whose Legendre coefficients through degree four are
+\[
+\left(\frac{28}{15},\,0,\,\frac{184}{21},\,36,\,\frac{1728}{35}\right).
+\]
+Thus the degree-one source obstruction vanishes, but the global pressure dipole need not vanish. Formula (12) gives
+\[
+M_z=-2\pi\int_{-1}^{1}
+\left[\mu\left(A_r^2+(1-\mu^2)(1+3\mu)^2\right)
++2A_r(1-\mu^2)(1+3\mu)\right]\,d\mu
+=-16\pi,
+\]
+so \(c_z=-4\) and \(Q_1=-4\mu\). The non-resonant angular solution is
+\[
+Q_\perp=-\frac{14}{15}+\frac{46}{21}P_2
++\frac{18}{5}P_3+\frac{96}{35}P_4.
+\]
+This is an exact pressure-matching example, not a solution of the profile PDE and not a finite-energy velocity field. It demonstrates why the degree-one source compatibility condition must not be confused with setting the degree-one pressure coefficient to zero.
+
+The identity and example are covered by the companion exact-rational regression script check_pressure_dipole_boundary_moment.py. They still do not prove that the Alpöge–Buckmaster profile satisfies the differentiated tail hypothesis or that such a profile exists.
