@@ -66,3 +66,23 @@ The updated policy now requires:
 - unique worker IDs, nonnegative counters, finite telemetry, and exact Boolean policy flags.
 
 **Decision remains: dispatch disabled.** The current X24-D host is usable for local, low-footprint research in its existing checkout, but it is not an authenticated Moana worker. No inter-host artifact transfer or remote job dispatch was performed.
+
+
+## Fresh read-only observation — 2026-12-05 10:59 UTC
+
+The new Moana M2 worker probe was run locally on ip-10-74-16-24; equivalent read-only shell telemetry was sampled on the other connected candidates and coordinator. These are raw observations, not authenticated worker receipts.
+
+| Endpoint | vCPUs | Load 1m | Available RAM | Scratch / disk | CPU PSI some avg10 | I/O PSI some/full avg10 | D-state | Kūkülü config |
+|---|---:|---:|---:|---|---:|---:|---:|---|
+| ip-10-74-16-24 | 96 | 1.85 | 345 GiB | /srv/x24-3: 662 GiB free, ext4 | 0.00% | 0.00% / 0.00% | 0 | absent |
+| ip-10-74-16-123 | 64 | 2.35 | 470 GiB | /home: 647 GiB free; no persistent worker scratch verified | 0.00% | 0.00% / 0.00% | 0 | absent |
+| ip-10-74-16-152 | 96 | 22.27 | 338 GiB | /voltmp: 3.8 GiB free, 100% used | 0.00% | 0.00% / 0.00% | 0 | coordinator CA only |
+| lanai2 | 16 | 1.33 | 48 GiB | root filesystem: 1.8 TiB free | 0.00% | 0.68% / 0.67% | 0 | absent |
+| gary-i8g48 (X48) | 192 | 92.70 | 1.0 TiB | /srv/x48: 172 GiB free, 93% used | 0.00% | 11.66% / 9.23% | 56 | coordinator CA only |
+| ip-10-75-48-125 | 64 | 33.82 | 487 GiB | /home: 0 GiB free, 100% used | 0.00% | 0.00% / 0.00% | 0 | absent |
+
+The x24-24 probe JSON explicitly marked trust=unattested_local_observation and admission_decision=not_authorized. It omitted all trusted identity, route, heartbeat, transfer-cost, scheduler, ABI, and kernel-digest attestations.
+
+**Scheduling decision:** keep x24-24 as the only practical local research workspace in this sample, but do not dispatch it as a Moana worker. x24-123 has good instantaneous CPU/I/O telemetry but still lacks worker identity and a verified persistent scratch mount. x24-152 remains blocked by high load and almost-full scratch. lanai2 is x86_64 and has no worker registration; do not mix it into the ARM64 pool without a separately validated ABI. X48 is coordinator-only and must not receive more heavy jobs: I/O PSI exceeds policy, 56 D-state processes are present, and its data volume is 93% full. ip-10-75-48-125 is not a canonical worker and its home filesystem is full.
+
+No worker was enrolled, no job was dispatched, no private artifact was transferred, and no process was terminated.
