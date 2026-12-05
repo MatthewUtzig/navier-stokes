@@ -293,3 +293,9 @@ Run the regression with:
 - [DSS profile (L^3) tail versus (\dot H^1) stability](DSS_PROFILE_L3_TAIL_VS_H1_STABILITY_20261205.md): quantifies the (O(R^{-1/2})) divergence-free (\dot H^1) cost of truncating a (1/r) profile tail, explaining why profile Lorentz divergence does not automatically transfer through (\dot H^1) stability to the physical solution.
 
 - [DSS translated-annulus nonzero transport tangent](DSS_TRANSLATED_ANNULUS_NONZERO_TRANSPORT_LIMIT_20261205.md): upgrades the positive annular trace to a nonzero strong local L2/L3 tangent and derives its linear transport equation; the DSS twist and spherical solenoidal constraint are insufficient alone: a rotational Killing-field tangent is an explicit nonzero counterexample, so additional radial-trace or coercive information is required.
+
+
+## Physical DSS mixed-norm period-sum audit
+
+- [DSS_PHYSICAL_MIXED_NORM_PERIOD_SUM_20261205.md](DSS_PHYSICAL_MIXED_NORM_PERIOD_SUM_20261205.md) — exact period decomposition of physical mixed norms under backward similarity variables; classifies terminal-time integrability by the scaling exponent and includes relative periodicity under orthogonal spatial monodromy.
+- [check_dss_physical_mixed_norm_period_sum.py](check_dss_physical_mixed_norm_period_sum.py) — exact-rational regression for critical velocity/gradient exponents, geometric period sums, and orthogonal invariance. It does not verify a PDE profile or construct blow-up.
