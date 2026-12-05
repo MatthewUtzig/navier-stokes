@@ -244,3 +244,6 @@ Run the regression with:
 ## Explicit Landau Hodge gap from tail amplitude
 - [Explicit amplitude-dependent Landau Hodge gap](LANDAU_HODGE_GAP_EXPLICIT_AMPLITUDE_BOUND_20261205.md) proves a coefficientwise series inequality and converts it into a quantitative lower bound for `M/L - 4/3` in terms of the normalized Landau kinetic-tail amplitude.
 - `check_landau_hodge_gap_explicit_amplitude_bound.py` checks the coefficient factorization, positivity, geometric-series amplitude bound, and rational sample cases. DSS application remains conditional on the stationary far-field classification.
+## Fully explicit Sobolev-four DSS local floor
+- [Explicit Sobolev constant and fully explicit DSS enstrophy floor](DSS_PROFILE_EXPLICIT_SOBOLEV4_LOCAL_FLOOR_20261205.md) proves the conservative vector Sobolev constant C_S=4 from the L1 Sobolev/Loomis–Whitney inequality, removing the free Sobolev input from the witness-to-local-gradient bound.
+- Exact-rational checker: check_dss_profile_sobolev4_local_floor.py.
