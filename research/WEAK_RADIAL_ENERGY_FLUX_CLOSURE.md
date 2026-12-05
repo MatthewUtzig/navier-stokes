@@ -164,3 +164,25 @@ Thus the averaged renormalized-energy closure can be obtained using only the fir
 The pressure decay \(q=O(r^{-2})\) remains essential to the stated radial-flux bound and must be verified for the candidate DSS profile. The argument also assumes smoothness sufficient for the local energy identity and the radial integrations. It does not establish the profile's existence, a nontrivial log-periodic vector tail, or finite-time blow-up.
 
 The accompanying exact-rational regression checks the three-dimensional drift coefficient and the scaling of the radial flux terms. It does not verify the PDE hypotheses.
+
+
+## Period-normalization convention
+
+This note uses period averages:
+[
+E_{\rm av}(R)=\frac1P\int_0^P\int_{B_R}|W|^2,
+\qquad
+G_{\rm av,\infty}=\frac1P\int_0^P\int_{\mathbb R^3}|\nabla W|^2,
+\qquad
+N(\rho)=\frac1P\int_0^P\int_{S^2}|Z|^2.
+]
+The main critical-tail energy identity uses the corresponding period-integrated
+quantities (E_{\rm int}=P E_{\rm av}),
+(G_{\rm int,\infty}=P G_{\rm av,\infty}), and
+(S_{\rm int}=P N). Hence its unnormalized trace coefficient satisfies
+(L_{\rm int}=P L_{\rm av}). The cutoff finite-part identity in this note,
+[
+E_{\rm av}(R)-R N(\log R)=4\nu G_{\rm av,\infty}+o(1),
+]
+is exactly the period-integrated identity divided by (P). No additional
+factor of (P) is to be applied to (N) or (L_{\rm av}).
