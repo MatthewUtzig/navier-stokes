@@ -372,3 +372,12 @@ Run the regression with:
 
 ## Moana live fleet recheck
 - [Live X48/X24 recheck at 12:55 UTC](MOANA_LIVE_FLEET_RECHECK_20261205T1255Z.md) records current resource pressure, scratch observations, coordinator timeouts, and the continuing no-dispatch decision.
+
+
+## DSS global H1 tracking to BKM divergence
+- [Global DSS H1 tracking to BKM transfer](DSS_GLOBAL_H1_TRACKING_TO_BKM_TRANSFER.md) proves a positive BKM contribution on every sufficiently late similarity period from global homogeneous-H1 tracking and nonzero local vorticity mass. Its hypotheses remain conditional on the exact profile and stability theorem.
+- Exact-rational checker and regression: `check_dss_h1_tracking_to_bkm.py`, `test_dss_h1_tracking_to_bkm.py`. The regression's spatial tail-radius check uses the spatial-decay constant, not the independent time-derivative bound.
+
+## DSS BKM Sobolev and Besov hierarchy
+- [DSS-to-BKM Sobolev/Besov hierarchy](DSS_BKM_SOBOLEV_BESOV_HIERARCHY.md) extends the H^{8/3} corollary to every homogeneous H^s order s>5/2 and gives the homogeneous Besov endpoint embedding bound. It is conditional on the BKM slab lower bound and does not certify the DSS profile.
+- Exact-rational checker and tests: `check_dss_bkm_sobolev_besov_hierarchy.py`, `test_dss_bkm_sobolev_besov_hierarchy.py`.
