@@ -75,4 +75,10 @@ h=\frac{148\alpha^2g^2-11128\alpha b-14417b^2+559g^2}{39\alpha}.
 - The degree-five condition therefore does not, by itself, rule out all mixed axisymmetric profiles. It propagates information from the next asymptotic order into the pressure gauge that must ultimately be fixed by global matching.
 - The degree-three condition must be imposed first. Off that surface, the proposed (R) and (D) do not solve the preceding hierarchy.
 
+For normalized swirl amplitude g=1 and b nonzero, the degree-three equation has the two real branches
+\[
+\alpha_\pm(b)=\frac{-168\pm\sqrt{27900b^4-13500b^2+28224}}{50b}.
+\]
+As b tends to zero, the branch with the plus sign has \(\alpha_+(b)=-45b/56+O(b^3)\), while the other has \(\alpha_-(b)=-168/(25b)+O(b)\). Substituting the plus branch into the degree-five gauge formula gives \(h=-2408/(135b)+O(b)\); the minus branch gives \(h=-8288/(325b)+O(b)\). Thus neither branch approaches the pure-swirl point with bounded leading pressure gauge. Whether global pressure matching enforces such boundedness is a separate unresolved issue.
+
 This remains a finite-dimensional asymptotic diagnostic. Passing the degree-three and degree-five pressure conditions does not establish the remaining vector equations, convergence of the expansion, stability, or blow-up.
