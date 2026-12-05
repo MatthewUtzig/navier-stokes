@@ -252,6 +252,3 @@ Run the regression with:
 ## Explicit physical gradient blow-up rate
 - [Explicit two-sided physical gradient blow-up rate from a DSS profile witness](DSS_EXPLICIT_PHYSICAL_GRADIENT_BLOWUP_RATE_20261205.md) combines the explicit profile enstrophy floor with the exact similarity change of variables to produce conditional lower and upper `(T-t)^(-1/4)` constants.
 - Exact-rational/dyadic checker: `check_dss_explicit_physical_gradient_rate.py`.
-
-## Log-periodic pressure source
-- [Log-periodic l=1 pressure flux identity](RESONANT_R3_LOG_PERIODIC_PRESSURE_FLUX_IDENTITY.md) — exact source projection and periodic pressure response for smooth log-periodic tails; conditional analysis, not a profile construction or blow-up proof.
