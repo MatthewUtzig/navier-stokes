@@ -115,9 +115,20 @@ $$
 \left(\int_{\mathbb S^2}|A(s,\theta)|^2\,d\theta\right)+o(R).}
 $$
 
-Thus the leading dilation flux is nonpositive and is strictly negative at order $R$ whenever the leading angular profile is nonzero. If the profile is periodic in $s$, the same formula can be averaged over one period, provided the asymptotic remainder is uniform and integrable in $s$. This coefficient depends on the cutoff through $\int\chi^2$ and on the profile through its angular $L^2$ mass; it is not determined by the pointwise upper bound $|W|\lesssim r^{-1}$ alone.
+The leading dilation flux is nonpositive and is strictly negative at order $R$ whenever the leading angular profile is nonzero. If the profile is periodic in $s$, the same formula can be averaged over one period, provided the asymptotic remainder is uniform and integrable in $s$. This coefficient depends on the cutoff through $\int\chi^2$ and on the profile through its angular $L^2$ mass; it is not determined by the pointwise upper bound $|W|\lesssim r^{-1}$ alone.
 
-For comparison, if $|W|=O(r^{-1})$, $|q|=O(r^{-2})$, and $|\nabla W|=O(r^{-2})$, the convection, pressure and diffusion-cross annular terms are each $O(R^{-1})$ (not merely $O(1)$). However, the full localized identity contains the amplitude term $-\frac14E_R$ as well as the dilation term $-\frac14D_R$. Under the same leading tail, $E_R=RI_\chi M(s)+o(R)$ and $D_R=-RI_\chi M(s)+o(R)$, where $I_\chi=\int_0^\infty\chi(\rho)^2\,d\rho$, so their $O(R)$ contributions cancel in $E_R+D_R$. The dilation flux is therefore not an uncancelled order-$R$ obstruction. The relevant quantity is the finite or divergent remainder of the combined drift functional. Its two-term asymptotics and the conditions for a finite renormalized energy are derived in the companion note TWO_TERM_RENORMALIZED_CUTOFF_ASYMPTOTICS.md.
+**Paired-term correction.** The full identity in Section 2 contains both the zeroth-order term $-\frac14 E_R(s)$, where $E_R(s)=\int\chi_R^2|W|^2$, and the dilation term $-\frac14D_R(s)$. Under the same uniform angular asymptotic,
+$$
+E_R(s)=R\left(\int_0^\infty\chi(\rho)^2\,d\rho\right)
+\left(\int_{\mathbb S^2}|A(s,\theta)|^2\,d\theta\right)+o(R),
+$$
+while Section 7 gives the opposite leading term for $D_R(s)$. Consequently,
+$$
+E_R(s)+D_R(s)=o(R).
+$$
+The order-$R$ terms cancel inside $-\frac14(E_R+D_R)$. It is therefore incorrect to compare $D_R$ alone with the smaller convection, pressure, and diffusion-cross terms.
+
+Under $|W|=O(r^{-1})$, $|q-c(s)|=O(r^{-2})$, and $|\nabla W|=O(r^{-2})$, the convection, pressure, and diffusion-cross annular terms are each $O(R^{-1})$. These bounds do not determine the subleading part of $E_R+D_R$. A uniform $o(r^{-1})$ remainder gives only $o(R)$ after integration and need not give a finite limit. The relevant quantity is the finite or divergent remainder of the combined drift functional. Its two-term asymptotics and the conditions for a finite renormalized energy are derived in TWO_TERM_RENORMALIZED_CUTOFF_ASYMPTOTICS.md. The spherical identity and finite-part condition are developed in CRITICAL_TAIL_ENERGY_FLUX_IDENTITY.md. Neither result verifies the missing numerical certificate.
 
 ### Exact cutoff coefficient check
 
