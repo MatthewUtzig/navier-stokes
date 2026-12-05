@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-05  
 **Status:** conditional a priori estimate for smooth whole-space backward self-similar profiles.  
-**Objective:** convert certified profile \(L^\infty\) bounds and mean enstrophy dissipation into a bound on the temporal peak of the dissipation. This addresses the \(L_s^{3/2}\) gap in the enstrophy-weighted strain second-moment estimate.
+**Objective:** convert a certified strain supremum and mean enstrophy dissipation into a bound on the temporal peak of the dissipation. This addresses the \(L_s^{3/2}\) gap in the enstrophy-weighted strain second-moment estimate.
 
 ## 1. Profile equation and notation
 
@@ -33,13 +33,14 @@ orthogonal transformation, since the norms are rotation-invariant.
 
 Let
 \[
-B_*=\sup_{s\in[0,T]}B_s,\quad
-M_1=\sup_{s,y}|\nabla W(s,y)|_F,\quad
-M_2=\sup_{s,y}|\Omega(s,y)|.
+B_*=\sup_{s\in[0,T]}B_s,\qquad
+M_S=\sup_{s,y}\|S(s,y)\|_{\rm op},\qquad
+S=\tfrac12(\nabla W+\nabla W^T).
 \tag{2}
 \]
-These are additional profile bounds; they are not consequences of the
-mean enstrophy identity alone.
+The single strain envelope \(M_S\) controls both nonlinear terms below.
+It is an additional profile bound, not a consequence of the mean
+enstrophy identity alone.
 
 ## 2. H1 vorticity energy identity
 
@@ -51,22 +52,33 @@ The transport term can be integrated by parts:
 =:T_{\rm adv}(s),
 \]
 where the remaining transport contribution vanishes by
-\(\nabla\cdot W=0\). Therefore
+\(\nabla\cdot W=0\). Set
+\(G_{jk}=\sum_i\partial_j\Omega_i\,\partial_k\Omega_i\).
+The matrix \(G\) is symmetric positive semidefinite, so the
+antisymmetric part of \(\nabla W\) makes no contribution to its
+contraction with \(G\). Thus
 \[
-|T_{\rm adv}(s)|\le M_1D_s.
+T_{\rm adv}(s)=\int S_{kj}G_{jk}\,dy,\qquad
+|T_{\rm adv}(s)|\le M_SD_s.
 \tag{3}
 \]
-The stretching term is
+
+The vortex-stretching identity is also strain-only. If
+\(\nabla W=S+K\) with \(K\) skew-symmetric, then in three dimensions
+\(K\Omega=0\), because the skew matrix \(K\) represents cross product
+with a multiple of \(\Omega\). Hence
 \[
-T_{\rm str}(s)=\int
-\Omega_k\,\partial_kW_i\,\Delta\Omega_i\,dy,
+(\Omega\cdot\nabla)W=(\nabla W)\Omega=S\Omega.
 \]
-and, using \(\|\nabla W\|_2^2=\|\Omega\|_2^2=B_s\) for decaying
-divergence-free fields,
+The stretching contribution after pairing with \(-\Delta\Omega\) is
+\[
+T_{\rm str}(s)=\int S\Omega\cdot\Delta\Omega\,dy,
+\]
+and satisfies
 \[
 |T_{\rm str}(s)|
-\le M_2 B_s^{1/2}E_s^{1/2}
-\le \tfrac{\nu}{2}E_s+\frac{M_2^2B_s}{2\nu}.
+\le M_S\|\Omega\|_2\|\Delta\Omega\|_2
+\le \tfrac{\nu}{2}E_s+\frac{M_S^2B_s}{2\nu}.
 \tag{4}
 \]
 
@@ -88,20 +100,19 @@ contributes \(+D_s\). Combining these terms gives
 Using (3)–(4) and \(B_s\le B_*\),
 \[
 D_s'+\nu E_s+
-\left(\tfrac32-2M_1\right)D_s
-\le \frac{M_2^2B_*}{\nu}.
+\left(\tfrac32-2M_S\right)D_s
+\le \frac{M_S^2B_*}{\nu}.
 \tag{6}
 \]
 In particular,
 \[
 \boxed{D_s'\le\alpha D_s+\beta,\qquad
-\alpha=\max\{2M_1-\tfrac32,0\},\quad
-\beta=\frac{M_2^2B_*}{\nu}.}
+\alpha=\max\{2M_S-\tfrac32,0\},\quad
+\beta=\frac{M_S^2B_*}{\nu}.}
 \tag{7}
 \]
-The constants in (7) are deliberately conservative: the positive
-diffusion term and any positive part of the \(D_s\) coefficient were
-discarded.
+The constants in (7) are conservative: the positive diffusion term
+and any positive part of the \(D_s\) coefficient were discarded.
 
 ## 3. Periodic one-sided derivative lemma
 
@@ -142,7 +153,7 @@ Applying (8) to (7), with
 \overline D=\frac1T\int_0^T D_s\,ds,
 \]
 produces an explicit certified upper bound \(D_*\) from
-\(M_1,M_2,B_*,\nu,T,\overline D\).
+\(M_S,B_*,\nu,T,\overline D\).
 
 ## 4. Closing the temporal moment conditionally
 
@@ -159,23 +170,29 @@ Thus the temporal \(L_s^{3/2}\) quantity required by the strain
 second-moment estimate is bounded once the profile certificate supplies
 the uniform quantities in (2).
 
-Let (B=int_0^T B_s,ds) and (Q=B^{-1}int_0^T I(s),ds). Let (C_S) and (C_\Omega) be valid (L^4) Gagliardo–Nirenberg constants for matrix-valued (S) and vector-valued (Omega). Let \(B=\int_0^T B_s\,ds\) and \(Q=B^{-1}\int_0^T I(s)\,ds\). Let \(C_S\) and \(C_\Omega\) be valid \(L^4\) Gagliardo–Nirenberg constants for matrix-valued \(S\) and vector-valued \(\Omega\). For completeness, the strain-specific Gagliardo–Nirenberg route uses
+For completeness, let \(B=\int_0^T B_s\,ds\) and
+\(Q=B^{-1}\int_0^T I(s)\,ds\), where
+\[
+I(s)=\int_{\mathbb R^3}|\Omega|^2\lambda_{\max}(S)^2\,dy.
+\]
+Let \(C_S\) and \(C_\Omega\) be valid \(L^4\) Gagliardo–Nirenberg
+constants for matrix-valued \(S\) and vector-valued \(\Omega\).
+For decaying divergence-free fields,
 \[
 \|S\|_2^2=\tfrac12B_s,\qquad
-\|\nabla S\|_2^2=\tfrac12D_s,
+\|\nabla S\|_2^2=\tfrac12D_s.
 \]
-together with
+The GN inequalities give
 \[
 \|\Omega\|_4^2\le C_\Omega^2B_s^{1/4}D_s^{3/4},\qquad
 \|S\|_4^2\le\tfrac12C_S^2B_s^{1/4}D_s^{3/4}.
 \]
 The trace-free matrix inequality
-\(\lambda_{\max}(S)^2\le\tfrac23|S|_F^2\) then gives
+\(\lambda_{\max}(S)^2\le\tfrac23|S|_F^2\) then yields
 \[
-I(s)=\int|\Omega|^2\lambda_{\max}(S)^2\,dy
-\le\tfrac13C_S^2C_\Omega^2B_s^{1/2}D_s^{3/2}.
+I(s)\le\tfrac13C_S^2C_\Omega^2B_s^{1/2}D_s^{3/2}.
 \]
-Consequently, with \(B=\int_0^T B_s\,ds\),
+Consequently,
 \[
 \boxed{
 Q\le
@@ -197,13 +214,15 @@ high-strain enstrophy fraction.
 - It requires enough regularity to pair the vorticity equation with
   \(-\Delta\Omega\), including \(\Delta\Omega\in L^2\), and enough
   decay to remove boundary terms.
-- It depends on quantitative uniform bounds for
-  \(\|\nabla W\|_\infty\), \(\|\Omega\|_\infty\), and \(B_s\). Smoothness
-  of an individual profile makes these finite under the stated decay
-  assumptions, but does not supply useful numerical values.
-- If only \(M_1\) is available, the pointwise skew-part identity gives
-  \(M_2\le\sqrt2M_1\), which can be substituted into \(\beta\).
-- A large \(M_1\) can make the exponential factor in (8) weak. The
+- It depends on a quantitative uniform strain bound
+  \(M_S=\sup\|S\|_{\rm op}\) and an enstrophy envelope \(B_*\).
+  Smoothness of an individual profile makes these finite under the
+  stated decay assumptions, but does not supply useful numerical values.
+- If only a Frobenius gradient envelope \(M_1=\sup|\nabla W|_F\) is
+  available, \(M_S\le M_1\) can be used. If a positive strain cap
+  \(\sup\lambda_{\max}(S)\le M\) is available, trace-freeness gives
+  \(M_S\le2M\).
+- A large \(M_S\) can make the exponential factor in (8) weak. The
   certificate must be tight enough for the resulting \(D_*\) and \(Q\)
   bounds to be useful.
 - This is a conditional profile obstruction/validation estimate, not
@@ -213,7 +232,8 @@ high-strain enstrophy fraction.
 ## 6. Reproduction
 
 Run python3 -B research/check_periodic_profile_h1_vorticity_dissipation_bound.py.
-The checker validates the one-sided periodic lemma on test profiles,
-the drift coefficient, the Young inequality bookkeeping, and the
-consequence \(D^{3/2}\le D_*^{1/2}D\). It does not prove the PDE
+The checker validates the strain-only nonlinear bounds' algebraic
+identities, the one-sided periodic lemma on test profiles, the drift
+coefficient, Young inequality bookkeeping, and the consequence
+\(D^{3/2}\le D_*^{1/2}D\). It does not prove the PDE
 integration-by-parts identity or certify profile suprema.
