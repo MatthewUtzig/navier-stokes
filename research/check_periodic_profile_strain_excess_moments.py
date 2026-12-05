@@ -8,7 +8,7 @@ def moment_lower_bound(nu: F, enstrophy: F, vorticity: F,
     """Supporting-line lower bound for avg int (lambda-1/4)_+**q |Omega|**2."""
     if nu <= 0 or enstrophy <= 0 or vorticity <= 0 or delta <= 0:
         raise ValueError("nu, A, B, and delta must be positive")
-    if not isinstance(q, int) or q < 1:
+    if type(q) is not int or q < 1:
         raise ValueError("q must be an integer >= 1 for this exact test")
     return q * nu * enstrophy * delta ** (q - 1) - (
         q - 1
@@ -20,7 +20,7 @@ def optimized_moment_lower_bound(nu: F, enstrophy: F,
     """Optimized bound nu**q * A**q / B**(q-1), for integer q >= 1."""
     if nu <= 0 or enstrophy <= 0 or vorticity <= 0:
         raise ValueError("nu, A, and B must be positive")
-    if not isinstance(q, int) or q < 1:
+    if type(q) is not int or q < 1:
         raise ValueError("q must be an integer >= 1 for this exact test")
     return nu ** q * enstrophy ** q / vorticity ** (q - 1)
 
@@ -61,6 +61,17 @@ def main() -> None:
             pass
         else:
             raise AssertionError("invalid input accepted")
+
+    for function, args in (
+        (moment_lower_bound, (F(1), F(1), F(1), F(1, 4), True)),
+        (optimized_moment_lower_bound, (F(1), F(1), F(1), True)),
+    ):
+        try:
+            function(*args)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("boolean moment order accepted as an integer")
 
     print("PASS: exact-rational strain-excess moment hierarchy (q=1..12)")
 
