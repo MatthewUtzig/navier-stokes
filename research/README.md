@@ -681,7 +681,7 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - [P versus NP bridge audit](P_NP_TO_NAVIER_STOKES_BLOWUP_BRIDGE_AUDIT_20261205.md) finds no direct implication for continuum blow-up. P=NP could accelerate finite Galerkin/constraint searches only after an independent, checkable approximation-to-PDE bridge is proved.
 
-- [Divergence-free cutoff annulus scaling](DSS_DIVERGENCE_FREE_CUTOFF_ANNULUS_SCALING_20261205.md) shows that a vector-potential cutoff adds an O(R^-1) annular correction for a 1/r tail; its energy is O(R) and its order-m stress contribution is O(R^(m+1)), the same scale as the free pressure moments. The cutoff gauge/profile and PDE residual therefore must be controlled.
+- [Divergence-free cutoff annulus scaling](DSS_DIVERGENCE_FREE_CUTOFF_ANNULUS_SCALING_20261205.md) gives an explicit smooth vector potential for the leading axisymmetric swirl field and its exactly solenoidal cutoff. The annular correction is O(R^-1), with O(R) energy and O(R^(m+1)) stress moments. The leading cutoff's rank-three and rank-five STF moments vanish by equatorial parity; higher-order cross terms still require calculation.
 - Exact exponent companion: `check_dss_divergence_free_cutoff_scaling.py`; tests: `test_dss_divergence_free_cutoff_scaling.py`.
 
 - [Alternating axisymmetric parity of free pressure modes](DSS_AXISYMMETRIC_ALTERNATING_PARITY_PRESSURE_MODES_20261205.md) shows that, within the generated parity class, the free odd resonant harmonic is excluded at even pressure orders (including the r^-6 P5 mode); odd-order free modes remain compatible but are not forced.
