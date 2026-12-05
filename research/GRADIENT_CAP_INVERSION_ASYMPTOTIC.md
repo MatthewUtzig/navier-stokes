@@ -1,6 +1,6 @@
 # Near-critical asymptotics of the minimum gradient-cap obstruction
 
-**Date:** 2026-12-05  
+**Date:** 2026-12-05
 **Status:** asymptotic consequence of the exact normalized envelope; necessary condition only.
 
 Let \(\rho\in(0,1/3)\) be the normalized required moment ratio and let
@@ -50,5 +50,4 @@ These are dimensionless examples of the scalar inequality, not measured
 Navier–Stokes profile data. The lower moment is established at the fixed
 threshold \(c=1/4\); no other threshold is substituted.
 
-Run research/check_gradient_cap_inversion_asymptotic.py for regression
-checks of the asymptotic coefficient.
+The regression research/check_gradient_cap_inversion_asymptotic.py now uses exact-rational root brackets from research/check_rational_interval_gradient_cap_root.py. For four rational values of epsilon approaching zero, it certifies that the scaled Q_min intervals increase, remain below 4/3, and that the final lower endpoint is within 1e-4 of the asymptotic coefficient. No binary floating-point values enter these assertions.

@@ -320,3 +320,8 @@ The exact-rational gradient-cap inversion had an edge case: if a bisection midpo
 The revised checker derives an exact algebraic equality predicate by reducing the equation to \(AD+B=0\), with rational \(A,B\) and \(D^2=9c^2+48Q\). It returns a point bracket when equality is exact and raises rather than returning an uncertified-width bracket when precision is insufficient. The regression reproduces the old width-three failure at \(c=1,Q=9/2,\rho=1/36\) and verifies the corrected result.
 
 See research/RATIONAL_INTERVAL_GRADIENT_CAP_ROOT.md and research/check_rational_interval_gradient_cap_root.py. This improves the scalar necessary-condition calculator; it does not verify the candidate profile or the missing blowup certificate.
+
+
+## 2026-12-05 exact asymptotic regression
+
+The near-\(\rho=1/3\) gradient-cap asymptotic regression has been changed from binary floating-point to exact rational interval brackets. It now checks four rational epsilon values, certifies that the scaled \(Q_{\min}\) intervals increase while remaining below \(4/3\), and verifies that the final lower endpoint is within \(10^{-4}\) of the asymptotic coefficient. This validates finite samples of the asymptotic calculation; the analytic limit remains the proof.
