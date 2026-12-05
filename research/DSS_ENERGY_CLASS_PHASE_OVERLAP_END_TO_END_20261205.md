@@ -240,3 +240,110 @@ Under the strong profile hypotheses, strict positivity \(L>0\) for a nonzero pro
 4. establish smooth finite-energy initial data and suitable-weak-solution membership for the reconstructed physical solution.
 
 This is a complete conditional blow-up implication, not an unconditional blow-up proof and not a Clay-problem solution.
+
+
+## 9. Quantitative limsup blow-up rate from the period-averaged tail
+
+The global homogeneous-\(H^1\) tracking estimate (19) gives more than the qualitative conclusion in Section 5. It also yields a parameter-optimized limsup lower bound using only the period-averaged tail (2), not a uniform-in-phase profile lower bound.
+
+Fix parameters \(\theta,\alpha\in(0,1)\). Define
+\[
+E_R^\theta=
+\left\{s\in[0,P):
+m_R(s)>\frac{\theta K}{P}\log(R/R_*)\right\}.
+\tag{23}
+\]
+The same splitting argument as in Section 3 gives
+\[
+|E_R^\theta|\ge
+\delta_\theta:=\frac{(1-\theta)K}{C_U}>0,
+\tag{24}
+\]
+independently of \(R\). On this set,
+\[
+\|W(s)\|_{L^3(A_R)}^3>
+\frac{\theta K}{P}\log(R/R_*).
+\tag{25}
+\]
+
+For target amplitude \(M>0\), choose
+\[
+\ell_M=1+\frac{P M^3}{\theta K(1-\alpha)^3},
+\qquad R_M=R_*e^{\ell_M}.
+\tag{26}
+\]
+Then on \(E_{R_M}^\theta\),
+\[
+\|W(s)\|_{L^3(A_{R_M})}>
+\frac{M}{1-\alpha}.
+\tag{27}
+\]
+By the global \(\dot H^1\) tracking estimate and finite-ball Hölder,
+\[
+\|U(s)-W(s)\|_{L^3(B_R)}
+\le A_{\rm ball}R^{1/2}e^{-\lambda s},
+\qquad
+A_{\rm ball}=C_SC_1(4\pi/3)^{1/6}.
+\tag{28}
+\]
+Consequently the error is at most \(\alpha M\) whenever
+\[
+s\ge S_M:=
+\frac1\lambda
+\max\left\{0,\frac12\log R_M+
+\log\left(\frac{A_{\rm ball}}{\alpha M}\right)\right\}.
+\tag{29}
+\]
+
+Let \(n_M=\lceil S_M/P\rceil\). The phase set \(E_{R_M}^\theta+n_MP\) has measure at least \(\delta_\theta\) in \(I_{n_M}\), and every point in that period satisfies \(s\ge S_M\). On this positive-measure set, (27)–(29) imply
+\[
+\|U(s)\|_{L^3(A_{R_M})}>
+\frac{M}{1-\alpha}-\alpha M>M.
+\tag{30}
+\]
+Choose any such \(s_M\). Since \(n_MP<S_M+P\),
+\[
+S_M\le s_M\le S_M+2P.
+\tag{31}
+\]
+For fixed \(\theta,\alpha\),
+\[
+S_M=
+\frac{P}{2\lambda\theta K(1-\alpha)^3}M^3
++O(\log M).
+\tag{32}
+\]
+Critical \(L^3\) scaling and \(s_M=\log(1/(T-t_M))\), \(t_M=T-e^{-s_M}\), now give
+\[
+\limsup_{t\uparrow T}
+\frac{\|u(t)\|_{L^3(\mathbb R^3)}^3}
+{\log(1/(T-t))}
+\ge
+\frac{2\lambda\theta K(1-\alpha)^3}{P}.
+\tag{33}
+\]
+This holds for every fixed \(\theta,\alpha\in(0,1)\). Taking the supremum over these fixed parameters yields
+\[
+\boxed{
+\limsup_{t\uparrow T}
+\frac{\|u(t)\|_{L^3(\mathbb R^3)}^3}
+{\log(1/(T-t))}
+\ge \frac{2\lambda K}{P}.
+}
+\tag{34}
+\]
+If \(K=K_{P,L}\) and \(K_{P,L}^2=L^3/(32\pi P)\), the right-hand side is
+\[
+\frac{\lambda L^{3/2}}{\sqrt{8\pi}\,P^{3/2}}.
+\tag{35}
+\]
+
+The phase measure \(\delta_\theta\) tends to zero as \(\theta\uparrow1\), but it is strictly positive for every fixed \(\theta<1\). The order of limits is essential: first take \(M\to\infty\) with \(\theta,\alpha\) fixed, then take \(\theta\uparrow1\), \(\alpha\downarrow0\). No uniform-in-phase lower tail is used.
+
+This is a limsup rate, not a pointwise-in-time lower bound. It requires the stronger global exponential \(\dot H^1\) tracking (19); the weaker local energy-class assumptions (9)–(10) still give the qualitative essential-supremum blow-up in Section 5.
+
+Exact-rational algebra regression:
+```sh
+python3 research/check_dss_period_averaged_l3_limsup_rate.py
+```
+The checker validates the radius exponent, phase-measure coefficient, and asymptotic constant. It does not validate the PDE, the profile, or the tracking theorem.

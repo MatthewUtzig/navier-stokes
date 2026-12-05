@@ -448,3 +448,9 @@ Run the regression with:
 - `moana_admission.py` now requires verified registration, signed/fresh heartbeat, persistent scratch identity and mount evidence, pinned plugin ABI, and pinned kernel digest before admitting a worker. The worker template defaults every new verification flag to false/empty.
 - Regression coverage: 30 Moana admission tests pass; the standalone preflight suite and JSON schema/example validation pass. This does not enroll the physical fleet or enable remote dispatch.
 - Design details: `MOANA_KERNEL_DESIGN.md` and `../infra/moana-kernel/README.md`.
+
+
+## Period-averaged DSS tail gives a quantitative physical L3 limsup rate
+
+- Section 9 of `DSS_ENERGY_CLASS_PHASE_OVERLAP_END_TO_END_20261205.md` shows that the global exponential homogeneous-H1 tracking estimate plus the period-averaged logarithmic profile tail implies `limsup ||u(t)||_3^3 / log(1/(T-t)) >= 2 lambda K / P`. It does not require a uniform-in-phase profile lower tail; the phase set has positive measure for each fixed threshold parameter.
+- Exact-rational algebra regression: `check_dss_period_averaged_l3_limsup_rate.py`. This checks the radius exponent, positive phase measure, and asymptotic coefficient only; it does not verify the profile or tracking estimate.
