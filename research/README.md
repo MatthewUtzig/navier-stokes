@@ -81,3 +81,5 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 - [Weak DSS vorticity blow-down](DSS_VORTICITY_WEAK_BLOWDOWN_LIMIT.md) — distributional transport of far-field vorticity tangents under first-derivative decay.
 - [Velocity tangent Liouville lemma](DSS_VELOCITY_TANGENT_LIOUVILLE.md) — harmonic Liouville upgrade from vorticity transport to velocity transport.
 - [Nonzero tangent (L^3) obstruction](NONZERO_DSS_TANGENT_L3_OBSTRUCTION.md) — a nonzero weak-* velocity tangent forces essential unboundedness of the profile strong-(L^3) norm; the nonzero tangent and transfer estimates still require certification.
+
+- research/RATIONAL_BETA_BOUNDS_WEIGHTED_KORN_CLOSURE.md derives rational upper bounds for the beta-function tail remainders and a conservative rational scalar profile-exclusion test; research/check_rational_beta_bounds_weighted_korn.py implements exact Fraction arithmetic and dyadic three-quarter-power enclosures.
