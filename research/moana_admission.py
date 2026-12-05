@@ -184,6 +184,56 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> Adm
     if worker.get("status") != "ready":
         reasons.append("worker_not_ready")
 
+    # Admission evidence is independent of Desktop Commander reachability.
+    # Require the authenticated registration and a fresh signed heartbeat.
+    if worker.get("registration_attested") is not True:
+        reasons.append("registration_attested_missing")
+    if not _valid_sha256(worker.get("registration_attestation_sha256")):
+        reasons.append("missing_or_invalid_registration_attestation_sha256")
+    if worker.get("signed_heartbeat_verified") is not True:
+        reasons.append("signed_heartbeat_verified_missing")
+    if not _valid_sha256(worker.get("signed_heartbeat_sha256")):
+        reasons.append("missing_or_invalid_signed_heartbeat_sha256")
+    heartbeat_age = _finite_number(worker.get("heartbeat_age_seconds"))
+    max_heartbeat_age = _finite_number(policy.get("max_heartbeat_age_seconds"))
+    if heartbeat_age is None or heartbeat_age < 0:
+        reasons.append("missing_or_invalid_heartbeat_age_seconds")
+    elif max_heartbeat_age is None or max_heartbeat_age < 0:
+        reasons.append("missing_or_invalid_policy_limit:max_heartbeat_age_seconds")
+    elif heartbeat_age > max_heartbeat_age:
+        reasons.append("stale_signed_heartbeat")
+
+    # A scratch path alone is not evidence of a persistent, worker-bound volume.
+    if worker.get("persistent_scratch_verified") is not True:
+        reasons.append("persistent_scratch_verified_missing")
+    for field in ("scratch_volume_id", "scratch_mountpoint", "scratch_filesystem_uuid"):
+        value = worker.get(field)
+        if not isinstance(value, str) or not value.strip():
+            reasons.append("missing_" + field)
+    if not _valid_sha256(worker.get("scratch_mount_evidence_sha256")):
+        reasons.append("missing_or_invalid_scratch_mount_evidence_sha256")
+
+    # The loaded plugin and runtime kernel must match the pinned policy.
+    if worker.get("plugin_abi_verified") is not True:
+        reasons.append("plugin_abi_verified_missing")
+    required_plugin_abi = policy.get("required_plugin_abi")
+    if not isinstance(required_plugin_abi, str) or not required_plugin_abi.strip():
+        reasons.append("required_plugin_abi_missing")
+    elif worker.get("plugin_abi") != required_plugin_abi:
+        reasons.append("plugin_abi_mismatch")
+    if not _valid_sha256(worker.get("plugin_abi_sha256")):
+        reasons.append("missing_or_invalid_plugin_abi_sha256")
+
+    if worker.get("kernel_digest_verified") is not True:
+        reasons.append("kernel_digest_verified_missing")
+    required_kernel_digest = policy.get("required_kernel_digest_sha256")
+    if not _valid_sha256(required_kernel_digest):
+        reasons.append("required_kernel_digest_missing")
+    elif not _valid_sha256(worker.get("kernel_digest_sha256")):
+        reasons.append("missing_or_invalid_kernel_digest_sha256")
+    elif worker.get("kernel_digest_sha256").lower() != required_kernel_digest.lower():
+        reasons.append("kernel_digest_mismatch")
+
     required_role = policy.get("required_worker_role", "x24-compute")
     if worker.get("role") != required_role:
         reasons.append("wrong_worker_role")
