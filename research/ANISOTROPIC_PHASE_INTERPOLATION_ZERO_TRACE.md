@@ -73,13 +73,7 @@ In particular \(F_R(s,\theta)=Z(s,\log R,\theta)=RW(s,R\theta)\) has a phase Hö
 
 ## 4. Anisotropic interpolation on phase × sphere
 
-Let \(F:[0,P]\times\mathbb S^2\to\mathbb R^m\) be continuous, with the time variable periodic (or with matching endpoints up to an orthogonal map, which preserves \(|F|\)). Assume
-\[
-|F(s,\theta)-F(s',\theta)|\le H|s-s'|^\alpha,
-\qquad
-|F(s,\theta)-F(s,\theta')|\le L_\theta d(\theta,\theta'),
-\]
-where \(0<\alpha\le1\). Write \(A=\|F\|_\infty\), \(N=\|F\|_{L^2([0,P]\times\mathbb S^2)}\). For \(A\) sufficiently small relative to \(H P^\alpha\) and \(L_\theta\), choose a maximum point \((s_0,\theta_0)\) and radii
+Let \(F:[0,P]\times\mathbb S^2\to\mathbb R^m\) have the stated time Hölder and angular Lipschitz bounds, and set \(g=|F|\). The scalar \(g\) inherits both bounds by the reverse triangle inequality. In the relative-periodic case, \(g\) is exactly periodic in \(s\), even when \(F(P,\cdot)\) is a fixed orthogonal transform of \(F(0,\cdot)\). Write \(A=\|g\|_\infty\), \(N=\|g\|_{L^2([0,P]\times\mathbb S^2)}\). For \(A\) sufficiently small relative to \(H P^\alpha\) and \(L_\theta\), choose a maximum point \((s_0,\theta_0)\) and radii
 \[
 \delta_s=(A/(4H))^{1/\alpha},\qquad
 \delta_\theta=A/(4L_\theta).
