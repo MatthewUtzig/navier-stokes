@@ -99,6 +99,7 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 
 ## Research orchestration
 
+- [Moana X48 identity and VPC correction, 2026-12-05 11:24 UTC](MOANA_X48_IDENTITY_AND_VPC_CORRECTION_20261205T1124Z.md) — corrects the X48 identity to gary-i8g48 / ip-10-75-48-74; ip-10-75-48-125 is a secondary X64 host. Records the distinct X24/X48 VPCs and the still-unverified inter-VPC route.
 - [Moana live fleet recheck, 2026-12-05 11:17 UTC](MOANA_LIVE_FLEET_RECHECK_20261205T1117Z.md) — current connected-host telemetry, identity/enrollment gaps, disk-pressure decisions, and fail-closed dispatch status.
 - [Moana Kernel design and fleet restoration plan](MOANA_KERNEL_DESIGN.md) — fail-closed X24 admission, verified private-VPC transport, cross-VPC cost controls, Zig/Python promotion gates, and the current fleet/runtime blockers. This is a design specification; it does not authorize worker dispatch.
 
