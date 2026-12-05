@@ -58,6 +58,18 @@ host-side preparation/ABI checks. Neither callback is implemented by this
 reference package; tests use fake callbacks and do not establish production
 cryptographic trust.
 
+## Read-only worker observation probe
+
+`worker_probe.py` is an M2 preparation utility for Linux worker candidates. It reads local procfs and filesystem metadata only and emits a JSON observation record containing load per vCPU, available memory, CPU/I/O PSI, D-state count, scratch free space, and the observed mountpoint/filesystem. It does not contact the network, read credentials, start subprocesses, create scheduler leases, or transfer artifacts.
+
+The output is explicitly `unattested_local_observation` and sets `admission_decision` to `not_authorized`. It deliberately omits canonical worker ID, registration, signed heartbeat, private-route/application-handshake, transfer-cost, persistent-mount attestation, active-job count, CPU-slot count, ABI, kernel-digest, and dispatch fields. The authenticated X48 control plane must independently verify and attach those facts; raw worker JSON must never be promoted directly into trusted admission booleans.
+
+Example local invocation:
+
+    python3 moana-kernel/worker_probe.py --scratch-path /srv/x24-3
+
+Output goes to stdout for an operator-controlled, separately authenticated collection path. It is not an authorization token and does not enable dispatch.
+
 ## Certificate example
 
 The Navier-Stokes finite-window enstrophy pack demonstrates exact Fraction
