@@ -701,3 +701,10 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - The resulting exact leading-cutoff coefficients are 150/7 for m=1 and 170/21 for m>=2. The latter is 17/45 of the unrestricted coefficient. The actual numerical azimuth order and existence of a leading homogeneous tail remain unverified because the certificate data are absent.
 - Exact algebra/source companion: `check_dss_dihedral_symmetry_harmonic_gap.py`. It checks the polynomial invariances, rational constants, and the relevant Lean declaration text; it is not a Lean kernel proof.
 - This formal symmetry class is dihedral, not octahedral. Do not claim the degree-four octahedral gap for this profile without additional certificate-backed symmetries.
+
+
+## Log-periodic DSS cutoff energy–enstrophy scaling
+
+- [Cutoff energy–enstrophy scaling from the characteristic tail](DSS_CUTOFF_ENERGY_ENSTROPHY_FROM_LOG_PERIODIC_TAIL_20261205_GPT62.md) derives the \(\Theta(R)\) kinetic-energy, \(\Theta(1)\) enstrophy, and \(\Theta(\log R)\) critical-\(L^3\) costs from the actual log-periodic profile tail. It explicitly avoids assuming that time recurrence implies exact spatial DSS on the physical initial slice.
+- [Exact-rational shell-scaling checker](check_dss_cutoff_log_periodic_energy_enstrophy.py) checks the shell exponents, periodic-moment constants, and geometric cutoff bounds; it does not verify the profile or its certificate.
+- Run: `python3 -B -W error research/check_dss_cutoff_log_periodic_energy_enstrophy.py`.
