@@ -88,3 +88,8 @@ The regression uses rational arithmetic to check the convergent far-field tail, 
 4. Re-run the existing pressure-trace regression and review its assertions; an exponent-only test must not silently encode the wrong scale direction.
 
 **Classification:** a corrected conditional convergence argument, not a new Navier–Stokes solution or a blow-up theorem.
+
+
+## Resolution (2026-12-05)
+
+The dilation convention in the primary trace construction is \(\lambda=e^L>1\). The correct sequence is therefore \(r_n=\lambda^n\rho\), not \(\lambda^{-n}\rho\). The outward geometric tail is exactly \(\lambda/((\lambda-1)r_n)\). The corrected proof and exact-rational regression are in **RESONANT_R3_RIESZ_PRESSURE_TRACE_OUTWARD_LIMIT_CORRECTION.md**, **check_resonant_r3_riesz_pressure_trace_outward_limit.py**, and **test_resonant_r3_riesz_pressure_trace_outward_limit.py**. The earlier audit's follow-up is resolved subject to the original uniform Riesz increment estimate.

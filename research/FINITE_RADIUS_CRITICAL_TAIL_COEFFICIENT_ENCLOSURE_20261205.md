@@ -1,188 +1,142 @@
-# Finite-radius enclosure for the DSS critical-tail coefficient
+# Finite-radius enclosure for the DSS critical-tail coefficient — corrected sign
 
-**Status:** rigorous corollary of the finite-part energy identity; not a profile-existence theorem and not a numerical certificate for any particular profile.
+**Date:** 2026-12-05
+**Status:** rigorous algebraic corollary of the corrected finite-part identity, conditional on independently valid profile/tail bounds; not a numerical profile certificate or blow-up theorem.
 
 ## 1. Purpose
 
-The DSS critical-tail argument uses the coefficient
+Let
 \[
-L=\lim_{R\to\infty}\frac{E(R)}{R},
-\qquad
-E(R)=\int_0^P\int_{B_R}|W(s,y)|^2\,dy\,ds.
+L=\lim_{R\to\infty}\frac{E(R)}R,\quad
+E(R)=\int_0^P\int_{B_R}|W|^2,\quad
+G(R)=\int_0^P\int_{B_R}|\nabla W|^2.
 \]
-The logarithmic critical-\(L^3\) lower bound then uses
-\[
-K=\frac{L^{3/2}}{4\sqrt{2\pi P}}.
-\]
+A direct fit of E(R)/R is not a rigorous way to certify L. This note gives a two-sided finite-radius enclosure from interval bounds for E(R), G(R), and the analytic tail constants.
 
-A direct fit of \(E(R)/R\) at large radii is not a rigorous way to certify \(L\). This note derives a two-sided finite-radius enclosure from the already established finite-part identity and the tail estimate for the gradient. It replaces asymptotic extrapolation by interval bounds for two volume integrals at one certified radius.
+## 2. Correct finite-part estimates
 
-## 2. Existing finite-part estimates
-
-Use the notation
+The corrected profile identity is
 \[
-G(R)=\int_0^P\int_{B_R}|\nabla W|^2\,dy\,ds,
-\qquad
-G_\infty=\lim_{R\to\infty}G(R).
+E(R)-4\nu G(R)=R E'(R)+\mathcal R(R).
 \]
-
-Under the hypotheses and tail bounds in [the quantitative spherical-trace tail law](QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md), for \(R\ge 1\),
+Assume for R>=1
 \[
-0\le G_\infty-G(R)\le \frac{C_G}{R},
-\qquad
-C_G=4\pi P C_\nabla^2,
+0\le G_\infty-G(R)\le C_G/R,\qquad
+|\mathcal R(R)|\le C_R/R.
 \]
-and
+Then
 \[
-\left|E(R)-LR+4\nu G_\infty\right|
-\le \frac{C_{\rm FP}}{R},
-\qquad
-C_{\rm FP}=2\nu C_G+\frac{C_R}{2}.
+\left|E(R)-LR-4\nu G_\infty\right|
+\le C_{\rm FP}/R,\qquad
+C_{\rm FP}=2\nu C_G+C_R/2.
 \]
-
-One admissible boundary-flux constant from that estimate is
-\[
-C_R=
-8\pi P C_W^3
-+16\pi P C_W C_{q,*}
-+16\pi\nu P C_W C_\nabla,
-\qquad
-C_{q,*}=\left(\pi+\frac12\right)C_q.
-\]
-Here the profile and pressure tail constants are uniform over one DSS period. Any sharper certified upper bound for \(C_G\) or \(C_R\) may be substituted.
+The sign in the finite part is positive: E(R)=LR+4 nu G_infty+O(R^-1).
 
 ## 3. Finite-radius theorem
 
-**Theorem.** For every \(R\ge1\),
+For every R>=1,
 \[
 \boxed{
-L_-(R):=
+L_-(R)=
 \max\left\{0,
-\frac{E(R)+4\nu G(R)-C_{\rm FP}/R}{R}
-\right\}
-\le L
+\frac{E(R)-4\nu G(R)-(4\nu C_G+C_{\rm FP})/R}{R}
+\right\}\le L
 }
 \]
 and
 \[
 \boxed{
 L\le
-L_+(R):=
-\frac{E(R)+4\nu G(R)+(4\nu C_G+C_{\rm FP})/R}{R}.
+L_+(R)=
+\frac{E(R)-4\nu G(R)+C_{\rm FP}/R}{R}.
 }
 \]
 
 **Proof.** Write
 \[
-E(R)-LR+4\nu G_\infty=\varepsilon_R,
-\qquad
+E(R)-LR-4\nu G_\infty=\varepsilon_R,\qquad
 |\varepsilon_R|\le C_{\rm FP}/R.
 \]
-Rearranging gives
+Then
 \[
-LR=E(R)+4\nu G_\infty-\varepsilon_R.
+LR=E(R)-4\nu G_\infty-\varepsilon_R.
 \]
-For the lower bound, use \(\varepsilon_R\le C_{\rm FP}/R\) and \(G_\infty\ge G(R)\):
+For the lower bound, use \(\varepsilon_R\le C_{\rm FP}/R\) and
+\(G_\infty\le G(R)+C_G/R\):
 \[
-LR\ge E(R)+4\nu G(R)-C_{\rm FP}/R.
+LR\ge E(R)-4\nu G(R)-(4\nu C_G+C_{\rm FP})/R.
 \]
-Also \(L\ge0\), since it is the limit of the nonnegative quantities \(E(R)/R\). Divide by \(R\) and take the maximum with zero.
-
-For the upper bound, use \(-\varepsilon_R\le C_{\rm FP}/R\) and
+Also L>=0. For the upper bound, use
+\(-\varepsilon_R\le C_{\rm FP}/R\) and \(G_\infty\ge G(R)\):
 \[
-G_\infty\le G(R)+C_G/R.
+LR\le E(R)-4\nu G(R)+C_{\rm FP}/R.
 \]
-This yields
-\[
-LR\le E(R)+4\nu G(R)
-+\frac{4\nu C_G+C_{\rm FP}}{R}.
-\]
-Divide by \(R\). \(\square\)
+Divide by R. QED.
 
 ## 4. Certified interval-input form
 
-Suppose a separate rigorous quadrature/certificate supplies enclosures, valid for the same radius \(R\in[R_-,R_+]\),
+Suppose rigorous enclosures at a common radius interval are available:
 \[
-E_-\le E(R)\le E_+,
-\qquad
-G_-\le G(R)\le G_+,
+E_-\le E(R)\le E_+,\quad G_-\le G(R)\le G_+,
 \]
-together with
 \[
-0<\nu_-\le\nu\le\nu_+,
-\quad
-1\le R_-\le R\le R_+,
-\quad
-C_G\le C_G^+,
-\quad
-C_R\le C_R^+.
+0<\nu_-\le\nu\le\nu_+,\quad
+1\le R_-\le R\le R_+,\quad C_G\le C_G^+,\quad C_R\le C_R^+.
 \]
 Set
 \[
-C_{\rm FP}^+=2\nu_+ C_G^+ +\frac{C_R^+}{2}.
+C_{\rm FP}^+=2\nu_+C_G^++C_R^+/2.
 \]
-Then a fully rational lower and upper enclosure is
+A conservative rational enclosure is
 \[
 \boxed{
-L_-^{\rm cert}
-=
+L_-^{\rm cert}=
 \max\left\{0,
-\frac{E_-+4\nu_-G_- - C_{\rm FP}^+/R_-}{R_+}
+\frac{E_- -4\nu_+G_+-(4\nu_+C_G^++C_{\rm FP}^+)/R_-}{R_+}
 \right\}
 }
 \]
 and
 \[
 \boxed{
-L_+^{\rm cert}
-=
-\frac{
-E_+ +4\nu_+G_+
-+(4\nu_+C_G^+ + C_{\rm FP}^+)/R_-
-}{R_-}.
+L_+^{\rm cert}=
+\frac{E_+-4\nu_-G_-+C_{\rm FP}^+/R_-}{R_-}.
 }
 \]
-Thus \(L_-^{\rm cert}\le L\le L_+^{\rm cert}\). If the lower endpoint is positive, the tail coefficient has been certified strictly positive from finite-radius data.
+Provided the interval inputs are valid and the computed interval is consistent,
+\(L_-^{\rm cert}\le L\le L_+^{\rm cert}\). A positive lower endpoint certifies L>0. A zero lower endpoint leaves the zero-trace branch unresolved; it must not be replaced by a positive numerical fit.
 
-The enclosures for \(E\), \(G\), and the tail constants must themselves be rigorous. This arithmetic reduction does not certify a numerical quadrature or a profile approximation. A synthetic input exercising the CLI is provided in `examples/finite_radius_critical_tail_coefficient.example.json`.
+The profile and pressure tail constants must themselves be certified. This arithmetic reduction does not certify quadrature or the profile approximation.
 
-## 5. Propagation to the critical-\(L^3\) and phase-measure constants
+## 5. Propagation to critical-L3 and phase-measure constants
 
-Let \(P\le P_+\) and \(C_W\le C_W^+\). From a positive rational lower bound \(L_-^{\rm cert}\), obtain
+If \(L_-^{\rm cert}>0\), \(P\le P_+\), and \(C_W\le C_W^+\), then
 \[
 K=\frac{L^{3/2}}{4\sqrt{2\pi P}}
-\ge
-\frac{(L_-^{\rm cert})^{3/2}}
-{4\sqrt{(44/7)P_+}},
+\ge \frac{(L_-^{\rm cert})^{3/2}}{4\sqrt{(44/7)P_+}},
 \]
-where \(\pi<22/7\). Implement the square roots with outward rational bounds: a lower rational enclosure for \(\sqrt{L_-^{\rm cert}}\) and an upper rational enclosure for \(\sqrt{(44/7)P_+}\).
-
-The phase-set estimate in [the DSS critical-\(L^3\) logarithmic lower bound](DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md) gives
+using pi<22/7 and outward rational square-root bounds. The phase-set estimate gives
 \[
-\delta_0\ge \frac{3K}{16\pi C_W^3}
-\ge \frac{21K_-}{352(C_W^+)^3}.
+\delta_0\ge\frac{3K}{16\pi C_W^3}
+\ge\frac{21K_-}{352(C_W^+)^3}.
 \]
-Consequently, a certified finite-radius lower bound for \(L\) propagates directly to a certified positive lower bound for the measure of similarity phases carrying the logarithmic annular \(L^3\) mass. This is the input needed by the phase-set-to-physical-solution transfer.
+These consequences are conditional on a strictly positive certified L.
 
-## 6. Exact rational example (algebra check only)
+## 6. Exact rational example
 
 Take
 \[
-R=2,\quad \nu=1,\quad C_G=\frac1{10},
-\quad C_R=\frac15,\quad
-G(R)=\frac34,\quad G_\infty=\frac45,
-\quad L=2,\quad E(R)=\frac45.
+R=2,\quad \nu=1,\quad C_G=1/10,\quad C_R=1/5,
+\quad G(R)=3/4,\quad G_\infty=4/5,\quad L=2,
+\quad E(R)=36/5.
 \]
-Then \(C_{\rm FP}=3/10\), the finite-part residual is zero, and
+Then C_FP=3/10, the finite-part residual is zero, and
 \[
-L_-(2)=\frac{73}{40}=1.825,
-\qquad
-L_+(2)=\frac{83}{40}=2.075.
+L_-(2)=77/40=1.925,\qquad
+L_+(2)=87/40=2.175.
 \]
-Thus \(73/40\le2\le83/40\). These values are a synthetic algebra test, not data from a Navier–Stokes profile.
+Thus 77/40<=2<=87/40. These are synthetic algebra data, not values from a Navier–Stokes profile.
 
-## 7. What this does and does not establish
+## 7. Scope
 
-**Established here:** a finite-radius, two-sided enclosure for the tail coefficient, and exact propagation rules for \(K\) and the phase-measure lower bound.
-
-**Not established here:** a new DSS profile, numerical validity of any profile certificate, stability of a profile, or finite-time blow-up. The result is a proof-verification improvement: it identifies exactly which finite-radius integral enclosures and tail constants are sufficient to certify the coefficient used by the existing conditional blow-up chain.
+This gives a finite-radius two-sided enclosure and exact propagation rules for K and the phase-measure lower bound. It does not provide a numerical profile certificate, establish profile existence, or prove finite-time blow-up.

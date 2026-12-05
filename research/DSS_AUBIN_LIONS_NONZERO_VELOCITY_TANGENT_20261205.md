@@ -30,7 +30,7 @@ S(R)=\int_0^P\int_{\partial B_R}|W(s,y)|^2\,dS\,ds.
 \]
 Assume the strong-profile hypotheses of
 [CRITICAL_TAIL_ENERGY_FLUX_IDENTITY.md](CRITICAL_TAIL_ENERGY_FLUX_IDENTITY.md) and
-[QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md](QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md). For every nonzero profile in this class, those results give a number \(L>0\) and a radius \(R_*\ge1\) such that
+[QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md](QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md). If an independent argument establishes \(L>0\), those results give a radius \(R_*\ge1\) such that
 \[
 |S(R)-L|\le C_{\rm tr}R^{-2},
 \qquad

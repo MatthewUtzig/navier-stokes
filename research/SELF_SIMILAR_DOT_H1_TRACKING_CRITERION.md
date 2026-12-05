@@ -90,7 +90,7 @@ The lemma gives a matching lower bound along a sequence. A two-sided bound for e
 \[
 \inf_{s\ge s_0}\|\nabla W(s)\|_2>0.
 \]
-The latter condition should not be silently inferred from nonzero profile data; if it is needed, prove it from the profile evolution or state it as a separate hypothesis.
+The latter condition should not be silently inferred from nonzero profile data. Under the additional hypotheses of `DSS_GRADIENT_ENERGY_ZERO_SLICE_RIGIDITY.md`—in particular the subleading-tail Laplacian bound and canonical pressure—the gradient-energy identity proves this uniform positive minimum for a nonzero relatively DSS profile.
 
 The squared gradient rate is compatible with finite total dissipation:
 \[
