@@ -124,11 +124,11 @@ Also \(0\le h\le C_U\).
 
 Set
 \[
-E=\{s\in[0,P):h(s)\ge b_3/2\},
+E=\{s\in[0,P):h(s)> b_3/2\},
 \qquad
 \delta=|E|/P.
 \]
-Using \(h<b_3/2\) off \(E\) and \(h\le C_U\) on \(E\), (3.4) yields
+Using \(h\le b_3/2\) off \(E\) and \(h\le C_U\) on \(E\), (3.4) yields
 \[
 b_3
 \le \frac1P\int_0^P h(s)\,ds
@@ -150,7 +150,7 @@ The factor \(b_3/(2C_U-b_3)\) is the optimal lower bound obtainable from only
 \[
 0\le h\le C_U,\qquad P^{-1}\int_0^P h\ge b_3.
 \]
-At the extremal two-level configuration, \(h=b_3/2\) off \(E\) and \(h=C_U\) on \(E\), equality holds in the measure inequality. This establishes sharpness of the measure-theoretic step, not sharpness among Navier–Stokes profiles.
+The extremal two-level configuration has \(h=b_3/2\) off \(E\) and \(h=C_U\) on \(E\), where \(E=\{h>b_3/2\}\). It attains equality in the measure inequality. Thus the bound is sharp using only these scalar constraints, not necessarily among Navier–Stokes profiles.
 
 ## 5. Physical-time consequence
 
