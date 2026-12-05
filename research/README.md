@@ -655,3 +655,8 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - [Local period-error stability implies BKM divergence](DSS_LOCAL_PERIOD_ERROR_TO_BKM_TRANSFER.md) weakens global homogeneous-\dot H^1 tracking to an eventual per-period local curl-error budget on the finite ball carrying positive profile vorticity mass. The exact-rational checker and unit tests certify only the scalar bound propagation; the profile mass and local error receipt remain analytic inputs. This is a conditional transfer theorem, not a blow-up construction.
 - Run: `python3 -B research/test_dss_local_period_error_to_bkm_transfer.py`.
+
+## Full (L^p) phase diagram for DSS cutoff data
+
+- [DSS cutoff initial-data (L^p) phase diagram](DSS_CUTOFF_INITIAL_DATA_LP_PHASE_DIAGRAM_20261205_GPT62.md) derives (|u_0^{(R)}|_p^p\asymp R^{3-p}) for (p<3), (asymp\log R) at (p=3), and (asymp1) for (p>3). In particular, it sharpens the kinetic-energy cost to (|u_0^{(R)}|_2^2=\Theta(R)).
+- [Exact-rational (L^p) shell-sum checker](check_dss_cutoff_lp_phase_diagram.py) verifies the geometric-series algebra for rational scale factors and integer exponents on both sides of (p=3).
