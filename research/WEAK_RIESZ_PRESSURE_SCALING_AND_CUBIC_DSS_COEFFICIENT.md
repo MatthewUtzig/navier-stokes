@@ -218,3 +218,29 @@ In particular, the cubic coefficient is stationary and is determined by the lead
 - The pressure scaling argument uses the canonical whole-space \(L^2\) pressure gauge. Other harmonic pressure additions are excluded by this normalization and smooth whole-space setting.
 
 **Research consequence:** if an exact smooth DSS profile has a uniform \(r^{-1}A+r^{-3}C+o(r^{-3})\) tail, its cubic coefficient cannot be an arbitrary periodic angular mode. It must be the stationary coefficient \(G_A\) fixed by the leading tail and its global pressure dipole.
+
+## 7. Radial mass correction determined by the leading tail
+
+Let \(\mathcal Q_A(\theta)\) denote the angular pressure coefficient:
+\[
+Q_A(r\theta)=r^{-2}\mathcal Q_A(\theta).
+\]
+Since \(C(\theta)=G_A(\theta)\) on the unit sphere, the quadratic radial-mass coefficient
+\[
+c_2=\int_{S^2}A(\theta)\cdot C(\theta)\,d\theta
+\]
+is determined entirely by \(A\). Integration by parts on the sphere gives
+\[
+\boxed{
+c_2
+=\nu\int_{S^2}|\nabla_{S^2}A|^2\,d\theta
+-\int_{S^2}
+\left(\frac12|A|^2+\mathcal Q_A\right)A_r\,d\theta.
+}
+\]
+Here the convection contribution is
+\(\int A\cdot (A\cdot\nabla)A=-\frac12\int A_r|A|^2\), the pressure contribution is
+\(\int A\cdot\nabla(r^{-2}\mathcal Q_A)=-\int\mathcal Q_A A_r\), and the viscous contribution is
+\(\nu\int|\nabla_{S^2}A|^2\).
+
+This is a tail-level coefficient identity, not a universal sign condition: the sign depends on the angular profile. It provides a direct consistency check for any candidate leading tail and its globally selected pressure.
