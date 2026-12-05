@@ -99,6 +99,7 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 
 ## Research orchestration
 
+- [Moana live fleet recheck, 2026-12-05 11:17 UTC](MOANA_LIVE_FLEET_RECHECK_20261205T1117Z.md) — current connected-host telemetry, identity/enrollment gaps, disk-pressure decisions, and fail-closed dispatch status.
 - [Moana Kernel design and fleet restoration plan](MOANA_KERNEL_DESIGN.md) — fail-closed X24 admission, verified private-VPC transport, cross-VPC cost controls, Zig/Python promotion gates, and the current fleet/runtime blockers. This is a design specification; it does not authorize worker dispatch.
 
 ## Weak DSS blow-down and endpoint bridge
