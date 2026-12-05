@@ -672,3 +672,12 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - The bound includes a free l=3 harmonic pressure mode at the preceding order and the logarithmic l=3 velocity coefficient. It does not exclude a free harmonic r^-6 P5 term or higher-order resonances.
 - Exact-rational companion: check_dss_next_order_no_l5_resonance.py checks 256 deterministic polynomial samples; test_dss_next_order_no_l5_resonance.py contains 17 tests.
 - Assumption clarification for the preceding swirl calculation: its harmonic pressure-dipole coefficient beta is constant in similarity time. A time-dependent beta would contribute a time derivative at order r^-3 and requires a separate coefficient equation.
+
+
+## Homogeneous DSS-tail angular correction and energy localization
+
+- [Explicit angular divergence correction for a homogeneous DSS tail](DSS_HOMOGENEOUS_TAIL_EXPLICIT_ANGULAR_CORRECTION_20261205.md) solves the leading annular divergence defect by a mean-zero spherical Poisson equation. It gives the exact general harmonic energy coefficient and shows that the correction preserves angular and discrete screw symmetries.
+- [Radial-cutoff correction in the published dot-H1 topology](DSS_RADIAL_CUTOFF_DOT_H1_COMPATIBILITY_20261205.md) gives a full-source annular Bogovskii correction under the paper's pointwise profile bounds, without requiring a homogeneous asymptotic expansion. The compactly supported divergence-free seed converges in dot-H1 at rate O(R^-1/2), followed by compactly supported mollification.
+- [Critical-L3 lower bound for a prescribed divergence defect](DSS_ZERO_TRACE_DIVERGENCE_CORRECTION_LOWER_BOUND_20261205.md) records the correct negative-Sobolev duality estimate for the explicit model tail. It is norm-specific and does not obstruct the paper's dot-H1 stability topology.
+- Exact-rational companions: `check_dss_homogeneous_tail_explicit_angular_correction.py`, `check_dss_radial_cutoff_dot_h1_compatibility.py`, and `check_zero_trace_divergence_lower_bound.py`.
+- These are localization and scaling lemmas only. They do not construct the DSS profile, supply the missing numerical certificate, or prove Navier-Stokes blow-up. The angular expansion is optional; the full-source dot-H1 cutoff uses only the published pointwise profile bounds and global smooth solenoidality.
