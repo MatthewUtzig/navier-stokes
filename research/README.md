@@ -203,6 +203,10 @@ Run the regression with:
 ## DSS enstrophy time-regularity bridge
 - [Time regularity bridge for the DSS enstrophy identity](DSS_ENSTROPHY_TIME_REGULARITY_HMINUS1_BRIDGE.md) derives Ω_s in L2_loc(H^-1) from the profile's first- and second-derivative decay, while Ω is in L2_loc(H^1). The Hilbert-triple chain rule then justifies absolute continuity and differentiation of enstrophy. This closes a time-differentiation proof obligation conditionally; it does not construct a profile or establish blow-up.
 
+## DSS Hodge-equality far-field obstruction
+- [Degree-one Hodge-equality tail obstruction](DSS_HODGE_EQUALITY_STOKESLET_OBSTRUCTION_20261205.md) derives the stationary leading angular equation and shows that the sharp degree-one poloidal equality mode is a Stokeslet whose nonlinear acceleration has nonzero curl, so pressure cannot close the far-field equation under the stated differentiated asymptotics.
+- `check_dss_hodge_equality_stokeslet_obstruction.py` checks divergence, the Stokeslet Laplacian identity, and the nonzero curl coefficient with exact rational samples. This excludes only the equality family under additional asymptotic hypotheses; it does not exclude near-equality tails or establish profile existence.
+
 ## General non-tangential DSS tail cutoff
 
 - [General solenoidal tail cutoff and Laplacian-energy closure](DSS_GENERAL_SOLENOIDAL_TAIL_LAPLACIAN_L2.md) extends the conditional \\(\\Delta W\\in L^2\\) reduction to a general critical \\(r^{-1}A(\\theta)\\) tail with radial component. It solves \\(\\Delta_{S^2}\\phi=A_r\\) and adds the annular correction \\(-\\chi'(r)\\nabla_{S^2}\\phi\\), giving an exactly divergence-free cutoff without assuming \\(A_r=0\\).
