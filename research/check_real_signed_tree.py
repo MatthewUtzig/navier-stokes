@@ -86,7 +86,8 @@ def psd(a):
     return True
 
 
-def verify(data):
+def assemble_real_point_tree(data):
+    """Check local bounds and assemble exact forms, without a dimension claim."""
     keys(data, "n bad_dimension nodes leaves negative_columns")
     n, b = data["n"], data["bad_dimension"]
     require(integer(n) and 1 <= n <= MAX_N, "invalid ambient dimension")
@@ -132,19 +133,24 @@ def verify(data):
         if ident != root:
             parent = nodes[node["parent"]]
             parent["reconstructed"] = add(parent["reconstructed"], node["front"])
+    total_form = zero(n)
     for leaf in seq(data["leaves"], MAX_LEAVES):
         keys(leaf, "node form")
         ident = leaf["node"]
         require(isinstance(ident, str) and ident in nodes, "unknown leaf owner")
         node = nodes[ident]
-        node["reconstructed"] = add(node["reconstructed"], mat(leaf["form"], n))
+        leaf_form = mat(leaf["form"], n)
+        node["reconstructed"] = add(node["reconstructed"], leaf_form)
+        total_form = add(total_form, leaf_form)
     cols = seq(data["negative_columns"], MAX_COLS)
-    require(len(cols) <= b, "negative column count exceeds bad dimension")
+    global_columns = []
     for col in cols:
         keys(col, "node vector")
         ident = col["node"]
         require(isinstance(ident, str) and ident in nodes, "unknown column owner")
-        nodes[ident]["negative"].append(vec(col["vector"], n))
+        column = vec(col["vector"], n)
+        nodes[ident]["negative"].append(column)
+        global_columns.append(column)
     require(psd(nodes[root]["front"]), "root front not PSD")
 
     slack_sum = [Q(0)]*n
@@ -168,11 +174,31 @@ def verify(data):
                 slack_sum[i] += v["slack"][i]
         costs[ident] = rows
     require(all(s > 0 for s in slack_sum), "missing pivot coverage")
+    penalty = gram(global_columns, n)
+    front = nodes[root]["front"]
+    root_form = [[front[i][j] + (slack_sum[i] if i == j else Q(0))
+                  - penalty[i][j] for j in range(n)] for i in range(n)]
+    return {"n": n, "bad_dimension": b, "slack_sum": slack_sum,
+            "global_columns": global_columns, "root_form": root_form,
+            "total_form": total_form, "row_costs": costs}
+
+
+def verify(data):
+    """Original column-count acceptance path; unchanged dimension rule."""
+    # Keep the legacy count rejection before the more expensive local audit.
+    keys(data, "n bad_dimension nodes leaves negative_columns")
+    n, b = data["n"], data["bad_dimension"]
+    require(integer(n) and 1 <= n <= MAX_N, "invalid ambient dimension")
+    require(integer(b) and 0 <= b <= n, "invalid bad dimension")
+    cols = seq(data["negative_columns"], MAX_COLS)
+    require(len(cols) <= b, "negative column count exceeds bad dimension")
+    result = assemble_real_point_tree(data)
+    slack_sum = result["slack_sum"]
     return {"status": "verified_real_point_conditions",
             "coercivity_margin": str(min(slack_sum)),
             "slack_sum": [str(s) for s in slack_sum],
             "kernel_dimension_lower_bound": n-len(cols),
-            "negative_column_count": len(cols), "row_costs": costs,
+            "negative_column_count": len(cols), "row_costs": result["row_costs"],
             "scope": "supplied real point matrices only; not PDE certificate"}
 
 
