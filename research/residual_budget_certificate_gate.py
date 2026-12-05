@@ -99,12 +99,32 @@ def certify_residual_floor(
     return ResidualGate(rho, True, peak_lower, q_hi)
 
 
+def excludes_candidate(gate: ResidualGate, peak_strain_upper: F | int) -> bool:
+    """Return True only when a certified peak upper bound is below the floor."""
+    peak_upper = _exact_fraction(peak_strain_upper, "peak_strain_upper")
+    if peak_upper < 0:
+        raise ValueError("peak_strain_upper must be nonnegative")
+    return (
+        gate.positive_floor_certified
+        and gate.peak_strain_lower is not None
+        and peak_upper < gate.peak_strain_lower
+    )
+
+
 def main() -> None:
     good = certify_residual_floor(F(5, 4), F(1, 2), F(1))
     assert good.rho_upper == F(1, 5)
     assert good.positive_floor_certified
     assert good.peak_strain_lower is not None and good.peak_strain_lower > 0
     assert good.q_upper is not None and good.q_upper < 1
+
+    # Exclusion is strict: an upper bound below the certified lower floor
+    # rules out the candidate; equality or overlap does not.
+    assert good.peak_strain_lower is not None
+    assert excludes_candidate(good, good.peak_strain_lower / 2)
+    assert not excludes_candidate(good, good.peak_strain_lower)
+    assert not excludes_candidate(good, good.peak_strain_lower + 1)
+    assert not excludes_candidate(certify_residual_floor(F(1), F(1), F(1)), F(0))
 
     # Approximate floating inputs and booleans are rejected: callers must
     # supply exact rational outward endpoints from a validated certificate.
@@ -126,6 +146,14 @@ def main() -> None:
         pass
     else:
         raise AssertionError("boolean precision accepted")
+
+    for invalid_peak in (0.1, True, F(-1)):
+        try:
+            excludes_candidate(good, invalid_peak)
+        except (TypeError, ValueError):
+            pass
+        else:
+            raise AssertionError("invalid peak-strain enclosure accepted")
 
     # Boundary and supercritical residual budgets cannot certify a positive floor.
     edge = certify_residual_floor(F(1), F(1), F(1))
