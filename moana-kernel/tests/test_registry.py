@@ -89,6 +89,37 @@ class KernelRegistryTests(unittest.TestCase):
             self.assertFalse(report["manifest_valid"])
             self.assertFalse(report["execution_allowed"])
 
+    def test_duplicate_nested_manifest_keys_fail_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            pack = self.copy_pack(Path(temp))
+            manifest_path = pack / "manifest.json"
+            raw = manifest_path.read_text(encoding="utf-8")
+            raw = raw.replace('"network": false', '"network": false, "network": true')
+            manifest_path.write_text(raw, encoding="utf-8")
+            report = validate_pack(pack)
+            self.assertFalse(report["manifest_valid"])
+            self.assertFalse(report["execution_allowed"])
+            self.assertTrue(any("duplicate JSON key in manifest" in error for error in report["errors"]))
+
+    def test_duplicate_schema_keys_fail_closed(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as temp:
+            pack = self.copy_pack(Path(temp))
+            schema_path = pack / "certificate.schema.json"
+            raw = schema_path.read_text(encoding="utf-8")
+            raw = raw.replace('"type": "object"', '"type": "object", "type": "array"', 1)
+            schema_path.write_text(raw, encoding="utf-8")
+            manifest_path = pack / "manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for artifact in manifest["artifacts"]:
+                if artifact["path"] == "certificate.schema.json":
+                    artifact["sha256"] = hashlib.sha256(schema_path.read_bytes()).hexdigest()
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            report = validate_pack(pack)
+            self.assertFalse(report["manifest_valid"])
+            self.assertFalse(report["artifact_hashes_valid"])
+            self.assertTrue(any("invalid JSON schema artifact" in error for error in report["errors"]))
+
 
 if __name__ == "__main__":
     unittest.main()
