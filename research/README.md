@@ -2,6 +2,10 @@
 
 This directory contains independent reference checks and analytical audits supporting a careful examination of the 2026 unforced blow-up claim. It does **not** contain the authors' unpublished numerical certificate and does not establish the blow-up theorem.
 
+- [SESSION_CONTINUATION_20261205T0957Z_GPT62.md](SESSION_CONTINUATION_20261205T0957Z_GPT62.md) — moving-lattice rigidity, period-averaged residual Betchov floor, Moana preflight fix, and current fleet admission status.
+- [MOVING_LATTICE_PROFILE_RIGIDITY.md](MOVING_LATTICE_PROFILE_RIGIDITY.md) — a continuous-period group argument ruling out nonconstant stationary spatial profiles on an expanding lattice.
+- [BETCHOV_L2_PERIOD_AVERAGED_RESIDUAL_FLOOR.md](BETCHOV_L2_PERIOD_AVERAGED_RESIDUAL_FLOOR.md) — explicit peak-strain lower bound from a period-averaged residual budget.
+
 ## Reference certificate checks
 
 | Area | Implementation | Tests | Scope |
