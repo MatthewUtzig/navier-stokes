@@ -57,3 +57,4 @@ The `research/` directory contains supplementary audit notes that do not alter t
 
 These notes are diagnostics, not claims that the announced theorem is false or independently verified.
 - `research/INDEPENDENT_VERIFIER_AUDIT.md` statically audits a separately published Arb/FLINT certificate verifier. It records coverage limitations and interval-arithmetic concerns; it does not evaluate the unavailable proof certificate.
+- `research/TWO_TERM_RENORMALIZED_CUTOFF_ASYMPTOTICS.md` derives the first subleading renormalized energy-flux term for a conditional two-term far-field expansion; `research/check_two_term_remainder.py` checks the coefficient identity.
