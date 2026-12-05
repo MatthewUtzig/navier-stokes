@@ -650,3 +650,7 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - `check_dss_weak_profile_to_bkm_transfer.py` and `test_dss_weak_profile_to_bkm_transfer.py` check the supplied scalar bounds and outward rational square-root rounding. They do not certify a profile or a PDE tracking estimate.
 - Reproduce with `python3 -B research/check_dss_weak_profile_to_bkm_transfer.py` and `python3 -B research/test_dss_weak_profile_to_bkm_transfer.py`.
 - Scope: conditional transfer lemma only; profile existence, numerical certificate verification, localization, and global `dot H^1` tracking remain separate proof gates.
+
+
+- [Local period-error stability implies BKM divergence](DSS_LOCAL_PERIOD_ERROR_TO_BKM_TRANSFER.md) weakens global homogeneous-\dot H^1 tracking to an eventual per-period local curl-error budget on the finite ball carrying positive profile vorticity mass. The exact-rational checker and unit tests certify only the scalar bound propagation; the profile mass and local error receipt remain analytic inputs. This is a conditional transfer theorem, not a blow-up construction.
+- Run: `python3 -B research/test_dss_local_period_error_to_bkm_transfer.py`.
