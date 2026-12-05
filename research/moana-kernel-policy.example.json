@@ -36,7 +36,7 @@
       "x24-01",
       "x24-02",
       "x24-i8g",
-      "x24-coordinator-compute"
+      "lanai2"
     ]
   },
   "control_plane": {

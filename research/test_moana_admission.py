@@ -45,6 +45,12 @@ class MoanaAdmissionTests(unittest.TestCase):
         policy["deployment_state"]["operator_approval"] = True
         return policy
 
+    def test_example_policy_has_exact_canonical_four_worker_roster(self):
+        self.assertEqual(
+            POLICY["worker_pool"]["allowed_worker_ids"],
+            ["x24-01", "x24-02", "x24-i8g", "lanai2"],
+        )
+
     def test_ready_worker_is_admitted(self):
         decision = evaluate_worker(ready_worker(), self.policy_enabled())
         self.assertTrue(decision["admitted"], decision["blockers"])
@@ -193,6 +199,15 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(decision["admitted"])
         self.assertIn("worker_identity_not_allowlisted", decision["blockers"])
 
+    def test_lanai2_is_the_fourth_canonical_logical_worker(self):
+        decision = evaluate_worker(ready_worker("lanai2"), self.policy_enabled())
+        self.assertTrue(decision["admitted"], decision["blockers"])
+
+    def test_superseded_coordinator_compute_alias_is_rejected(self):
+        decision = evaluate_worker(ready_worker("x24-coordinator-compute"), self.policy_enabled())
+        self.assertFalse(decision["admitted"])
+        self.assertIn("worker_identity_not_allowlisted", decision["blockers"])
+
     def test_malformed_worker_allowlist_fails_closed(self):
         policy = self.policy_enabled()
         policy["worker_pool"]["allowed_worker_ids"] = "x24-01"
@@ -215,23 +230,23 @@ class MoanaAdmissionTests(unittest.TestCase):
 
     def test_initial_parallel_cap_is_respected(self):
         policy = self.policy_enabled()
-        workers = [ready_worker(worker_id, load=i / 10) for i, worker_id in enumerate(("x24-01", "x24-02", "x24-i8g", "x24-coordinator-compute"), start=1)]
+        workers = [ready_worker(worker_id, load=i / 10) for i, worker_id in enumerate(("x24-01", "x24-02", "x24-i8g", "lanai2"), start=1)]
         plan = plan_dispatch(workers, policy)
         self.assertEqual(plan["assignments"], ["x24-01", "x24-02"])
         self.assertEqual(plan["parallel_cap"], 2)
 
     def test_running_jobs_reduce_available_slots(self):
         policy = self.policy_enabled()
-        workers = [ready_worker(worker_id, load=i / 10) for i, worker_id in enumerate(("x24-01", "x24-02", "x24-i8g", "x24-coordinator-compute"), start=1)]
+        workers = [ready_worker(worker_id, load=i / 10) for i, worker_id in enumerate(("x24-01", "x24-02", "x24-i8g", "lanai2"), start=1)]
         plan = plan_dispatch(workers, policy, current_running_jobs=1)
         self.assertEqual(plan["assignments"], ["x24-01"])
 
     def test_four_worker_scale_up_requires_explicit_policy_change(self):
         policy = self.policy_enabled()
         policy["control_plane"]["max_parallel_workers_active"] = 4
-        workers = [ready_worker(worker_id, load=i / 10) for i, worker_id in enumerate(("x24-01", "x24-02", "x24-i8g", "x24-coordinator-compute"), start=1)]
+        workers = [ready_worker(worker_id, load=i / 10) for i, worker_id in enumerate(("x24-01", "x24-02", "x24-i8g", "lanai2"), start=1)]
         plan = plan_dispatch(workers, policy)
-        self.assertEqual(plan["assignments"], ["x24-01", "x24-02", "x24-i8g", "x24-coordinator-compute"])
+        self.assertEqual(plan["assignments"], ["x24-01", "x24-02", "x24-i8g", "lanai2"])
         self.assertEqual(plan["parallel_cap"], 4)
 
     def test_dispatch_requires_operator_approval(self):

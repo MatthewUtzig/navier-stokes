@@ -11,13 +11,13 @@ The policy allowlist is:
 - `x24-01`
 - `x24-02`
 - `x24-i8g`
-- `x24-coordinator-compute`
+- `lanai2`
 
 These are logical enrollment identities, not assertions that a currently reachable Desktop Commander device has been cryptographically matched to one of them.
 
 ## Observed state
 
-The current device inventory exposes reachable endpoints `ip-10-74-16-24`, `ip-10-74-16-123`, and `ip-10-74-16-152`. The available observations do not authenticate those endpoints as any particular canonical worker. The fourth compute identity must be reconciled with the original x24 host's coordinator-compute role; the MainPC intake path is distinct from ordinary shell access.
+The current device inventory exposes reachable endpoints `ip-10-74-16-24`, `ip-10-74-16-123`, and `ip-10-74-16-152`. The available observations do not authenticate those endpoints as any particular canonical worker. The fourth logical compute identity is lanai2. Its currently reachable endpoint is x86_64, so it must pass a separately validated ABI/architecture gate before it can run ARM64-targeted tasks.
 
 At inspection:
 - `ip-10-74-16-24` had low load and a large persistent scratch filesystem, but no Kūkülü wrapper or signed worker config was present.
