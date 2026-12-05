@@ -74,3 +74,5 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 ## Research orchestration
 
 - [Moana Kernel design and fleet restoration plan](MOANA_KERNEL_DESIGN.md) — fail-closed X24 admission, verified private-VPC transport, cross-VPC cost controls, Zig/Python promotion gates, and the current fleet/runtime blockers. This is a design specification; it does not authorize worker dispatch.
+
+- research/WEIGHTED_BETCHOV_IDENTITY_TAIL_DEFECT.md proves an exact weighted Betchov identity with an explicit defect for the critical 1/r velocity tail, and combines it with the weighted enstrophy identity into a peak cubic-strain constraint; research/check_weighted_betchov_identity_tail_defect.py checks the Fourier identity example, tensor algebra, and radial-weight constants.
