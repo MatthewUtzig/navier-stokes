@@ -119,7 +119,49 @@ global profile threshold below is not claimed optimal, since equality in
 the pointwise matrix inequality and in the Gagliardo–Nirenberg inequality
 need not be simultaneously attainable by a decaying profile.
 
-## 4. Evaluate at the maximum of enstrophy over one period
+## 4. An explicit Gagliardo–Nirenberg constant
+
+Let \(F=\nabla W\), viewed as a matrix-valued function with its Frobenius
+norm. Talenti's sharp scalar Sobolev inequality in three dimensions is
+
+\[
+\|f\|_{L^6(\mathbb R^3)}
+\leq C_S\|\nabla f\|_{L^2(\mathbb R^3)},\qquad
+C_S=\frac{2^{2/3}}{\sqrt3\,\pi^{2/3}}.
+\]
+
+The same constant applies to the matrix field \(F\). Indeed, the Kato
+inequality gives \(|\nabla |F||\leq|\nabla F|\) almost everywhere; applying
+the scalar Sobolev inequality to a regularization of \(|F|\) and passing to
+the limit yields
+
+\[
+\|F\|_6\leq C_S\|\nabla F\|_2.
+\]
+
+Interpolation between \(L^2\) and \(L^6\) then gives
+
+\[
+\|F\|_3
+\leq \|F\|_2^{1/2}\|F\|_6^{1/2}
+\leq C_S^{1/2}\|F\|_2^{1/2}\|\nabla F\|_2^{1/2}.
+\]
+
+Since \(F=\nabla W\), this proves that an admissible choice in the
+Gagliardo–Nirenberg estimate is
+
+\[
+C_{GN}=C_S^{1/2},\qquad
+C_{GN}^3=C_S^{3/2}=\frac{2}{3^{3/4}\pi}.
+\]
+
+This is a rigorous explicit upper bound for the vector-valued inequality;
+it is not asserted to be the optimal constant for matrix fields. The
+Sobolev constant and its normalization are taken from Talenti's
+Aubin–Talenti sharp Sobolev inequality:
+https://www.impan.pl/shop/publication/transaction/download/product/35573
+
+## 5. Evaluate at the maximum of enstrophy over one period
 
 Since X(s)^2 is smooth and periodic, it attains a maximum at some s_*. At this point its derivative vanishes. If W is nontrivial, X_*=X(s_*)>0; the identity also forces Y_*=Y(s_*)>0. Consequently,
 
@@ -157,23 +199,38 @@ The expression in parentheses has its unique minimum at
 }
 \]
 
-This is a necessary lower bound on the peak profile enstrophy amplitude, conditional on the stated profile hypotheses and the chosen Gagliardo–Nirenberg constant. Relative to the coarse pointwise estimate with matrix factor 1, the exact trace-free matrix inequality improves this lower bound by a factor of \(\sqrt6\).
+Using the explicit admissible constant from Section 4 and simplifying the
+positive powers gives the fully explicit necessary condition
 
-## 5. Interpretation and limitations
+\[
+\boxed{
+\max_s\|\nabla W(s)\|_2
+\geq 2\sqrt3\,\pi\,\nu^{3/4}.
+}
+\]
+
+For unit viscosity this threshold is approximately \(10.8828\). This is a
+necessary lower bound on the peak profile enstrophy amplitude, conditional
+on the stated profile hypotheses. Relative to the coarse pointwise estimate
+with matrix factor 1, the sharp trace-free matrix inequality improves the
+bound by a factor of \(\sqrt6\).
+
+## 6. Interpretation and limitations
 
 - The identity rules out a nonzero periodic profile whose maximum \(\|\nabla W\|_2\) lies below this threshold.
 - It does **not** rule out large profiles, prove that any profile exists, or establish that a profile generates a solution from smooth finite-energy initial data.
-- The constant C_GN must be stated for the exact vector/Hessian norm convention used. The displayed threshold is not a numerical certified constant until a rigorous value of C_GN is supplied.
+- The explicit constant uses the sharp scalar Sobolev inequality and the Kato inequality for the matrix-valued gradient. It is a valid upper bound for the vector Gagliardo–Nirenberg constant, but is not claimed optimal.
 - This is a pointwise-at-maximum argument. It does not infer a pointwise estimate from the period-averaged identity.
 - The result is complementary to the period-averaged negative-stretching condition: a candidate profile must both have sufficiently strong negative stretching and reach a minimum peak gradient amplitude.
 
-## 6. Falsification/reproduction checklist
+## 7. Falsification/reproduction checklist
 
 Run the standard-library regression checks:
 
 ```sh
 python3 -B research/check_trace_free_gradient_stretching_bound.py
 python3 -B research/check_periodic_profile_amplitude_threshold.py
+python3 -B research/check_explicit_profile_sobolev_constant.py
 ```
 
-For a candidate profile, rigorously bound X(s), Y(s), and the cubic N(W(s)) over a full period. Verify periodic closure and the exact enstrophy identity. A certified upper bound for max_s X(s) below the displayed threshold, using a certified upper bound for C_GN in the same norm convention, would contradict the assumed nontrivial profile hypotheses. A profile above the threshold is not thereby validated.
+For a candidate profile, rigorously bound X(s), Y(s), and the cubic N(W(s)) over a full period. Verify periodic closure and the exact enstrophy identity. A certified upper bound for max_s X(s) below 2 sqrt(3) pi nu^(3/4) would contradict the assumed nontrivial profile hypotheses. A profile above the threshold is not thereby validated.

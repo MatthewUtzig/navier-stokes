@@ -18,29 +18,32 @@
   and sharp eigenvalue bounds for trace-free S.
 - Equality in the algebraic matrix bound occurs at A=diag(2a,-a,-a), a nonzero.
 - Applying the bound to the cubic stretching integrand improves the
-  Gagliardo–Nirenberg coefficient from C_GN^3 to C_GN^3/sqrt(6). The
-  conditional peak-gradient lower bound for a smooth decaying periodic
-  profile is therefore stronger by a factor sqrt(6).
-- Added an exact-rational regression checker for the matrix decomposition,
-  representative trace-free matrices, and the sharp equality case.
-- The matrix checker, amplitude-minimizer check, vorticity balance check,
-  energy balance check, enstrophy drift check, and cutoff-flux check all pass.
-  git diff --check passes.
-- This is a conditional necessary estimate, not profile existence, certificate
-  verification, or an unforced blow-up proof. The numerical value of C_GN is
-  not yet rigorously certified.
+  Gagliardo–Nirenberg coefficient from C_GN^3 to C_GN^3/sqrt(6).
+- Used Talenti's sharp scalar Sobolev constant and the Kato inequality for
+  matrix-valued fields to give an explicit admissible vector
+  Gagliardo–Nirenberg constant.
+- The resulting fully explicit necessary condition is
+  max_s ||grad W(s)||_2 >= 2 sqrt(3) pi nu^(3/4).
+- Added exact-rational regression checks for the matrix decomposition and
+  sharp equality case, plus a high-precision sanity check for the Sobolev
+  constant reduction.
+- The matrix checker, amplitude-minimizer check, explicit Sobolev constant
+  check, vorticity balance check, energy balance check, enstrophy drift
+  check, and cutoff-flux check pass.
+- These are conditional necessary estimates, not profile existence,
+  certificate verification, or an unforced blow-up proof.
 
 ## Git state
 
 - The research repository is /home/ubuntu/navier-stokes, forked from
   tristanbuckmaster/navier-stokes at MatthewUtzig/navier-stokes.
-- The active research line before this branch was
-  research/periodic-profile-enstrophy-balance-20261205 at 141c8bb.
-- This improvement is isolated in
-  research/periodic-profile-strain-threshold-20261205 under
-  /home/ubuntu/worktrees/ns-periodic-profile-strain-threshold-20261205.
-- Earlier history includes the derivative-order audit commit ed25aa9 and the
-  independent-verifier merge commit af2c95b to origin/main.
+- The periodic-profile PR branch was updated with the sharp matrix bound
+  in merge commit 6fdcfae.
+- The explicit Sobolev-threshold follow-on is isolated in
+  research/explicit-sobolev-profile-threshold-20261205 under
+  /home/ubuntu/worktrees/ns-explicit-sobolev-threshold-20261205.
+- Earlier history includes the derivative-order audit commit ed25aa9,
+  independent-verifier merge commit af2c95b, and sharp-matrix commit 81b025f.
 - No certificate bytes are present in the Navier–Stokes repository. The
   external certificate has not been verified.
 
@@ -74,11 +77,11 @@
 
 ## Next work
 
-1. Derive a vorticity-alignment and strain-spectrum obstruction from the
-   period-averaged vorticity balance, with a rigorous candidate-profile
-   rejection test.
-2. Seek a rigorous value of the vector Gagliardo–Nirenberg constant C_GN so
-   the improved amplitude threshold can become numerically actionable.
+1. Combine the explicit 2 sqrt(3) pi nu^(3/4) amplitude threshold with
+   the existing peak-strain and strain-superlevel bounds into an
+   interval-certified candidate-profile rejection test.
+2. Investigate whether the resulting necessary conditions can be strengthened
+   through a spectral or stability estimate for the periodic profile equation.
 3. Obtain the actual certificate, exact hash/serialization manifest, and
    verifier release artifacts.
 4. Restore/confirm authorized Moana worker configuration and host identities
