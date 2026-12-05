@@ -169,6 +169,16 @@
       "base_sha": "cf273131a00ac0e02a156d49e6b94a18b6915a01",
       "notes": "PR 762 records the time-integrated weighted stress-tail pressure transfer, recovers the 352/7 pointwise-envelope coefficient, adds the Hardy weighted-H1 receipt, and makes C_P,3 <= 27 explicit. The actual weighted tail, trajectory matching, exact profile, and blow-up remain unproved.",
       "pr": 762
+    },
+    {
+      "id": "NS-22",
+      "priority": "P1",
+      "title": "Repair DSS positive-mass phase selection and Kato-window alignment",
+      "status": "merged_R1",
+      "branch": "research/NS-22-dss-phase-alignment-20261205",
+      "base_sha": "7490f79fc0c5cbc150671b1a8658e3c67098069e",
+      "notes": "PR 763 records the corrected offset-window phase average, translated profile W_theta(h)=W(h+theta), and Kato-window tracking gauge. The positive curl-floor lemma remains conditional; actual profile tracking and blow-up remain unproved.",
+      "pr": 763
     }
   ],
   "evidence_levels": [
