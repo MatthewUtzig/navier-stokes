@@ -618,3 +618,11 @@ bijection, and the total-column bound (|C|\le|B|). It is reference-schema
 only; upstream certificate mapping and numerical data remain unavailable.
 See `moana-kernel/packs/navier_stokes/b41_global_conditions/README.md` and
 `research/APPENDIX_B_CERTIFICATE_AND_JOIN_AUDIT_20261205.md`.
+
+
+### Piecewise C2 plane-join gate
+
+Added `navier-stokes.c2-plane-join`, an exact-rational reference checker for
+one-sided jets through order two at `eta=0`, with explicit reflected-coordinate
+sign handling. It is not mapped to the upstream certificate; see
+`moana-kernel/packs/navier_stokes/c2_plane_join/README.md`.

@@ -121,3 +121,21 @@ output always reports `upstream_mapping_verified=false`.
 
 Next step: map the released certificate fields to this reference schema and
 integrate the global gate with the local interval and plane-join verifiers.
+
+
+## 7. Piecewise C2 plane-join reference checker
+
+Added the Moana pack `navier-stokes.c2-plane-join`. It checks the exact
+one-sided jet equalities
+[
+f_-^{(j)}(0)=f_+^{(j)}(0),\qquad j=0,1,2,
+]
+for a piecewise scalar represented by rational endpoint jets. The left-side
+coordinate convention is explicit: if the left branch is expressed in
+(s=-\eta), its global-(\eta) jet is ((a_0,-a_1,a_2)). This prevents the
+common sign error in the odd derivative at the interface.
+
+The pack is a reference-schema checker only. It does not establish that the
+unpublished upstream (D_\ell) or (Z_\ell) fields produce the supplied
+jets, does not prove one-sided (C^2) regularity, and does not validate
+interval overlap as equality. Upstream field mapping remains open.
