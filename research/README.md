@@ -295,3 +295,12 @@ Run the regression with:
 
 - [Physical-time exponential window floor correction](PHYSICAL_TIME_EXPONENTIAL_WINDOW_FLOOR_CORRECTION.md) corrects the invalid reciprocal-polynomial lower bound sometimes inferred from similarity-time phase sets. The valid physical-time measure bound decays geometrically; an exact-rational positive enclosure is supplied for reproducible interval bookkeeping.
 - `check_physical_time_exponential_window_floor.py` validates the rational enclosure factors and positivity for representative rational window lengths. It does not verify the underlying PDE phase-set estimate or prove a blow-up theorem.
+
+## DSS tangent compactness
+
+- [Aubin–Lions extraction of a nonzero DSS velocity tangent from positive radial trace](DSS_AUBIN_LIONS_NONZERO_VELOCITY_TANGENT_20261205.md): replaces the local-uniform (1/5)-Hölder extraction with strong (L^2_{mathrm{loc}}) and (L^3_{mathrm{loc}}) compactness, using the log-annular (H^{-1}) time-derivative bound and positive radial trace.
+- [Exact-rational bookkeeping checker](check_dss_aubin_lions_tangent_bookkeeping.py): checks the trace-window constants, the (L^2\to L^3) upgrade coefficient, and the decay exponents only; it is not a formal proof of the compactness theorem.
+
+## MOANA fleet admission
+
+- [MOANA EC2 instance-type and zero-transfer admission audit](MOANA_INSTANCE_TYPE_AND_VPC_ADMISSION_AUDIT_20261205.md): records the live X48/X24/X16 identity mismatch, VPC placement, scratch and coordinator-pressure blockers, and the new fail-closed role gate.
