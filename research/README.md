@@ -484,6 +484,8 @@ Run the regression with:
 ## Full Serrin-ray divergence from local L2 tracking
 - [Full critical Serrin-ray divergence from local L2 tracking](LOCAL_DSS_FULL_SERRIN_RAY_FROM_L2.md) weakens the strong profile-space transfer hypothesis to periodwise local L2 convergence plus a bounded local L^{q0}_s H1_x moment for any q0>3. It combines the local interpolation bridge with a nonzero recurrent profile window to obtain divergence throughout the finite Serrin-admissible region p>3; all tracking/profile hypotheses remain conditional.
 - Exact-rational checker: `check_local_dss_full_serrin_ray_from_l2.py`; together with `check_dss_l3_local_interpolation_bridge.py`, it checks the interpolation threshold, Serrin scaling, and the p=3 endpoint distinction, not the PDE hypotheses.
+- [Time-endpoint completion for local-L2 DSS Serrin divergence](LOCAL_DSS_SERRIN_TIME_ENDPOINTS_FROM_L2.md) adds the q=infinity time endpoint for every p>3, all finite p=infinity time exponents q>=2, and a conditional p=3 ESS endpoint under a non-L3 profile tail plus local tracking at every fixed radius.
+- Exact-rational checker: `check_local_dss_serrin_time_endpoints_from_l2.py` verifies the exponent regions and endpoint signs; it does not verify the profile tail or PDE tracking assumptions.
 
 ## DSS characteristic tail and ESS zero-trace exclusion
 
