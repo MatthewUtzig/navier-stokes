@@ -171,8 +171,8 @@ resonant component is exactly zero. The formulas are stationary,
 homogeneous of degrees \(-2,-3,-4,-5\) for \(q_0,W_1,q_1,W_2\),
 respectively, and have the parity predicted by the theorem.
 
-The displayed coefficients use \(\nu=1\). For this homogeneous recurrence,
-the corresponding viscosity-\(\nu\) family is obtained by taking
+The displayed coefficients use \(\nu=1\). With leading coefficient
+\(W_0^{(\nu)}=\nu U_2\), the corresponding viscosity-\(\nu\) family is
 \(W_k^{(\nu)}=\nu^{k+1}W_k^{(1)}\) and
 \(q_k^{(\nu)}=\nu^{k+2}q_k^{(1)}\).
 
@@ -197,7 +197,7 @@ The vector potential is degree zero and rotation-covariant, so \(V_{19}\)
 is a \(C_{19}\)-invariant, divergence-free vector field homogeneous of
 degree \(-1\). Since \(\Phi_{19}\) and the position vector are both odd,
 \(A_{19}\) is even and its curl \(V_{19}\) is odd. Also
-\(x\cdot V_{19}=0\), so it is a toroidal (tangential) field.
+\(x\cdot V_{19}=0\), so it is a toroidal (tangential) field whose angular part is surface-divergence-free.
 
 Consequently
 \[
