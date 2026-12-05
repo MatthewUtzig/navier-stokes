@@ -316,3 +316,9 @@ Run the regression with:
 ## Exponential physical-time measure floor for DSS L3 windows
 - [Exponential physical-time measure floor for DSS L3 blow-up windows](DSS_PHYSICAL_L3_WINDOW_MEASURE_FLOOR_20261205.md) converts the similarity phase-set measure into an exponential physical-time lower bound and an exact-rational enclosure. It corrects the reversed e^-x inequality; no polynomial 1/n duration claim is made.
 - Exact-rational checker: `check_dss_physical_l3_window_measure.py`.
+
+## ESS rigidity and uniform-phase critical-\(L^3\) endpoint
+
+- [ESS rigidity and uniform-phase logarithmic DSS \(L^3\) growth](ESS_DSS_UNIFORM_PHASE_LOG_L3_ENDPOINT.md) combines the positive spherical energy-trace limit with a characteristic far-field expansion to prove a uniform-in-phase logarithmic local-\(L^3\) lower bound. It obtains the explicit coefficient \(c_{P,L}=L^{3/2}/(2\sqrt{\pi}P^{3/2})\) from the trace limit \(L\) and period \(P\), and includes an independent ESS contradiction check. Under the profile-to-physical \(L^6\) tracking estimate, this closes the \(p=3,q=\infty\) Serrin endpoint with \(\|u(t)\|_3\to\infty\).
+- [Exact-rational checker](check_ess_dss_uniform_phase_log_l3_endpoint.py) checks characteristic and energy exponents, periodic-mean interval bounds, logarithmic lower-bound growth, target-radius selection, and fixed-radius tracking-error absorption.
+- Evidence boundary: the checker does not prove the profile PDE, the uniform differentiated tails, the ESS theorem, the characteristic limit, the numerical certificate, or the nonlinear stability estimate. The result remains conditional on all four analytical inputs in the note and is not an independent blow-up theorem.
