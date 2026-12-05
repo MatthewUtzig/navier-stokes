@@ -122,6 +122,9 @@ def main() -> None:
     # rules out the candidate; equality or overlap does not.
     assert good.peak_strain_lower is not None
     assert excludes_candidate(good, good.peak_strain_lower / 2)
+    # A profile-bounds pipeline upper bound for X_* below the residual floor
+    # is a genuine incompatibility certificate (sample value only).
+    assert excludes_candidate(good, F(1))
     assert not excludes_candidate(good, good.peak_strain_lower)
     assert not excludes_candidate(good, good.peak_strain_lower + 1)
     assert not excludes_candidate(certify_residual_floor(F(1), F(1), F(1)), F(0))

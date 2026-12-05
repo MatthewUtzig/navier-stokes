@@ -63,7 +63,21 @@ Since \(q\le q_0:=\sqrt{\rho_0}<1\), \(\nu\ge\nu_0\), and \(h\) is decreasing, (
 X_*\ge 4\sqrt3\,\pi\,\nu_0^{3/4}h(q_0).
 \tag{2}
 \]
-The implementation returns a rational lower bound for the right-hand side. If a separate validated computation supplies an upper enclosure for the full-period peak strain, `excludes_candidate(gate, peak_upper)` returns true only when that upper bound is strictly below the certified lower floor. Equality or overlapping enclosures are not treated as exclusion. It uses:
+The implementation returns a rational lower bound for the right-hand side. Here the theorem's peak quantity is
+\[
+X_* = \operatorname*{ess,sup}_{s\in[0,P]}\|
+abla W(s)\|_{L^2(\mathbb R^3)},
+\]
+not a spatial \(L^\infty\) norm. If a separate validated computation supplies an upper enclosure for this full-period (L^2)-gradient peak, `excludes_candidate(gate, peak_upper)` returns true only when that upper bound is strictly below the certified lower floor. Equality or overlapping enclosures are not treated as exclusion.
+
+The existing DSS profile-bounds pipeline can supply such an upper enclosure when its pointwise decay hypothesis \(|
+abla W(s,y)|\le L(1+|y|)^{-2}\) has been independently certified:
+\[
+X_*\le \sqrt{88/21}\,L.
+\]
+Thus a candidate profile can be screened by passing the pipeline's certified upper bound for \(X_*\) to `excludes_candidate`. This compares two independently derived enclosures of the same norm and can reject an inconsistent candidate before attempting the full fixed-point construction.
+
+It uses:
 - an upward dyadic enclosure of \(q_0=\sqrt{\rho_0}\);
 - a downward dyadic enclosure of \(a(q_0)\);
 - an upward dyadic enclosure of its square root in the denominator;
