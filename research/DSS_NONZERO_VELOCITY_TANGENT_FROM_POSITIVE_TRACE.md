@@ -99,13 +99,15 @@ argument in DSS_ZERO_TRACE_ESS_STRICT_POSITIVITY.md:
    Extending it by zero across \(T\) gives a distributional local
    finite-energy solution to which the local endpoint theorem of
    Escauriaza--Seregin--Šverák applies.
-4. That theorem gives regularity near \((T,0)\), whereas nontriviality
-   and DSS recurrence give a fixed \(c>0\) with
+4. The theorem gives Hölder regularity near \((T,0)\), whereas
+   nontriviality and DSS recurrence produce two points \(x_{1,n},x_{2,n}\to0\)
+   at the same times \(t_n\) for which
    \[
-   \|\nabla u(t_n)\|_{L^2(B_{R\sqrt{\tau_n}})}
-   =c\,\tau_n^{-1/4}\to\infty.
+   |u(t_n,x_{1,n})-u(t_n,x_{2,n})|
+   =\delta\,\tau_n^{-1/2}\to\infty,
+   \qquad |x_{1,n}-x_{2,n}|=O(\tau_n^{1/2}).
    \]
-   This contradicts smoothness on the shrinking physical balls.
+   This contradicts every positive Hölder exponent.
 
 Thus \(L>0\) for the stated smooth profile class. This argument does
 not validate the interval-arithmetic certificate or the weak-to-smooth
