@@ -555,3 +555,7 @@ These are coefficient-level ODE and finite-dimensional evolution lemmas. Their a
 
 - [DSS terminal-window L3 modulus](DSS_TERMINAL_WINDOW_L3_MODULUS.md) strengthens the conditional inverse-radius-tail endpoint obstruction to a logarithmic L3 lower bound on a time set of measure at least a fixed positive fraction of every terminal interval.
 - Exact-rational checker: `check_dss_terminal_window_l3_modulus.py`; it verifies the recurrence-window index inequalities, not the profile tail or solution-to-profile estimate.
+
+## Exact-rational Neumann certificate for matrix invertibility
+
+- [Interval-matrix Neumann invertibility certificate](NEUMANN_INTERVAL_MATRIX_INVERTIBILITY_CERTIFICATE_20261205.md) proves that an outward interval bound `q >= ||I - V B||_infinity < 1` certifies every matrix in the supplied interval box is invertible, with `||V^-1||_infinity <= ||B||_infinity/(1-q)`. The exact-rational Moana pack computes the residual and bound itself; it rejects `q >= 1` as inconclusive. This is a reusable finite-dimensional certificate primitive, not a validation of the missing Alpöge–Buckmaster certificate or a blow-up theorem.
