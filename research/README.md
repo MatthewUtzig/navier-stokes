@@ -209,3 +209,9 @@ Run the regression with:
 - [Transport-invariant log-periodic tail and solenoidal cutoff](DSS_LOG_PERIODIC_TAIL_SOLENOIDAL_CUTOFF_L2_CLOSURE.md) derives a characteristic limit \(F_\infty(\log r-s/2,\theta)\) from the profile equation under the uniform \(r^{-1},r^{-2},r^{-3}\) velocity/derivative and pressure bounds. It obtains an \(O(r^{-3})\) velocity remainder and a relative log-periodicity relation.
 - The moving cutoff uses \(\Delta_{S^2}\phi=F_{\infty,r}\). Its transport derivative is compactly supported, allowing the profile equation to isolate \(\Delta V\in L^2\) without a static tail or a separate subleading power exponent.
 - The companion exact-rational checker covers the angular divergence relation, transport cancellation, and the unique \((\ell,k)=(1,0)\) pressure resonance. It checks algebra only, not profile existence or the far-field hypotheses.
+
+
+## Moana federation task packet
+
+- [Moana task split for log-periodic DSS tail research](MOANA_DSS_LOG_PERIODIC_TAIL_TASK_SPLIT.md) decomposes independent verification across four X24 slots, with X48 as the coordinator. It is advisory only: dispatch remains blocked until all four worker identities, leases, and private-VPC routes pass Moana admission.
+- The packet specifies low-resource execution, RAM-only transient staging, hash manifests, independent proof review, and a domain-neutral user-space Moana Kernel with versioned Zig modules and safe task-boundary replacement.
