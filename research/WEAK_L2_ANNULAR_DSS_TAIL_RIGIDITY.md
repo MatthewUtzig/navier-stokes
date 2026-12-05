@@ -166,12 +166,12 @@ The spherical-harmonic eigenvalues of \(-\Delta_{S^2}\) are \(\ell(\ell+1)\), so
 \]
 The \(\ell=0\) case is the radial \(\alpha=2\) monopole.
 
-Weak \(L^2\) convergence does not in general pass surface traces. The zero-flux condition can instead be passed through radial-shell tests. Every \(W_R\) is globally smooth and divergence-free, so its flux through every sphere is zero. For any \(\chi\in C_c^\infty((0,\infty))\),
+Weak \(L^2\) convergence does not in general pass surface traces. The zero-flux condition can instead be passed through radial-shell tests. Every \(W_R\) is globally smooth and divergence-free, so its flux through every sphere is zero. For every \(\eta\in C_c^\infty(0,S)\) and \(\chi\in C_c^\infty((0,\infty))\),
 \[
-\int_0^\infty\chi(r)r^2
-\int_{S^2}W_R(s,r\theta)\cdot\theta\,d\theta\,dr=0.
+\int_0^S\eta(s)\int_0^\infty\chi(r)r^2
+\int_{S^2}W_R(s,r\theta)\cdot\theta\,d\theta\,dr\,ds=0.
 \]
-This is a continuous linear functional on \(L^2\) of a compact annulus, so weak convergence gives the same identity for \(V\). In the curl-free branch \(V\) is smooth; its divergence-free condition makes its spherical flux independent of radius. The shell identity therefore forces that flux to be zero.
+This is a bounded linear functional on space-time annular \(L^2\), so weak convergence gives the same identity for \(V\). In the curl-free branch \(V\) is smooth; its divergence-free condition makes its spherical flux independent of radius. The shell identity for every \(\eta\) therefore forces that flux to be zero for almost every \(s\).
 
 At \(\alpha=2\), the only harmonic-gradient mode is
 \[
