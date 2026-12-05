@@ -88,3 +88,5 @@ These notes are diagnostics, not claims that the announced theorem is false or i
 - See research/SESSION_HANDOFF_20261205_0830.md for derivations, validation, fleet admission status, and the next certificate/PDE obligations.
 
 These are conditional necessary estimates and algebraic refinements, not a Navier–Stokes blow-up proof.
+
+- `research/BETCHOV_TALENTI_EXPLICIT_PEAK_ENSTROPHY_FLOOR.md` combines the integrated Betchov identity, the sharp trace-free strain cubic bound, and Talenti's scalar Sobolev constant to obtain the stronger conditional peak floor `max_s ||grad W||_2 >= 3 sqrt(6) pi nu^(3/4)`; `research/check_betchov_talenti_explicit_peak_floor.py` checks the exact coefficient algebra. This is a necessary profile constraint, not a blow-up theorem.
