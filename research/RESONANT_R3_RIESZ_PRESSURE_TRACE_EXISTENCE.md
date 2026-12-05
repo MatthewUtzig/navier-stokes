@@ -150,15 +150,21 @@ Equation (4.3) gives the discrete increment estimate
 \lesssim r^{-1}.
 \tag{4.4}
 ]
-For (\rho) in a fixed fundamental annulus, the sequence (F(\lambda^n\rho,\theta)) is uniformly Cauchy, because
+Fix (\rho) in a fundamental annulus and define the expanding radii (r_n=\lambda^{-n}\rho), so (r_n\to\infty). Applying (4.4) at (r_n) gives
 [
-\sum_{n=0}^{\infty}(\lambda^n\rho)^{-1}
-=\frac{1}{\rho(1-\lambda^{-1})}.
-\]
-Define its limit by
+|F(r_{n-1},\theta)-F(r_n,\theta)|
+\lesssim r_n^{-1}=\rho^{-1}\lambda^n.
+]
+The increments are summable:
+[
+\sum_{n=1}^{\infty}(\lambda^{-n}\rho)^{-1}
+=\frac{1}{\rho}\sum_{n=1}^{\infty}\lambda^n
+=\frac{\lambda}{\rho(1-\lambda)}.
+]
+Thus (F(\lambda^{-n}\rho,\theta)) is uniformly Cauchy in (\theta). Define its far-field limit by
 [
 \Pi(\log\rho-s/2,\theta)
-=\lim_{n\to\infty}F(\lambda^n\rho,\theta).
+=\lim_{n\to\infty}F(\lambda^{-n}\rho,\theta).
 \tag{4.5}
 ]
 Shifting (\rho\) by (\lambda) only shifts the sequence index, so (Pi) is (L)-periodic in its logarithmic phase. Summing (4.4) from (r) to infinity yields
