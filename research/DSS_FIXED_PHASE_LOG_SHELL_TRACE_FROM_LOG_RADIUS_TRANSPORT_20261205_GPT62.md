@@ -34,8 +34,7 @@ S(R):=\int_0^P\int_{\partial B_R}|W(s,y)|^2\,dS\,ds
 \longrightarrow L>0.
 \tag{1.2}
 \]
-The radial-flux argument in
-\`DSS_POSITIVE_MEASURE_L3_PHASE_DIVERGENCE.md\`, Sections 7–8.1, supplies (1.2) for a nonzero profile in the stated strong-decay class. Here (1.2) is kept explicit so that the transport-to-trace implication is logically separate from the radial-flux proof.
+The period-averaged trace limit is supplied by `WEAK_RADIAL_ENERGY_FLUX_CLOSURE.md`: its limit for the averaged angular mass gives the period-integrated coefficient in (1.2) after multiplication by P. Strict positivity for a profile that genuinely reconstructs a finite-time singularity is supplied conditionally by `DSS_ZERO_TRACE_GLOBAL_ENERGY_ODE.md`, with that note's corrected finite-radius identity, canonical pressure-value bound, and continuation hypotheses. This document keeps (1.2) explicit and does not re-prove those separate gates.
 
 The purpose is to show that (1.2), which is averaged over similarity phase, determines a positive logarithmic-shell trace at **every** fixed phase once the log-radius transport structure is used. The average alone would not imply this conclusion.
 
@@ -287,7 +286,7 @@ This is an all-time shrinking-ball concentration conclusion **conditional** on t
 
 ## 7. Proof boundary and next obligations
 
-1. The period-averaged trace limit \(S(R)\to L>0\) is an input from the radial-flux analysis; it must be checked against the exact profile and pressure normalization.
+1. The period-integrated trace limit S(R) -> L is supplied by the weak radial-flux closure after multiplying its period-averaged limit by P. Strict positivity for a genuine finite-time singularity requires the separate zero-trace exclusion and its additional hypotheses.
 2. The log-radius transport uses the uniform \(r^{-1}\), \(r^{-2}\), \(r^{-3}\) velocity derivative bounds and the logarithmic pressure-gradient bound in (1.1).
 3. The vector tail is only shift-periodic up to \(Q\); the scalar angular energy \(g\) is genuinely \(P/2\)-periodic.
 4. The shell estimate is a statement about the profile. Transfer to the finite-energy solution still requires the stated global \(\dot H^1\) tracking theorem.

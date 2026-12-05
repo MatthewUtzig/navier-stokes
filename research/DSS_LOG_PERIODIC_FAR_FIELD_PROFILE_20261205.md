@@ -53,8 +53,7 @@ Writing \(F=F_r\theta+F_T\), it obeys the limiting divergence constraint
 \]
 in distributions (and almost everywhere for its Lipschitz representative).
 
-Finally, the positive radial trace established in
-DSS_ZERO_TRACE_EXCLUSION_SUITABLE_WEAK_ESS_20261205.md is exactly
+The averaged radial-trace limit is supplied by WEAK_RADIAL_ENERGY_FLUX_CLOSURE.md. Strict positivity for a profile that genuinely reconstructs a finite-time singularity is supplied conditionally by DSS_ZERO_TRACE_GLOBAL_ENERGY_ODE.md, under its additional hypotheses and period-normalization convention. In the formula below, L is the averaged trace coefficient. It is exactly
 \[
 \boxed{
 L=\frac{2}{P}\int_0^{P/2}\int_{\mathbb S^2}|F(\eta,\theta)|^2\,d\theta\,d\eta>0.
