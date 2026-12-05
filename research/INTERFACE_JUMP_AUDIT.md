@@ -76,3 +76,19 @@ The statement file ExtendedCoerciveChallenge.lean declares PieceMultiplierDensit
 ### Updated conditional conclusion
 
 The distributional jump concern is mathematically real for merely continuous piecewise-C2 weights. The current Lean cell-layer schema, however, appears to impose explicit joins of the required orders on the weight data. Therefore the correct next question is not simply whether joins are absent from Lean: it is whether the paper's Appendix B assumptions, the formal join predicates, and the certificate's serialized fields agree exactly, and whether the external verifier checks those fields. No conclusion about the actual claimed certificate follows until those three layers are reconciled.
+
+
+## 7. Exact-rational regression and join-trace checker
+
+The compactly supported witness is independently checked by research/verify_interface_jump_witness.py. It uses only fractions.Fraction and exact polynomial integration for the bump family g_m(s)=(1-s^2)^m on [-1,1], extended by zero. For m=4,6,8, it verifies exactly that J1+J2=1 and that the weighted curl integral equals the surface contribution. The finite-regularity bump is sufficient for the classical derivatives in this calculation; it is not being presented as a C-infinity test field.
+
+research/interface_join_audit.py is a separate, exact-rational checker for one-sided spline derivative traces. Its fixed policy is taken from IsWeightValues: strain/vorticity order 2, epsilon/mu order 0. At y3=0 it checks the mirrored-coordinate identity upper[o]=(-1)^o lower[o]; at ordinary mesh joins it checks equality without the parity flip. It reports the first-derivative and Hessian surface coefficients where the supplied traces allow them.
+
+The checker is intentionally fail-closed on missing/unknown multipliers, missing required derivative traces, duplicate interface IDs, floating-point values, malformed rational strings and unknown interface kinds. It does not reconstruct spline coefficients, prove global ContDiff R 2 or LipschitzWith hypotheses, inspect the missing numerical certificate, or validate the external interval verifier. A passing trace report is not a proof of the main theorem.
+
+Run:
+
+    python3 -B research/verify_interface_jump_witness.py
+    python3 -B -m unittest discover -s research -p 'test_interface_join_audit.py' -v
+
+The |x3| witness is a negative test: equal lower/upper chart slopes at a mirrored plane violate the required odd-derivative parity and produce an exact Hessian surface coefficient of 2. The smooth odd profile a=x3 satisfies the same parity and has zero surface coefficient.
