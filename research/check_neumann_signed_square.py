@@ -48,6 +48,54 @@ def square(R):
     return P
 
 
+def mm(A, B):
+    n = len(A)
+    return [[sum((A[i][k]*B[k][j] for k in range(n)),F(0))
+             for j in range(n)] for i in range(n)]
+
+
+def centered_square(V, B, side):
+    """Bound the residual square using the original V-box correlations."""
+    n = len(B)
+    V0 = [[(a.lo+a.hi)/2 for a in row] for row in V]
+    U = [[(a.hi-a.lo)/2 for a in row] for row in V]
+    absB = [[abs(a) for a in row] for row in B]
+    if side=="right":
+        T = mm(V0,B)
+        W = mm(U,absB)
+    elif side=="left":
+        T = mm(B,V0)
+        W = mm(absB,U)
+    else:
+        raise ValueError("invalid residual orientation")
+    C = [[F(int(i==j))-T[i][j] for j in range(n)] for i in range(n)]
+    C2 = mm(C,C)
+    Q = square([[I(-a,a) for a in row] for row in W])
+    K = mm(B,C) if side=="right" else mm(C,B)
+    P = []
+    for i in range(n):
+        row = []
+        for j in range(n):
+            if side=="right":
+                # Shared original perturbations in row i combine exactly.
+                ell = sum(abs(C[i][a])*W[a][j] for a in range(n) if a!=i)
+                ell += sum(abs(C[i][i]*B[b][j]+K[b][j])*U[i][b]
+                           for b in range(n))
+            else:
+                # Shared original perturbations in column j combine exactly.
+                ell = sum(W[i][b]*abs(C[b][j]) for b in range(n) if b!=j)
+                ell += sum(abs(K[i][a]+B[i][a]*C[j][j])*U[a][j]
+                           for a in range(n))
+            row.append(I(C2[i][j]-ell,C2[i][j]+ell)+Q[i][j])
+        P.append(row)
+    return P
+
+
+def intersection(A, B):
+    return [[I(max(a.lo,b.lo),min(a.hi,b.hi)) for a,b in zip(ar,br)]
+            for ar,br in zip(A,B)]
+
+
 def abs_matrix(A):
     return [[a.abs_upper() for a in row] for row in A]
 
@@ -56,9 +104,10 @@ def mv(A, x):
     return [sum((a*b for a,b in zip(row,x)), F(0)) for row in A]
 
 
-def candidate(R, B, w, side):
+def candidate(R, B, w, side, P=None):
     n = len(B)
-    P = square(R)
+    if P is None:
+        P = square(R)
     M = abs_matrix(P)
     Mw = mv(M,w)
     d = [a-b for a,b in zip(w,Mw)]
@@ -87,8 +136,13 @@ def verify(data):
     one = [F(1)]*len(B)
     R = [("right",BASE.identity_minus(BASE.interval_matrix_product(V,B))),
          ("left",BASE.identity_minus(BASE.rational_interval_matrix_product(B,V)))]
-    candidates = [r for side,A in R for weights in ([one] if w==one else [one,w])
-                  if (r:=candidate(A,B,weights,side)) is not None]
+    candidates = []
+    for side,A in R:
+        P = intersection(square(A),centered_square(V,B,side))
+        for weights in ([one] if w==one else [one,w]):
+            r = candidate(A,B,weights,side,P)
+            if r is not None:
+                candidates.append(r)
     old = BASE.verify_certificate(data)
     if old["inverse_norm_inf_upper"] is not None:
         candidates.append({"orientation":old["selected_orientation"],"method":"first-power",
@@ -125,7 +179,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(BASE.verify_certificate(c)["status"],"inconclusive")
         r = verify(c)
         bound = r["selected"]["inverse_norm_inf_upper"]
-        self.assertEqual(r["selected"]["square_q"],F(301,5000))
+        self.assertLessEqual(r["selected"]["square_q"],F(301,5000))
         self.assertGreater(bound,3)
         self.assertLess(bound,F(3683,1150))
         for da,db,dc,dd in itertools.product([-e,F(0),e], repeat=4):
@@ -161,6 +215,34 @@ class Tests(unittest.TestCase):
             for j in range(3):
                 self.assertEqual((P[i][j].lo,P[i][j].hi),
                                  (min(values[i][j]),max(values[i][j])))
+
+    def test_original_box_correlation(self):
+        e = F(1,100)
+        mid = [[F(-1,2),F(1,2)],[F(3,2),F(-1,2)]]
+        c = fixture(mid,e)
+        c["approx_inverse"] = [["1","1"],["1","-1"]]
+        p = BASE.validate_certificate(c)
+        V,B = p["matrix"],p["approx_inverse"]
+        direct = [BASE.identity_minus(BASE.interval_matrix_product(V,B)),
+                  BASE.identity_minus(BASE.rational_interval_matrix_product(B,V))]
+        tightened = [intersection(square(R),centered_square(V,B,side))
+                     for R,side in zip(direct,("right","left"))]
+        self.assertEqual(BASE.interval_norm_inf_upper(square(direct[0])),F(151,1250))
+        self.assertEqual(BASE.interval_norm_inf_upper(tightened[0]),F(127,1250))
+        bound = verify(c)["selected"]["inverse_norm_inf_upper"]
+        for v in itertools.product([-e,F(0),e],repeat=4):
+            A = [[mid[i][j]+v[2*i+j] for j in range(2)] for i in range(2)]
+            for side,P in zip(("right","left"),tightened):
+                T = mm(A,B) if side=="right" else mm(B,A)
+                R = [[F(int(i==j))-T[i][j] for j in range(2)] for i in range(2)]
+                S = mm(R,R)
+                for i in range(2):
+                    for j in range(2):
+                        self.assertTrue(P[i][j].lo<=S[i][j]<=P[i][j].hi)
+            a,b = A[0]
+            c_,d = A[1]
+            self.assertNotEqual(a*d-b*c_,0)
+            self.assertLessEqual(max(abs(d)+abs(b),abs(c_)+abs(a))/abs(a*d-b*c_),bound)
 
     def test_original_certificate_retained(self):
         c = BASE.example_certificate()
