@@ -35,19 +35,29 @@ and
 \[
 \partial_s\!\left(W-r^{-\alpha}A\right)=o(r^{-\alpha}).
 \]
-Assume also
+Assume the pressure is the standard normalized whole-space Riesz pressure
 \[
-\nabla q=O(r^{-2\alpha-1}).
+q=\partial_i\partial_j(-\Delta)^{-1}(W_iW_j),
 \]
-This pressure hypothesis is explicit. It is consistent with the usual quadratic pressure scaling for a field of size \(r^{-\alpha}\), but it must be justified for the particular profile and pressure normalization under study.
+with no added harmonic pressure gradient. The kernel estimate in
+\`PRESSURE_GRADIENT_TAIL_BOUND.md\` shows, under the corresponding global smoothness and two-derivative tail bounds, that
+\[
+|\nabla q(x)|\lesssim
+\begin{cases}
+r^{-2\alpha-1},&0<\alpha<3/2,\\
+r^{-4}\log(2+r),&\alpha=3/2,\\
+r^{-4},&\alpha>3/2.
+\end{cases}
+\]
+In particular \(\nabla q=o(r^{-\alpha})\) for \(0<\alpha<4\), and at the critical exponent \(\alpha=1\) it gives \(\nabla q=O(r^{-3})\). If the pressure normalization or derivative bounds do not provide this representation, impose \(\nabla q=o(r^{-\alpha})\) separately.
 
 These assumptions imply
 \[
 \Delta W=O(r^{-\alpha-2}),\qquad
 (W\cdot\nabla)W=O(r^{-2\alpha-1}),\qquad
-\nabla q=O(r^{-2\alpha-1}).
+\nabla q=o(r^{-\alpha}).
 \]
-For every \(\alpha>0\), all three terms are \(o(r^{-\alpha})\).
+The viscous and quadratic terms are \(o(r^{-\alpha})\) for every \(\alpha>0\). The pressure term is \(o(r^{-\alpha})\) for \(0<\alpha<4\) under the normalized Riesz-pressure estimate above, or whenever that lower-order pressure bound is verified separately.
 ## 3. Leading-exponent rigidity
 
 Define the similarity drift operator
@@ -113,7 +123,7 @@ W(s,r\theta)
 \]
 with the corresponding \(s\)-derivative remainder \(o(r^{-\beta})\), and with
 \[
-\nabla q=O(r^{-3}).
+\nabla q=O(r^{-3})
 \]
 The leading \(r^{-1}A\) term is annihilated by the similarity drift. Its viscous, quadratic, and pressure contributions are all \(O(r^{-3})\). Since \(\beta<3\), these are \(o(r^{-\beta})\).
 
@@ -205,7 +215,7 @@ A finite-grid fit is only exploratory evidence. A theorem-level use requires uni
 ## 8. Scope and limitations
 
 - This is a conditional asymptotic result; it does not establish that a candidate profile has the assumed expansion.
-- The pressure-gradient bound is a separate hypothesis and must be derived from the candidate's pressure representation or imposed as a verified estimate.
+- The pressure-tail note derives the needed lower-order bound for normalized Riesz pressure under two spatial derivative bounds. Those derivative bounds, pressure normalization, and the stronger pressure asymptotic needed for the (r^{-3}) coefficient match remain proof obligations.
 - A bound \(W=O(r^{-1})\) alone does not imply an asymptotic coefficient \(A\), nor the derivative expansions used here.
 - The result does not exclude non-algebraic tails or profiles without a leading homogeneous asymptotic expansion; logarithmic or more general polyhomogeneous corrections require a separate ansatz and remainder analysis.
 - A time-dependent isometry, a non-isometric return map, translations, or a forced profile equation require a separate recurrence argument.
