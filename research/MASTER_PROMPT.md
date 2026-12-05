@@ -311,3 +311,12 @@ The exact-rational exponent regression research/check_weak_profile_test_scaling.
 time/diffusion/transport Jacobian cancellation in dimensions 2 through 8 and the 3D drift
 coefficient. This is scaling verification, not a new profile-existence theorem or a fresh Lean
 build.
+
+
+## 2026-12-05 scalar root-bracketing correction
+
+The exact-rational gradient-cap inversion had an edge case: if a bisection midpoint is the exact root, interval refinement never strictly separates the midpoint enclosure from the target value. The previous loop could stop and return an unchanged bracket wider than the requested tolerance.
+
+The revised checker derives an exact algebraic equality predicate by reducing the equation to \(AD+B=0\), with rational \(A,B\) and \(D^2=9c^2+48Q\). It returns a point bracket when equality is exact and raises rather than returning an uncertified-width bracket when precision is insufficient. The regression reproduces the old width-three failure at \(c=1,Q=9/2,\rho=1/36\) and verifies the corrected result.
+
+See research/RATIONAL_INTERVAL_GRADIENT_CAP_ROOT.md and research/check_rational_interval_gradient_cap_root.py. This improves the scalar necessary-condition calculator; it does not verify the candidate profile or the missing blowup certificate.
