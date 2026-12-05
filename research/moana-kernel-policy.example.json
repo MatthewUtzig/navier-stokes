@@ -32,12 +32,12 @@
     "require_signed_heartbeat": true,
     "max_jobs_per_worker": 1,
     "max_cpu_slots_per_worker": 1,
-    "allowed_worker_ids": [
-      "x24-01",
-      "x24-02",
-      "x24-i8g",
-      "x24-coordinator-compute"
-    ]
+    "worker_roster": {
+      "x24-01": "compute",
+      "x24-02": "observer",
+      "x24-i8g": "repository-observer",
+      "x24-original": "control-plane-witness"
+    }
   },
   "control_plane": {
     "max_parallel_workers_initial": 2,
