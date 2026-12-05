@@ -58,6 +58,23 @@ class IntervalTests(unittest.TestCase):
         self.assertEqual(product.lo, Fraction(-6))
         self.assertEqual(product.hi, Fraction(8))
 
+    def test_multiplication_by_exact_rational_scalar(self):
+        interval = Interval.parse("[-1, 2]")
+        product = interval * Fraction(1, 4)
+        self.assertEqual(product.lo, Fraction(-1, 4))
+        self.assertEqual(product.hi, Fraction(1, 2))
+
+        reverse_product = Fraction(-2) * interval
+        self.assertEqual(reverse_product.lo, Fraction(-4))
+        self.assertEqual(reverse_product.hi, Fraction(2))
+
+    def test_scalar_multiplication_rejects_float_and_boolean(self):
+        interval = Interval.parse("[-1, 2]")
+        for scalar in (0.5, True):
+            with self.subTest(scalar=scalar):
+                with self.assertRaises(CheckFailure):
+                    interval * scalar
+
 
 class B40Tests(unittest.TestCase):
     def test_exact_diagonal_identity_passes(self):

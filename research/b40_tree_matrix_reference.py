@@ -67,12 +67,25 @@ class Interval:
     def __sub__(self, other: "Interval") -> "Interval":
         return Interval(self.lo - other.hi, self.hi - other.lo)
 
-    def __mul__(self, other: "Interval") -> "Interval":
+    def __mul__(self, other: "Interval | Fraction | int") -> "Interval":
+        if isinstance(other, Interval):
+            factor = other
+        elif isinstance(other, bool) or isinstance(other, float):
+            raise CheckFailure("interval multiplication: floats/bools are not proof inputs")
+        elif isinstance(other, (Fraction, int)):
+            scalar = Fraction(other)
+            factor = Interval(scalar, scalar)
+        else:
+            return NotImplemented
+
         products = (
-            self.lo * other.lo, self.lo * other.hi,
-            self.hi * other.lo, self.hi * other.hi,
+            self.lo * factor.lo, self.lo * factor.hi,
+            self.hi * factor.lo, self.hi * factor.hi,
         )
         return Interval(min(products), max(products))
+
+    def __rmul__(self, other: "Fraction | int") -> "Interval":
+        return self.__mul__(other)
 
     @property
     def abs_upper(self) -> Fraction:
