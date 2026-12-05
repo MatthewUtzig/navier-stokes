@@ -136,3 +136,11 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 - `research/moana_contracts.py` validates immutable task/result manifests, checks commit/kernel/input/output hashes and resource budgets, rejects secret-like fields and public artifact URLs, and keeps numerical evidence distinct from interval, Lean-kernel, and independently reviewed proof claims. `research/test_moana_contracts.py` exercises these proof-provenance gates. `research/MOANA_X24_LIVE_ADMISSION_AUDIT_20261205.md` records the current read-only X48/X24 candidate admission snapshot; dispatch remains disabled.
 
 - `research/moana_readonly_fleet_audit.py` provides a read-only, sanitized AWS/VPC route and private-reachability audit; it never enables dispatch or certifies billing treatment.
+
+
+### 2026-12-05 zero-trace pressure-tail closure
+
+- `research/ZERO_TRACE_DSS_EXPLICIT_PRESSURE_TAIL_CLOSURE.md` gives an explicit three-region Calderón–Zygmund pressure-tail estimate under uniform `W=O(r^-1)`, `grad W=O(r^-2)` assumptions and the decaying double-Riesz pressure gauge. It separates boundedness of the rescaled pressure from the distinct weak `H^-1` pressure-gradient obligation.
+- `research/check_zero_trace_pressure_tail_closure.py` checks the radial decay powers and the exact zero-trace interpolation exponents. These are conditional estimates and do not prove existence of the profile or Navier–Stokes blow-up.
+
+- `research/RIESZ_PRESSURE_HMINUS1_FROM_L4_PROFILE.md` proves that the canonical double-Riesz pressure of a divergence-free `L^4` velocity lies in `L^2`, and its gradient lies in homogeneous `H^-1`; a uniform `W=O(r^-1)` tail plus a bounded core supplies the required uniform `L^4` bound. It makes the pressure-gauge identification a separate explicit obligation. `research/check_riesz_pressure_hminus1_from_l4_profile.py` checks the radial tail integrability and exponent bookkeeping; it does not verify the Fourier multiplier proof or a candidate profile.

@@ -61,18 +61,50 @@ class Interval:
             raise CheckFailure(f"{label}: reversed interval [{lo}, {hi}]")
         return cls(lo, hi)
 
-    def __add__(self, other: "Interval") -> "Interval":
-        return Interval(self.lo + other.lo, self.hi + other.hi)
+    @staticmethod
+    def _coerce_exact(other: Any) -> Any:
+        if isinstance(other, Interval):
+            return other
+        if isinstance(other, bool) or isinstance(other, float):
+            raise TypeError("interval arithmetic rejects Boolean/float scalars")
+        if isinstance(other, (int, Fraction)):
+            value = Fraction(other)
+            return Interval(value, value)
+        return NotImplemented
 
-    def __sub__(self, other: "Interval") -> "Interval":
-        return Interval(self.lo - other.hi, self.hi - other.lo)
+    def __add__(self, other: Any) -> "Interval":
+        rhs = self._coerce_exact(other)
+        if rhs is NotImplemented:
+            return NotImplemented
+        return Interval(self.lo + rhs.lo, self.hi + rhs.hi)
 
-    def __mul__(self, other: "Interval") -> "Interval":
+    def __radd__(self, other: Any) -> "Interval":
+        return self.__add__(other)
+
+    def __sub__(self, other: Any) -> "Interval":
+        rhs = self._coerce_exact(other)
+        if rhs is NotImplemented:
+            return NotImplemented
+        return Interval(self.lo - rhs.hi, self.hi - rhs.lo)
+
+    def __rsub__(self, other: Any) -> "Interval":
+        lhs = self._coerce_exact(other)
+        if lhs is NotImplemented:
+            return NotImplemented
+        return lhs.__sub__(self)
+
+    def __mul__(self, other: Any) -> "Interval":
+        rhs = self._coerce_exact(other)
+        if rhs is NotImplemented:
+            return NotImplemented
         products = (
-            self.lo * other.lo, self.lo * other.hi,
-            self.hi * other.lo, self.hi * other.hi,
+            self.lo * rhs.lo, self.lo * rhs.hi,
+            self.hi * rhs.lo, self.hi * rhs.hi,
         )
         return Interval(min(products), max(products))
+
+    def __rmul__(self, other: Any) -> "Interval":
+        return self.__mul__(other)
 
     @property
     def abs_upper(self) -> Fraction:

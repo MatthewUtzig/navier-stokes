@@ -43,17 +43,23 @@ A successful numerical experiment is never promoted automatically to a theorem. 
 
 ## Admission and resource policy
 
-The planner in `moana_admission.py` is a pure function: it does not contact hosts or launch jobs. It fails closed when dispatch is disabled, operator approval is absent, identity/handshake/route evidence is missing, telemetry is missing or over limits, a worker is busy, or the kernel ABI/digest is unverified.
+The planner in `moana_admission.py` is a pure function: it does not contact hosts, launch jobs, transfer artifacts, or acquire leases. It fails closed when dispatch is disabled, operator approval is absent, identity attestation or a signed heartbeat is missing, the private route/handshake/transfer-cost path is unverified, telemetry is missing/stale/non-finite/over limits, persistent scratch is unavailable, a worker is busy, worker IDs are duplicated, or the kernel ABI/digest is unverified.
+
+The admission function consumes attestation booleans that must be produced by the authenticated control plane after cryptographic verification. It does not itself verify signatures and must never trust booleans copied from an untrusted worker payload. Until the approved Kūkülü wrapper and signed worker configuration are restored, these fields remain unavailable and no worker can be admitted.
 
 Default example policy:
 - dispatch disabled and operator approval false;
-- private authenticated transport only;
+- authenticated identity attestation and signed heartbeat required;
+- private route, private application handshake, and verified transfer-cost path required; public routes forbidden;
+- fresh telemetry and heartbeat no older than 30 seconds;
+- load per vCPU at most 0.75; at least 16 GiB available memory;
+- CPU and I/O PSI some-avg10 each at most 10%, full I/O PSI avg10 at most 5%, and at most two D-state processes;
+- a verified persistent scratch mount with at least 32 GiB free;
 - maximum one job and one CPU slot per worker;
 - initial parallel cap two, absolute cap four;
-- load, memory, and CPU pressure thresholds;
 - no implicit scale-up.
 
-Each worker also needs independent CPU, I/O, memory, scratch, wall-time, and output quotas. Coordinator policy and worker policy must both pass.
+Each worker also needs independent CPU, I/O, memory, scratch, wall-time, and output quotas. Coordinator policy and worker policy must both pass. Invalid booleans, malformed thresholds, NaN/infinite telemetry, negative counters, stale heartbeats, and duplicate worker identities are rejected.
 
 ## Execution lifecycle
 

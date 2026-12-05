@@ -181,7 +181,7 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         if kind == "same_vpc" and _nonempty(worker_vpc) and _nonempty(coordinator_vpc):
             if worker_vpc != coordinator_vpc:
                 errors.append(f"{label}: same_vpc worker VPC differs from coordinator VPC")
-        if kind in {"vpc_peering", "transit_gateway"} and not _nonempty(path.get("route_id")):
+        if isinstance(kind, str) and kind in {"vpc_peering", "transit_gateway"} and not _nonempty(path.get("route_id")):
             errors.append(f"{label}: private peering/transit route_id is required")
 
         auth_ref = worker.get("auth_ref")
