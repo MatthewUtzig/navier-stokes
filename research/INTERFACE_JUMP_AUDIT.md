@@ -100,3 +100,45 @@ A second source pass narrows the issue further. In ExtendedCoerciveChallenge.lea
 The cell-layer representation also has an additional IsJoinedSpline a b predicate (CellLayerChallenge.lean around lines 2649-2655), which separately specifies time-join order a and spatial-join order b. IsStepProfile (around lines 3799-3805) matches polynomial derivatives through order two at each internal break. These predicates should be traced to the concrete certificate fields rather than conflated with IsJoinedScalar.
 
 Correction to the interpretation of Section 6: the IsJoinedScalar requirements apply to chart-based strain/vorticity/epsilon/mu weight values; convD/convZ in PieceWeights have their own global C2 requirements. This is stronger evidence against a missing distributional Hessian term in the formal coercivity hypotheses, but it still does not certify the external numerical artifact or prove paper-to-Lean equivalence. The unresolved task is now a three-way audit of paper assumptions, instantiated Lean structures, and verifier-checked certificate bytes.
+
+## 9. Exact-rational compact-support regression witness
+
+For a reproducible finite-regularity witness, set
+\[
+g_m(s)=\begin{cases}(1-s^2)^m,&|s|\leq 1,\\0,&|s|>1,\end{cases}
+\qquad m\geq 4.
+\]
+Then \(g_m\in C_c^{m-1}(\mathbb R)\). Define
+\[
+\phi(x_1,x_2)=g_m(x_1)g_m(x_2),\quad
+\chi(x_3)=g_m(x_3),\quad
+A=(0,\phi\chi,0),\quad v=\nabla\times A.
+\]
+The field \(v\in C_c^{m-2}(\mathbb R^3)\) is divergence-free and
+\(v_3|_\Sigma=\partial_1\phi\). Writing
+\[
+I_\phi=\int_{\mathbb R^2}|\partial_1\phi|^2,\quad
+J_1=\int_{-1}^1|z|\,|\chi'(z)|^2\,dz,\quad
+J_2=\int_{-1}^1|z|\,\chi(z)\chi''(z)\,dz,
+\]
+direct expansion of the two curls and integration by parts in \(x_1\) gives
+\[
+\int_{\mathbb R^3}|x_3|\bigl(|\nabla v|^2-|\nabla\times v|^2\bigr)\,dx
+=2I_\phi(J_1+J_2).
+\]
+A one-dimensional integration by parts gives \(J_1+J_2=\chi(0)^2=1\). This is exactly the distributional interface contribution
+\[
+\int_\Sigma [\partial_3|x_3|]v_3^2\,dS=2I_\phi,
+\]
+while the piecewise classical Hessian of \(|x_3|\) is zero away from \(\Sigma\).
+
+The dependency-free script `research/verify_interface_jump_witness.py` checks this reduction using exact rational polynomial arithmetic for \(m=4,6,8\). For \(m=4\), it obtains
+\[
+I_\phi=\frac{8589934592}{4927697775},\quad
+J_1=\frac87,\quad J_2=-\frac17,
+\]
+and both sides equal
+\[
+\frac{17179869184}{4927697775}>0.
+\]
+This is an exact regression check for the explicit witness, not a proof about the paper's particular multipliers or the main blow-up theorem.

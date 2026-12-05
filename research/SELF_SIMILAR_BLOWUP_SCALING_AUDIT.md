@@ -32,7 +32,33 @@ for every relevant similarity time s.
 
 For a profile periodic up to a fixed linear isometry, the isometry preserves the spatial L2-norm of the gradient, so this norm is periodic in s. If it is continuous and never zero on one period, compactness of the period interval supplies the positive minimum and finite maximum. The nonvanishing condition must be proved; it must not be inferred solely from a numerical plot or from the statement that W is not identically zero.
 
-## 3. What this audit does not prove
+## 3. General derivative and critical-norm scaling
+
+For a spatial derivative of order `k` and an `L^p(R^3)` norm, the same change of variables gives
+
+    D_x^k u(t,x) = tau^(-(k+1)/2) D_y^k W(s,y),
+    ||D_x^k u(t)||_p
+      = tau^(-(k+1)/2 + 3/(2p)) ||D_y^k W(s)||_p.
+
+Thus the similarity exponent is
+
+    alpha(k,p) = -(k+1)/2 + 3/(2p).
+
+The scale-critical Lebesgue exponent is `p=3/(k+1)`, where `alpha=0`. In particular:
+
+| Quantity | (k,p) | Similarity exponent |
+|---|---:|---:|
+| Velocity `u` in `L^2` | (0,2) | `+1/4` |
+| Velocity `u` in `L^3` | (0,3) | `0` |
+| Vorticity `omega` in `L^2` | (1,2) | `-1/4` |
+| Vorticity `omega` in `L^(3/2)` | (1,3/2) | `0` |
+| Gradient `nabla u` in `L^infinity` | (1,infinity) | `-1` |
+
+This separates a scaling prediction from a regularity criterion. For example, a periodic similarity profile with bounded nonzero `L^(3/2)` vorticity norm gives a scale-invariant vorticity norm; the `L^2` vorticity norm grows like `tau^(-1/4)`. Neither statement alone proves that such a profile exists. A proposed construction should report both scale-invariant norms and the noncritical norms used in its claimed blow-up rate.
+
+The critical exponent formula follows by setting `alpha(k,p)=0`; it is not a regularity theorem and does not imply that boundedness of the corresponding norm is sufficient for smoothness without the appropriate endpoint hypotheses.
+
+## 4. What this audit does not prove
 
 This is an algebraic scaling consequence conditional on a sufficiently regular profile and the stated similarity representation. It does not establish:
 - existence of a nonzero discretely self-similar profile;
@@ -44,7 +70,7 @@ This is an algebraic scaling consequence conditional on a sufficiently regular p
 
 These are separate existence, verification, and stability obligations.
 
-## 4. Formalization cross-check and useful theorem boundary
+## 5. Formalization cross-check and useful theorem boundary
 
 The repository's lean/README.md distinguishes the paper's Theorem 1.1 from the formal theorem statements:
 - The paper states a constructed solution that is smooth up to a finite time, blows up at rate (T-t)^(-1/4), and converges to the profile in similarity variables.
@@ -53,7 +79,7 @@ The repository's lean/README.md distinguishes the paper's Theorem 1.1 from the f
 
 This is a difference in the strength and granularity of the formalized conclusion, not by itself a flaw in the breakdown implication. In particular, the rate identity above is a useful lemma boundary for a future formalization, but the existence and stability hypotheses cannot be skipped.
 
-## 5. Suggested formal lemma decomposition
+## 6. Suggested formal lemma decomposition
 
 For a future Lean development, keep the purely analytic change-of-variables calculation independent of the PDE existence theorem:
 1. Define the rescaled velocity from W, T, and t<T.
@@ -66,7 +92,7 @@ For a future Lean development, keep the purely analytic change-of-variables calc
 
 This decomposition prevents a common logical error: deriving a two-sided blow-up rate from scaling alone while omitting the nonvanishing lower bound.
 
-## 6. Verification status
+## 7. Verification status
 
 | Item | Status |
 |---|---|
