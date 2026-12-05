@@ -449,3 +449,8 @@ Run the regression with:
 - [Full toroidal-tail exclusion from angular momentum](DSS_AXISYMMETRIC_SWIRL_L1_TOROIDAL_EXCLUSION.md) first uses finite conserved axial angular momentum to force the periodic \(l=1\) projection to vanish, then uses strong local \(L^6\) tracking and the closed one-sign cone to show the entire leading \(F_\theta(\xi,\theta)\) vanishes. Under odd axisymmetric symmetry, the \(36/7\) Hodge gap follows from the remaining poloidal modes; higher-order/subleading swirl is not excluded.
 - Exact-rational scaling/spectral regression: **check_dss_axisymmetric_swirl_l1_toroidal_exclusion.py**; run in normal, **-O**, and **-OO** modes. The full sign-inheritance corollary is an analytic argument, not a finite-grid numerical check.
 - Evidence boundary: conditional on the profile's uniform far-field tangent expansion, periodicity, strict \(L^6\) tracking, one-sign swirl, and finite angular momentum. It excludes the complete leading toroidal tail; it does not construct a profile or prove blow-up.
+
+## Fractional Sobolev tracking bridge
+
+- [Fractional DSS Sobolev tracking criterion](FRACTIONAL_DSS_SOBOLEV_TRACKING_CRITERION.md) extends the global dot-H1 tracking implication to any homogeneous Sobolev order sigma>1/2, provided the actual profile is nonzero in that norm and the perturbation converges globally in the same norm. The critical sigma=1/2 is scale invariant and gives no divergence by this argument.
+- [Exact-rational scaling checker](check_fractional_dss_sobolev_tracking.py) verifies the scaling exponent and critical threshold; it does not validate profile existence or the required global tracking estimate.
