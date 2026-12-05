@@ -97,3 +97,54 @@ The p=4 endpoint is the strongest endpoint in this family with respect to elimin
 
 Run:
 \`python3 -B research/check_continuous_strain_moment_hierarchy.py\`
+
+## 7. Derivation of the averaged identity for backward discretely self-similar profiles
+
+The averaged vorticity identity used above follows directly from the standard backward self-similar profile equation, provided the profile is periodic in logarithmic time and the spatial integrations by parts have no boundary contribution. In the normalization
+\[
+\partial_\tau W+\frac12W+\frac12(y\cdot\nabla)W
+ +(W\cdot\nabla)W
+ =-\nabla P+\nu\Delta W,
+\qquad \nabla\cdot W=0,
+\tag{7.1}
+\]
+write
+\[
+\Omega=\nabla\times W,\quad
+B(\tau)=\int_{\mathbb R^3}|\Omega|^2,\quad
+A(\tau)=\int_{\mathbb R^3}|\nabla\Omega|^2,\quad
+\mathcal S(\tau)=\int_{\mathbb R^3}\Omega\cdot S\Omega.
+\]
+Taking curl of (7.1) gives
+\[
+\partial_\tau\Omega+\frac12y\cdot\nabla\Omega+\Omega
+ +(W\cdot\nabla)\Omega-(\Omega\cdot\nabla)W
+ =\nu\Delta\Omega.
+\tag{7.2}
+\]
+Dot (7.2) with \(\Omega\) and integrate. The transport term vanishes by \(\nabla\cdot W=0\); the skew part of \(\nabla W\) vanishes in the quadratic stretching term; and
+\[
+\frac12\int\Omega\cdot(y\cdot\nabla\Omega)
+=\frac14\int y\cdot\nabla|\Omega|^2
+=-\frac34 B(\tau).
+\]
+Consequently,
+\[
+\frac12 B'(\tau)+\frac14B(\tau)-\mathcal S(\tau)
+=-\nu A(\tau),
+\]
+or equivalently
+\[
+\mathcal S(\tau)=\nu A(\tau)+\frac14B(\tau)+\frac12B'(\tau).
+\tag{7.3}
+\]
+If \(W\) is periodic in \(\tau\) with period \(P\), averaging (7.3) over one period removes the derivative term and yields
+\[
+\boxed{
+\overline{\mathcal S}=\nu\overline{A}+\frac14\overline{B}.
+}
+\tag{7.4}
+\]
+Thus the \(1/4\) threshold in the strain-excess hierarchy is the exact backward self-similar drift contribution in this normalization.
+
+**Applicability caveat.** The derivation requires sufficient spatial decay (or boundary conditions eliminating the flux terms), enough regularity to justify the integrations by parts, and periodicity in \(\tau\). A different similarity-time or amplitude normalization changes the drift coefficient and must be rederived rather than silently identified with (7.4).
