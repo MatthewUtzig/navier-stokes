@@ -26,10 +26,10 @@ Assume:
    \[
    Z(s+P,\rho,\theta)=OZ(s,\rho,O^{-1}\theta).
    \]
-4. **Positive shell trace:** the preceding positive-trace theorem supplies
+4. **Positive shell trace:** let L_E be the unnormalized trace coefficient lim E(R)/R > 0 and define Lambda_tr = L_E/P; the preceding positive-trace theorem supplies
    \[
    N(\rho):=\frac1P\int_0^P\int_{S^2}|Z(s,\rho,\theta)|^2\,d\theta\,ds
-   \longrightarrow L>0.
+   \longrightarrow \Lambda_{\rm tr}>0.
    \]
 
 The bounded-pressure case is \(m=0\). Allowing finite \(m\) also covers logarithmic or polynomial growth in the log-radius variable; the exponential factor in the equation still makes the remainder integrable along characteristics.
@@ -107,7 +107,7 @@ DSS covariance and orthogonality of \(O\) give
 \]
 The convergence of \(G\) to \(F\) is uniform for \(\xi-s/2\) in the compact interval \([\xi-P/2,\xi]\), so averaging over \(s\in[0,P]\) and passing to the limit yields
 \[
-L
+\Lambda_{\rm tr}
 =\frac1P\int_0^P\int_{S^2}
 |F(\xi-s/2,\theta)|^2\,d\theta\,ds
 >0.
