@@ -109,3 +109,7 @@ A separate three-region Calderón–Zygmund argument now derives \(\nabla q=O(r^
 ### Scaling audit of alternative transfer norms
 
 A homogeneous weighted/higher-derivative Sobolev calculation shows the annular embedding loss \(a_{\delta,\sigma}=1/2+\sigma-\delta\) and drift-limited decay rate \(\kappa_{\delta,\sigma}=1/4+\sigma/2-\delta/2\) satisfy \(a_{\delta,\sigma}=2\kappa_{\delta,\sigma}\). Thus changing homogeneous norms alone does not improve the \(b_3/2\) coefficient; an improvement must exploit non-homogeneous structure, a stronger spectral gap, or a sharper local \(L^3\) stability mechanism. See `DSS_HOMOGENEOUS_TRANSFER_SCALING_OBSTRUCTION.md`.
+
+### Next coefficient-improvement target
+
+The homogeneous scaling audit identifies the next genuine mathematical gap: prove a profile-adapted local tracking estimate \(\|U-W\|_{L^3(A_n\cap\Omega_s)}\le Ce^{\eta n-\kappa s}\) with \(\eta<2\kappa\). This would improve the current \(b_3/2\) coefficient. Candidate routes are localized energy flux, modulation/spectral gap on the stable subspace, pressure/vorticity cancellation and frequency-localized estimates. No such improved estimate is claimed yet; see `DSS_NONHOMOGENEOUS_LOCAL_TRACKING_TARGET.md`.

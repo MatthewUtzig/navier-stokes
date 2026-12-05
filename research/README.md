@@ -144,3 +144,5 @@ Run the regression with:
 
 - [Homogeneous Sobolev transfer scaling obstruction](DSS_HOMOGENEOUS_TRANSFER_SCALING_OBSTRUCTION.md) — weighted/higher-derivative Sobolev transfer changes the annular loss and drift decay by compensating amounts, so the b3/2 coefficient is scaling-invariant absent additional structure.
 - [Homogeneous transfer scaling checker](check_dss_homogeneous_transfer_scaling_obstruction.py) — exact-rational checks of the exponent identity, weighted-tail integrability and coefficient invariance.
+
+- [Non-homogeneous local tracking target](DSS_NONHOMOGENEOUS_LOCAL_TRACKING_TARGET.md) — specifies the exact local L3 stability exponent needed to beat b3/2 and lists candidate PDE mechanisms; explicitly an open research target, not a proved estimate.
