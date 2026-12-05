@@ -56,6 +56,8 @@ def make_policy(**overrides):
         "dispatch_enabled": True,
         "operator_approval": True,
         "required_worker_role": "x24-compute",
+        "required_worker_architecture": "aarch64",
+        "required_worker_instance_type_suffix": ".24xlarge",
         "required_worker_count": 4,
         "min_ready_workers": 4,
         "required_worker_ids": ["x24-01", "x24-02", "x24-03", "x24-04"],
@@ -487,6 +489,8 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(policy["dispatch_enabled"])
         self.assertFalse(policy["operator_approval"])
         self.assertEqual(policy["required_worker_count"], 4)
+        self.assertEqual(policy["required_worker_architecture"], "aarch64")
+        self.assertEqual(policy["required_worker_instance_type_suffix"], ".24xlarge")
         self.assertFalse(policy["worker_roster_attested"])
         self.assertEqual(policy["worker_roster"], {})
         self.assertEqual(policy["worker_roster_sha256"], "")
@@ -541,6 +545,71 @@ class MoanaAdmissionTests(unittest.TestCase):
         )
         self.assertFalse(result["dispatch_allowed"])
         self.assertEqual(result["reason"], "task_cpu_request_exceeds_worker_budget")
+
+
+    def test_x24_instance_size_is_enforced_even_when_roster_matches(self):
+        policy = make_policy()
+        roster = {worker_id: dict(entry) for worker_id, entry in TEST_ROSTER.items()}
+        roster["x24-01"]["instance_type"] = "r8gd.16xlarge"
+        roster_hash = canonical_worker_roster_sha256(roster)
+        policy["worker_roster"] = roster
+        policy["worker_roster_sha256"] = roster_hash
+        worker = make_worker(
+            "x24-01",
+            instance_type="r8gd.16xlarge",
+            worker_roster_sha256=roster_hash,
+        )
+        decision = evaluate_worker(worker, policy)
+        self.assertFalse(decision.admitted)
+        self.assertIn("worker_instance_type_size_not_allowed", decision.reasons)
+        self.assertNotIn("worker_identity_mismatch:instance_type", decision.reasons)
+
+    def test_x24_architecture_is_enforced_even_when_roster_matches(self):
+        policy = make_policy()
+        roster = {worker_id: dict(entry) for worker_id, entry in TEST_ROSTER.items()}
+        roster["x24-01"]["architecture"] = "x86_64"
+        roster_hash = canonical_worker_roster_sha256(roster)
+        policy["worker_roster"] = roster
+        policy["worker_roster_sha256"] = roster_hash
+        worker = make_worker(
+            "x24-01",
+            architecture="x86_64",
+            worker_roster_sha256=roster_hash,
+        )
+        decision = evaluate_worker(worker, policy)
+        self.assertFalse(decision.admitted)
+        self.assertIn("worker_architecture_not_allowed", decision.reasons)
+        self.assertNotIn("worker_identity_mismatch:architecture", decision.reasons)
+
+    def test_missing_x24_architecture_or_size_policy_fails_closed(self):
+        for field in (
+            "required_worker_architecture",
+            "required_worker_instance_type_suffix",
+        ):
+            with self.subTest(field=field):
+                policy = make_policy()
+                del policy[field]
+                decision = evaluate_worker(make_worker("x24-01"), policy)
+                self.assertFalse(decision.admitted)
+                expected = (
+                    "required_worker_architecture_missing_or_invalid"
+                    if field == "required_worker_architecture"
+                    else "required_worker_instance_type_suffix_missing_or_invalid"
+                )
+                self.assertIn(expected, decision.reasons)
+
+    def test_malformed_instance_type_suffix_fails_closed(self):
+        for suffix in ("", "24xlarge", ".xlarge", ".24large", None):
+            with self.subTest(suffix=suffix):
+                decision = evaluate_worker(
+                    make_worker("x24-01"),
+                    make_policy(required_worker_instance_type_suffix=suffix),
+                )
+                self.assertFalse(decision.admitted)
+                self.assertIn(
+                    "required_worker_instance_type_suffix_missing_or_invalid",
+                    decision.reasons,
+                )
 
 
 if __name__ == "__main__":

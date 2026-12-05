@@ -326,3 +326,20 @@ Thus no toroidal harmonic survives at the leading \(\rho^{-1}\) order, including
 The proof note was extended with the sign-inheritance lemma and the revised Hodge-gap consequence. The exact-rational checker remains a scaling/spectral regression; it does not numerically prove the sign-inheritance lemma. The latter is an analytic consequence of the strong local \(L^6\) limit, the uniform tangent expansion, and positivity of the angular weight.
 
 Evidence boundary remains unchanged: finite conserved angular momentum, one-sign swirl, strict \(\kappa>1/4\) global \(L^6\) tracking, and the uniform periodic far-field tangent expansion are hypotheses, not yet established for the candidate profile. This is a stronger conditional obstruction, not a profile construction or blow-up theorem.
+
+
+## Late-session research update — D19 resonant pressure channel
+
+The candidate-specific D19 plus half-period screw symmetry gives \(m=19j\), \(n\equiv j\pmod2\). The odd pressure mean-resonance subspace is absent through radial order \(k=18\); the first possible mean is \(k=19,\ell=39,|m|=38,n=0\). The earlier unrestricted axisymmetric \(l=1/L=3\) calculation is not candidate-compatible.
+
+A second exact calculation constructs divergence-free poloidal modes at radial orders 9 and 10, angular degrees 19 and 20, \(m=19\) for both, and logarithmic frequencies +1 and -1. Their exact vector pressure-source contraction has a nonzero projection onto the \((39,38,0)\) resonant mode. This establishes that symmetry and incompressibility alone do not force the first allowed channel to vanish for this model pair. The exact profile amplitudes and complete order-19 source sum remain unverified.
+
+The derivations and standard-library checkers are:
+- DSS_D19_SPATIOTEMPORAL_PRESSURE_RESONANCE_GAP_20261205.md
+- DSS_D19_FIRST_ALLOWED_VECTOR_PRESSURE_COUPLING_20261205.md
+- check_dss_d19_spatiotemporal_pressure_resonance.py
+- check_dss_d19_first_allowed_vector_pressure_coupling.py
+
+## Late-session Moana fleet correction
+
+Read-only IMDSv2 now confirms the X48 hub as the i8g.48xlarge gary-i8g48 host (192 vCPUs), not the separate i4g.16xlarge endpoint. Only two connected physical m8gd.24xlarge hosts are currently identified. The Moana example now requires aarch64 and .24xlarge for all four logical X24 slots, and remains dispatch-disabled pending two more verified endpoints, signed enrollments, fresh heartbeats, private X48↔X24 route evidence, and resource admission. The mathematical work remains local on an r8gd.16xlarge development host; it is not being misreported as an X24 worker.

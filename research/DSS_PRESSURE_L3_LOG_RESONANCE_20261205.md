@@ -265,3 +265,8 @@ From the repository root, run:
     python3 -B -W error research/check_pressure_l3_log_resonance.py
 
 The standard-library checker uses exact fractions.Fraction polynomial arithmetic. It checks the leading pressure source, the first correction and its divergence, the cross-interaction pressure source, the \(l=3\) resonance, the logarithmic pressure coefficient, the divergence-free/log-order momentum cancellation for the velocity correction, and the vanishing \(l=3\) projection of an arbitrary axisymmetric \(l=1\) pressure-dipole contribution. It is an algebraic regression, not a machine proof of the PDE asymptotic expansion or the profile hypotheses.
+
+
+## Candidate-specific applicability: D19 symmetry
+
+This calculation remains valid for its stated unrestricted axisymmetric (l=1) ansatz. It is not candidate-specific for the Alpöge–Buckmaster profile: the candidate's exact profile is constrained by (D_{19}) half-turn symmetry and the half-period screw law. Those symmetries force the scalar (L=1) pressure dipole and (L=3) pressure harmonic to vanish, and they exclude the axisymmetric poloidal/toroidal (l=1) velocity tail used above. The first possible zero-log-frequency odd pressure resonance in the candidate symmetry class is instead (k=19,ell=39,|m|=38). See `DSS_D19_SPATIOTEMPORAL_PRESSURE_RESONANCE_GAP_20261205.md` for the exact selection rule and checker.

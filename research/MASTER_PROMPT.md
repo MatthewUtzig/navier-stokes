@@ -390,3 +390,51 @@ Targeted exact-rational and exponent checkers passed for the corrected spherical
 The logical roster remains x24-01, x24-02, x24-i8g, and lanai2; the original sparking-x24-spares alias is control-plane only. Current connected IP endpoints are not cryptographically mapped to those canonical identities. The four candidates lack complete signed worker configuration/heartbeat evidence; persistent scratch and private VPC routes have not been verified. The role-roster conflict between the logical allowlist and legacy policy remains unresolved by the canonical coordinator board. Dispatch remains disabled. No subagent-spawn endpoint is exposed by the current tool surface, so do not claim delegation. The Moana Kernel remains a user-space modular research runtime, not a self-modifying OS kernel.
 
 **Next smallest falsifiable tasks:** independently verify the six zero-trace/Kato gates; review every downstream use of L>0; obtain and independently verify the Alpöge–Buckmaster numerical certificate; resolve the canonical Moana role roster from the coordinator board; restore signed worker admission and private-route attestations before dispatch.
+
+
+## 2026-12-05 late-session update: candidate D19 symmetry and four-X24 admission
+
+This update supersedes the earlier candidate-specific use of the unrestricted axisymmetric \(l=1\), \(L=3\) pressure-resonance calculation and supersedes the earlier Moana logical roster that treated lanai2 as an interchangeable X24 candidate.
+
+### D19 / half-period screw selection
+
+The Alpöge–Buckmaster candidate's exact profile inherits the reported \(C_{19}\) spatial rotation, the perpendicular half-turn \(H=R_x(\pi)\), and the half-period screw law with \(Q=R_z(\pi/19)\). The pure spatial group is \(D_{19}\), not \(C_{38}\). In logarithmic radius \(\eta=\log r-s/2\), with period \(\tau=S/2\), the screw law imposes
+\[
+m=19j,\qquad n\equiv j\pmod2
+\]
+on azimuthal and \(\eta\)-Fourier indices.
+
+For the pressure resonance hierarchy \(\ell=2k+1\), the zero-frequency invariant dimension is
+\[
+d_{2k+1}^{(0)}=\left\lfloor\frac{2k+1}{38}\right\rfloor.
+\]
+Thus the zero-frequency odd pressure resonance is absent for \(k=0,\ldots,18\). The first possible mean resonance is \(k=19,\ell=39,|m|=38,n=0\). The generic \(L=3\) log-resonance calculation remains valid for its unrestricted \(l=1\) ansatz, but that ansatz is incompatible with the candidate's half-turn symmetry. The exact derivation and checker are in DSS_D19_SPATIOTEMPORAL_PRESSURE_RESONANCE_GAP_20261205.md and check_dss_d19_spatiotemporal_pressure_resonance.py.
+
+This is a symmetry/Floquet selection result, not a profile-existence theorem and not a blow-up proof. The complete order-\(k=19\) pressure-source projection remains to be computed.
+
+### Four-X24 fleet policy supersession
+
+The latest user instruction for this programme explicitly requests four X24 worker instances. The policy now uses logical slots x24-01 through x24-04 and requires architecture aarch64 plus an instance-type suffix .24xlarge. The example remains dispatch-disabled and operator approval remains false.
+
+Read-only IMDSv2 observations identify the designated X48 hub as gary-i8g48, instance type i8g.48xlarge, 192 vCPUs, VPC A. Two connected endpoints are m8gd.24xlarge (96 vCPUs each, VPC B). The other connected candidates are r8gd.16xlarge, i4g.16xlarge, and m7i.4xlarge; they are not X24s under this programme. Only two physical X24s are currently identified, and neither is yet bound to a canonical worker ID by signed enrollment.
+
+The earlier statement that the 64-vCPU i4g.16xlarge endpoint at 10.75.48.125 was X48 was incorrect; it is a separate candidate. X48 remains gary-i8g48. X48 and the two confirmed X24 endpoints are in different VPCs; no private route or transfer-cost receipt is verified. No inter-VPC bulk transfer or worker dispatch is authorized.
+
+The research module research/moana_admission.py now requires policy-pinned worker architecture and instance-size suffix in addition to signed-roster identity. Tests reject smaller instance types and wrong architecture even when a stale roster is changed to match. The Moana example policy remains closed until all four X24 identities, signed worker configs, fresh heartbeats, scratch, resource envelopes, private route, coordinator, and operator approval are verified.
+
+The current mathematical branch is being developed on the r8gd.16xlarge host as a low-footprint local development endpoint; it is not being treated as an X24 worker. The X48 hub has many pre-existing long-running sessions and is not receiving new heavy jobs.
+
+
+
+### First nonzero vector coupling in the first allowed resonant channel
+
+A follow-on exact model calculation now tests the vector pressure-source contraction, not only scalar Gaunt selection. The lowest symmetry-compatible divergence-free poloidal pair has radial orders \(a=9,b=10\), radial powers \(\lambda=19,21\), angular modes \((\ell,m)=(19,19),(20,19)\), and logarithmic frequencies \(n=1,-1\). Its cross pressure-source term has radial power \(r^{-42}\) and a nonzero exact projection onto the resonant pressure mode \((\ell,m,n)=(39,38,0)\), with pressure radial power \(r^{-40}\).
+
+The exact angular source for unnormalized harmonics is
+\[
+-\frac{37}{210}c(1-c^2)^{18}
+(2310c^4-1953c^2+266)e^{i38\phi}.
+\]
+Its projection is the nonzero rational beta-function integral documented in DSS_D19_FIRST_ALLOWED_VECTOR_PRESSURE_COUPLING_20261205.md. The standard-library checker reconstructs the spherical-gradient matrices over Gaussian rationals and verifies the divergence-free constraints, D19 phases, screw parity, exact source polynomial, and nonzero projection.
+
+This proves that D19 symmetry and incompressibility alone do not eliminate the first possible resonant source for this model pair. It does not show that the exact profile has nonzero amplitudes in these modes, nor that the complete order-19 source sum is nonzero after all other pairs and corrections are included. The next decisive task is to extract the actual \(a=9,10\) coefficients from the profile certificate and compute the complete order-19 projection.

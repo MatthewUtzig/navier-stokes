@@ -154,3 +154,8 @@ The companion integer-only checker enumerates these necessary conditions and inc
 ## 7. Scope and limitations
 
 This note concerns poloidal vector spherical harmonics and the first \(L=3\), \(r^{-6}\) scalar pressure source. It does not compute any Navier–Stokes profile coefficients, establish that a particular profile has \(C_{38}\) symmetry, prove that a permitted coefficient is nonzero, or settle the existence of a singularity. If toroidal modes are present, their inversion parity and coupling channels must be included separately before applying the same pruning procedure.
+
+
+## Candidate-specific C19/D19 correction
+
+The (N=38) examples above are illustrative for a different, stronger cyclic rotational symmetry. The Alpöge–Buckmaster profile has pure spatial rotational subgroup (C_{19}), together with a perpendicular half-turn generating (D_{19}); its half-period rotation by (pi/19) is a space-time screw symmetry, not a pure (C_{38}) spatial symmetry. In logarithmic radius it imposes (nequiv jpmod2) on modes (m=19j). Combining this with (D_{19}) shows that the (L=3) pressure harmonic is forbidden and that the first possible zero-frequency odd pressure resonance is (ell=39, |m|=38). See `DSS_D19_SPATIOTEMPORAL_PRESSURE_RESONANCE_GAP_20261205.md`; the generic finite-group statements above remain unchanged.

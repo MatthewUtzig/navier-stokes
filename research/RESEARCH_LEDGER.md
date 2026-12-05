@@ -1,0 +1,10 @@
+
+
+## 2026-12-05 late session — D19 resonance and vector coupling
+
+- Derived the exact D19 plus half-period screw selection rule for the Alpöge–Buckmaster profile: m=19j, n congruent to j mod 2.
+- Proved that the odd pressure mean-resonance subspace is absent through radial order k=18; the first possible mean is k=19, ell=39, |m|=38.
+- Corrected the applicability of the unrestricted axisymmetric l=1/L=3 log-resonance example: its l=1 velocity tail and pressure dipole are excluded by the candidate's half-turn symmetry.
+- Constructed divergence-free poloidal model modes at (a,ell,m,n)=(9,19,19,1) and (10,20,19,-1). Exact Gaussian-rational differentiation gives a nonzero vector pressure-source projection onto (k,ell,m,n)=(19,39,38,0).
+- Added exact-integer/rational checkers for both the symmetry selection rule and the vector coupling. These verify algebra only, not the actual profile coefficients or the full source sum.
+- Hardened Moana admission policy to require aarch64 and .24xlarge instance suffix; dispatch remains disabled because only two physical .24xlarge endpoints are currently identified and the private X48↔X24 route/worker enrollment is unverified.

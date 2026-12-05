@@ -3,6 +3,8 @@
   "dispatch_enabled": false,
   "operator_approval": false,
   "required_worker_role": "x24-compute",
+  "required_worker_architecture": "aarch64",
+  "required_worker_instance_type_suffix": ".24xlarge",
   "required_worker_count": 4,
   "min_ready_workers": 4,
   "required_worker_ids": [

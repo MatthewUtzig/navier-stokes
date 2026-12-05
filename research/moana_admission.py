@@ -204,6 +204,26 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> Adm
     if worker.get("role") != required_role:
         reasons.append("wrong_worker_role")
 
+    # The signed roster binds an endpoint to an identity, but a mistaken or
+    # stale roster must not silently turn a smaller instance or another CPU
+    # architecture into one of the four requested X24 Graviton workers.
+    required_architecture = policy.get("required_worker_architecture")
+    if not isinstance(required_architecture, str) or not required_architecture.strip():
+        reasons.append("required_worker_architecture_missing_or_invalid")
+    elif worker.get("architecture") != required_architecture:
+        reasons.append("worker_architecture_not_allowed")
+
+    required_instance_suffix = policy.get("required_worker_instance_type_suffix")
+    if (
+        not isinstance(required_instance_suffix, str)
+        or not re.fullmatch(r"\.[1-9][0-9]*xlarge", required_instance_suffix)
+    ):
+        reasons.append("required_worker_instance_type_suffix_missing_or_invalid")
+    else:
+        instance_type = worker.get("instance_type")
+        if not isinstance(instance_type, str) or not instance_type.endswith(required_instance_suffix):
+            reasons.append("worker_instance_type_size_not_allowed")
+
     for field in ("instance_id", "vpc_id", "availability_zone"):
         value = worker.get(field)
         if not isinstance(value, str) or not value.strip():
