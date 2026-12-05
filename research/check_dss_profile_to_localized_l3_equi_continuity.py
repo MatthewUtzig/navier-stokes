@@ -19,6 +19,12 @@ def check_radial_integral_gives_uniform_lipschitz_bound() -> int:
     return cases
 
 
+def phase_set_fraction(b3: Q, beta: Q, envelope: Q) -> Q:
+    if not (Q(0) <= beta < b3 <= envelope):
+        raise ValueError("require 0 <= beta < b3 <= envelope")
+    return (b3 - beta) / (envelope - beta)
+
+
 def check_phase_set_measure_bound() -> int:
     cases = 0
     for C_U in (Q(1), Q(2), Q(10), Q(100)):
@@ -28,7 +34,7 @@ def check_phase_set_measure_bound() -> int:
                 beta = b3 * beta_fraction
                 if beta >= b3:
                     continue
-                delta = (b3 - beta) / (C_U - beta)
+                delta = phase_set_fraction(b3, beta, C_U)
                 assert 0 < delta < 1
                 for period in (Q(1, 2), Q(1), Q(7, 3)):
                     assert delta * period > 0
@@ -94,12 +100,19 @@ def check_positive_measure_rate() -> int:
 
 
 def check_domain_rejections() -> int:
-    invalid = ((Q(0), Q(0)), (Q(1), Q(-1)), (Q(-1), Q(1)))
-    for mean, envelope in invalid:
-        if mean < 0 or envelope <= mean:
+    invalid = (
+        (Q(0), Q(0), Q(1)),
+        (Q(1), Q(1), Q(2)),
+        (Q(2), Q(1), Q(1)),
+        (Q(1), Q(0), Q(0)),
+    )
+    for b3, beta, envelope in invalid:
+        try:
+            phase_set_fraction(b3, beta, envelope)
+        except ValueError:
             pass
         else:
-            raise AssertionError((mean, envelope))
+            raise AssertionError((b3, beta, envelope))
     return len(invalid)
 
 
