@@ -70,6 +70,11 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 
 - research/RESIDUAL_PAIRING_TIME_INTERPOLATION_PEAK_FLOOR.md replaces the uniform pointwise residual-pairing hypothesis in the residual-aware peak enstrophy floor with a global H1-in-similarity-time bound on the scalar residual pairing; research/check_residual_pairing_time_interpolation.py checks the exact-rational threshold algebra and representative periodic Sobolev examples. This remains a conditional necessary criterion.
 
+
+## Research orchestration
+
+- [Moana Kernel design and fleet restoration plan](MOANA_KERNEL_DESIGN.md) — fail-closed X24 admission, verified private-VPC transport, cross-VPC cost controls, Zig/Python promotion gates, and the current fleet/runtime blockers. This is a design specification; it does not authorize worker dispatch.
+
 ## Weak DSS blow-down and endpoint bridge
 
 - [Weak DSS vorticity blow-down](DSS_VORTICITY_WEAK_BLOWDOWN_LIMIT.md) — distributional transport of far-field vorticity tangents under first-derivative decay.
