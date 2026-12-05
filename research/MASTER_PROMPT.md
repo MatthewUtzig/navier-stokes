@@ -443,3 +443,9 @@ J=\frac{6403}{210}\int_{-1}^{1}c^2(1-c^2)^{38}dc
 The full spherical inner product is \(2\pi J\). The standard-library checker reconstructs the spherical-gradient matrices over Gaussian rationals, verifies both divergence constraints, D19 phases, screw parity, the exact source polynomial, and the positive beta integral. This replaces an earlier stale polynomial transcription; the corrected source is also recorded in DSS_D19_FIRST_ALLOWED_VECTOR_PRESSURE_COUPLING_20261205.md.
 
 This proves that D19 symmetry and incompressibility alone do not eliminate the first possible resonant source for this model pair. It does not show that the exact profile has nonzero amplitudes in these modes, nor that the complete order-19 source sum is nonzero after all other pairs and corrections are included. The next decisive task is to extract the actual \(a=9,10\) coefficients from the profile certificate and compute the complete order-19 projection.
+
+## Master-chat coordination
+
+Before beginning work, read research/MASTER_STATUS.md and research/PROOF_DEPENDENCIES.json. These are the shared master-chat status and proof-dependency ledger; refresh origin/main because other branch chats may update them.
+
+Claim one unique NS-XX workstream from the ledger. Do not duplicate another branch's active task. After a verified improvement, update the relevant dependency status through a reviewed PR and report the commit SHA, PR number, merge SHA, validation evidence and remaining hypotheses to the master chat.
