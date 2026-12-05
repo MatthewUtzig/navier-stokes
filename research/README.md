@@ -10,6 +10,8 @@ This directory contains independent reference checks and analytical audits suppo
 - [Quantitative finite-group pressure-resonance selection rule](QUANTITATIVE_FINITE_GROUP_PRESSURE_RESONANCE_DEFECT_20261205.md) — proves that exact finite-group symmetry restricts the degree-\(2k+1\) pressure resonance to invariant spherical harmonics, and gives a quantitative bound for approximate equivariance defects; exact-rational algebra/parity checker included.
 - [Relative-periodic DSS Floquet resolvent](DSS_RELATIVE_PERIODIC_FLOQUET_RESOLVENT.md) — extends the coefficient resolvent to unitary spatial monodromy, derives the resonant pressure-block multiplier, identifies invariant-mode compatibility and angular small divisors, and includes exact-rational finite-band checks.
 - [Finite-order rotation pressure-response bound](DSS_FINITE_ORDER_ROTATION_PRESSURE_RESPONSE_BOUND_20261205.md) — composes the finite-group source-defect bound with the Floquet pressure gap, yielding an explicit non-invariant pressure-response estimate while preserving the invariant-mode solvability gate; exact-rational checker included.
+- [D19 space-time pressure resonance gap](DSS_D19_SPATIOTEMPORAL_PRESSURE_RESONANCE_GAP_20261205.md) — applies the candidate's actual D19 spatial symmetry and half-period screw law; eliminates zero-frequency odd pressure resonances through radial order 18 and identifies the first possible mean resonance at degree 39, azimuthal modes ±38; exact-integer/rational checker included.
+- [First D19-allowed vector pressure coupling](DSS_D19_FIRST_ALLOWED_VECTOR_PRESSURE_COUPLING_20261205.md) — constructs the lowest symmetry-compatible divergence-free poloidal mode pair at radial orders 9 and 10 and proves its exact vector pressure-source projection onto the first resonant mode (39,38,0) is nonzero; Gaussian-rational checker included.
 
 ## Reference certificate checks
 
@@ -26,6 +28,7 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 
 - [Master research prompt](MASTER_PROMPT.md) — governing branch instructions, including the 5 December radial-energy sign correction and Moana fleet admission gates.
 - [State of research survey](STATE_OF_RESEARCH_2026-12-05.md) — public research landscape plus the internal 13:15 UTC proof-audit update.
+- [Moana four-X24 identity refresh](MOANA_X24_FOUR_WORKER_IDENTITY_REFRESH_20261205T1920Z.md) — latest IMDSv2 identity map, actual X24 count, VPC separation, resource/admission state, and the fail-closed four-worker policy.
 
 ## DSS analytical audits
 
