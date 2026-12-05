@@ -5,35 +5,41 @@
 
 ## Theorem
 
-Let \((W,q)\) be a nonzero smooth DSS profile satisfying the uniform spatial decay and derivative bounds in the Alpöge–Buckmaster profile class. Let \(P\) be a full DSS period, allowing the profile to return up to a fixed orthogonal isometry. Define the phase-averaged shell trace
+Let \((W,q)\) be a nonzero smooth DSS profile satisfying the uniform spatial decay and derivative bounds in the Alpöge–Buckmaster profile class. Let \(P\) be a full DSS period, allowing the profile to return up to a fixed orthogonal isometry. Define the period-integrated and period-averaged shell traces
 \[
-\bar S(R)=\frac1P\int_0^P\int_{\partial B_R}|W(s,y)|^2\,dS\,ds.
+S_{\rm int}(R)=\int_0^P\int_{\partial B_R}|W(s,y)|^2\,dS\,ds,
+\qquad
+\bar S(R)=\frac{S_{\rm int}(R)}{P}.
 \]
-The pressure-gauge and differentiated-remainder lemmas establish that
+The pressure-gauge and every-sphere shell-law estimates give
 \[
-\bar S(R)=L+O(R^{-2}),\qquad L\geq0.
+S_{\rm int}(R)=L_{\rm int}+O(R^{-2}),\qquad
+\bar S(R)=L_{\rm av}+O(R^{-2}),
 \]
-Then
+where \(L_{\rm int}=P L_{\rm av}\) and \(L_{\rm av}\geq0\). The theorem proves
 \[
-\boxed{L>0.}
+\boxed{L_{\rm av}>0}
 \]
+and hence \(L_{\rm int}>0\).
 
-The proof is by contradiction. If \(L=0\), the profile generates a suitable weak Navier–Stokes solution in \(L^\infty_tL^3_x\), and the Escauriaza–Seregin–Šverák endpoint regularity theorem rules out the blow-up asserted by the profile construction.
+The proof is by contradiction. If \(L_{\rm av}=0\), the profile generates a suitable weak Navier–Stokes solution in \(L^\infty_tL^3_x\), and the Escauriaza–Seregin–Šverák endpoint regularity theorem rules out the blow-up asserted by the profile construction.
 
 ## 1. Inputs already established
 
 The proof uses the following independent results:
 
-1. **Pressure gauge.** The companion note DSS_PRESSURE_GAUGE_ELIMINATION_FROM_PROFILE_DECAY_20261205.md proves
+1. **Pressure gauge.** Merged PR [#480](https://github.com/MatthewUtzig/navier-stokes/pull/480) added `DSS_PRESSURE_GAUGE_ELIMINATION_FROM_PROFILE_DECAY_20261205.md`, which proves, under the stated profile decay,
    \[
    q(s,y)-c(s)=q_c(s,y),\quad
    |q_c(s,y)|\leq C(1+|y|)^{-2},\quad
    |\nabla q_c(s,y)|\leq C(1+|y|)^{-3}.
    \]
-2. **Every-sphere shell law.** The companion note DSS_EVERY_SPHERE_SHELL_LAW_DERIVATIVE_REMAINDER_20261205.md proves
+2. **Every-sphere shell law.** The same merged PR added `DSS_EVERY_SPHERE_SHELL_LAW_DERIVATIVE_REMAINDER_20261205.md`; the quantitative consequence is recorded in `QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md\):
    \[
-   \bar S(R)=L+O(R^{-2}).
+   S_{\rm int}(R)=L_{\rm int}+O(R^{-2}),\qquad
+   \bar S(R)=L_{\rm av}+O(R^{-2}),\qquad L_{\rm int}=P L_{\rm av}.
    \]
+   The corrected finite-part identity proves only nonnegativity of these limits; strict positivity is the conclusion of the present ESS contradiction.
 3. **Profile-to-physical solution.** Proposition 4.1 of the manuscript constructs the associated smooth physical solution \(u^*\) on \(0\leq t<1\). Lemma 4.2 supplies its nonzero homogeneous-energy blow-up:
    \[
    \|\nabla u^*(t)\|_2\asymp(1-t)^{-1/4}.
@@ -43,7 +49,7 @@ The profile is periodic up to an orthogonal isometry. Full-space \(L^2\) and gra
 
 ## 2. Assume the zero-trace alternative
 
-Suppose \(L=0\). The shell law gives
+Suppose \(L_{\rm av}=0\) (equivalently \(L_{\rm int}=0\)). The shell law gives
 \[
 \bar S(R)=O(R^{-2}).
 \]
@@ -115,9 +121,15 @@ E_\infty(s)
 \]
 Hence
 \[
-0\leq E_\infty(s)\leq4\nu M.
+0\leq E_\infty(s)\leq4\nu M
 \]
-In particular,
+for almost every \(s\), initially using the absolutely continuous representative supplied by the distributional ODE. The bound extends to every phase: fix \(s_0\), choose \(s_j\to s_0\) from the full-measure set where the bound holds, use smooth pointwise continuity \(W(s_j,y)\to W(s_0,y)\), and apply Fatou:
+\[
+\int_{\mathbb R^3}|W(s_0,y)|^2\,dy
+\leq\liminf_{j\to\infty}E_\infty(s_j)
+\leq4\nu M.
+\]
+Thus
 \[
 \sup_s\|W(s)\|_2<\infty,\qquad
 \sup_s\|\nabla W(s)\|_2<\infty.
@@ -142,7 +154,7 @@ Thus
 
 ## 5. The physical DSS solution is a suitable weak solution
 
-Write \(\tau=1-t\), \(s=-\frac12\log\tau\), and \(y=x/\sqrt{\tau}\). The physical DSS field and its pressure are
+Write \(\tau=1-t\), \(s=-\log\tau\), and \(y=x/\sqrt{\tau}\). This is the similarity clock that matches the profile equation and the coefficient \(2\partial_s E_R\) in the local energy identity; see `DSS_ZERO_TRACE_ESS_TIME_COORDINATE_AUDIT_20261205.md` and its exact-rational regression. The physical DSS field and its pressure are
 \[
 u^*(t,x)=\tau^{-1/2}W(s,y),\qquad
 p^*(t,x)=\tau^{-1}q_c(s,y).
@@ -193,9 +205,9 @@ This contradicts the manuscript's Lemma 4.2:
 \[
 \|\nabla u^*(t)\|_2\asymp(1-t)^{-1/4}\longrightarrow\infty.
 \]
-Therefore the assumption \(L=0\) is impossible. Since \(L\geq0\),
+Therefore the assumption \(L_{\rm av}=0\) is impossible. Since \(L_{\rm av}\geq0\),
 \[
-\boxed{L>0.}
+\boxed{L_{\rm av}>0,\qquad L_{\rm int}=P L_{\rm av}>0.}
 \]
 
 ## 7. Mathematical significance and limitations

@@ -514,6 +514,8 @@ Run the regression with:
 ## DSS characteristic tail and ESS zero-trace exclusion
 
 - [Global characteristic tail profile](DSS_GLOBAL_CHARACTERISTIC_TAIL_PROFILE.md) constructs the log-periodic leading tail with an O(r^-2) remainder under uniform second-derivative and pressure-gradient bounds, then excludes a zero L2 tail trace using the Escauriaza–Seregin–Šverák endpoint theorem. The zero-trace contradiction explicitly verifies finite energy, pressure integrability, cutoff-flux decay, and recurring shrinking-ball gradient blow-up. The result remains conditional on the paper's smooth-profile theorem, canonical pressure identification, and the unavailable numerical certificate.
+- [Energy-based ESS zero-trace exclusion](DSS_ZERO_TRACE_EXCLUSION_SUITABLE_WEAK_ESS_20261205.md) gives an independent route under the first-order velocity tail and canonical pressure bounds: the zero-trace alternative yields a whole-space periodic energy ODE, uniform L2 and L3 profile bounds, and an ESS contradiction. It explicitly uses the standard similarity clock s=-log(T-t), distinguishes period-averaged from period-integrated trace constants, and extends the a.e. energy bound to every phase by Fatou. This remains conditional on the profile/shell hypotheses and the manuscript's profile-to-physical blow-up statement.
+- [Energy-based ESS scaling checker](check_dss_zero_trace_ess_scaling.py) checks similarity exponents, the local-energy time coefficient, and elementary time integrability; it does not verify the PDE estimates or ESS theorem.
 - [Exact-rational regression](check_dss_global_characteristic_tail_profile.py) checks the averaging, scaling, tail-integrability, and cutoff-flux exponents only; it does not verify the PDE profile, certificate, or blow-up theorem.
 
 

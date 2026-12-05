@@ -20,6 +20,11 @@ def gradient_l2_squared_power() -> Q:
     return Q(-1, 2)
 
 
+def local_energy_time_coefficient(a: Q) -> Q:
+    """For s=-a*log(tau), the local energy identity has 2a*E_R'(s)."""
+    return 2 * a
+
+
 def sqrt_time_integral(epsilon_root: Q) -> Q:
     """Integral_0^(epsilon_root**2) tau**(-1/2) d tau."""
     return 2 * epsilon_root
@@ -31,6 +36,11 @@ def pressure_log_time_integral(epsilon: float, radius: float) -> float:
 
 
 class ZeroTraceESSSimilarityScaling(unittest.TestCase):
+    def test_similarity_clock_matches_local_energy_identity(self):
+        self.assertEqual(local_energy_time_coefficient(Q(1)), Q(2))
+        self.assertEqual(local_energy_time_coefficient(Q(1, 2)), Q(1))
+        self.assertNotEqual(local_energy_time_coefficient(Q(1, 2)), Q(2))
+
     def test_velocity_lp_scaling(self):
         self.assertEqual(velocity_lp_power(2), Q(1, 2))
         self.assertEqual(velocity_lp_power(3), Q(0))
