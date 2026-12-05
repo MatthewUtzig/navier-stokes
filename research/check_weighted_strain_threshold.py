@@ -31,15 +31,34 @@ def check_dimension(n):
     return checked
 
 
+def check_tracefree_3x3():
+    checked = 0
+    for entries in product((-1, 0, 1), repeat=9):
+        A = tuple(tuple(Fraction(entries[3*i+j]) for j in range(3))
+                  for i in range(3))
+        if sum(A[i][i] for i in range(3)) != 0:
+            continue
+        norm_sq = frobenius_sq(A)
+        assert 6 * cubic(A) ** 2 <= norm_sq ** 3, (A, cubic(A))
+        checked += 1
+    # Sharpness: S = diag(2,-1,-1), Omega = 0.
+    sharp = ((Fraction(2), Fraction(0), Fraction(0)),
+             (Fraction(0), Fraction(-1), Fraction(0)),
+             (Fraction(0), Fraction(0), Fraction(-1)))
+    assert 6 * cubic(sharp) ** 2 == frobenius_sq(sharp) ** 3
+    return checked
+
+
 def check():
     total = sum(check_dimension(n) for n in (2, 3))
-    # A rank-one diagonal matrix attains equality in every dimension.
+    tracefree = check_tracefree_3x3()
+    # A rank-one diagonal matrix attains equality in the unrestricted bound.
     for n in (2, 3):
         A = tuple(tuple(Fraction(int(i == 0 and j == 0)) for j in range(n))
                   for i in range(n))
         assert cubic(A) == 1
         assert frobenius_sq(A) == 1
-    print(f"PASS: {total} exact-rational matrices across dimensions 2 and 3")
+    print(f"PASS: {total} general matrices and {tracefree} trace-free 3x3 matrices; exact rational")
 
 
 if __name__ == "__main__":

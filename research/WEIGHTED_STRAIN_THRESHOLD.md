@@ -39,34 +39,51 @@ C(A)=\sum_{i,j,k} A_{jk}A_{ik}A_{ji}
 \]
 The equality follows by summing first over $k$:
 $\sum_k A_{jk}A_{ik}=(AA^{\mathsf T})_{ji}$.
-Frobenius Cauchy--Schwarz and Schatten-norm submultiplicativity then give
+The general Frobenius estimate is $|C(A)|\leq\|A\|_F^3$. Incompressibility gives a sharper three-dimensional estimate. Decompose $A=S+\Omega$, where $S=(A+A^{\mathsf T})/2$ is symmetric and trace-free, and $\Omega=(A-A^{\mathsf T})/2$ is skew-symmetric. Cyclicity of trace gives
 \[
-|C(A)|\leq\|AA^{\mathsf T}\|_F\|A\|_F
-\leq\|A\|_F^2\|A\|_F=\|A\|_F^3.
+C(A)=\operatorname{tr}(AA^{\mathsf T}A)
+=\operatorname{tr}(S^3)-\operatorname{tr}(S\Omega^2).
 \]
-This matrix argument is dimension-independent and does not require $A$ to be symmetric or trace-free. Consequently,
+In three dimensions write $\Omega^2=\xi\xi^{\mathsf T}-|\xi|^2I$. Since $\operatorname{tr}S=0$, this gives $-\operatorname{tr}(S\Omega^2)=-\xi^{\mathsf T}S\xi$. For trace-free symmetric $S$ with eigenvalues $\lambda_1+\lambda_2+\lambda_3=0$, constrained optimization of $\sum_i\lambda_i^3=3\lambda_1\lambda_2\lambda_3$ at fixed $\sum_i\lambda_i^2$ gives
 \[
-|N(s)|\leq\int |\nabla W|^3dy
-\leq\|\nabla W(s)\|_\infty
+|\operatorname{tr}(S^3)|\leq\frac{\|S\|_F^3}{\sqrt6}.
+\]
+Also, for any eigenvalue $\lambda_i$, the other two sum to $-\lambda_i$, so their squared sum is at least $\lambda_i^2/2$. Thus
+\[
+\|S\|_{op}\leq\sqrt{\frac23}\|S\|_F.
+\]
+Put $a=\|S\|_F$ and $b=|\xi|^2$. Then
+\[
+|C(A)|\leq\frac{a^3}{\sqrt6}+\sqrt{\frac23}ab
+=\frac{a(a^2+2b)}{\sqrt6}
+\leq\frac{(a^2+2b)^{3/2}}{\sqrt6}
+=\frac{\|A\|_F^3}{\sqrt6},
+\]
+where $\|A\|_F^2=\|S\|_F^2+\|\Omega\|_F^2=a^2+2b$. Equality is attained at $A=\operatorname{diag}(2,-1,-1)$, so the constant is sharp for trace-free real $3\times3$ matrices.
+
+Consequently,
+\[
+|N(s)|\leq\frac1{\sqrt6}\int |\nabla W|^3dy
+\leq\frac1{\sqrt6}\|\nabla W(s)\|_\infty
        \int|\nabla W|^2dy
-=\sigma(s)G(s).
+=\frac{\sigma(s)G(s)}{\sqrt6}.
 \]
-Combining this with the averaged identity yields the necessary inequality
+Combining this with the averaged identity yields the strengthened necessary inequality
 \[
 \boxed{
 \langle\sigma G\rangle
-\geq \nu\langle D\rangle+\tfrac14\langle G\rangle.
+\geq\sqrt6\left(\nu\langle D\rangle+\tfrac14\langle G\rangle\right).
 }
 \]
 If $\langle G\rangle>0$, division gives
 \[
 \boxed{
 \frac{\langle\sigma G\rangle}{\langle G\rangle}
-\geq \frac14+
-\nu\frac{\langle D\rangle}{\langle G\rangle}.
+\geq\sqrt6\left(\frac14+
+\nu\frac{\langle D\rangle}{\langle G\rangle}\right).
 }
 \]
-The left side is the similarity-time average of the $L^\infty$ strain magnitude weighted by enstrophy. Thus a nontrivial smooth, decaying, periodic profile must sustain at least a quarter-unit weighted strain in similarity time, with an additional strictly positive viscous penalty unless $D$ vanishes almost everywhere.
+The left side is the similarity-time average of the $L^\infty$ gradient magnitude weighted by enstrophy. Incompressibility raises the necessary weighted-strain threshold by the sharp matrix factor $\sqrt6$. This remains a necessary condition, not a contradiction or profile existence result.
 
 ## 3. Interpretation and limits
 
@@ -75,11 +92,11 @@ This is a necessary condition, not a contradiction. The strain can be large, and
 1. Compute $G(s)$, $D(s)$, $\sigma(s)$ over a complete similarity period.
 2. Independently compute $N(s)$ from its cubic-gradient expression.
 3. Verify the signed period identity and the boxed weighted-strain inequality with outward-rounded error bounds.
-4. If a rigorously certified upper bound on $\langle\sigma G\rangle$ lies below a rigorous lower bound on $\nu\langle D\rangle+\frac14\langle G\rangle$, that candidate profile is excluded under these hypotheses.
+4. If a rigorously certified upper bound on $\langle\sigma G\rangle$ lies below a rigorous lower bound on $\sqrt6(\nu\langle D\rangle+\frac14\langle G\rangle)$, that candidate profile is excluded under these hypotheses.
 5. Passing the inequality does not establish existence, stability, or a solution from admissible initial data.
 
 The hypotheses are stronger than the bare pointwise critical tail bound $|W(y)|=O(|y|^{-1})$: spatial decay must justify the enstrophy integrations by parts. This result must not be applied to a profile with an uncontrolled far-field boundary term.
 
 ## 4. Proof status
 
-The only new step beyond the period-averaged enstrophy identity is the elementary estimate $|N(s)|\leq\sigma(s)G(s)$. The inequality is exact under the stated regularity and integrability assumptions. No numerical certificate is claimed, and no unforced blow-up theorem follows from it.
+The new step beyond the period-averaged enstrophy identity is the sharp trace-free matrix estimate $|C(A)|\leq\|A\|_F^3/\sqrt6$. The finite-dimensional proof is given above; the exact-rational checker exhausts all trace-free 3x3 matrices over {-1,0,1}, but does not replace that proof or establish the continuum integration-by-parts identity. No numerical profile certificate is claimed, and no unforced blow-up theorem follows from this necessary condition.
