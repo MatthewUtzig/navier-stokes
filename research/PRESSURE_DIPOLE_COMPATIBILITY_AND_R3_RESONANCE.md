@@ -182,3 +182,46 @@ where \(R\) acts isometrically on \(S^2\), the integral in (8) inherits the same
 This solution is unique among bounded twisted-periodic solutions: the difference of two solutions is \(e^sD(\theta)\), and twisted periodicity implies \(e^P\|D\|_{L^2(S^2)}=\|D\|_{L^2(S^2)}\), hence \(D=0\). For constant forcing, (8) reduces to \(C=-F\). Thus the constant-forcing formula in Section 4 is a special case, not a consequence of \(A_s=0\) alone.
 
 The same bounded-periodicity argument excludes a homogeneous logarithmic velocity coefficient \(D(s,\theta)\) satisfying \((\partial_s-1)D=0\). The pressure dipole may still require a separate global matching calculation; (8) only propagates its contribution through the \(r^{-3}\) velocity coefficient.
+## 8. Global matching of the harmonic pressure dipole
+
+The degree-one component left free by the local equation (2) is determined by the global pressure, not by a local angular gauge choice. Let
+\[
+h(s,y)=\nabla\cdot((W\cdot\nabla)W),\qquad \Delta q=-h,
+\]
+and define its degree-one radial coefficient by
+\[
+g(s,r)=\frac{3}{4\pi}\int_{S^2}\theta\,h(s,r,\theta)\,d\theta,
+\qquad h_1(s,r,\theta)=g(s,r)\cdot\theta.
+\]
+Write \(q_1(s,r,\theta)=\phi(s,r)\cdot\theta\). The degree-one radial Poisson equation is
+\[
+\phi''+\frac2r\phi'-\frac2{r^2}\phi=-g.
+\]
+The solution regular at the origin and decaying at infinity is
+\[
+\phi(s,r)=\frac13\left[
+r^{-2}\int_0^r\rho^3g(s,\rho)\,d\rho
++r\int_r^\infty g(s,\rho)\,d\rho
+\right]. \tag{9}
+\]
+
+If \(g(s,r)=O(r^{-5})\) uniformly in \(s\), then the first moment converges and
+\[
+\phi(s,r)=\frac{c(s)}{r^2}+O(r^{-3}),\qquad
+c(s)=\frac13\int_0^\infty\rho^3g(s,\rho)\,d\rho.
+\]
+Equivalently, using spherical truncations,
+\[
+M(s)=\lim_{R\to\infty}\int_{|y|<R}y\,h(s,y)\,dy,
+\qquad c(s)=\frac{M(s)}{4\pi}. \tag{10}
+\]
+Thus the previously undetermined pressure coefficient is
+\[
+Q_1(s,\theta)=\frac{M(s)}{4\pi}\cdot\theta.
+\]
+
+A sufficient tail hypothesis for \(g=O(r^{-5})\) is a differentiated expansion \(W=a+R\), \(a=r^{-1}A\), with \(|\nabla^jR|\le C r^{-2-j}\) for \(j=0,1,2\). It gives \(h=r^{-4}H_A+O(r^{-5})\); the degree-one projection of \(H_A\) vanishes by (4). The stronger tail hypothesis is essential: the paper's bare \(O(r^{-1})\) decay bound alone does not imply convergence of the first moment in (10).
+
+If \(W(s+P,y)=R W(s,R^{-1}y)\), then \(h(s+P,y)=h(s,R^{-1}y)\), and a change of variables gives \(M(s+P)=R M(s)\). The global pressure dipole therefore has exactly the twist needed in Section 7. It need not be constant in similarity time.
+
+This identifies the missing global matching datum under an explicit tail expansion. It does not prove that the Alpöge–Buckmaster profile has that expansion, and it does not determine \(M(s)\) without the full profile.
