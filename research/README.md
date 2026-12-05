@@ -138,3 +138,9 @@ Run the regression with:
 - The resonance forces \(q_1^{\log}=-(93/70)\alpha^3r^{-4}\log r\,P_3\) and the divergence-free velocity log coefficient \(r^{-5}\log r\,\alpha^3((93/35)P_3e_r-(93/140)\nabla_{S^2}P_3)\), under the stated differentiated expansion and canonical pressure normalization.
 - research/check_pressure_l3_log_resonance.py uses exact rational polynomial arithmetic to check the leading pressure source, first correction, cross-interaction source, resonant coefficient, and log-velocity divergence/momentum cancellation.
 - Evidence boundary: this is a conditional asymptotic calculation for one angular mode. It does not establish that the claimed profile has this tail, verify the missing certificate, or prove blow-up. The \(l=1\) pressure normalization and differentiated expansion remain explicit hypotheses.
+
+
+## Positive-trace phasewise critical-\(L^3\) obstruction
+
+- [Positive spherical trace forces phasewise strong-\(L^3\) divergence](DSS_POSITIVE_TRACE_PHASEWISE_L3_DIVERGENCE_20261205.md) proves that a positive spherical \(L^2\) trace \(S(r)\to L>0\), together with the smooth DSS profile bounds, forces strong-\(L^3\) divergence on an open interval of similarity phases. It also gives a logarithmic phase-averaged \(L^3\)-mass lower bound and, under the separate \(L^6\) profile-to-solution tracking estimate, positive-measure physical-time intervals with unbounded critical norm.
+- This supplies a concrete lower-mass alternative to the non-integrable upper-envelope discussion in DSS_CRITICAL_L3_TAIL_OBSTRUCTION_20261205.md. It remains conditional on the trace law, positivity of \(L\), the smooth profile hypotheses, and the stability transfer; it is not a blow-up theorem.

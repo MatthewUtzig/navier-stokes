@@ -113,3 +113,17 @@ An additional host, ip-10-75-48-125, has 64 CPUs and ARM64 architecture, but loa
 The topology record places the X24 workers in a shared VPC and the X48 coordinator in a separate VPC, but route tables, security groups, network ACLs, DNS, and the private inter-VPC path were not verified during this snapshot. Keep all X48↔X24 bulk transfer disabled until that path and its cost are verified. The shared Moana tracker runtime and signed worker configs were absent on the inspected hosts. No worker job, subagent task, or VPC artifact transfer was launched.
 
 **Conclusion:** preserve the X48-as-hub / X24-as-workers design, but keep dispatch fail-closed until authenticated Moana/Kūkülü admission is restored. The Moana Kernel remains a modular, versioned scientific runtime design; the Navier–Stokes proof remains the primary objective.
+
+## 10. Live admission recheck — 2026-12-05 14:05 UTC
+
+A fresh Desktop Commander inventory shows `gary-i8g48` online as the X48 coordinator and the following connected hosts online: `ip-10-74-16-152`, `ip-10-75-48-125`, `ip-10-74-16-24`, `ip-10-74-16-123`, and `lanai2`. The four canonical spare registrations (`sparking-dev-spare-secondary-x24-01`, `sparking-dev-spare-secondary-x24-02`, `sparking-x24-spares-i8g`, plus the separately mapped fourth endpoint) were not confirmed as online canonical workers by this inventory. Do not promote an IP alias or `lanai2` to a worker identity without authoritative roster mapping.
+
+Read-only host probes found:
+
+- X48 `gary-i8g48`: ARM64, 192 CPUs; `~/.config/kukulu-fleet` contains only `coordinator-ca.crt`; `/mnt/voltmp` is mounted from `x48scratch[/megamauix-kukulu-worker]`. The approved `kukulu-fleet` wrapper and a signed worker config were not found by this probe.
+- `ip-10-74-16-152`: ARM64, 96 CPUs; `~/.config/kukulu-fleet` contains only `coordinator-ca.crt`; `/voltmp` is mounted from `/dev/nvme1n1[/megamauix-kukulu-worker]`. This does not establish worker enrollment or a valid lease.
+- `ip-10-74-16-123`, `ip-10-74-16-24`, `ip-10-75-48-125`, and `lanai2`: no `~/.config/kukulu-fleet` worker configuration or Moana/Kūkülü mount was found in the bounded probe. These hosts remain unadmitted.
+
+The host aliases and current mount names are observations, not proof of canonical identity, same-VPC membership, or X48↔X24 private routing. No worker dispatch, subagent delegation, or cross-host bulk transfer was performed. Keep the scheduler fail-closed. The current connected-device interface exposes no subagent-spawn action.
+
+The research repository worktree is `/srv/x48/home/x48-agent/worktrees/navier-stokes-moana-kernel-20261205`, branch `research/dss-general-divfree-tail-cutoff`. Its pending research addition is a conditional positive-trace-to-phasewise-strong-L3 lemma; the hypotheses (positive trace, smooth profile bounds, and physical L6 tracking) remain unverified for the claimed candidate. Do not label this a blow-up theorem. Preserve the Python reference backend; no CPU-bound bottleneck justifies Zig promotion in this audit.
