@@ -108,3 +108,16 @@ verification.
 They do not construct an unforced DSS profile or prove finite-time
 Navier–Stokes blow-up. A full one-hour execution block was not verified
 as complete in this session.
+
+
+## Endpoint-regularity / tail audit
+
+Added `DSS_PROFILE_L3_TAIL_AND_ESS_AUDIT.md`. The reconstructed solution
+satisfies `||u(t)||_3 = ||W(s)||_3`; a uniform strong-L3 bound over one
+DSS period would trigger the Escauriaza–Seregin–Šverák endpoint criterion
+and preclude the claimed singularity. For model tails
+`r^-1 (log r)^(-alpha)`, the strong-L3 threshold is exactly
+`alpha > 1/3`. The existing O(1/r) upper bound alone does not prove
+non-L3; a certificate needs a uniform angular lower-tail bound or a direct
+L3 divergence proof. Weak-L3 admissibility is not a blow-up proof, and
+Lorentz-space criteria require separate theorem/hypothesis checks.

@@ -84,3 +84,7 @@ These notes are diagnostics, not claims that the announced theorem is false or i
 ## Session handoff
 
 - `research/SESSION_HANDOFF_20261205_NAVIER_STOKES.md` records the mathematical results, regression commands, GitHub PRs, Moana fleet blockers, and next steps for continuation.
+
+## Endpoint regularity
+
+- `research/DSS_PROFILE_L3_TAIL_AND_ESS_AUDIT.md` records the scale-invariant L3 obstruction for a DSS reconstruction and the sharp logarithmic tail threshold `alpha=1/3`; it specifies the tail information a certificate must provide to distinguish strong-L3 exclusion from weak-L3 borderline behavior.
