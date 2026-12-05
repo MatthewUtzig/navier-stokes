@@ -47,7 +47,7 @@ q_h(s,y)=\frac{b(s)\cdot y}{|y|^3}.
 \]
 For each fixed s this is harmonic away from the origin and decays like r^-2. Its gradient is not zero, so it is not the ordinary additive-constant gauge freedom of pressure.
 
-Thus the leading Poisson equation alone does not prove that the l=1 pressure coefficient is independent of s. A global pressure normalization or a justified pressure representation must settle this point.
+Thus the leading Poisson equation alone does not prove that the l=1 pressure coefficient is independent of s. A global pressure normalization or a justified pressure representation must settle this point. The repository's PRESSURE_RECONSTRUCTION_AND_HARMONIC_MODE_AUDIT.md gives a whole-space ray-integral reconstruction from the curl-free profile residual; closing the present asymptotic issue still requires extracting its leading r^-2 coefficient and determining whether the l=1 part is fixed and time independent.
 
 ### A sufficient route to time independence
 
