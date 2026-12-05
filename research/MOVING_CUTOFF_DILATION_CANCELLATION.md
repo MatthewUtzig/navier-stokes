@@ -1,7 +1,7 @@
 # Fixed-physical-radius solenoidal cutoff: exact similarity-dilation cancellation
 
 **Date:** 2026-12-05  
-**Status:** exact kinematic identity plus a conditional tail-corrector estimate.  
+**Status:** exact kinematic identity plus conditional tail-corrector estimates.  
 **Scope:** advances the localization bookkeeping; does not establish the full perturbation theorem or unforced blow-up.
 
 ## 1. Similarity equation and transport generator
@@ -23,7 +23,7 @@ A fixed physical-space cutoff radius corresponds to a growing similarity-space r
 R(s)=R_0e^{s/2},\qquad z=y/R(s),\qquad
 \chi_R(s,y)=\chi(z),
 \]
-where \(\chi\) is a fixed smooth radial cutoff. Since
+where \(\chi\in C_c^\infty(B_2)\) is radial and equals one on \(B_1\). Since
 \[
 \partial_s\chi_R=-\frac12 z\cdot\nabla_z\chi,
 \qquad
@@ -52,16 +52,21 @@ The physical radius is constant:
 
 ## 2. Scale-covariant divergence correction
 
-Let \(A=\{1<|z|<2\}\) contain the support of \(\nabla\chi\). Define the scaled velocity on this fixed annulus by
+Let \(\mathcal A=\{1<|z|<2\}\), which contains the support of \(\nabla\chi\). Define the scaled velocity on this fixed annulus by
 \[
 \widetilde W_R(s,z)=R(s)W(s,R(s)z).
 \]
-The source is automatically mean-zero: since \(\nabla_z\cdot\widetilde W_R=0\) and \(\chi\) is compactly supported,
+The source
 \[
-\int_A f_R\,dz=\int_A\nabla_z\chi\cdot\widetilde W_R\,dz
-=\int_A\nabla_z\cdot(\chi\widetilde W_R)\,dz=0.
+f_R(s,z)=\nabla_z\chi(z)\cdot\widetilde W_R(s,z)
 \]
-It therefore admits a Bogovskii correction \(b_R(s,\cdot)\in H_0^1(A)\) satisfying
+is automatically mean-zero. Indeed, \(\nabla\chi\) is supported in \(\mathcal A\), while \(\widetilde W_R\) is divergence-free, so
+\[
+\int_{\mathcal A}f_R\,dz
+=\int_{\mathbb R^3}\nabla\chi\cdot\widetilde W_R\,dz
+=\int_{\mathbb R^3}\nabla\cdot(\chi\widetilde W_R)\,dz=0.
+\]
+It therefore admits a Bogovskii correction \(b_R(s,\cdot)\in H_0^1(\mathcal A)\) satisfying
 \[
 \nabla_z\cdot b_R=-f_R.
 \tag{5}
@@ -101,7 +106,7 @@ The large dilation term of a fixed-shape annular correction is exactly canceled 
 
 The cancellation becomes especially useful if the leading \(1/r\) tail is independent of similarity time.
 
-Assume a smooth profile solves (1) and, uniformly in \(s\) and angle,
+Assume a smooth profile solves the unprojected profile equation and, uniformly in \(s\) and angle,
 \[
 W(s,r\theta)=r^{-1}w(s,\theta)+O(r^{-1-\sigma}),
 \qquad \sigma>0,
@@ -141,19 +146,19 @@ Then \(b_\infty\) is independent of \(s\), so its scale-covariant correction has
 
 Assume the scaled tail and its similarity-time derivative satisfy, on the fixed annulus,
 \[
-\|\widetilde W_R-W_\infty\|_{L^2(A)}
-+\|\partial_s\widetilde W_R\|_{L^2(A)}
+\|\widetilde W_R-W_\infty\|_{L^2(\mathcal A)}
++\|\partial_s\widetilde W_R\|_{L^2(\mathcal A)}
 \le C R^{-\sigma},
 \tag{15}
 \]
-uniformly in \(s\). Let \(\mathcal B\) be a fixed Bogovskii operator on \(A\), bounded from mean-zero \(L^2(A)\) into \(H_0^1(A)\), and take
+uniformly in \(s\). Let \(\mathcal B\) be a fixed Bogovskii operator on \(\mathcal A\), bounded from mean-zero \(L^2(\mathcal A)\) into \(H_0^1(\mathcal A)\), and take
 \[
 b_R=\mathcal B[-\nabla\chi\cdot\widetilde W_R].
 \]
 Linearity and boundedness imply
 \[
-\|b_R-b_\infty\|_{H^1(A)}
-+\|\partial_s b_R\|_{H^1(A)}
+\|b_R-b_\infty\|_{H^1(\mathcal A)}
++\|\partial_s b_R\|_{H^1(\mathcal A)}
 \le C R^{-\sigma}.
 \tag{16}
 \]
@@ -189,7 +194,7 @@ where the last estimate assumes a uniform scaled \(H^2\) bound. In particular,
 
 ## 5. Residual estimates and what they close
 
-Assume \(|W(y)|\le C|y|^{-1}\), \(|\nabla W(y)|\le C|y|^{-2}\), and that \(b_R\) is uniformly bounded in \(H_0^1(A)\). Write \(U_R=\chi_RW\), so \(V_R=U_R+B_R\).
+Assume \(|W(y)|\le C|y|^{-1}\), \(|\nabla W(y)|\le C|y|^{-2}\), and that \(b_R\) is uniformly bounded in \(H_0^1(\mathcal A)\). Write \(U_R=\chi_RW\), so \(V_R=U_R+B_R\).
 
 The omitted tail stress satisfies
 \[
@@ -237,47 +242,3 @@ This is a useful localization improvement: the apparent \(O(R^{1/2})\) annular d
 5. Verify that the complete localized solution retains the required smooth, divergence-free, finite-energy initial data and exactly zero forcing.
 
 **Conclusion.** A cutoff whose similarity radius grows as \(e^{s/2}\), equivalently whose physical radius is fixed, commutes exactly with the similarity transport generator. Its scale-covariant divergence correction has no dilation residual when the leading \(1/r\) tail is stationary. A remainder decaying faster than \(r^{-3/2}\) in the stated scaled \(L^2\) sense makes the remaining correction-time residual vanish. This closes a specific localization bookkeeping gap, but not the pressure, profile-existence, or full perturbation arguments.
-
-
-## 7. Compatibility and self-contained stress estimate
-
-The Bogovskii source in (5) is automatically mean-zero:
-\[
-\int_A \nabla\chi\cdot\widetilde W_R\,dz
-=\int_A\nabla\cdot(\chi\widetilde W_R)\,dz=0,
-\]
-because \(\nabla\cdot\widetilde W_R=0\) and \(\chi\) is compactly supported. Thus the standard fixed-annulus Bogovskii operator is applicable.
-
-For completeness, the nonlinear-stress estimate can be obtained directly. Let \(U_R=\chi_RW\) and \(V_R=U_R+B_R\). Under \(|W(y)|\le C|y|^{-1}\),
-\[
-\|(1-\chi_R^2)W\otimes W\|_2=O(R^{-1/2}),
-\]
-since its squared norm is bounded by \(C\int_R^\infty r^2r^{-4}\,dr=O(R^{-1})\). On the correction annulus, \(\|U_R\|_\infty=O(R^{-1})\) and \(\|B_R\|_2=O(R^{1/2})\), so
-\[
-\|U_R\otimes B_R\|_2=O(R^{-1/2}).
-\]
-Interpolation and Sobolev for the zero extension of \(B_R\) give
-\[
-\|B_R\otimes B_R\|_2=\|B_R\|_4^2
-\le \|B_R\|_2^{1/2}\|B_R\|_6^{3/2}
-\le C\|B_R\|_2^{1/2}\|\nabla B_R\|_2^{3/2}
-=O(R^{-1/2}).
-\]
-Therefore
-\[
-\|\mathbb P\nabla\cdot(V_R\otimes V_R-W\otimes W)\|_{H^{-1}}
-\le C\|V_R\otimes V_R-W\otimes W\|_2
-=O(R^{-1/2}).
-\]
-
-Likewise, \(\|\nabla[(\chi_R-1)W]\|_2=O(R^{-1/2})\) and \(\|\nabla B_R\|_2=O(R^{-1/2})\), hence
-\[
-\|\nu\Delta(V_R-W)\|_{H^{-1}}=O(R^{-1/2}).
-\]
-If \(\mathcal L_{\rm sim}W=O(r^{-3})\), then
-\[
-\|(\chi_R-1)\mathcal L_{\rm sim}W\|_2=O(R^{-3/2}).
-\]
-Together with (17), these estimates show that the projected residual pieces decay under the stated assumptions and \(\sigma>1/2\). The pressure is absent from the Leray-projected equation; pressure asymptotics are still required independently for the leading-tail stationarity argument (12) and any unprojected pressure reconstruction.
-
-This supplement supplies the stress and compatibility details referred to in Section 5; it does not remove the tail, pressure, or full-localization hypotheses listed in Section 6.
