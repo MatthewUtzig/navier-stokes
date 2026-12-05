@@ -27,6 +27,7 @@
     "max_task_runtime_sec": 3600,
     "require_private_vpc": true,
     "require_same_vpc": true,
+    "allow_cross_vpc_private": false,
     "require_same_az_private_path": true,
     "require_clean_workspace": true,
     "require_git_base_match": true,
