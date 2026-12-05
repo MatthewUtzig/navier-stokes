@@ -221,7 +221,7 @@ Combining (17) and (19) gives a cutoff-independent renormalized-energy identity 
 
 ## 6. Phase-averaged core-energy asymptotic
 
-For \(\rho>0\) and \(\tau>0\), define the profile-phase-averaged kinetic energy in a physical ball of radius \(\rho\) by
+For fixed \(\rho>0\) and \(\tau\downarrow0\), define the profile-phase-averaged kinetic energy in a physical ball of radius \(\rho\) by
 \[
 \mathcal E_{\rm ph}(\rho,\tau)
 =\frac{\sqrt{\tau}}{P}
@@ -264,6 +264,6 @@ The canonical pressure-tail estimate in PRESSURE_RIESZ_TAIL_BOUND.md discharges 
 
 This argument proves neither those profile bounds nor profile existence, nonlinear stability, or finite-time blow-up. It is a scalar averaged energy-flux closure, not a vector log-radius transport theorem.
 
-## 8. Reproducibility
+## 9. Reproducibility
 
 Run python3 -B research/check_radial_energy_flux_closure.py. The checker validates the exact dimension-dependent drift coefficient, radial flux exponents, dissipation exponent, and cutoff boundary cancellation. It does not verify the PDE hypotheses or replace the analytic proof above.
