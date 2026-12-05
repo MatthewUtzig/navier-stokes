@@ -40,6 +40,17 @@ RESOURCE_POLICY = {
     "max_d_state_processes": 2,
     "max_sample_age_seconds": 10,
 }
+
+
+def _exact_int_mapping(value: Any, expected: Mapping[str, int]) -> bool:
+    """Reject bool/float aliases such as True == 1 in pinned integer budgets."""
+    return (
+        isinstance(value, Mapping)
+        and set(value) == set(expected)
+        and all(type(value[key]) is int and value[key] == expected[key] for key in expected)
+    )
+
+
 SYNC_POLICY = {
     "require_bidirectional_provider_route_receipt": True,
     "public_fallback": False,
@@ -72,8 +83,8 @@ def validate_task_manifest(value: Any) -> tuple[str, ...]:
     if value.get("source_commit") != SOURCE_COMMIT:
         errors.append("source_commit does not match the pinned Q5 source commit")
     coefficient = value.get("source_coefficient")
-    if isinstance(coefficient, bool) or coefficient != SOURCE_COEFFICIENT:
-        errors.append("source_coefficient does not match the verified Q5 coefficient")
+    if type(coefficient) is not int or coefficient != SOURCE_COEFFICIENT:
+        errors.append("source_coefficient does not match the verified integer Q5 coefficient")
 
     roles = value.get("logical_roles")
     if not isinstance(roles, Mapping) or set(roles) != set(PINNED_ROLES):
@@ -86,8 +97,9 @@ def validate_task_manifest(value: Any) -> tuple[str, ...]:
         compute_role = roles.get("x24-01", {})
         if isinstance(compute_role, Mapping):
             for key, expected in COMPUTE_BUDGET.items():
-                if compute_role.get(key) != expected:
-                    errors.append(f"x24-01: {key} must equal pinned one-slot budget ({expected})")
+                actual = compute_role.get(key)
+                if type(actual) is not int or actual != expected:
+                    errors.append(f"x24-01: {key} must equal pinned integer one-slot budget ({expected})")
         for name in ("x24-02", "x24-i8g", "x24-original", "x48"):
             entry = roles.get(name, {})
             if isinstance(entry, Mapping) and any(key in entry for key in COMPUTE_BUDGET):
@@ -107,8 +119,8 @@ def validate_task_manifest(value: Any) -> tuple[str, ...]:
     else:
         for key, expected in RESOURCE_POLICY.items():
             actual = policy.get(key)
-            if isinstance(actual, bool) or actual != expected:
-                errors.append(f"resource_policy.{key} must equal pinned value {expected}")
+            if type(actual) is not int or actual != expected:
+                errors.append(f"resource_policy.{key} must equal pinned integer value {expected}")
 
     tasks = value.get("tasks")
     if not isinstance(tasks, list):
@@ -146,8 +158,8 @@ def validate_task_manifest(value: Any) -> tuple[str, ...]:
             errors.append(f"{task_id}: task must remain blocked in the pinned state")
         budget = task.get("budget")
         if task_id == "Q5-01":
-            if not isinstance(budget, Mapping) or dict(budget) != COMPUTE_BUDGET:
-                errors.append("Q5-01: exact replay budget does not match pinned one-slot limits")
+            if not _exact_int_mapping(budget, COMPUTE_BUDGET):
+                errors.append("Q5-01: exact replay budget does not match pinned integer one-slot limits")
         elif budget is not None:
             errors.append(f"{task_id}: non-compute task cannot carry a compute budget")
 
@@ -155,7 +167,9 @@ def validate_task_manifest(value: Any) -> tuple[str, ...]:
         deps = task.get("depends_on", [])
         if isinstance(deps, list):
             for dep in deps:
-                if dep not in by_id:
+                if not isinstance(dep, str):
+                    errors.append(f"{task_id}: dependency names must be strings")
+                elif dep not in by_id:
                     errors.append(f"{task_id}: unknown dependency {dep}")
 
     visiting: set[str] = set()
@@ -171,7 +185,7 @@ def validate_task_manifest(value: Any) -> tuple[str, ...]:
         deps = by_id.get(node, {}).get("depends_on", [])
         if isinstance(deps, list):
             for dep in deps:
-                if dep in by_id:
+                if isinstance(dep, str) and dep in by_id:
                     visit(dep)
         visiting.remove(node)
         visited.add(node)
