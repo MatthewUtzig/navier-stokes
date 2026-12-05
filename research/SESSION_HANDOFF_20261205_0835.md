@@ -44,3 +44,11 @@ All tests above use exact rational arithmetic where applicable. No full Lean bui
 
 ## Duration and handoff
 This continuation has not run for the requested full hour. Do not claim otherwise. No unattended research process was left running. The distributed phase remains blocked on authenticated fleet admission.
+
+
+## Final repository reconciliation — 2026-12-05 08:39 UTC
+
+- Committed README and fleet/handoff updates as `fdf0b36`.
+- Concurrent research branches advanced fork/main during the push. Fetched and merged both updates without force-push; final merge `1b2485a` is now pushed to `MatthewUtzig/navier-stokes:main`.
+- Re-ran the new second-moment regression and the concurrent two-term cutoff regression after reconciliation; both passed. `git diff --check` passed and the checkout was clean at the final check.
+- The mathematical result remains conditional: the PDE-controlled upper bound for the enstrophy-weighted second strain moment is still open. No profile or blow-up theorem has been established.
