@@ -708,3 +708,10 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [Cutoff energy–enstrophy scaling from the characteristic tail](DSS_CUTOFF_ENERGY_ENSTROPHY_FROM_LOG_PERIODIC_TAIL_20261205_GPT62.md) derives the \(\Theta(R)\) kinetic-energy, \(\Theta(1)\) enstrophy, and \(\Theta(\log R)\) critical-\(L^3\) costs from the actual log-periodic profile tail. It explicitly avoids assuming that time recurrence implies exact spatial DSS on the physical initial slice.
 - [Exact-rational shell-scaling checker](check_dss_cutoff_log_periodic_energy_enstrophy.py) checks the shell exponents, periodic-moment constants, and geometric cutoff bounds; it does not verify the profile or its certificate.
 - Run: `python3 -B -W error research/check_dss_cutoff_log_periodic_energy_enstrophy.py`.
+
+
+## Phase-averaged vorticity-tail coercivity
+
+- [Phase-averaged vorticity tail to gradient lower bound](DSS_PHASE_AVERAGED_VORTICITY_TAIL_TO_GRADIENT_LOWER_BOUND_20261205_GPT62.md) derives an explicit positive period-averaged \(\dot H^1\) profile bound from a phase-averaged exterior \(L^2\) vorticity-remainder condition. It complements [the phase/subsequence blow-up lower bound](DSS_GRADIENT_BLOWUP_PHASE_LOWER_BOUND_20261205.md) by supplying a quantitative source for its positive period mass.
+- [Exact-rational checker](check_dss_phase_averaged_vorticity_tail.py) validates period-shift, radial-tail, remainder-threshold, and constant-propagation identities; it does not validate the PDE profile or certificate.
+- Run: `python3 -B -W error research/check_dss_phase_averaged_vorticity_tail.py`.
