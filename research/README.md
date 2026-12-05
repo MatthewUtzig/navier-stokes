@@ -216,3 +216,8 @@ Run the regression with:
 
 - [Cancellation-free residual Betchov peak-strain certificate](RESIDUAL_BETCHOV_CANCELLATION_FREE_CERTIFICATE.md) rewrites the period-averaged residual floor as a positive rationalized expression, proves monotonicity in viscosity and normalized residual, and gives a three-way interval-certificate decision rule.
 - [Exact-rational regression](check_residual_betchov_cancellation_free_certificate.py) checks the algebra, zero-residual and threshold limits, monotonicity signs, and a near-threshold case. It does not implement Arb/FLINT interval arithmetic or verify profile data.
+
+
+## Strict stationary DSS Hodge-excess gap
+- [Strict Hodge-excess gap for stationary homogeneous tails](DSS_STATIONARY_HODGE_EXCESS_STRICT_GAP_20261205.md) combines the spherical-harmonic gap with the Stokeslet equality-mode obstruction to obtain a nonquantitative positive excess bound at fixed viscosity and angular amplitude, conditional on the stationary homogeneous coefficient equation.
+- `check_dss_stationary_hodge_excess_strict_gap.py` checks the explicit poloidal/toroidal H1 coercivity constants and the nonzero Stokeslet curl using exact rational arithmetic. The compactness theorem and profile asymptotics remain analytical obligations.
