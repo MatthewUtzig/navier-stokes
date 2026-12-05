@@ -13,16 +13,9 @@ def rational(x):
     return F(x)
 
 
-def certify(diagonal, basis, columns, weights=None):
-    """Return exact LDL pivots of a robust lower bound.
+def projection_data(diagonal, basis, columns):
+    """Return the exact trial Gram matrix G and entrywise residual bounds R."""
 
-    diagonal: strictly positive pivot lower bounds D_i
-    basis: n rows of k rational coordinates (candidate subspace K)
-    columns: list of n-entry columns of closed rational [lo, hi] intervals
-    weights: k positive rational Young weights (default 1)
-    Positive pivots certify dimension >= k and positivity on im K.
-    Raises ValueError on malformed input or failure of this sufficient test.
-    """
     d = list(map(rational, diagonal))
     n = len(d)
     if not n or min(d) <= 0 or len(basis) != n:
@@ -31,9 +24,6 @@ def certify(diagonal, basis, columns, weights=None):
     if not 1 <= k <= n or any(len(row) != k for row in basis):
         raise ValueError("invalid basis width")
     K = [list(map(rational, row)) for row in basis]
-    w = [F(1)] * k if weights is None else list(map(rational, weights))
-    if len(w) != k or min(w) <= 0:
-        raise ValueError("invalid Young weights")
     R = []
     for col in columns:
         if len(col) != n:
@@ -57,12 +47,36 @@ def certify(diagonal, basis, columns, weights=None):
         R.append(row)
     G = [[sum((d[h]*K[h][i]*K[h][j] for h in range(n)), F(0))
           for j in range(k)] for i in range(k)]
+    return G, R
+
+
+def certify(diagonal, basis, columns, weights=None):
+    """Return positive exact LDL pivots for the weighted-Young lower bound.
+
+    diagonal: strictly positive pivot lower bounds D_i
+    basis: n rows of k rational coordinates (candidate subspace K)
+    columns: list of n-entry columns of closed rational [lo, hi] intervals
+    weights: k positive rational Young weights (default 1)
+    Raises ValueError on malformed input or failure of this sufficient test.
+    """
+    G, R = projection_data(diagonal, basis, columns)
+    k = len(G)
+    w = [F(1)] * k if weights is None else list(map(rational, weights))
+    if len(w) != k or min(w) <= 0:
+        raise ValueError("invalid Young weights")
     # R^T R entrywise nonnegative; weighted Young bounds its quadratic
     # form on |z| by diag(rho), even when interval entries are dependent.
     rho = [sum((row[i]*sum((row[j]*w[j] for j in range(k)), F(0))
                 for row in R), F(0))/w[i] for i in range(k)]
     H = [[G[i][j] - (rho[i] if i == j else 0)
           for j in range(k)] for i in range(k)]
+    return positive_pivots(H)
+
+
+def positive_pivots(matrix):
+    """Strict SPD test for a symmetric rational matrix by Schur elimination."""
+    H = [row[:] for row in matrix]
+    k = len(H)
     # Symmetric Schur elimination; no floats and no pivoting required for SPD.
     pivots = []
     for j in range(k):
