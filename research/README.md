@@ -328,3 +328,10 @@ Run the regression with:
 - [Critical DSS pressure-dipole resonance cancellation](PRESSURE_DIPOLE_RESONANCE_FOR_CRITICAL_DSS_TAIL.md) — the degree-one projection of the leading quadratic pressure source vanishes for divergence-free homogeneous (r^{-1}) velocity tails.
 - [Pressure-dipole Hodge-defect bound](PRESSURE_DIPOLE_HODGE_DEFECT_BOUND.md) — bounds the global pressure dipole by the tail's distance from the Stokeslet equality family; defines the first moment as a spherical principal value and includes an exact nonzero-dipole example.
 - [Spherical Hodge gap for critical DSS tails](SPHERICAL_HODGE_GAP_FOR_CRITICAL_DSS_TAIL.md) — corrected poloidal/toroidal modal curl energies and the (2/3) residual spectral gap, with exact-rational regression checks.
+
+## DSS tangent compactness and quadratic drift closure
+
+- [Aubin–Lions extraction of a nonzero DSS velocity tangent](DSS_AUBIN_LIONS_NONZERO_VELOCITY_TANGENT_20261205.md) combines the every-sphere positive trace with the log-annular \(H^{-1}\) time-derivative bound to obtain strong local \(L^2\) and \(L^3\) convergence to a nonzero velocity tangent.
+- The same strong compactness passes \(Z_n\cdot\partial_\sigma Z_n\) in distributions and, using the quantitative trace limit, proves that its period- and sphere-averaged tangent defect is zero. This closes only that specific quadratic drift defect, not the full energy-flux or blow-up proof.
+- [Exact-rational bookkeeping checker](check_dss_aubin_lions_tangent_bookkeeping.py) checks the positive annular mass, Hölder lower bound, \(L^2\)-to-\(L^3\) error estimate, and disjoint logarithmic annuli. It does not prove the PDE estimates or Aubin–Lions theorem.
+- Run: python3 -B research/check_dss_aubin_lions_tangent_bookkeeping.py.

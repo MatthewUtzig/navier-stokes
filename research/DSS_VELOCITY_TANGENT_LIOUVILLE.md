@@ -200,15 +200,21 @@ to every velocity tangent allowed by the DSS blow-down theorem.
 ## 5. Limitations and remaining gap
 
 This is a statement about subsequential tangent profiles. Weak-* convergence
-of \(A_n\) does not by itself pass quadratic quantities such as
-\(A_n\cdot\partial_\sigma A_n\) to the limit. Thus (13) does **not**
-yet prove that the original profile's cutoff flux has zero average or
-that its energy identity converges.
+alone does not pass quadratic quantities such as
+\(A_n\cdot\partial_\sigma A_n\). The conditional Aubin–Lions argument in
+[DSS_AUBIN_LIONS_NONZERO_VELOCITY_TANGENT_20261205.md](DSS_AUBIN_LIONS_NONZERO_VELOCITY_TANGENT_20261205.md)
+now supplies strong local \(L^2\) and \(L^3\) convergence under additional
+hypotheses: canonical Riesz pressure, uniform first-order profile tails,
+the log-annular \(H^{-1}\) time-derivative bound, and the positive
+every-sphere trace \(L>0\). It therefore passes
+\(A_n\cdot\partial_\sigma A_n\) and proves that its period- and
+sphere-averaged tangent defect vanishes. It also proves that the tangent
+is nonzero.
 
-The remaining task is a strong-compactness or compensated-compactness
-argument that controls the quadratic defect. The theorem also does not
-prove that a tangent is nonzero; that requires a lower bound or
-information from the validated profile certificate.
+This closes the specific averaged quadratic-drift gap under those
+additional hypotheses. It does **not** prove convergence of every
+cutoff-flux term or the full global energy identity, and it does not
+remove the need to validate the profile certificate.
 
 Subject to those caveats, the result upgrades the far-field structure
 from a vorticity-only transport law to a velocity-level DSS transport
