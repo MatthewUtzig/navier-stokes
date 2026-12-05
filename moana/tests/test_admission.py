@@ -16,7 +16,7 @@ def valid_manifest():
         "memory_available_pct": 55,
         "heartbeat_age_sec": 5,
         "workspace_clean": True,
-        "git_main_sha": "abc123",
+        "git_main_sha": "a1b2c3d4e5f6" * 3 + "abcd",
     }
     workers = []
     for index in range(1, 5):
@@ -35,7 +35,7 @@ def valid_manifest():
             "active_jobs": 0,
             "workspace_clean": True,
             "branch": f"worker/slot-{index}",
-            "git_base_sha": "abc123",
+            "git_base_sha": "a1b2c3d4e5f6" * 3 + "abcd",
             "capabilities": ["proof-audit"],
         })
     return {
@@ -217,6 +217,50 @@ class MoanaFleetAdmissionTests(unittest.TestCase):
         report = evaluate_manifest(manifest, minimum_workers=2)
         self.assertIn("worker_device_identity_duplicate", report["denied_workers"]["x24-01"])
         self.assertIn("worker_private_ip_duplicate", report["denied_workers"]["x24-02"])
+
+    def test_matching_abbreviated_or_invalid_main_sha_is_not_a_pin(self):
+        for sha in ("abc123", "0" * 40, "g" * 40, "A" * 40, "a" * 39, "a" * 41):
+            with self.subTest(sha=sha):
+                manifest = valid_manifest()
+                manifest["hub"]["git_main_sha"] = sha
+                for worker in manifest["workers"]:
+                    worker["git_base_sha"] = sha
+                report = evaluate_manifest(manifest)
+                self.assertFalse(report["preflight_passed"])
+                self.assertIn("hub_git_main_sha_invalid", report["hub_denied_reasons"])
+                self.assertEqual(report["preflight_eligible_workers"], [])
+                self.assertFalse(report["dispatch_permitted"])
+
+    def test_reserved_or_malformed_worker_branches_are_denied(self):
+        for branch in ("main", "main/task", "master", "HEAD", "refs/heads/worker",
+                       "-bad", "worker//bad", "worker/.hidden", "worker/foo.lock",
+                       "worker/foo..bar", "worker/@{1}", "worker/a b",
+                       "worker/a?", "worker/a\\b", "worker/a.", "worker/"):
+            with self.subTest(branch=branch):
+                manifest = valid_manifest()
+                manifest["workers"][0]["branch"] = branch
+                report = evaluate_manifest(manifest)
+                self.assertIn("worker_branch_invalid_or_reserved",
+                              report["denied_workers"]["x24-01"])
+                self.assertNotIn("x24-01", report["preflight_eligible_workers"])
+                self.assertFalse(report["dispatch_permitted"])
+
+    def test_duplicate_and_prefix_branch_claims_deny_all_claimants(self):
+        from itertools import permutations
+        manifest = valid_manifest()
+        workers = manifest["workers"]
+        workers[0]["branch"] = "research/a"
+        workers[1]["branch"] = "research/a"
+        workers[2]["branch"] = "research/a/child"
+        workers[2]["status"] = "offline"
+        for order in permutations(workers):
+            manifest["workers"] = list(order)
+            report = evaluate_manifest(manifest, minimum_workers=2)
+            self.assertEqual(report["preflight_eligible_workers"], ["x24-04"])
+            self.assertFalse(report["preflight_passed"])
+            self.assertFalse(report["dispatch_permitted"])
+            for slot in ("x24-01", "x24-02", "x24-03"):
+                self.assertIn("worker_branch_conflict", report["denied_workers"][slot])
 
     def test_minimum_workers_must_be_positive(self):
         with self.assertRaises(ValueError):
