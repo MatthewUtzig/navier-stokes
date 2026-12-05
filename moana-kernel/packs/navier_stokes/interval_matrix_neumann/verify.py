@@ -95,6 +95,58 @@ class Interval:
     def abs_upper(self) -> Fraction:
         return max(abs(self.lo), abs(self.hi))
 
+    def contains_zero(self) -> bool:
+        """Whether zero belongs to this closed interval."""
+        return self.lo <= 0 <= self.hi
+
+    def excludes_zero(self) -> bool:
+        """A proof-grade nonzero predicate; touching zero is not exclusion."""
+        return self.hi < 0 or self.lo > 0
+
+    def is_singleton(self) -> bool:
+        return self.lo == self.hi
+
+    def is_exactly(self, value: Fraction) -> bool:
+        """Prove equality to a rational only for an exact point interval."""
+        value = Fraction(value)
+        return self.lo == self.hi == value
+
+    def equals_exact_singleton(self, other: "Interval") -> bool:
+        """Prove value equality only when both enclosures are the same point."""
+        if not isinstance(other, Interval):
+            raise TypeError("exact interval equality requires another Interval")
+        return self.is_singleton() and other.is_singleton() and self.lo == other.lo
+
+    def definitely_less_than(self, other: "Interval") -> bool:
+        """Prove x < y for every x in self and y in other."""
+        if not isinstance(other, Interval):
+            raise TypeError("interval ordering requires another Interval")
+        return self.hi < other.lo
+
+    def definitely_disjoint(self, other: "Interval") -> bool:
+        """Prove two closed intervals have no common point."""
+        if not isinstance(other, Interval):
+            raise TypeError("interval disjointness requires another Interval")
+        return self.hi < other.lo or other.hi < self.lo
+
+    def definitely_leq(self, other: "Interval") -> bool:
+        """Prove x <= y for every x in self and y in other."""
+        if not isinstance(other, Interval):
+            raise TypeError("interval ordering requires another Interval")
+        return self.hi <= other.lo
+
+    def multiply(self, other: "Interval") -> "Interval":
+        """Exact closed-interval product; Fraction comparisons are decidable."""
+        if not isinstance(other, Interval):
+            raise TypeError("interval multiplication requires another Interval")
+        products = (
+            self.lo * other.lo,
+            self.lo * other.hi,
+            self.hi * other.lo,
+            self.hi * other.hi,
+        )
+        return Interval(min(products), max(products))
+
 
 def _exact_keys(value: Any, expected: set[str], field: str) -> dict[str, Any]:
     if not isinstance(value, dict) or set(value) != expected:

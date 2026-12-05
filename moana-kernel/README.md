@@ -178,3 +178,7 @@ tests must exist before dispatch or native execution is permitted.
 ## Interval-matrix Neumann certificate
 
 The `packs/navier_stokes/interval_matrix_neumann/` pack implements an exact-rational, fail-closed Neumann-series test for invertibility of a square matrix enclosed by rational intervals. It computes `I - V B`, the induced infinity-norm upper bound, and the resulting inverse-norm bound itself. A bound `q >= 1` is reported as inconclusive, never as singularity. The result is conditional on the supplied interval enclosure; the pack does not validate its source or claim to verify the missing Appendix B certificate. Run its unit tests with `python3 -B -W error -m unittest moana-kernel/tests/test_interval_matrix_neumann.py -v`.
+
+## Exact interval semantics
+
+The Navier–Stokes Neumann pack uses separate predicates for zero containment, strict zero exclusion, exact singleton equality, definite interval disjointness, and definite interval ordering. It avoids float-based equality and treats overlapping/touching intervals as inconclusive where strict separation is required. The tests include a binary64 collision witness for the distinct rationals 1 and 1 + 2^-60.
