@@ -142,3 +142,6 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 - `research/ZERO_TRACE_DSS_EXPLICIT_PRESSURE_TAIL_CLOSURE.md` gives an explicit three-region Calderón–Zygmund pressure-tail estimate under uniform `W=O(r^-1)`, `grad W=O(r^-2)` assumptions and the decaying double-Riesz pressure gauge. It separates boundedness of the rescaled pressure from the distinct weak `H^-1` pressure-gradient obligation.
 - `research/check_zero_trace_pressure_tail_closure.py` checks the radial decay powers and the exact zero-trace interpolation exponents. These are conditional estimates and do not prove existence of the profile or Navier–Stokes blow-up.
+
+
+- research/DSS_PERIOD_AVERAGED_L3_TAIL_TRANSFER.md transfers the logarithmic period-averaged DSS profile L3 tail through an exponentially decaying global L6 perturbation using slowly growing rescaled annuli. With the Type-I phasewise upper envelope, it gives a quantitative positive-measure set of physical times in each late logarithmic window where local L3 mass grows, while the physical annuli shrink to the singular point. The exact-rational checker validates only the exponent/volume and phase-measure bookkeeping; the profile and stability hypotheses remain open.

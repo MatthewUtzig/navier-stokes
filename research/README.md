@@ -142,3 +142,11 @@ Run the regression with:
 
 - [Lp fractional DSS dilation-duality coercivity](LP_FRACTIONAL_DSS_DILATION_DUALITY_COERCIVITY.md) extends the fractional temporal-dilation identity to \(L^p\)-based homogeneous Sobolev spaces. It gives the exact shift \((\sigma-(d/p-1))/2\), identifying both critical \(L^3\) and \(\dot H^{1/2}\) in three dimensions as zero-gap endpoints.
 - `check_lp_dss_dilation_coercivity.py` checks rational critical indices, duality shifts, endpoint examples, and the \(L^{-2}\) large-scale residual/profile scaling. It does not prove the continuum duality identity or a blow-up theorem.
+
+
+## Period-averaged DSS critical-\(L^3\) transfer
+
+- [Growing-annulus transfer of the period-averaged DSS \(L^3\) tail](DSS_PERIOD_AVERAGED_L3_TAIL_TRANSFER.md) transfers the logarithmic profile-tail lower bound to the localized physical solution using a slowly growing rescaled annulus. Choosing \(R_n=R_*e^{\gamma s_n}\) with \(0<\gamma<\min(2\kappa,1/2)\) makes the \(L^6\)-to-\(L^3\) transfer error decay while the physical annuli shrink to the singular point.
+- Conditional on the existing strong-profile trace theorem and the uniform profile-to-solution transfer estimate, the result gives an explicit smooth-extension contradiction without requiring a single fixed phase with infinite \(L^3\) norm or a nonzero weak-* tangent. With the Type-I phasewise upper envelope, it also transfers a quantitative positive-measure phase fraction to positive-measure physical-time subsets, with local \(L^3\) mass at least \(b_3\gamma s_n/16\).
+- The exact-rational regression checks the admissible growth exponents, volume factor, critical scaling, and Minkowski constant. It does not verify the profile, certificate, or stability estimate.
+- Run: python3 -B -W error research/check_dss_period_averaged_l3_tail_transfer.py
