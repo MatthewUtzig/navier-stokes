@@ -50,3 +50,13 @@ No contradiction, nonexistence result, or blow-up theorem follows from this cuto
 ## 4. Exact checker
 
 The companion check_critical_log_finite_part.py verifies K=(rho chi^2)' and evaluates the transition integral as an exact rational plus log(2), using rational polynomial division. It is an algebraic regression test, not a numerical PDE solver.
+
+## 2a. Remainder threshold for a genuine finite part
+
+Write W=r^-1 A+r^-2 B+R. If, uniformly in angle and profile time,
+|R(s,r,theta)| <= C r^(-2-epsilon) for some epsilon>0, then after subtracting the displayed A-B cross term the remaining energy density is integrable in r:
+- the A-R cross term contributes O(r^(-1-epsilon)) dr after radial measure;
+- the B-B term contributes O(r^-2) dr;
+- the B-R and R-R terms decay faster.
+
+Thus this stronger power remainder makes the non-logarithmic contribution converge to a finite constant. By contrast, the bare statement R=o(r^-2) does not suffice: it allows residual radial densities such as 1/(r log r), whose integral grows like log log R. This is why the exact finite-part identity for the isolated A-B cross term must not be promoted to a finite-part theorem for the full profile without a quantitative remainder estimate.
