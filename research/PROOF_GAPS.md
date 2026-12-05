@@ -24,3 +24,18 @@ For every opposite log-periodic Fourier pair and radial split (a+b=19), the reso
 with the D19/screw angular selection imposed. This is an exact coefficient functional, not a nonvanishing result.
 
 Remaining obligations: recover the exact profile coefficient fields for every contributing radial/Fourier/angular mode; evaluate the complete sum with certified truncation and exterior-tail bounds; determine whether cancellations occur; certify the resulting pressure logarithm. The single (9,10) model pair does not establish that the actual profile has those amplitudes.
+
+
+## Spectral-tail certificate requirements for the D19 stress moment
+
+The stress-multipole truncation theorem now gives explicit angular and log-periodic Fourier errors with \(C_H=76\sqrt{1370}\). To turn it into a certificate, the remaining requirements are:
+
+1. Obtain certified \(L^2_sH^\alpha_\omega\) and \(L^2_sL^2_\omega\) bounds for every radial coefficient field \(F_a\), \(a=0,\ldots,19\).
+2. Obtain certified \(H^\alpha_sL^2_\omega\) bounds for the same fields.
+3. Evaluate the finite ordered stress sum \(\mathcal R_{N,M}\) with outward-rounded interval arithmetic.
+4. Prove the complete tail bound \(E_{N,M}\) is smaller than the certified modulus (or real-part margin) of the finite sum.
+
+Until these coefficient norms and the finite sum are certified, the D19 stress resonance remains undetermined for the exact profile.
+
+
+The truncation estimate is component-agnostic and must be applied to the complete poloidal/toroidal coefficient fields. In particular, retain the P-P, T-T, and mixed P-T/T-P sectors identified in \`DSS_D19_VECTOR_TYPE_PRESSURE_COUPLINGS_20261205.md\`; no sector may be discarded on a parity assumption alone. The required Sobolev norms must bound their combined full-vector coefficients (or provide separate certified norms for each sector and sum the resulting errors).

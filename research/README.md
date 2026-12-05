@@ -732,3 +732,11 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [All vector-harmonic types can feed the first D19 pressure resonance](DSS_D19_VECTOR_TYPE_PRESSURE_COUPLINGS_20261205.md) derives the distinct inversion-parity filters for P-P/T-T versus P-T and gives exact divergence-free model pairs with nonzero projection in all three sectors at (L,M,N)=(39,38,0).
 - Exact Gaussian-rational companion: check_dss_d19_vector_type_pressure_couplings.py. It verifies divergence-free P/T modes, D19/Floquet and triangle constraints, half-turn compatibility, three nonzero couplings, and two parity-forbidden zero projections.
 - Scope: model-pair and selection-rule result only. The actual profile coefficients, complete order-19 sum, certified tail bounds, and numerical certificate remain outstanding.
+
+
+## 2026-12-05 — D19 resonant pressure stress-multipole improvements
+
+- \`DSS_D19_RESONANT_PRESSURE_STRESS_MULTIPOLE_IDENTITY_20261205.md\`: exact divergence-free stress/Hessian identity, ordered-mode formula for the complete order-19 coefficient, and exact model-pair coefficient \(6403/210\).
+- \`check_dss_d19_pressure_stress_multipole.py\`: separate exact-rational stress-Hessian calculation for the (9,10) poloidal model pair.
+- \`DSS_D19_STRESS_MULTIPOLE_SPECTRAL_TAIL_BOUND_20261205.md\`: explicit \(C_H=76\sqrt{1370}\) and angular/Floquet Fourier truncation bounds, including the nonvanishing test \(|\mathcal R_{N,M}|>E_{N,M}\).
+- \`check_dss_d19_stress_multipole_tail_bound.py\`: exact-integer verification of the uniform Hessian constant.
