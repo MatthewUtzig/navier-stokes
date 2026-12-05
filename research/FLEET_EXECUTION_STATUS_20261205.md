@@ -39,3 +39,13 @@ Passed on x48:
 - Continue with the unforced discretely self-similar profile reconstruction and independent certificate-verifier audit.
 - Obtain the missing numerical certificate and reproduce its 128-bit Arb/FLINT interval checks before treating the claimed unforced blow-up result as verified.
 - Next mathematical branch: compare the new weighted L-infinity strain condition with the vorticity/strain L2 lower bound and derive certificate-ready interval observables. Keep the unforced/forced distinction explicit.
+
+
+## Continuation update — 2026-12-05 08:35 UTC
+
+- The x48 hub remains `ip-10-75-48-125`; `navier-stokes-upstream` fork remote is `MatthewUtzig/navier-stokes`, upstream remote is `tristanbuckmaster/navier-stokes`.
+- Added the conditional second-moment strain-superlevel inference and exact-rational regression. It only improves the support-cap tail bound if a separate enstrophy-weighted second-moment upper bound is supplied; no PDE estimate for that upper bound is claimed.
+- Eight relevant exact-rational research regressions passed, and `git diff --check` passed. The new research commit `3ba1263` plus fetched concurrent fork work was pushed to fork `main` as merge `705ed4b`. The README index and session handoff were prepared after that push and require a follow-up commit/push.
+- Three x24 candidates remain online, but all lack authenticated Moana/Kūkülü worker configuration; the fourth canonical x24 worker remains unidentified. No job dispatch, remote compile, or cross-host transfer was attempted. No credentials were synthesized or copied.
+- No verified Moana scheduler or subagent-spawn endpoint was exposed. Direct scheduler bypass was avoided. No Python CPU saturation was observed in the tested scripts, so Zig/assembly conversion was not justified.
+- This continuation did not run for a full hour. No unattended compute remains running.
