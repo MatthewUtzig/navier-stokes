@@ -142,3 +142,8 @@ Run the regression with:
 
 - [Lp fractional DSS dilation-duality coercivity](LP_FRACTIONAL_DSS_DILATION_DUALITY_COERCIVITY.md) extends the fractional temporal-dilation identity to \(L^p\)-based homogeneous Sobolev spaces. It gives the exact shift \((\sigma-(d/p-1))/2\), identifying both critical \(L^3\) and \(\dot H^{1/2}\) in three dimensions as zero-gap endpoints.
 - `check_lp_dss_dilation_coercivity.py` checks rational critical indices, duality shifts, endpoint examples, and the \(L^{-2}\) large-scale residual/profile scaling. It does not prove the continuum duality identity or a blow-up theorem.
+
+## Finite-window peak-Laplacian barrier
+
+- [Residual-aware peak-Laplacian window barrier](RESIDUAL_AWARE_PEAK_LAPLACIAN_WINDOW_BARRIER.md) — combines the residual-aware spectral-alignment inequality with sharp trace-free Sobolev interpolation to bound the finite-window peak of the Laplacian while retaining residual and endpoint defects. This is a necessary profile constraint, not a blow-up theorem.
+- [Exact-rational checker](check_residual_aware_peak_laplacian_window_barrier.py) — checks the trace-free pointwise factor, time/weighted Cauchy inequalities, endpoint bookkeeping, and the optimized scalar constant.
