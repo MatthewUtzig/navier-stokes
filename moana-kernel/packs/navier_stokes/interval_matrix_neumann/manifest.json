@@ -4,24 +4,24 @@
     {
       "path": "verify.py",
       "role": "entrypoint",
-      "sha256": "2db2bc214c07267be96ee533e1f652876cb5d5739a6164d24761436e91e7bf59"
+      "sha256": "acbf239111257ad330182e0c363462daf1f6872da7ad720842d88c4ff2ff684b"
     },
     {
       "path": "certificate.schema.json",
       "role": "input-schema",
-      "sha256": "2d6ac0309cb6c1dd346b3985dec58d977ed5360b38023fbd391f1fc48939a306"
+      "sha256": "f7e66d5a88d6c6b2a536989a226c3b770136a8ab22fe6b85b17f81280944653e"
     },
     {
       "path": "result.schema.json",
       "role": "output-schema",
-      "sha256": "a1a677bd7f655463803a47d41a4b753b3f8b2f0117053721bf24de93db91646e"
+      "sha256": "f0709f21548e908aef8e9fda5ee891a25a77d7fb9d4481abca01864cf39a9701"
     }
   ],
   "backends": [
     {
       "abi_version": "moana.kernel.plugin.v1",
       "artifact_path": "verify.py",
-      "artifact_sha256": "2db2bc214c07267be96ee533e1f652876cb5d5739a6164d24761436e91e7bf59",
+      "artifact_sha256": "acbf239111257ad330182e0c363462daf1f6872da7ad720842d88c4ff2ff684b",
       "backend_id": "python-reference",
       "language": "python",
       "status": "enabled"
@@ -45,7 +45,7 @@
   "lifecycle": "experimental",
   "output_schema": "result.schema.json",
   "pack_id": "navier-stokes.interval-matrix-neumann",
-  "pack_version": "1.2.0",
+  "pack_version": "1.3.0",
   "resource_profile": {
     "max_cpu_threads": 1,
     "max_memory_mib": 128,

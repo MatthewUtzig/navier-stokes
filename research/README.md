@@ -594,3 +594,7 @@ These are coefficient-level ODE and finite-dimensional evolution lemmas. Their a
 ## Two-sided Neumann interval-matrix certificate
 
 - [Two-sided Neumann certificate](TWO_SIDED_NEUMANN_INTERVAL_MATRIX_CERTIFICATE_20261205.md) proves that either strict contraction of I - V B or I - B V certifies invertibility, with the corresponding inverse-norm bound. It includes an exact rational example where the right residual is 10 but the left residual is 1/10, so a one-sided check would miss a valid certificate.
+
+## Weighted Neumann interval-matrix certificate
+
+- [Weighted Neumann certificate](WEIGHTED_NEUMANN_INTERVAL_MATRIX_CERTIFICATE_20261205.md) proves a weighted induced-infinity contraction criterion and converts it to an ordinary inverse-norm bound. Its exact 2x2 example has unweighted residual 11/10 but weighted residual 11/100 using rational weights (10, 1), so weighting certifies a case the unweighted test cannot.
