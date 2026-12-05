@@ -209,3 +209,10 @@ reference checker for matching one-sided jets through second order at
 `eta=0`. It explicitly handles the reflected coordinate (s=-\eta), where
 the first derivative changes sign and the second derivative does not. It is
 not mapped to the upstream certificate.
+
+
+The B.41 pack is now version 0.2.0. In addition to reporting the paper's
+raw column-count condition, it computes the exact rational rank of the global
+column matrix and checks the weaker sufficient dimension condition
+`rank(Y) <= |B|`. This rank generalization is not yet connected to a Lean
+theorem; the current `PassesPivotCount` development still uses the raw count.

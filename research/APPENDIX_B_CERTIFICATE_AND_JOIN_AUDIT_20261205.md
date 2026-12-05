@@ -139,3 +139,41 @@ The pack is a reference-schema checker only. It does not establish that the
 unpublished upstream (D_\ell) or (Z_\ell) fields produce the supplied
 jets, does not prove one-sided (C^2) regularity, and does not validate
 interval overlap as equality. Upstream field mapping remains open.
+
+
+### 6.1. Rank-based dimension generalization
+
+A further mathematical improvement is now implemented in B.41 pack version
+0.2.0. The paper uses (|C|\le |B|), where (C) is the global real column
+index set. This is sufficient but not necessary for the kernel dimension
+argument.
+
+Let (Y\in\mathbb Q^{n\times m}) have the global columns and define
+(F=Y^T:\mathbb R^n\to\mathbb R^m). Since
+(operatorname{rank}(Y^T)=operatorname{rank}(Y)),
+
+[
+\dim\ker F=n-\operatorname{rank}(Y)
+=|A|+|B|-\operatorname{rank}(Y).
+]
+
+Therefore the weaker condition
+[
+\operatorname{rank}(Y)\le |B|
+]
+still gives (dim\ker F\ge |A|). The raw paper condition implies it because
+(operatorname{rank}(Y)\le m=|C|\le |B|), but dependent columns allow the
+rank condition to hold even when (m>|B|).
+
+The pack now computes this rank by exact rational Gaussian elimination. It
+reports both the raw column count and rank, distinguishes the original paper
+condition from the rank-based generalization, and accepts only when the rank
+bound holds. Regression tests cover repeated columns, non-identical dependent
+columns, and an independent extra column that exceeds the rank budget.
+
+**Formalization boundary:** the existing Lean `PassesPivotCount` theorem
+still assumes (|C|\le |B|). The rank-based condition is a valid
+linear-algebraic extension of the dimension argument, but it has not yet been
+connected to a separate Lean theorem over the repository's `SignedTree`
+structures. Exact-rational rank also does not certify interval-valued columns
+unless an additional validated rank witness is supplied.

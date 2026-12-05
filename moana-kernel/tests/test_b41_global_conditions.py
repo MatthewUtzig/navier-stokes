@@ -25,10 +25,15 @@ class B41GlobalConditionsTests(unittest.TestCase):
         self.assertTrue(report["global_pivot_coverage_verified"])
         self.assertTrue(report["positive_pivot_slacks_verified"])
         self.assertTrue(report["global_column_bijection_verified"])
-        self.assertTrue(report["global_column_count_verified"])
+        self.assertTrue(report["global_column_count_computed"])
+        self.assertTrue(report["paper_column_count_condition_verified"])
+        self.assertTrue(report["rank_based_dimension_condition_verified"])
         self.assertEqual(report["global_realified_column_count"], 3)
+        self.assertEqual(report["global_column_rank"], 3)
         self.assertEqual(report["free_variable_count"], 3)
         self.assertEqual(report["column_budget_margin"], 0)
+        self.assertEqual(report["paper_column_count_margin"], 0)
+        self.assertEqual(report["dimension_bound_method"], "paper-column-count")
 
     def test_complex_column_real_and_imaginary_parts_are_distinct(self):
         report = VERIFY.verify_certificate(VERIFY.example_certificate())
@@ -59,7 +64,7 @@ class B41GlobalConditionsTests(unittest.TestCase):
         with self.assertRaisesRegex(VERIFY.CertificateError, "bijection failed"):
             VERIFY.verify_certificate(cert)
 
-    def test_equal_vector_values_are_not_deduplicated(self):
+    def test_equal_vector_values_are_counted_but_rank_does_not_increase(self):
         cert = VERIFY.example_certificate()
         vector = ["1", "0", "0", "0", "0"]
         cert["nodes"][0]["y_columns"].append({"id": "r1", "vector": vector})
@@ -70,7 +75,43 @@ class B41GlobalConditionsTests(unittest.TestCase):
             "component": "real",
             "vector": vector,
         })
-        with self.assertRaisesRegex(VERIFY.CertificateError, "column count fails"):
+        report = VERIFY.verify_certificate(cert)
+        self.assertEqual(report["global_realified_column_count"], 4)
+        self.assertEqual(report["global_column_rank"], 3)
+        self.assertFalse(report["paper_column_count_condition_verified"])
+        self.assertTrue(report["rank_based_dimension_condition_verified"])
+        self.assertEqual(report["dimension_bound_method"], "exact-rational-rank-generalization")
+        self.assertEqual(report["column_budget_margin"], 0)
+        self.assertEqual(report["paper_column_count_margin"], -1)
+
+    def test_nonidentical_linear_combination_does_not_increase_rank(self):
+        cert = VERIFY.example_certificate()
+        vector = ["1", "1", "0", "0", "0"]
+        cert["nodes"][0]["y_columns"].append({"id": "r1", "vector": vector})
+        cert["global_columns"].append({
+            "id": "root:r1:real",
+            "node_id": "root",
+            "local_id": "r1",
+            "component": "real",
+            "vector": vector,
+        })
+        report = VERIFY.verify_certificate(cert)
+        self.assertEqual(report["global_realified_column_count"], 4)
+        self.assertEqual(report["global_column_rank"], 3)
+        self.assertEqual(report["dimension_bound_method"], "exact-rational-rank-generalization")
+
+    def test_independent_extra_column_exceeds_rank_budget(self):
+        cert = VERIFY.example_certificate()
+        vector = ["0", "0", "0", "1", "0"]
+        cert["nodes"][0]["y_columns"].append({"id": "r1", "vector": vector})
+        cert["global_columns"].append({
+            "id": "root:r1:real",
+            "node_id": "root",
+            "local_id": "r1",
+            "component": "real",
+            "vector": vector,
+        })
+        with self.assertRaisesRegex(VERIFY.CertificateError, "rank condition fails"):
             VERIFY.verify_certificate(cert)
 
     def test_root_front_requires_exact_gram_witness(self):

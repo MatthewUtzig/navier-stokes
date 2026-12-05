@@ -626,3 +626,13 @@ Added `navier-stokes.c2-plane-join`, an exact-rational reference checker for
 one-sided jets through order two at `eta=0`, with explicit reflected-coordinate
 sign handling. It is not mapped to the upstream certificate; see
 `moana-kernel/packs/navier_stokes/c2_plane_join/README.md`.
+
+
+### B.41 rank-bound generalization
+
+B.41 pack version 0.2.0 now computes the exact rational rank of the global
+column matrix. Since `rank(Y) = rank(Y^T)`, the dimension condition
+`rank(Y) <= |B|` implies `dim ker(Y^T) >= |A|`, even when the raw number of
+columns exceeds `|B|`. This is a derived extension; the current Lean
+`PassesPivotCount` proof still uses the paper's raw column-count hypothesis.
+See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.

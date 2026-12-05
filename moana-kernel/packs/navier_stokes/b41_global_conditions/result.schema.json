@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:moana:navier-stokes:b41-global-conditions-result-v1",
+  "$id": "urn:moana:navier-stokes:b41-global-conditions-result-v2",
   "title": "B.41 global conditions reference-verifier result",
   "type": "object",
   "additionalProperties": false,
@@ -12,14 +12,19 @@
     "global_pivot_coverage_verified",
     "positive_pivot_slacks_verified",
     "global_column_bijection_verified",
-    "global_column_count_verified",
+    "global_column_count_computed",
+    "paper_column_count_condition_verified",
+    "rank_based_dimension_condition_verified",
+    "dimension_bound_method",
     "slaved_variable_count",
     "free_variable_count",
     "global_variable_count",
     "pivoted_variable_count",
     "node_count",
     "global_realified_column_count",
+    "global_column_rank",
     "column_budget_margin",
+    "paper_column_count_margin",
     "column_count_rule",
     "per_node_realified_column_counts"
   ],
@@ -46,8 +51,20 @@
     "global_column_bijection_verified": {
       "const": true
     },
-    "global_column_count_verified": {
+    "global_column_count_computed": {
       "const": true
+    },
+    "paper_column_count_condition_verified": {
+      "type": "boolean"
+    },
+    "rank_based_dimension_condition_verified": {
+      "const": true
+    },
+    "dimension_bound_method": {
+      "enum": [
+        "paper-column-count",
+        "exact-rational-rank-generalization"
+      ]
     },
     "slaved_variable_count": {
       "type": "integer",
@@ -73,9 +90,16 @@
       "type": "integer",
       "minimum": 0
     },
+    "global_column_rank": {
+      "type": "integer",
+      "minimum": 0
+    },
     "column_budget_margin": {
       "type": "integer",
       "minimum": 0
+    },
+    "paper_column_count_margin": {
+      "type": "integer"
     },
     "column_count_rule": {
       "type": "string",
