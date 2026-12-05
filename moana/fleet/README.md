@@ -1,0 +1,74 @@
+# Moana four-X24 fleet admission
+
+## Topology
+
+- **X48:** coordinator, canonical Git integration point, job scheduler, validation aggregator and only normal GitHub publisher.
+- **X24-01 .. X24-04:** isolated research workers. Each worker receives one leased task on a dedicated branch/worktree and returns a commit/result to X48 over the private VPC.
+- **No public-IP fallback:** worker-to-hub traffic must use verified RFC1918 addresses in the same VPC. Do not send bulk artifacts through public Git remotes from workers.
+- The four slot names are roles, not guessed device identities. Populate the manifest only after the actual Desktop Commander device, private IP, VPC ID and health are verified.
+
+## Admission policy
+
+Default conservative limits:
+
+| Control | Limit |
+|---|---:|
+| Worker slots | 4 |
+| Concurrent jobs per worker | 1 |
+| Worker CPU busy admission | at most 70% |
+| X48 CPU busy admission | at most 75% |
+| Worker/hub free memory | at least 20% |
+| Heartbeat age | at most 60 seconds |
+| Worker CPU quota | 60% |
+| Worker memory limit | 70% |
+| Public-IP fallback | forbidden |
+| Workspace state | clean |
+| Git base | pinned to X48 main SHA |
+
+These are admission limits, not a promise that four machines are currently online. Unknown telemetry is a denial, not a zero.
+
+## Preflight
+
+From the repository root:
+
+```sh
+python3 -B -m unittest moana.tests.test_admission -v
+python3 -B -m moana.fleet.admission --manifest moana/fleet/fleet.example.json --require-all
+```
+
+The checked-in example intentionally has unverified/null device IDs and addresses. It must admit zero workers and exit nonzero. This prevents accidental dispatch before the fleet is actually configured.
+
+`admission.py` is a fail-closed validator only. It does not launch jobs or perform network probes. The X48 scheduler must separately verify bidirectional private-VPC reachability, acquire a worker lease, enforce cgroup CPU/memory quotas, and record the probe result in the manifest.
+
+## Work distribution
+
+Use independent, bounded tasks with:
+- job ID and lease expiry;
+- immutable input commit SHA;
+- assigned worker slot and capability;
+- output branch and expected artifact list;
+- CPU, memory and wall-clock budget;
+- test command and reproducibility receipt.
+
+Keep tasks small enough to retry independently. Workers never merge into main. X48 reviews the mathematical claim, checks the branch, merges validated improvements and pushes to GitHub.
+
+Suggested division:
+1. Profile/certificate reconstruction.
+2. Spectral and angular coefficient analysis.
+3. Pressure, asymptotic and resonance analysis.
+4. Independent proof audit and test reproduction.
+
+Do not assign the same proof obligation twice unless the second worker is explicitly an independent verifier.
+
+## CPU and architecture policy
+
+- Reserve capacity for the operating system and X48 coordinator.
+- Stop admission when CPU busy exceeds the thresholds; never aim for 100% sustained CPU.
+- Keep Python for orchestration, symbolic exploration and quick experiments.
+- Move only profiled hot loops into Zig through a stable C ABI.
+- On Graviton/ARM64, prefer portable Zig vector operations and measured SIMD. Handwritten assembly is a last resort after profiling and scalar-equivalence tests.
+- Do not rewrite code merely because it is Python; conversion must be justified by measured CPU saturation and a reproducible benchmark.
+
+## Current configuration status
+
+The example manifest is deliberately unconfigured. No private IP, VPC ID, device ID or worker health is fabricated. Four-worker admission remains blocked until all required fields and private-route probes are supplied.
