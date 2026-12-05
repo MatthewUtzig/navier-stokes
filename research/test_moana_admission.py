@@ -322,6 +322,11 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(stale.admitted)
         self.assertIn("stale_signed_heartbeat", stale.reasons)
 
+    def test_signed_heartbeat_hash_is_required(self):
+        decision = evaluate_worker(make_worker("x24-01", signed_heartbeat_sha256=""), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("missing_or_invalid_signed_heartbeat_sha256", decision.reasons)
+
     def test_persistent_scratch_requires_verified_mount_identity(self):
         missing_flag = evaluate_worker(make_worker("x24-01", persistent_scratch_verified=False), make_policy())
         missing_mount = evaluate_worker(make_worker("x24-01", scratch_filesystem_uuid=""), make_policy())
@@ -330,10 +335,27 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(missing_mount.admitted)
         self.assertIn("missing_scratch_filesystem_uuid", missing_mount.reasons)
 
+    def test_persistent_scratch_requires_volume_mount_and_evidence_hash(self):
+        cases = (
+            ("scratch_volume_id", "", "missing_scratch_volume_id"),
+            ("scratch_mountpoint", "relative/path", "missing_scratch_mountpoint"),
+            ("scratch_mount_evidence_sha256", "", "missing_or_invalid_scratch_mount_evidence_sha256"),
+        )
+        for field, value, expected in cases:
+            with self.subTest(field=field):
+                decision = evaluate_worker(make_worker("x24-01", **{field: value}), make_policy())
+                self.assertFalse(decision.admitted)
+                self.assertIn(expected, decision.reasons)
+
     def test_plugin_abi_must_match_required_runtime_abi(self):
         decision = evaluate_worker(make_worker("x24-01", plugin_abi="moana-plugin-abi-v0"), make_policy())
         self.assertFalse(decision.admitted)
         self.assertIn("plugin_abi_mismatch", decision.reasons)
+
+    def test_plugin_abi_evidence_hash_is_required(self):
+        decision = evaluate_worker(make_worker("x24-01", plugin_abi_sha256=""), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("missing_or_invalid_plugin_abi_sha256", decision.reasons)
 
     def test_kernel_digest_must_match_required_runtime_digest(self):
         decision = evaluate_worker(make_worker("x24-01", kernel_digest_sha256=HASH_B), make_policy())
@@ -345,6 +367,11 @@ class MoanaAdmissionTests(unittest.TestCase):
         missing_digest = evaluate_worker(make_worker("x24-01"), make_policy(required_kernel_digest_sha256=""))
         self.assertIn("required_plugin_abi_missing", missing_abi.reasons)
         self.assertIn("required_kernel_digest_missing", missing_digest.reasons)
+
+    def test_kernel_digest_verification_flag_is_required(self):
+        decision = evaluate_worker(make_worker("x24-01", kernel_digest_verified=False), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("required_flag_not_verified:kernel_digest_verified", decision.reasons)
 
     def test_registration_attestation_hash_must_be_valid(self):
         decision = evaluate_worker(
