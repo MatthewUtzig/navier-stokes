@@ -126,3 +126,36 @@ This continuation did not run for a full hour. No claim of one-hour execution is
 
 - Concurrent PR #23 merged upstream-to-fork as `ff7a81e`, adding `SHARP_STRAIN_SUPERLEVEL_MASS_BOUND.md` and its exact-rational checker. `research/check_sharp_strain_superlevel_mass.py` passed: sharp first-moment tail inequality and exact two-point extremizers.
 - A concurrent update raced with the handoff push; it was reconciled by fetching `fork/main`, merging the remote commit, and pushing merge commit `c9661b7`. No force push was used. Fork main is synchronized at `c9661b7`; the local tree is clean.
+
+
+## Continuation update — 2026-12-05: L3×L3 second-moment alternative
+
+### Reconciliation with current GitHub main
+
+- Refreshed the local fork's `origin/main` from GitHub; the fetched head was `9388baf`, 68 commits beyond the older `084cd0e` snapshot.
+- The remote main already contains the sharp joint-moment tail lemma and multiple second-moment Sobolev/GN estimates. The earlier local two-moment note duplicated existing work, so it was not committed or pushed. The isolated worktree was fast-forwarded/reset to the fetched main and the redundant local files were removed.
+- Continue from the refreshed main snapshot, not the older strain-audit branch.
+
+### New distinct estimate added to the existing second-moment analysis
+
+Added an alternative trace-free (L^3\times L^3) interpolation in `research/STRAIN_SECOND_MOMENT_SOBOLEV_CONTROL.md`:
+[
+\int \lambda_{\max}(S)^2|\Omega|^2
+\le \frac{C_3^4}{3}A(s)B(s),
+\]
+hence
+[
+Q_2\le \frac{C_3^4}{3\bar B}\overline{A(s)B(s)}
+\le \frac{C_3^4 B_*}{3}\frac{\bar A}{\bar B}
+\quad\text{if }B(s)\le B_*.
+]
+This uses the trace-free factor \(\lambda_{\max}^2\le 2|S|_F^2/3\), both strain and vorticity in (L^3), and the exact divergence-free identities \(\|S\|_2^2=B/2\), \(\|\nabla S\|_2^2=A/2\). Unlike the earlier Sobolev/Riesz route, the coarse version requires a uniform enstrophy cap (B_*) but no uniform dissipation cap (A_*). The direct product-average form may be sharper if the certificate supplies \(\overline{AB}\).
+
+Added `research/check_strain_second_moment_l3_l3_alternative.py`, an exact-rational regression for the trace-free eigenvalue factor, Fourier-mode norm identities, the coefficient (1/3), and the implication \(\overline{AB}\le B_*\bar A\). It does not prove the continuous GN inequality or validate any profile certificate.
+
+### Next validation
+
+1. Run the new checker and the existing second-moment checker on one low-priority X48 CPU.
+2. Compare the new (L^3\times L^3) enclosure with the existing Sobolev/Riesz and Calderón–Zygmund enclosures using their actual certified constants; retain the minimum only when every constant and hypothesis is verified.
+3. Continue with the independent (L^p)-vorticity-weighted strain identity, beginning at (p=4).
+4. Keep fleet dispatch held until authenticated Moana worker identity and scheduler admission are restored.

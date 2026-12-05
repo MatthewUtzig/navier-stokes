@@ -107,3 +107,57 @@ Run:
 python3 -B research/check_strain_second_moment_sobolev_control.py
 
 The script checks the time-supremum domination, the divergence-free Fourier factors, and the exact algebraic substitution into the joint tail bound. It does not prove Sobolev inequalities, profile regularity, time-supremum bounds, or blow-up.
+
+
+## 5. Alternative trace-free \(L^3\times L^3\) interpolation
+
+There is a second route to the same enstrophy-weighted second moment that does not require a uniform-in-\(s\) bound for \(A(s)=\|\nabla\Omega(s)\|_2^2\).
+
+For trace-free symmetric \(S\),
+\[
+\lambda_{\max}(S)^2\le \frac23|S|_F^2.
+\]
+Let \(C_3\) be any valid scalar constant in
+\[
+\|f\|_3\le C_3\|f\|_2^{1/2}\|\nabla f\|_2^{1/2}.
+\]
+Applying this to \(|S|\) and \(|\Omega|\), using Kato's inequality and the divergence-free identities
+\[
+\|S\|_2^2=\frac12B(s),\quad
+\|\nabla S\|_2^2=\frac12A(s),\quad
+\|\Omega\|_2^2=B(s),\quad
+\|\nabla\Omega\|_2^2=A(s),
+\]
+gives
+\[
+\begin{aligned}
+\int \lambda_{\max}(S)^2|\Omega|^2\,dy
+&\le \frac23\|S\|_3^2\|\Omega\|_3^2\\
+&\le \frac23
+\left(C_3^2\|S\|_2\|\nabla S\|_2\right)
+\left(C_3^2\|\Omega\|_2\|\nabla\Omega\|_2\right)\\
+&\le \frac{C_3^4}{3}A(s)B(s).
+\end{aligned}
+\]
+Therefore
+\[
+\boxed{
+Q_2\le \frac{C_3^4}{3\bar B}\overline{A(s)B(s)}.
+}
+\]
+If the profile certificate gives only a uniform enstrophy cap \(B(s)\le B_*\), then
+\[
+\boxed{
+Q_2\le \frac{C_3^4B_*}{3}\frac{\bar A}{\bar B}.
+}
+\]
+This uses the existing period-average dissipation \(\bar A\) and a uniform enstrophy cap \(B_*\), but does not require a uniform dissipation cap \(A_*\). If the time-product average \(\overline{AB}\) is directly certified, the first boxed estimate is sharper than replacing it by \(B_*\bar A\).
+
+This is an alternative to, not a replacement for, the earlier Sobolev/Riesz estimate. When both are available, take the smaller valid upper bound:
+\[
+Q_2\le\min\left\{
+\frac{C_\Omega^2C_S}{2}\sqrt{A_*B_*}\frac{\bar A}{\bar B},
+\frac{C_3^4}{3\bar B}\overline{AB}
+\right\}.
+\]
+The comparison is data-dependent; neither route dominates universally. The companion exact-rational checker verifies the trace-free matrix coefficient, the factor \(1/3\), and the time-average cap implication. It does not prove the continuous Gagliardo–Nirenberg inequality.
