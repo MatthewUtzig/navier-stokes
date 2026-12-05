@@ -170,6 +170,11 @@ def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps
 
     Expected IDs must be supplied by a separate complete source mapping;
     equality here checks only the normalized reference inventory.
+    Complex witnesses generate two real projected columns per source
+    negative column under individually distinct supplied IDs. When any
+    node is complex, explicit global columns must each have a real ID.
+    The projected column table is defined from source data here, not an
+    equality proof against an independently released upstream table.
     retain_gains=True additionally retains certified PSD root/positive Gram
     lower forms in a full SPD metric. The reported margin then uses G.
     H, K, front and leaf forms are assumed actual symmetric real forms
@@ -182,8 +187,14 @@ def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps
          "invalid dimensions")
     nodes={}
     positive_count=0
+    projected_ids={}
     for raw in seq(data["nodes"],MAX_NODES):
-        keys(raw,"id parent pivots front approx_input base input_error front_error pivot_value radius slack weight positive_columns")
+        need(type(raw) is dict,"invalid node")
+        complex_node="complex_witness" in raw
+        if complex_node:
+            keys(raw,"id parent pivots front slack weight complex_witness projected_column_ids")
+        else:
+            keys(raw,"id parent pivots front approx_input base input_error front_error pivot_value radius slack weight positive_columns")
         name=ident(raw["id"])
         need(name not in nodes,"duplicate node")
         parent=raw["parent"]
@@ -193,6 +204,27 @@ def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps
         need(all(type(i) is int and 0<=i<n for i in piv) and
              len(set(piv))==len(piv),"invalid pivots")
         node={"parent":parent,"pivots":set(piv),"negative":[],"reconstructed":zero(n)}
+        if complex_node:
+            node["front"]=matrix(raw["front"],n)
+            node["slack"]=vector(raw["slack"],n)
+            node["weight"]=vector(raw["weight"],n)
+            need(all(x[0]>0 for x in node["weight"]),"nonpositive comparison weight")
+            w=raw["complex_witness"]
+            need(type(w) is dict and "negative_columns" in w and "positive_columns" in w,
+                 "invalid complex witness")
+            neg=seq(w["negative_columns"],MAX_REAL_COLS//2)
+            pos=seq(w["positive_columns"],MAX_REAL_COLS//2)
+            ids=[ident(x) for x in seq(raw["projected_column_ids"],MAX_REAL_COLS)]
+            need(len(ids)==2*len(neg),"projected column multiplicity mismatch")
+            for x in ids:
+                need(x not in projected_ids,"duplicate projected column ID")
+                projected_ids[x]=name
+            need(len(projected_ids)<=MAX_REAL_COLS,"too many projected columns")
+            positive_count+=2*len(pos)
+            need(positive_count<=MAX_REAL_COLS,"too many positive real columns")
+            node["complex_witness"],node["projected_ids"]=w,ids
+            nodes[name]=node
+            continue
         for k in ("front","approx_input","base","input_error","front_error"):
             node[k]=matrix(raw[k],n)
         for k in ("pivot_value","radius","slack","weight"):
@@ -240,16 +272,23 @@ def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps
         v["reconstructed"]=matrix_add(v["reconstructed"],matrix(raw["form"],n))
     need(leaves==expected_ids(expected_leaf_ids,MAX_LEAVES),"leaf inventory mismatch")
 
-    negatives=set()
+    negatives=set(projected_ids)
     all_cols=[]
+    column_order=[]
+    hybrid=any("complex_witness" in v for v in nodes.values())
     for raw in seq(data["negative_columns"],MAX_REAL_COLS):
         keys(raw,"id node kind parts")
         name,owner=ident(raw["id"]),ident(raw["node"])
         need(name not in negatives and owner in nodes,"duplicate column or unknown owner")
         negatives.add(name)
+        if hybrid:
+            need(raw["kind"]=="real","hybrid global columns must have individual real IDs")
         parts=realify({"kind":raw["kind"],"parts":raw["parts"]},n)
-        need(len(all_cols)+len(parts)<=MAX_REAL_COLS,"too many negative real columns")
+        need(len(all_cols)+len(parts)+len(projected_ids)<=MAX_REAL_COLS,
+             "too many negative real columns")
         all_cols.extend(parts)
+        column_order.extend({"id":name,"node":owner,"part":part}
+                            for part in (("real",) if len(parts)==1 else ("real","imag")))
         nodes[owner]["negative"].extend(parts)
     need(negatives==expected_ids(expected_negative_ids,MAX_REAL_COLS),
          "negative-column inventory mismatch")
@@ -261,6 +300,34 @@ def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps
     d=[F(0)]*n
     local={}
     for name,v in nodes.items():
+        if "complex_witness" in v:
+            from check_b39_b40_complex_node import verify_complex_node
+            rec=verify_complex_node(v["complex_witness"],global_n=n,
+                  reconstructed=v["reconstructed"],front=v["front"],
+                  pivots=sorted(v["pivots"]),slack=v["slack"],
+                  comparison_weights=v["weight"])
+            z=rec["negative_columns"]
+            ids=v["projected_ids"]
+            need(len(ids)==len(z),"complex projection inventory mismatch")
+            all_cols.extend(z)
+            column_order.extend({"id":x,"node":name,"part":"projected"} for x in ids)
+            for i,di in enumerate(rec["slack_lower"]):
+                d[i]=bounded(d[i]+di)
+            if retain_gains and rec["positive_columns"]:
+                gp=gram(rec["positive_columns"],n)
+                g=interval_lower_form(gp,v["weight"])
+                if psd(g):
+                    gain=[[bounded(gain[i][j]+g[i][j]) for j in range(n)] for i in range(n)]
+                    retained_gram_nodes.append(name)
+            local[name]={"kind":"complex",
+                         "b39_input_margins":rec["b39_input_margins"],
+                         "b39_front_margins":rec["b39_front_margins"],
+                         "b40_costs":rec["b40_costs"],
+                         "projected_column_ids":ids,
+                         "extra_real_negative_columns":len(v["negative"])}
+            # Extra explicitly listed global negative columns are valid
+            # additional subtractions; they are not source residual columns.
+            continue
         p,w,m=v["pivots"],v["weight"],v["radius"]
         h,k,f=v["approx_input"],v["base"],v["front"]
         ep,ef=v["input_error"],v["front_error"]
@@ -290,6 +357,8 @@ def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps
                 gain=[[bounded(gain[i][j]+g[i][j]) for j in range(n)] for i in range(n)]
                 retained_gram_nodes.append(name)
         local[name]={"b39_input_margins":c1,"b39_front_margins":c2,"b40_costs":rows}
+    need(len(all_cols)<=MAX_REAL_COLS and len(column_order)==len(all_cols),
+         "real column inventory mismatch")
     need(min(d)>0,"missing pivot coverage")
     G=[[bounded(gain[i][j]+(d[i] if i==j else F(0)))
         for j in range(n)] for i in range(n)]
@@ -317,5 +386,10 @@ def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps
             "fixed_majorant_margin_upper":upper,"method":method,
             "D":d,"G":G,"retained_gram_nodes":retained_gram_nodes,
             "metric_kind":"full_spd" if retain_gains else "diagonal",
+            "hybrid_complex_nodes":hybrid,
+            "reference_projection_injection_verified":hybrid,
+            "upstream_column_equality_verified":False,
+            "literal_column_count_condition":count<=b,
+            "real_column_order":column_order,
             "Y_lo":lo,"Y_hi":hi,"real_negative_columns":count,
             "root_id":root,"local":local}
