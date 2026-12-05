@@ -103,6 +103,8 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 - [Velocity tangent Liouville lemma](DSS_VELOCITY_TANGENT_LIOUVILLE.md) — harmonic Liouville upgrade from vorticity transport to velocity transport.
 - [DSS period-averaged critical-L3 tail lower bound](DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md) — derives logarithmically divergent profile L3 mass from the positive spherical energy-trace limit.
 - [DSS profile-to-physical L3 growth](DSS_PROFILE_TO_PHYSICAL_L3_GROWTH_RATE.md) — transfers that profile lower bound to the localized whole-space solution using exponential similarity-variable L6 stability; conditionally gives an n^(1/3) L3 lower bound on a positive-measure subset of every sufficiently late similarity period.
+- [Quantitative L3 transfer with vanishing tracking error on shrinking annuli](DSS_L3_QUANTITATIVE_VANISHING_ERROR_SHRINKING_ANNULI.md) — removes the prescribed exponential rate, selects each period's annulus from its actual L6 error envelope, and obtains a diverging positive-measure L3 lower bound while the physical annuli shrink to the singular point.
+- [Exact-rational checker](check_dss_l3_quantitative_vanishing_error_shrinking_annuli.py) — checks the phase-measure constant, Hölder exponent, envelope/radius algebra, critical scaling, positive time measure, and shrinking-annulus estimates.
 - [DSS profile-to-physical L3 checker](check_dss_profile_to_physical_l3_growth_rate.py) — exact-rational phase-measure, Hölder-scaling and stability-exponent bookkeeping, plus a numerical asymptotic smoke check.
 - [DSS profile-to-physical finite-Lorentz growth](DSS_PROFILE_TO_PHYSICAL_FINITE_LORENTZ_GROWTH.md) — combines the nonzero radial velocity-tangent shell obstruction with exponential similarity-time L6 tracking; conditionally proves unbounded physical L^{3,q} norms for every finite q>=1 on a common positive-measure phase set.
 - [DSS physical finite-Lorentz checker](check_dss_profile_to_physical_finite_lorentz_growth.py) — exact-rational phase, shell-count, exponential-enclosure, and finite-volume stability-error checks using a synthetic fixture; it does not verify the profile or PDE hypotheses.
@@ -277,3 +279,13 @@ Run the regression with:
 - dss_profile_bounds_pipeline.py combines exact-rational witness, enstrophy, local-radius, profile-rate, and stability-onset calculations.
 - Input contract: dss_profile_bounds_input.schema.json; synthetic example: dss_profile_bounds_example.json.
 - All caller-supplied profile/stability inputs are explicitly labelled not independently verified; the tool does not validate PDE residuals, numerical certificates, or profile existence.
+
+
+## Explicit onset for the DSS physical L3 lower bound
+- [Explicit onset index for the DSS-to-physical L3 lower bound](DSS_EXPLICIT_L3_ONSET_INDEX_20261205.md) replaces the qualitative “sufficiently large n” stability comparison with a monotone exact-rational cubic inequality and a minimal integer onset search.
+- Exact-rational onset checker: `check_dss_explicit_l3_onset_index.py`.
+
+
+## Pointwise logarithmic L3 blow-up sequence
+- [Pointwise sequence extraction from the DSS physical L3 phase-set bound](DSS_POINTWISE_L3_LOG_SEQUENCE_20261205.md) selects one physical time from each positive-measure geometric window and obtains an explicit logarithmic lower bound on the cube of the critical L3 norm.
+- Exact-rational sequence checker: `check_dss_pointwise_l3_log_sequence.py`.

@@ -104,3 +104,28 @@ so
 \le 3\sqrt3 C_{R,3}\|W\|_\infty\|\nabla W\|_3.}
 \]
 This improves the sufficient prefactor 6 in the preceding product-rule estimate to \(3\sqrt3\), with the same operator-norm convention. It does not weaken the global \(L^\infty\cap W^{1,3}\) hypotheses or remove the pressure-gauge obligation. The identity applies on \(\mathbb R^3\) and on the torus with the corresponding canonical mean-zero pressure, provided the approximation/decay or periodic assumptions justify the integrations.
+## 4a. Alternative Sobolev-friendly sufficient hypothesis
+
+There is a second route that makes the pressure itself an ordinary \(L^3\) Riesz-transform expression. Suppose instead that, uniformly for almost every similarity time in one period,
+\[
+W(s)\in L^6(\mathbb R^3),\qquad \nabla W(s)\in L^6(\mathbb R^3).
+\]
+Then \(W_iW_j\in L^3\), and the canonical pressure
+\[
+q=\sum_{i,j}R_iR_j(W_iW_j)
+\]
+is well-defined in \(L^3\), up to the usual pressure normalization. Its weak derivative is
+\[
+\partial_kq=\sum_{i,j}R_iR_j\big((\partial_kW_i)W_j+W_i(\partial_kW_j)\big)\in L^3.
+\]
+The same componentwise estimate and the same factor-6 calculation give
+\[
+\boxed{
+\|\nabla q\|_3\le 6C_{R,3}\|W\|_6\|\nabla W\|_6.
+}
+\]
+Thus one may use the global period envelopes \(A_6^{\rm glob}=\operatorname*{ess\,sup}_{s\in[0,P]}\|W(s)\|_6\) and \(G_6^{\rm glob}=\operatorname*{ess\,sup}_{s\in[0,P]}\|\nabla W(s)\|_6\) to obtain
+\[
+A_q(R)\le 6C_{R,3}A_6^{\rm glob}G_6^{\rm glob}.
+\]
+This alternative is useful when a validated profile certificate supplies global \(L^6\) and gradient-\(L^6\) bounds, rather than \(L^\infty\) and gradient-\(L^3\) bounds. It is a different sufficient hypothesis, not an implication between the two pairs of norms.
