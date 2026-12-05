@@ -29,6 +29,25 @@ Default conservative limits:
 
 These are admission limits, not a promise that four machines are currently online. Unknown telemetry is a denial, not a zero. If a device ID or private IPv4 address is claimed by multiple roster entries, every worker making that claim is denied preflight, regardless of roster order or the other claimant's health. A worker cannot reuse the hub's identity or address. The trusted control plane remains responsible for authenticating identities.
 
+## Storage feasibility subcheck
+
+`storage_preflight.py` samples each mount using one opened directory descriptor and binds `st_dev` and `statvfs` values to that same descriptor. The subcheck requires explicit positive integer byte floors for root, home and scratch. Root and home may share a filesystem, which is a normal Linux layout; scratch must be on a distinct device from both so numerical work cannot consume the capacity reserved for the OS or user workspace. It distinguishes an impossible configuration (filesystem total capacity below its floor) from temporary pressure (available bytes below the floor). The result always has `dispatch_authorized=false` and is never a worker lease or dispatch token.
+
+The trusted X48 control plane must collect all three samples in the same host, boot and mount namespace, bind them to authenticated identity and sample time, and require a passing storage subcheck before issuing a fenced lease. Floors are task-policy inputs, not worker-controlled values. Example test floors are 64 GiB root, 32 GiB home and 128 GiB scratch; production values must be selected from the actual worker volume layout and task artifacts.
+
+```python
+from moana.fleet.storage_preflight import read_storage, assess_storage
+
+report = assess_storage(
+    read_storage("/"),
+    read_storage("/home/ubuntu"),
+    read_storage("/srv/x24-01"),
+    min_root_free_bytes=64 * (1 << 30),
+    min_home_free_bytes=32 * (1 << 30),
+    min_scratch_free_bytes=128 * (1 << 30),
+)
+```
+
 ## Preflight
 
 From the repository root:

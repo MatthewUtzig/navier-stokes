@@ -6,6 +6,7 @@
 
 ```sh
 python3 -m json.tool moana/fleet/fleet.example.json
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v moana.tests.test_storage_preflight
 PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v moana.tests.test_admission
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest -v moana.tests.test_admission
 PYTHONDONTWRITEBYTECODE=1 python3 -B -OO -m unittest -v moana.tests.test_admission
@@ -14,6 +15,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -OO -m unittest -v moana.tests.test_admissi
 ## Results
 
 - The example JSON parses.
+- 93/93 Moana fleet tests pass under normal Python.
+- 13/13 storage preflight tests pass under normal Python, `-O`, and `-OO`; they cover root, home and scratch floors, shared root/home devices, distinct scratch devices, invalid telemetry, and non-authorizing output.
 - 48/48 admission tests pass under normal Python.
 - 48/48 admission tests pass under `-O`.
 - 48/48 admission tests pass under `-OO`.
