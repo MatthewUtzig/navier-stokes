@@ -1,12 +1,12 @@
 # Formal transfer-space bridge to DSS local energy-class tracking
 
-**Date:** 2026-12-05  
-**Status:** analytic completion bridge derived from existing formalization primitives; the completion lemma still needs an explicit Lean theorem.  
+**Date:** 2026-12-05
+**Status:** analytic completion bridge derived from existing formalization primitives; the completion lemma still needs an explicit Lean theorem.
 **Parents:** DSS_ENERGY_CLASS_PHASE_OVERLAP_END_TO_END_20261205.md, SELF_SIMILAR_DOT_H1_TRACKING_CRITERION.md, and the Breakdown.Freq realization.
 
 ## 1. The formal transfer estimate
 
-The transfer framework defines Breakdown.TransferHolds in lean/Breakdown/Base/Framework.lean. In the realized Breakdown.Freq framework it supplies, for some C>0 and kappa>0,
+The transfer framework defines Breakdown.TransferHolds in lean/Breakdown/Base/Framework.lean. The theorem transferHolds_of_dichotomy in Breakdown/Transfer/Exports.lean supplies it from the profile dichotomy hypotheses, and Breakdown/Weak/OrbitBreakdown.lean uses that transfer estimate in the breakdown argument. In the realized Breakdown.Freq framework it gives, for some C>0 and kappa>0,
 
 \[
 \left\|D_{1-t}u(t)-w\!\left(-\log(1-t)\right)\right\|_X
