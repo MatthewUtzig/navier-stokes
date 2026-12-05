@@ -11,9 +11,13 @@ def norm_sq(re: Q, im: Q) -> Q:
     return re * re + im * im
 
 
+def mode_multiplier(k: Q, ell: int) -> tuple[Q, Q]:
+    # alpha = -2 + i*k; alpha*(alpha+1) - ell*(ell+1)
+    return (Q(2 - ell * (ell + 1)) - k * k, -3 * k)
+
+
 def critical_l1_multiplier(k: Q) -> tuple[Q, Q]:
-    # alpha = -2 + i*k; alpha*(alpha+1) - 2
-    return (-k * k, -3 * k)
+    return mode_multiplier(k, 1)
 
 
 def subcritical_l1_multiplier(delta: Q, k: Q) -> tuple[Q, Q]:
@@ -43,8 +47,16 @@ def main() -> None:
         re, im = critical_l1_multiplier(k)
         assert norm_sq(re, im) == k * k * (k * k + 9)
         assert norm_sq(re, im) > 0
+        for ell in range(0, 10):
+            re_all, im_all = mode_multiplier(k, ell)
+            assert norm_sq(re_all, im_all) >= 9 * k * k
+            if ell >= 2:
+                assert -re_all >= 4 + k * k
 
     assert critical_l1_multiplier(Q(0)) == (Q(0), Q(0))
+    for ell in [0, *range(2, 10)]:
+        re0, im0 = mode_multiplier(Q(0), ell)
+        assert im0 == 0 and abs(re0) >= 2
 
     deltas = [Q(1, 10), Q(1, 2), Q(1), Q(2)]
     for delta in deltas:

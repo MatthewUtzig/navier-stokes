@@ -122,6 +122,12 @@ the homogeneous part has constant \(\Psi_k-\Phi_k\), while the remainder contrib
 \qquad
 \partial_{\log r}(\Psi_k^E-\Phi_k^E)=O(r^{-\delta}).
 \]
+More explicitly, if \(|G^E(y)|\leq B_1|y|^{-3-\delta}\) and \(|\nabla G^E(y)|\leq B_2|y|^{-4-\delta}\), the derivative bounds imply
+\[
+\left|\partial_{\log r}(\Psi_k^E-\Phi_k^E)\right|
+\leq 4\pi(4B_1+B_2)r^{-\delta}.
+\]
+The stated bounds on \(E\) give such \(B_1,B_2\) with only fixed dimension-dependent factors.
 Consequently the degree-one component of the pressure source is \(O(r^{-4-\delta})\), not critical \(r^{-4}\). Its radial pressure exponent is \(-2-\delta\), whose degree-one multiplier is \(\delta(\delta+3)\ne0\).
 
 This identity gives a practical computer-assisted target: certify the logarithmic derivative of two boundary fluxes, rather than estimating the degree-one angular projection of the full second-derivative source directly.
