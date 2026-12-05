@@ -22,28 +22,26 @@ def check_positive_limit_lower_bound() -> None:
 
 
 def check_critical_partial_sums_diverge_linearly() -> None:
-    c = F(2, 3)
-    lower = c / 2
-    # Every period contribution is at least lower**a.
+    # Oscillatory period masses need not converge: a positive liminf suffices.
+    masses = [F(2, 3) if n % 2 == 0 else F(5, 4) for n in range(160)]
+    lower = F(1, 3)  # strictly below liminf(masses)
+    assert min(masses) >= lower
     for a in (1, 2, 3, 5):
         for periods in (1, 2, 8, 32, 128):
-            partial_sum = periods * lower**a
+            partial_sum = sum((mass**a for mass in masses[:periods]), F(0))
             assert partial_sum >= periods * lower**a
             assert partial_sum > 0
 
 
 def check_noncritical_geometric_weights() -> None:
-    # For gamma > 0, a positive period lower bound gives geometric growth.
-    for gammaP in (F(1, 4), F(1, 2), F(1)):
-        terms = [gammaP * n for n in range(12)]
-        weights = [F(2) ** n for n in range(12)] if gammaP == F(1) else None
-        # Use exact integer geometric ratios for a transparent representative.
-        ratio = F(2) if gammaP == F(1) else F(3, 2)
-        seq = [ratio**n for n in range(12)]
-        assert all(seq[n + 1] > seq[n] for n in range(11))
-    # For gamma < 0, bounded period norms yield a summable geometric majorant.
-    ratio = F(1, 2)
-    partial = sum((ratio**n for n in range(40)), F(0))
+    # Rational geometric models for e^(gamma P) > 1 and 0 < e^(gamma P) < 1.
+    positive_weight_ratio = F(3, 2)
+    growing = [positive_weight_ratio**n for n in range(12)]
+    assert all(growing[n + 1] > growing[n] for n in range(11))
+
+    # For gamma < 0, bounded period masses have a summable majorant.
+    decaying_weight_ratio = F(1, 2)
+    partial = sum((decaying_weight_ratio**n for n in range(40)), F(0))
     assert partial < 2
 
 

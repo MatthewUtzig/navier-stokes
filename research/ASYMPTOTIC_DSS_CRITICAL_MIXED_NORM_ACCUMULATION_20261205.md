@@ -71,6 +71,18 @@ Letting \(N\to\infty\) proves
 
 Thus a nonzero asymptotic DSS limit in the critical profile Bochner norm forces divergence of the corresponding physical critical mixed norm. Exact periodicity is unnecessary.
 
+## 3a. Weaker recurrent-mass hypothesis
+
+The proof above uses profile convergence only to obtain an eventual positive lower bound for the scalar period masses. In fact, the minimal hypothesis for this conclusion is simply
+\[
+\boxed{\liminf_{n\to\infty}c_n>0.}
+\]
+If \(c_*:=\tfrac12\liminf_n c_n\), then \(c_n\geq c_*\) for all sufficiently large \(n\), and the same linear lower bound follows. No convergence of the period-translated profiles, no limiting profile, and no asymptotic phase alignment are needed. This covers recurrent or oscillatory profile dynamics whenever the critical period mass does not decay to zero.
+
+Conversely, if \(c_n\to0\), this argument alone gives no conclusion: the series \(\sum_n c_n^a\) may converge or diverge. The exact criterion at criticality is the divergence of that period-mass series; a positive liminf is a convenient sufficient condition, not a necessary one.
+
+This scalar formulation is the sharper statement to use when a PDE argument supplies only periodwise norm lower bounds rather than strong profile convergence.
+
 This conclusion is a norm-accumulation statement. It is compatible with a singularity and does not itself prove blow-up. To derive a contradiction from a continuation theorem, one must separately establish that the physical solution satisfies all hypotheses of that theorem on the relevant interval and domain.
 
 ## 4. Noncritical weights
