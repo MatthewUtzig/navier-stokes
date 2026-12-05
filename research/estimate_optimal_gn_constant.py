@@ -100,11 +100,18 @@ def collocation_estimate(radius=RADIUS):
 
 
 def main():
-    q0_s, a_s, b_s, c_s, shooting = shooting_estimate()
-    q0_b, a_b, b_b, c_b, collocation = collocation_estimate()
+    print("Radius sensitivity of the finite-R Robin shooting:")
+    for radius in (8.0, 10.0, 12.0, 15.0):
+        q0_r, a_r, b_r, c_r, _ = shooting_estimate(radius)
+        print("R=%4.1f  q(0)=%.10f  A=%.10f  B=%.10f  C=%.10f"
+              % (radius, q0_r, a_r, b_r, c_r))
+
+    q0_s, a_s, b_s, c_s, _ = shooting_estimate()
+    q0_b, a_b, b_b, c_b, _ = collocation_estimate()
 
     # Pohozaev predicts A_Q = B_Q and C_Q = 2 A_Q.
     c_gn_cubed = 2.0 / sqrt(a_s)
+    c_gn_cubed_direct = c_s / (a_s ** 0.75 * b_s ** 0.75)
     c_gn = c_gn_cubed ** (1.0 / 3.0)
     kappa_opt = 3.0 * sqrt(3.0) / c_gn_cubed
     kappa_sobolev = 3.0 ** (9.0 / 4.0) * pi / 2.0
@@ -116,7 +123,8 @@ def main():
           % (q0_b, a_b, b_b, c_b))
     print("Pohozaev residuals (shooting): |A-B|/A=%.3e  |C-2A|/C=%.3e"
           % (abs(a_s - b_s) / a_s, abs(c_s - 2.0 * a_s) / c_s))
-    print("C_GN^3 ~= %.10f; C_GN ~= %.10f" % (c_gn_cubed, c_gn))
+    print("C_GN^3 formula ~= %.10f; direct integral ~= %.10f; C_GN ~= %.10f"
+          % (c_gn_cubed, c_gn_cubed_direct, c_gn))
     print("optimal-threshold coefficient ~= %.10f" % kappa_opt)
     print("Sobolev-interpolation coefficient = %.10f" % kappa_sobolev)
     print("coefficient ratio ~= %.6f" % (kappa_opt / kappa_sobolev))
