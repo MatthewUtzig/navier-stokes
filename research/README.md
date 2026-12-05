@@ -417,3 +417,8 @@ Run the regression with:
 
 - [Complete triangular inversion of the resonant radial pressure operator](D19_COMPLETE_RESONANT_LOG_RECURSION.md) derives the full lower-log polynomial particular solution for the decaying spherical-harmonic resonance, not only the leading logarithmic coefficient. For a polynomial source S(z), it gives an exact finite sum for every coefficient and keeps the Poisson sign convention explicit.
 - Exact rational checker: `check_d19_resonant_log_recursion.py`; regression: `test_d19_resonant_log_recursion.py`. These validate the radial ODE identity for one resonant angular channel; they do not compute the candidate profile's source projection or establish blow-up.
+
+## Nonresonant radial Floquet polynomial inverse
+
+- [Finite polynomial inverse for nonresonant radial Floquet modes](D19_NONRESONANT_FLOQUET_POLYNOMIAL_INVERSE.md) gives the exact finite Neumann inverse of the conjugated radial Laplacian on polynomial-log amplitudes whenever the radial indicial multiplier is nonzero. Resonant exponents are explicitly excluded and handled by the separate logarithmic recursion.
+- Exact rational checker: `check_d19_nonresonant_floquet_inverse.py`; regression: `test_d19_nonresonant_floquet_inverse.py`. This is a modewise operator identity, not a DSS profile calculation or blow-up result.
