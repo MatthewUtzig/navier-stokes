@@ -142,7 +142,11 @@ def prepare(data):
 
 
 def verify(data):
-    a,b,gauge,threshold,depth,cells,residuals,root=prepare(data)
+    return _verify_prepared(prepare(data))
+
+
+def _verify_prepared(prepared):
+    a,b,gauge,threshold,depth,cells,residuals,root=prepared
     n=a+b
     result=dict(status="INCONCLUSIVE",local_nodes_checked=0,
                 visited_cells=0,root_gauge_exact=False,required_positive_index=a-len(gauge),
