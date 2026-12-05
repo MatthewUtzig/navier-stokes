@@ -57,59 +57,72 @@ so
 
 **Crucial correction.** The sign is \(E(R)=LR+4\nu G_\infty+O(R^{-1})\), not \(LR-4\nu G_\infty+O(R^{-1})\). Therefore \(L=0\) does not force \(G_\infty=0\), and nonzero \(W\) does not imply \(L>0\) by this energy identity. The former strict-positivity argument is withdrawn.
 
-For the rest of this note, assume as a separate hypothesis that an independent proof or finite-radius certificate supplies
-\[
-L\ge L_0>0.
-\]
-Then
+The companion note
+DSS_ZERO_TRACE_ESS_STRICT_POSITIVITY.md proves qualitatively that
+\(L>0\) for every nontrivial smooth profile satisfying the full derivative
+and pressure bounds stated above. This is a PDE regularity argument, not
+a consequence of the finite-part identity. It does not provide a
+numerical lower bound \(L_0\). For any independently certified
+\(0<L_0\le L\),
 \[
 R_* = \max\left\{1,\left\lceil\sqrt{2C_S/L_0}\right\rceil\right\}
 \]
-ensures \(S(R)\ge L_0/2\) for every \(R\ge R_*\). All subsequent nonzero-tangent, finite-Lorentz, and physical-transfer conclusions are conditional on this positive-trace input. A possible local-ESS route to strict positivity is discussed separately in \(ANISOTROPIC_PHASE_INTERPOLATION_ZERO_TRACE.md\); its physical \(L^3\)-class and nonzero-blow-up gates must be proved before it can supply \(L_0\).
+ensures \(S(R)\ge L_0/2\) for every \(R\ge R_*\). All subsequent
+quantitative tangent and finite-Lorentz bounds remain conditional on
+such a certified \(L_0\). The numerical certificate and the paper's
+weak-to-smooth upgrade remain separate proof obligations.
 
-## 2. Positive radial trace from the finite-part identity
+## 2. Strict positivity via local endpoint regularity
 
-The C1 pressure-value estimate (2) is enough for the boundary pressure flux; no pointwise pressure-gradient tail is needed. Pair the profile equation with \(W\), integrate over one period and \(B_R\), and use orthogonal period matching. The exact identity is
+The finite-part identity is
 \[
-E(R)=R S(R)+4\nu G(R)+\mathcal R(R),
-\tag{10}
+E(R)=LR+4\nu G_\infty+O(R^{-1}),
 \]
-where the three boundary contributions are convection, pressure and viscosity. The first-order tails and (2) give
-\[
-|\mathcal R(R)|\le \frac{C_{\mathcal R}}R,\qquad
-C_{\mathcal R}
-=8\pi P C_W^3+16\pi P C_W C_{q,*}
- +16\pi\nu P C_W C_\nabla.
-\tag{11}
-\]
-Also
-\[
-0\le G_\infty-G(R)\le\frac{C_G}{R},\qquad
-C_G=4\pi P C_\nabla^2.
-\tag{12}
-\]
-The finite-part calculation yields
-\[
-\left|E(R)-LR-4\nu G_\infty\right|
-\le\frac{2\nu C_G+C_{\mathcal R}/2}{R},
-\tag{13}
-\]
-and then
-\[
-|S(R)-L|\le\frac{C_S}{R^2},\qquad
-C_S=6\nu C_G+\frac32C_{\mathcal R}.
-\tag{14}
-\]
-If \(L=0\), (13) and \(E(R)\ge0\) force \(G_\infty=0\), hence \(\nabla W=0\) and spatial decay forces \(W=0\). Since \(W\ne0\), \(L>0\).
+and by itself gives only \(L\ge0\). If \(L=0\), it gives
+\(E(R)=4\nu G_\infty+O(R^{-1})\), which is compatible with
+\(G_\infty>0\). Nonnegativity of \(E(R)\) therefore does **not** force
+\(G_\infty=0\); the former finite-part strict-positivity inference is
+withdrawn.
 
-Thus, for any certified \(L_0\) with \(0<L_0\le L\),
+Strict positivity follows instead from the independent local-ESS
+argument in DSS_ZERO_TRACE_ESS_STRICT_POSITIVITY.md:
+
+1. If \(L=0\), the trace law gives
+   \(\|R W(s,R\theta)\|_{L^2_{s,\theta}}^2=O(R^{-2})\).
+2. The profile equation supplies a uniform Lipschitz bound on the
+   phase-sphere cylinder. Three-dimensional Lipschitz-to-sup
+   interpolation yields \(W=O(R^{-7/5})\), uniformly in phase, hence
+   \(W\in L^\infty_sL^3_y\).
+3. The canonical pressure has the corresponding \(O(R^{-12/5})\)
+   tail. The reconstructed physical solution has local finite energy,
+   \(u\in L^\infty_tL^3_x\), and \(p\in L^{3/2}_{\rm loc}\).
+   Extending it by zero across \(T\) gives a distributional local
+   finite-energy solution to which the local endpoint theorem of
+   Escauriaza--Seregin--Šverák applies.
+4. That theorem gives regularity near \((T,0)\), whereas nontriviality
+   and DSS recurrence give a fixed \(c>0\) with
+   \[
+   \|\nabla u(t_n)\|_{L^2(B_{R\sqrt{\tau_n}})}
+   =c\,\tau_n^{-1/4}\to\infty.
+   \]
+   This contradicts smoothness on the shrinking physical balls.
+
+Thus \(L>0\) for the stated smooth profile class. This argument does
+not validate the interval-arithmetic certificate or the weak-to-smooth
+upgrade needed to obtain that class from the certificate.
+
+For any independently certified \(0<L_0\le L\), the trace estimate
+\[
+|S(R)-L|\le C_S R^{-2}
+\]
+gives
 \[
 S(R)\ge L_0/2
 \quad\text{for}\quad
-R\ge R_*:=\max\left(1,\sqrt{2C_S/L_0}\right).
-\tag{15}
+R\ge R_*:=\max\left(1,\left\lceil\sqrt{2C_S/L_0}\right\rceil\right).
 \]
-The important point is that this is an every-sphere lower bound, not a lower bound only on one radius selected from each dyadic shell.
+The important point is that this is an every-sphere lower bound, not
+merely a lower bound on one radius selected from each dyadic shell.
 
 ## 3. Uniform compactness of logarithmic blow-downs
 
