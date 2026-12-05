@@ -660,3 +660,11 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [Swirl-dependent first pressure resonance](AXISYMMETRIC_SWIRL_PRESSURE_RESONANCE_20261205.md) extends the no-swirl \(r^{-1}\) axisymmetric tail calculation by including an azimuthal swirl component. The first \(l=3\) pressure source becomes \(-93\alpha^3/10+18\alpha\sigma^2\), independent of viscosity and the harmonic \(l=1\) pressure dipole.
 - The forced \(r^{-4}\log r\,P_3\) pressure coefficient is \(L_3=3\alpha(60\sigma^2-31\alpha^2)/70\), so this first resonance cancels at \(\sigma^2/\alpha^2=31/60\). The result is conditional on the stated stationary, differentiated axisymmetric far-field expansion; it does not show that the actual DSS profile has this tail or ratio.
 - Exact-rational companion: check_axisymmetric_swirl_pressure_resonance.py checks 240 parameter tuples; test_axisymmetric_swirl_pressure_resonance.py contains 17 tests. Both use only the Python standard library.
+
+
+## Next-order axisymmetric pressure selection rule
+
+- [No forced l=5 resonance at the next pressure order](DSS_NEXT_ORDER_NO_L5_RESONANCE_20261205.md) shows that, under the same differentiated axisymmetric polynomial-tail assumptions, the next pressure source at radial order r^-8 has angular degree at most four. The only resonant mode for an r^-6 pressure coefficient is l=5, so no r^-6 log(r) P5 term is forced at this order.
+- The bound includes a free l=3 harmonic pressure mode at the preceding order and the logarithmic l=3 velocity coefficient. It does not exclude a free harmonic r^-6 P5 term or higher-order resonances.
+- Exact-rational companion: check_dss_next_order_no_l5_resonance.py checks 256 deterministic polynomial samples; test_dss_next_order_no_l5_resonance.py contains 17 tests.
+- Assumption clarification for the preceding swirl calculation: its harmonic pressure-dipole coefficient beta is constant in similarity time. A time-dependent beta would contribute a time derivative at order r^-3 and requires a separate coefficient equation.

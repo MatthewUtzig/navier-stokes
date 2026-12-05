@@ -19,7 +19,7 @@ Assume a stationary, axisymmetric, homogeneous degree-\(-1\) leading tail and a 
 \[
 W=a+C+o(r^{-3}),
 \]
-with no \(r^{-2}\) velocity term. The calculation is made at a fixed similarity time. The leading coefficients \(\alpha,\sigma\) are independent of \(s\); the harmonic pressure-dipole coefficient \(\beta(s)\) may depend on similarity time. All omitted terms are assumed differentiable enough for the displayed coefficient matching.
+with no \(r^{-2}\) velocity term. The calculation is made for a stationary coefficient expansion: \(\alpha,\sigma,\beta\) are independent of similarity time \(s\). In particular, the harmonic pressure-dipole coefficient \(\beta\) is constant in \(s\). If it varies with \(s\), its derivative contributes at order \(r^{-3}\) and must be included in the profile coefficient equation; that case is not covered here. All omitted terms are assumed differentiable enough for the displayed coefficient matching.
 
 Set
 \[
@@ -84,12 +84,12 @@ a pressure coefficient solving \(-\Delta q_0=\nabla\cdot((a\cdot\nabla)a)\) is
 q_0=r^{-2}\left[
 -\left(\frac{\alpha^2}{12}+\frac{\tau}{3}\right)
 +\left(\frac{\alpha^2}{3}-\frac{2\tau}{3}\right)P_2(c)
-+\beta(s)c
++\beta c
 \right].
 }
 \tag{4}
 \]
-The \(l=1\) term \(\beta(s)r^{-2}c\) is harmonic, since
+The \(l=1\) term \(\beta r^{-2}c\) is harmonic, since
 \(\Delta(r^{-2}P_1(c))=0\). It is therefore not fixed by the pressure Poisson equation.
 
 ## 3. The \(r^{-3}\) velocity correction
@@ -271,7 +271,7 @@ At the tuned swirl ratio (11), \(L_3=0\), so this particular logarithmic velocit
 ## 8. Next mathematical tasks
 
 - Extract the actual far-field meridional and swirl coefficients from the profile/certificate, if the underlying data become available, and test the ratio \(\sigma^2/\alpha^2=31/60\).
-- At the tuned ratio, compute the next coefficient order, including all azimuthal interactions, and determine whether another resonance is forced.
+- The next pressure order has no forced l=5 resonance under the polynomial-tail hypotheses; extend the selection rule to higher orders and track free harmonic modes (see DSS_NEXT_ORDER_NO_L5_RESONANCE_20261205.md).
 - Extend the calculation to time-periodic or rotating leading coefficients.
 - Test compatibility with the profile's vorticity, pressure, and weak-\(L^3\) tails.
 - Generalize beyond axisymmetry.
