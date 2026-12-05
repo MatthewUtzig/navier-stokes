@@ -37,3 +37,21 @@ The accompanying script checks the \(\alpha=1/2\) identity exactly over rational
 python3 research/check_subleading_tail_cutoff_scaling.py
 
 Expected: exact equality of the two rational half-power coefficients, a finite rational part, and logarithmic coefficient 1.
+
+## Extension: a rational-exponent family
+
+The follow-up checker evaluates the same identity for
+\[
+\alpha\in\left\{\tfrac14,\tfrac13,\tfrac12,\tfrac23,\tfrac34,\tfrac45\right\}.
+\]
+For \(\alpha=p/q\), the substitution \(\rho=x^q\) turns both weighted
+integrals into polynomial integrals with rational coefficients. The script
+therefore checks the integration-by-parts identity exactly, without floating
+point quadrature. All six coefficients are strictly positive.
+
+The mathematical conclusion remains conditional on the assumed far-field
+expansion and angular cross moment. The cutoff identity alone does not produce
+a Navier--Stokes solution or establish blow-up. Its useful obstruction is
+narrower: for a nonzero cutoff, the subcritical power-tail coefficient has a
+fixed positive scalar factor, so cancellation cannot be obtained by changing
+only the radial cutoff profile while keeping the same angular moment.
