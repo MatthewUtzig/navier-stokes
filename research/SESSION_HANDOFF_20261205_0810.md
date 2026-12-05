@@ -128,3 +128,57 @@ This strengthens the previous logarithmic-endpoint energy obstruction: the new r
 4. Extend the tail classification to approximate profiles only with a certified rescaled residual bound.
 5. Obtain the actual Alpöge–Buckmaster numerical certificate and reconcile its Appendix B conditions with Lean and the external verifier.
 6. Restore the authenticated Moana/Kūkülü runtime and worker identities before any X24 dispatch.
+
+
+---
+
+## Continuation update — 2026-12-05 (X48, approximately 08:40 UTC)
+
+### Mathematical improvement: residual-qualified DSS tail selection
+
+Independently rechecked the weak-annular rescaling argument in PERIODIC_HOMOGENEOUS_TAIL_SELECTION.md. The normalization is consistent: the diffusion term is R^-2, convection is R^(-1-alpha), pressure vanishes against curl test fields, and the similarity drift yields the curl ODE with coefficient (1-alpha)/2. The orthogonal monodromy and spherical-harmonic classification give the stated alpha=1 and alpha=ell+2 exceptions; in particular, alpha=3/2 has no nonzero homogeneous harmonic-gradient limit.
+
+Added a precise extension for approximate profiles. If the profile equation has residual Rcal and W_R=R^alpha W(s,Rz), the minimal hypothesis is vanishing of the residual pairing against every compactly supported divergence-free curl test, equivalently curl_z(Rcal_R) -> 0 in distributions on compact annuli. A sufficient Lp condition is
+
+  R^(alpha-3/p) ||Rcal||_{Lp((0,S) x R K)} -> 0.
+
+A pointwise tail Rcal=O(r^-beta) with beta>alpha gives margin R^(alpha-beta); beta=alpha is borderline and gives no decay. The exact-rational checker now verifies this exponent independently of p, including p=infinity via 1/p=0. This is useful for auditing approximate numerical profiles, but no current certificate has been shown to satisfy the condition.
+
+### Validation
+
+- The extended check_periodic_homogeneous_tail_selection.py passed under normal Python, -O and -OO.
+- Python bytecode compilation passed.
+- git diff --check passed.
+- Current SHA-256 values:
+  - PERIODIC_HOMOGENEOUS_TAIL_SELECTION.md: 3e992004bc2719115778097566f4385184c056be68efb46d490a80c7b8f89c9d
+  - check_periodic_homogeneous_tail_selection.py: 5a2ef073e134af9be99a1783e52f0698f157738ed309c7b7f9fafddc29facc2e
+- No numerical profile, Lean theorem, external certificate, or blow-up claim was verified by this extension.
+
+### Repository / execution state
+
+- Working tree: /srv/x48/scratch/navier-stokes-main-hub-20261205.
+- Repository: MatthewUtzig/navier-stokes, a supplementary audit fork containing the Alpoge-Buckmaster paper and Lean package. The primary Q5 repository remains AvenueCo/nat-navier-stokes-no-29.
+- Branch: research/periodic-homogeneous-tail-selection-20261205, based on a5a168e1a9d4a769e80ae3bb6d31d8d594e7df0f.
+- Initial theorem/note commit: d3c0c02; residual-criterion commit: 1c52061 (already pushed to PR #110).
+- The README and this handoff contain a small follow-up update and remain local/uncommitted at this point.
+- X48 has 192 CPUs; current I/O PSI avg10 is around 5% and full avg10 around 4%. Exact-rational tests are pinned to one CPU at low priority.
+- X24-01 and X24-02 are 96-vCPU m8gd.24xlarge in the same VPC/subnet. X24-03 candidate is r8gd.16xlarge/64 vCPU, not the expected 96-vCPU profile. The separate i4g.16xlarge/64-vCPU host is in a different VPC. X24-01 currently has high I/O PSI; no dispatch is authorized.
+- No authenticated Moana runtime/worker enrollment or subagent-spawn endpoint is available. No job or VPC payload transfer was launched.
+
+### Next steps
+
+1. Rerun the extended exact-rational checker in normal, -O and -OO modes, compile it, and run diff checks.
+2. Review the residual scaling and theorem statement independently, pin source hashes, commit and push the supplementary note, then create and merge a PR if GitHub reports it mergeable and all review gates pass.
+3. Return to the primary AvenueCo Q5 branch for a separate same-trajectory source-sign improvement; do not conflate this profile-tail obstruction with the Q5 actual-solution route.
+4. Keep the Moana admission hold until the four canonical X24 identities, signed worker configs, runtime and fresh fenced scheduler health are restored.
+
+
+## Continuation update — 2026-12-05 (approximate-profile residual criterion)
+
+- Extended `PERIODIC_HOMOGENEOUS_TAIL_SELECTION.md` with a precise residual condition for approximate DSS profiles. For `R_R(s,z)=R^alpha R(s,Rz)`, the minimal condition used by the curl-test argument is `curl_z R_R -> 0` distributionally on each compact annulus in space-time.
+- A sufficient scale-invariant norm condition is `R^(alpha-3/p) ||R||_{L^p((0,S) x R K)} -> 0`; a uniform pointwise residual `O(r^-beta)` gives margin `R^(alpha-beta)`, so beta>alpha suffices and beta=alpha is not enough.
+- Independently checked the scaling and the weak-annular proof structure. Exact-rational checker now passes the residual exponents for p=1,2,3,infinity and several alpha values.
+- Validation: `check_periodic_homogeneous_tail_selection.py`, `check_homogeneous_tail_dilation_coefficients.py`, and `check_log_endpoint_remainder_scales.py` all PASS on X48 under `nice -n 19 ionice -c3`.
+- Commit `1c52061e36ee6dbc8844cef71897d902e5fcecd0` pushed to `research/periodic-homogeneous-tail-selection-20261205`; it updates the existing PR #110. PR review still pending; no merge claimed yet.
+- Moana remains fail-closed: no authenticated eligible X24 worker, no worker dispatch, no VPC artifact transfer, and no subagent-spawn endpoint exposed. Existing peer processes were preserved. The Moana Kernel document is a design proposal, not a deployed runtime. Python-to-Zig/ARM64 conversion is not justified by the tiny exact-rational workload or current I/O pressure.
+- This work block has not yet reached the requested one-hour duration. Continue logging actual elapsed time; do not claim completion prematurely.
