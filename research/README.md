@@ -18,3 +18,6 @@ Research notes are evidence-led. They do not replace the source paper, formal co
 - [DSS zero-slice rigidity](DSS_ZERO_SLICE_RIGIDITY.md) — derives a conditional energy/Gronwall uniqueness lemma showing that a zero-gradient phase forces an entire periodic (or fixed-rotation recurrent) decaying profile to vanish; includes an exact-rational coefficient regression. It closes a nonvanishing sub-obligation only under explicit regularity, decay, pressure, and recurrence hypotheses.
 - [Periodic DSS homogeneous-tail selection](PERIODIC_HOMOGENEOUS_TAIL_SELECTION.md) — weak annular rescaling classifies uniform homogeneous tails, global zero flux removes the r^-2 monopole, the r^-3/2 tail is excluded, and an exact rescaled-residual condition covers approximate profiles.
 - [Moana Kernel design](MOANA_KERNEL_DESIGN.md) — modular scientific-runtime architecture and fail-closed X48/X24 fleet restoration plan.
+
+- `WEAK_ANNULAR_SUBLEADING_TAIL_GAP.md` — removes differentiated asymptotic and pointwise pressure-gradient assumptions from the (1<\beta<3) DSS subleading-tail exclusion by weak annular rescaling; includes the global-flux elimination of the β=2 monopole.
+- `check_weak_annular_subleading_tail_gap.py` — exact-rational audit of the normalized annular powers, harmonic exception, and monopole flux coefficient.
