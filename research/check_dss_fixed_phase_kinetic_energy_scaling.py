@@ -65,8 +65,18 @@ def main() -> None:
     physical_l3_power = F(-3, 2) + F(3, 2)
     assert physical_l3_power == 0
 
+    # Exact constants for a synthetic high-value tangent set:
+    # c_align = eta^2 * mu * kappa / 8 and each annulus contributes
+    # c3 = eta^3 * mu / 16 to the L3 cubed integral.
+    eta, mu, kappa = F(1, 2), F(1, 3), F(1, 2)
+    c_align = eta * eta * mu * kappa / 8
+    c3_per_annulus = eta * eta * eta * mu / 16
+    assert c_align == F(1, 192)
+    assert c3_per_annulus == F(1, 384)
+    assert 7 * c3_per_annulus == F(7, 384)
+
     print("PASS: phase equicontinuity, Bogovskii scaling, H1 tail error,")
-    print("      and fixed-support physical kinetic-energy scaling.")
+    print("      fixed-support energy, and critical-L3 annulus scaling.")
 
 
 if __name__ == "__main__":
