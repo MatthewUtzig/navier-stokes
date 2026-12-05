@@ -580,3 +580,8 @@ These are coefficient-level ODE and finite-dimensional evolution lemmas. Their a
 ## Exact interval equality and separation audit
 
 - [Exact interval equality, separation, and ordering audit](INTERVAL_EQUALITY_AND_SEPARATION_AUDIT_20261205.md) gives a concrete binary64 collision witness (1 versus 1 + 2^-60) and supplies exact-rational reference predicates for equality of singleton enclosures, zero exclusion, and definite ordering/disjointness. It complements the Neumann invertibility pack; it does not validate Arb inputs or the missing DSS certificate.
+
+
+## First velocity-recurrence mismatch for the proposed V1 correction
+- [First velocity-recurrence mismatch](DSS_FIRST_VELOCITY_RECURRENCE_MISMATCH_20261205.md) derives the first coefficient equation and shows the candidate W1=a1(s)V1 cannot satisfy it: curl((U·grad)U) has a nonzero x^4*y*z coefficient absent from curl(V1). The leading viscous term Delta U is a pure harmonic-pressure gradient and does not alter this curl comparison.
+- Exact-rational checker: check_dss_first_recurrence_mismatch.py. The constructive follow-up is to compute the full Leray projection P((U·grad)U) and decompose it into vector spherical harmonics.
