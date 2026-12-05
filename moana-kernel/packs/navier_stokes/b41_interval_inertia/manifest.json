@@ -1,0 +1,90 @@
+{
+  "abi_version": "moana.kernel.pack.v1",
+  "artifacts": [
+    {
+      "path": "verify.py",
+      "role": "entrypoint",
+      "sha256": "d60fec4bffefff71d03bfc0a1984e55ddae08f3302ca3fecaa574246b5796b5b"
+    },
+    {
+      "path": "certificate.schema.json",
+      "role": "input-schema",
+      "sha256": "0e9dfae5a9bad16c487c395eff2eb7a10043dcfca4b26950f191ee3bc45fa630"
+    },
+    {
+      "path": "result.schema.json",
+      "role": "output-schema",
+      "sha256": "f6396001e37216694f5cada66e04077079bf8836798118ee3840823756cb0c83"
+    },
+    {
+      "path": "README.md",
+      "role": "supporting-data",
+      "sha256": "ee678de0ff907297e27fee35986296f4a4aa2f870665bfaec117566e2783e99e"
+    },
+    {
+      "path": "example.json",
+      "role": "supporting-data",
+      "sha256": "d1e49deb51a6fca7782603dd34acbe829e2c2c0192ff9feea8aed921995a7e9e"
+    },
+    {
+      "path": "test_verify.py",
+      "role": "supporting-data",
+      "sha256": "43c6660aedc3da8fa5f176a51e2ed7554a119375229f14ca684a69139ab4daff"
+    },
+    {
+      "path": "b41_descartes_index.py",
+      "role": "supporting-data",
+      "sha256": "ce358a685485bad93e79c1a30affa3b96f19ba29bde735171c64b1966633e12c"
+    },
+    {
+      "path": "b41_interval_schur_inertia.py",
+      "role": "supporting-data",
+      "sha256": "53b28367ea23873bdbd86815912638e3ba99596dcfef53b18f1b1965d88cf048"
+    }
+  ],
+  "backends": [
+    {
+      "abi_version": "moana.kernel.plugin.v1",
+      "artifact_path": "verify.py",
+      "artifact_sha256": "d60fec4bffefff71d03bfc0a1984e55ddae08f3302ca3fecaa574246b5796b5b",
+      "backend_id": "python-reference",
+      "language": "python",
+      "status": "enabled"
+    },
+    {
+      "backend_id": "zig",
+      "language": "zig",
+      "reason": "Requires measured bottleneck, exact equivalence and bounded ABI validation.",
+      "status": "disabled"
+    },
+    {
+      "backend_id": "arm64",
+      "language": "arm64-asm",
+      "reason": "Requires validated Zig reference and architecture-specific profiling.",
+      "status": "disabled"
+    }
+  ],
+  "capabilities": [
+    "read-artifact"
+  ],
+  "deterministic": true,
+  "domain_id": "pde.navier-stokes",
+  "entrypoint": "verify.py",
+  "input_schema": "certificate.schema.json",
+  "kind": "certificate-verifier",
+  "lifecycle": "experimental",
+  "output_schema": "result.schema.json",
+  "pack_id": "navier-stokes.b41-interval-inertia",
+  "pack_version": "0.1.0",
+  "resource_profile": {
+    "max_cpu_threads": 1,
+    "max_memory_mib": 128,
+    "max_runtime_seconds": 30,
+    "native_build": false,
+    "network": false,
+    "priority": "low",
+    "remote_dispatch": false
+  },
+  "runtime_execution": false,
+  "trust_state": "unsigned-development"
+}
