@@ -17,3 +17,20 @@
 - Extended the identity to opposite logarithmic-radius Fourier modes, giving a gradient-free representation of the complete D19 order-19, (L=39), (m=38), zero-frequency pressure coefficient.
 - Added a separate exact-rational stress-Hessian checker, sharing the existing polynomial arithmetic helpers but using a different contraction identity from the gradient-matrix calculation. It recovers (C=6403/210) from the stress moment for the (9,10) poloidal model pair and computes the associated pressure-log coefficient (C/79=6403/16590).
 - This improves the certificate-facing computation by replacing profile-gradient contractions with profile-value/stress-Hessian contractions. It does not evaluate the actual certificate coefficients or prove that the full resonant sum is nonzero.
+
+
+## 2026-12-05 — Sharp D19 stress-Hessian constant
+
+- Maximized the exact Frobenius Hessian norm of \(H_{39,38}=z(x+iy)^{38}\) over the sphere.
+- Found the unique maximizing latitude \(|z|^2=1/38\) and exact supremum \(C_H=76\sqrt{37}(37/38)^{18}<287\).
+- Replaced the previous coarse \(76\sqrt{1370}\) constant in the spectral-tail note and checker, tightening the certificate-facing angular/Fourier error budget by nearly an order of magnitude.
+- The exact profile Sobolev norms and finite stress-moment sum remain outstanding.
+
+
+## 2026-12-05 — Finite-energy cutoff interior pressure multipoles
+
+- For divergence-free \(U_R\) matching \(U\) on \(B_R\), rewrote the pressure difference as \(D^2G*(U_R\otimes U_R-U\otimes U)\), supported outside \(B_R\).
+- Proved the pressure difference is harmonic in \(B_R\) and obtained explicit interior estimates \(O(R^{-2})\) for pressure and \(O(R^{-3})\) for its gradient on every \(B_{\theta R}\), \(\theta<1\).
+- Computed exact kernel Frobenius constants \(\|D^2G\|_F=\sqrt6/(4\pi)|x|^{-3}\) and \(\|D^3G\|_F=3\sqrt{10}/(4\pi)|x|^{-4}\).
+- Derived the general \(D^k\delta p_R=O(R^{-k-2})\) bound and the corresponding regular harmonic multipole decay.
+- The result is conditional on a divergence-free cutoff with a uniform \(1/r\) envelope; verifying that construction and closing the stability estimates remain open.

@@ -728,3 +728,15 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [All vector-harmonic types can feed the first D19 pressure resonance](DSS_D19_VECTOR_TYPE_PRESSURE_COUPLINGS_20261205.md) derives the distinct inversion-parity filters for P-P/T-T versus P-T and gives exact divergence-free model pairs with nonzero projection in all three sectors at (L,M,N)=(39,38,0).
 - Exact Gaussian-rational companion: check_dss_d19_vector_type_pressure_couplings.py. It verifies divergence-free P/T modes, D19/Floquet and triangle constraints, half-turn compatibility, three nonzero couplings, and two parity-forbidden zero projections.
 - Scope: model-pair and selection-rule result only. The actual profile coefficients, complete order-19 sum, certified tail bounds, and numerical certificate remain outstanding.
+
+
+## 2026-12-05 — Sharp D19 stress-Hessian constant
+
+- \`DSS_D19_SHARP_STRESS_HESSIAN_CONSTANT_20261205.md\`: exact maximization of the fixed \((39,38)\) harmonic Hessian, giving \(C_H=76\sqrt{37}(37/38)^{18}<287\).
+- \`check_dss_d19_sharp_stress_hessian_constant.py\`: exact-rational verification of the critical latitude, supremum formula, and integer upper bound.
+
+
+## 2026-12-05 — Finite-energy cutoff interior pressure multipoles
+
+- \`DSS_FINITE_ENERGY_CUTOFF_INTERIOR_PRESSURE_MULTIPOLE_BOUND_20261205.md\`: exact \(R^{-2}\) pressure and \(R^{-3}\) pressure-gradient matching bounds for a divergence-free cutoff of a \(1/r\) tail, plus higher multipoles.
+- \`check_dss_finite_energy_cutoff_pressure_kernel_constants.py\`: exact tensor-norm and radial-integral checks for the Newtonian pressure kernel.

@@ -24,3 +24,11 @@ For every opposite log-periodic Fourier pair and radial split (a+b=19), the reso
 with the D19/screw angular selection imposed. This is an exact coefficient functional, not a nonvanishing result.
 
 Remaining obligations: recover the exact profile coefficient fields for every contributing radial/Fourier/angular mode; evaluate the complete sum with certified truncation and exterior-tail bounds; determine whether cancellations occur; certify the resulting pressure logarithm. The single (9,10) model pair does not establish that the actual profile has those amplitudes.
+
+
+The sharp Hessian constant \(C_H=76\sqrt{37}(37/38)^{18}<287\) is now established exactly. This improves the tail error budget but does not remove the outstanding need for certified coefficient-field Sobolev norms and a finite interval-enclosed stress sum.
+
+
+## Finite-energy cutoff pressure matching — remaining assumptions
+
+The interior pressure correction is now bounded by \(O(R^{-2})\), with gradient \(O(R^{-3})\), provided the exact profile and its divergence-free cutoff satisfy the stated pointwise \(1/r\) envelopes and agree inside \(B_R\). The remaining tasks are to verify those envelope constants for the actual DSS profile/cutoff construction, derive uniformity over the similarity period, and insert the pressure-gradient error into the nonlinear stability estimates. The lemma alone does not imply that the profile-to-blowup perturbation closes.
