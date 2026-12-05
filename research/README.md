@@ -91,6 +91,9 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 - [Velocity tangent Liouville lemma](DSS_VELOCITY_TANGENT_LIOUVILLE.md) — harmonic Liouville upgrade from vorticity transport to velocity transport.
 - [Nonzero tangent (L^3) obstruction](NONZERO_DSS_TANGENT_L3_OBSTRUCTION.md) — a nonzero weak-* velocity tangent forces essential unboundedness of the profile strong-(L^3) norm; the nonzero tangent and transfer estimates still require certification.
 - [DSS logarithmic critical-L3 tail threshold](DSS_CRITICAL_L3_TAIL_OBSTRUCTION_20261205.md) — exact (1/3) logarithmic decay threshold separating a sufficient strong-(L^3) endpoint obstruction from tails compatible with nonzero blow-down mass.
+- [Optimal positive-measure DSS phase/tail tradeoff](DSS_POSITIVE_MEASURE_L3_PHASE_DIVERGENCE.md) — reverse Fatou gives \(|E_\alpha|/P\ge(b_3-\alpha)/(C_U-\alpha)\) for every \(0\le\alpha<b_3\), with the optimal scalar-envelope bound and conditional automatic trace positivity for nonzero strong profiles; exact-rational checker passes 315 cases.
+- [DSS profile-to-localized critical-L3 transfer](DSS_PROFILE_TO_LOCALIZED_L3_BLOWUP_TRANSFER.md) — transfers a positive-measure logarithmic annular L3 tail through the finite-codimension dot-H1 tracking estimate to an unbounded L3 sequence for the localized finite-energy solution, conditionally on the claimed profile and stability theorem.
+- [Optimized DSS-to-localized L3 coefficient](DSS_PROFILE_TO_LOCALIZED_L3_OPTIMAL_LOG_COEFFICIENT.md) — improves the earlier conservative coefficient b3/4 to b3/2 by choosing phase-aligned similarity times at (n/2+m_kappa)/kappa rather than n/kappa; the exact-rational checker validates the delay, bounded-error asymptotics, and coefficient algebra.
 
 - research/MOMENT_BASED_WEIGHTED_KORN_BETCHOV_CLOSURE.md replaces pointwise derivative-tail constants with direct weighted Korn correction moments and retains the exact weighted drift-diffusion and Betchov defects, yielding a certificate-ready scalar profile constraint; research/check_moment_based_weighted_korn_closure.py checks the rational dissipation optimizer.
 
@@ -123,3 +126,9 @@ Run the regression with:
 
 - [Fractional homogeneous-Sobolev dilation coercivity](FRACTIONAL_HOMOGENEOUS_DSS_DILATION_COERCIVITY.md) extends the integer-order DSS temporal-dilation identity to homogeneous Sobolev order \(\sigma\in\mathbb R\) and spatial dimension \(d\), with exact shift \((\sigma-(d/2-1))/2\). It identifies the Navier–Stokes critical Sobolev index as the unique zero-gap order and gives a fractional low-frequency scale-family obstruction.
 - `check_fractional_homogeneous_dss_dilation_coercivity.py` checks the rational coefficients and scaling exponents; it does not prove the continuum operator identity or a blow-up theorem.
+
+## Optimized phase-aligned critical-L3 transfer
+
+- [Optimized DSS annular-delay coefficient](DSS_PROFILE_TO_LOCALIZED_L3_OPTIMAL_LOG_COEFFICIENT.md) sharpens the conditional profile-to-physical-solution transfer: matching the annular Hölder loss requires similarity time s ~ n/(2 kappa), not n/kappa, doubling the lower logarithmic L3 coefficient from b3/4 to b3/2.
+- Run the exact-rational and asymptotic regression with: `python3 -B research/check_dss_profile_to_localized_l3_optimal_log_coefficient.py`.
+- Evidence boundary: conditional on the profile phase-tail theorem and the paper's finite-codimension stability estimate; it does not construct the profile or verify the missing numerical certificate.
