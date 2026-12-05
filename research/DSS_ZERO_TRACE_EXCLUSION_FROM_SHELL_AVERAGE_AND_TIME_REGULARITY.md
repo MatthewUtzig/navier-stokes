@@ -36,7 +36,7 @@ L=\lim_{R\to\infty}\frac{E(R)}R\ge0.
 \]
 See DSS_PRESSURE_VALUE_DECAY_FROM_C1_PROFILE.md and WEAK_RADIAL_ENERGY_FLUX_CLOSURE.md.
 
-2. The annular \(H^{-1}\) time-derivative estimate and uniform spatial Lipschitz control give constants \(C_t<\infty\), independent of the annulus, such that
+2. The annular \(H^{-1}\) time-derivative estimate and uniform spatial Lipschitz control give constants \(C_t<\infty\), independent of the annulus, such that for \(|s-s'|\le1\),
 \[
 \|Z(s,\rho,\cdot)-Z(s',\rho,\cdot)\|_{L^\infty(S^2)}
 \le C_t |s-s'|^{1/5}.
@@ -53,7 +53,7 @@ M=\|f\|_{L^\infty},\qquad
 \operatorname{Lip}_\theta(f)\le \Lambda,\qquad
 |f(s,\theta)-f(s',\theta)|\le H|s-s'|^{1/5}.
 \]
-For \(M\) sufficiently small relative to \(P,\Lambda,H\), choose an angular cap of radius
+For \(M\) sufficiently small relative to \(P,\Lambda,H\), so that \(a\le1\) and \(b\le\min(1,P/2)\), choose an angular cap of radius
 \[
 a=\frac{M}{4\max(1,\Lambda)}
 \]
