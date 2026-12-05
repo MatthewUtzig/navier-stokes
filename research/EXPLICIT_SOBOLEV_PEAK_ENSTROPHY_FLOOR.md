@@ -90,3 +90,11 @@ The result is a universal lower bound, not a construction. The sharp scalar Sobo
 ## 5. Reference
 
 - Talenti, G. (1976), “Best constant in Sobolev inequality,” *Annali di Matematica Pura ed Applicata* **110**, 353–372.
+
+## Stronger strain-form refinement
+
+A follow-up combines the integrated Betchov identity with the sharp trace-free symmetric-strain cubic inequality before applying Talenti interpolation. It improves the explicit peak floor to
+[
+\max_s\|\nabla W(s)\|_2\ge 3\sqrt6\,\pi\,\nu^{3/4},
+]
+a factor (3/\sqrt2) stronger in amplitude. See `BETCHOV_TALENTI_EXPLICIT_PEAK_ENSTROPHY_FLOOR.md`. The present direct matrix estimate remains valid but is not the strongest available bound under the same smooth-profile hypotheses.
