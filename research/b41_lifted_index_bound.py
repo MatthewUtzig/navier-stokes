@@ -11,16 +11,12 @@ from b41_adaptive_index_cover import (
 )
 
 
-def lifted_lower_matrix(d, y, tau):
-    """Loewner lower bound for tau*D-YY^T on a normalized rational box.
-
-    A nonzero-centered column uses a_i=r_i*(1+s), s=sum(r_i).
-    An identically zero-centered column uses a_i=r_i*s; its saturated
-    Young bound needs no division by a zero Schur pivot.
-    """
+def lifted_factors(d, y, tau):
+    """Return diagonal, nonzero center columns, and positive weights."""
     n, m = len(d), len(y[0])
-    L = [[bounded(tau*d[i]) if i == k else F(0)
-          for k in range(n)] for i in range(n)]
+    alpha = [bounded(tau*di) for di in d]
+    centers = [[] for _ in d]
+    weights = []
     for j in range(m):
         c = [bounded((y[i][j][0]+y[i][j][1])/2) for i in range(n)]
         r = [bounded((y[i][j][1]-y[i][j][0])/2) for i in range(n)]
@@ -30,24 +26,55 @@ def lifted_lower_matrix(d, y, tau):
         nonzero_center = any(c)
         factor = bounded(s+1) if nonzero_center else s
         for i in range(n):
-            L[i][i] = bounded(L[i][i]-bounded(r[i]*factor))
+            alpha[i] = bounded(alpha[i]-bounded(r[i]*factor))
         if nonzero_center:
+            weights.append(factor)
             for i in range(n):
-                for k in range(i, n):
-                    cost = bounded(bounded(c[i]*c[k])*factor)
-                    L[i][k] = L[k][i] = bounded(L[i][k]-cost)
+                centers[i].append(c[i])
+    return alpha, centers, weights
+
+
+def _dense_lift(alpha, centers, weights):
+    n = len(alpha)
+    L = [[alpha[i] if i == k else F(0) for k in range(n)] for i in range(n)]
+    for j, w in enumerate(weights):
+        for i in range(n):
+            for k in range(i, n):
+                cost = bounded(bounded(centers[i][j]*centers[k][j])*w)
+                L[i][k] = L[k][i] = bounded(L[i][k]-cost)
     return L
+
+
+def lifted_lower_matrix(d, y, tau):
+    """Loewner lower bound for tau*D-YY^T on a normalized rational box."""
+    return _dense_lift(*lifted_factors(d, y, tau))
+
+
+def lifted_positive_index(d, y, tau):
+    """Evaluate the same matrix using a small signed Gram when possible."""
+    from b41_signed_diagonal_lowrank_inertia import _signed_diagonal_inertia
+    factors = lifted_factors(d, y, tau)
+    if len(factors[2]) < len(d):
+        try:
+            return _signed_diagonal_inertia(*factors)[0]
+        except ArithmeticError:
+            pass
+    return inertia(_dense_lift(*factors))[0]
 
 
 def _leaf_method(d, y, tau, b):
     """Either exact lower bound suffices; failures are inconclusive."""
     target = len(d)-b
-    for name, build in (("gram", lower_matrix), ("lift", lifted_lower_matrix)):
-        try:
-            if inertia(build(d, y, tau))[0] >= target:
-                return name
-        except ArithmeticError:
-            continue
+    try:
+        if inertia(lower_matrix(d, y, tau))[0] >= target:
+            return "gram"
+    except ArithmeticError:
+        pass
+    try:
+        if lifted_positive_index(d, y, tau) >= target:
+            return "lift"
+    except ArithmeticError:
+        pass
     return None
 
 
