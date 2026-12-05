@@ -69,3 +69,8 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 - research/RESIDUAL_AWARE_BETCHOV_TALENTI_PEAK_FLOOR.md derives a residual-aware Betchov–Talenti peak-enstrophy floor for smooth approximate DSS profiles under a uniform scalar residual-pairing margin; research/check_residual_aware_betchov_peak_floor.py checks the exact-rational minimization and constants. This is a conditional necessary bound, not a profile construction or blow-up theorem.
 
 - research/RESIDUAL_PAIRING_TIME_INTERPOLATION_PEAK_FLOOR.md replaces the uniform pointwise residual-pairing hypothesis in the residual-aware peak enstrophy floor with a global H1-in-similarity-time bound on the scalar residual pairing; research/check_residual_pairing_time_interpolation.py checks the exact-rational threshold algebra and representative periodic Sobolev examples. This remains a conditional necessary criterion.
+
+
+## Research orchestration
+
+- [Moana Kernel design and fleet restoration plan](MOANA_KERNEL_DESIGN.md) — fail-closed X24 admission, verified private-VPC transport, cross-VPC cost controls, Zig/Python promotion gates, and the current fleet/runtime blockers. This is a design specification; it does not authorize worker dispatch.
