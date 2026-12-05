@@ -79,6 +79,36 @@ def check_first_correction(nu, alpha):
     assert c_h == expected_c_h, (nu, alpha, c_h)
 
 
+def check_l1_pressure_harmonic(alpha, gamma):
+    # q_h=gamma*r^-2*c is harmonic because (Delta_S+2)c=0.
+    q_h = {1: gamma}
+    assert add(sphere_laplace_axisymmetric(q_h), scale(q_h, F(2))) == {}
+
+    # Its l=1 gradient contributes C_h=r^-3*(-2*gamma*c e_r
+    # - gamma*sin(theta)*e_theta).
+    Cr_h = {1: -2 * gamma}
+    G_h = {0: -gamma}
+    div_h = add(scale(Cr_h, F(-1)),
+                scale(deriv(one_minus_c2_times(G_h)), F(-1)))
+    assert div_h == {}, (alpha, gamma, div_h)
+
+    Br_h = add(
+        scale(mul({1: F(1)}, Cr_h), -4 * alpha),
+        scale(mul({0: F(1), 2: F(-1)}, deriv(Cr_h)), alpha / 2),
+    )
+    H_h = add(
+        scale(mul({1: F(1)}, G_h), -3 * alpha),
+        scale(mul({0: F(1), 2: F(-1)}, deriv(G_h)), alpha / 2),
+    )
+    delta_G1 = add(
+        scale(Br_h, F(-3)),
+        scale(deriv(one_minus_c2_times(H_h)), F(-1)),
+    )
+    expected = {} if gamma == 0 else {2: -18 * alpha * gamma}
+    assert delta_G1 == expected, (alpha, gamma, delta_G1, expected)
+    assert F(2, 5) * delta_G1.get(3, F(0)) == 0
+
+
 def check_for_parameters(nu, alpha):
     # A_r=alpha*c, A_theta=-alpha*sin(theta)/2.
     # C_r=2*nu*alpha*c + alpha^2*(3/4-9*c^2/4);
@@ -171,6 +201,8 @@ def main():
     for alpha in (F(1, 2), F(1), F(3, 2), F(-1)):
         check_leading_pressure(alpha)
         check_log_velocity_coefficients(alpha)
+        for gamma in (F(-2), F(-1), F(0), F(1, 2), F(3)):
+            check_l1_pressure_harmonic(alpha, gamma)
         for nu in (F(1, 2), F(1), F(3, 2), F(2)):
             check_first_correction(nu, alpha)
             check_for_parameters(nu, alpha)
@@ -178,7 +210,8 @@ def main():
     print("G1_l=3 = -93/10 * alpha^3 * P3; L3 = -93/70 * alpha^3 * P3")
     print("E = alpha^3 * ((93/35) P3 e_r - (93/140) grad_S(P3))")
     print("Log-velocity divergence and drift/pressure cancellation checked.")
-    print("Coefficients are independent of positive viscosity; formal asymptotics only.")
+    print("Axisymmetric l=1 pressure-dipole contribution has zero l=3 projection.")
+    print("Resonant coefficient is independent of positive viscosity; formal asymptotics only.")
 
 
 if __name__ == "__main__":
