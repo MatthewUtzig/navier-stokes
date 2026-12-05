@@ -42,3 +42,7 @@ The registered original x24/coordinator endpoint was not confirmed reachable in 
 ## Explicit limitations
 
 This status note records a point-in-time reachability/configuration inspection. It does not claim that the four-worker fleet was initialized, that subagents ran, or that one hour of distributed computation was completed. Resume only after authorized worker admission is restored.
+
+## GitHub review state
+
+The research branch is pushed to the fork and updates the existing open pull request #11 against `tristanbuckmaster/navier-stokes` (`main`). The PR is open, reports `mergeable: UNKNOWN`, has no review decision, and exposes no status checks in the inspected response. Do not force-merge or merge upstream without a fresh mergeability/check review and maintainer approval. The fork branch is clean and tracks `origin/research/periodic-profile-enstrophy-balance-20261205`.
