@@ -77,3 +77,20 @@ This check is prior to any attempt to infer a sign for the renormalized energy.
 The calculation assumes a sufficiently differentiable homogeneous leading tail and a pressure expansion whose leading order is \(r^{-2}\). It does not show that the degree-one source projection is nonzero for any admissible profile. The projection may vanish due to divergence-free structure or additional symmetries; that must be proved for the specific profile class.
 
 **Conclusion:** the leading pressure equation has a degree-one angular resonance. The pure-power cubic far-field ansatz therefore carries an explicit three-component compatibility condition. If it fails, logarithmic pressure terms enter at the same stage and alter the next-order profile analysis.
+
+
+## 6. Reconciliation with the formal profile hypotheses
+
+The pinned Lean profile structure in `navier-stokes-interface-audit/lean/Breakdown/Profile/StatementsSlice.lean` defines `IsSimilarityProfile` with the uniform bounds
+\[
+\|D^jW(s,y)\|\le C(1+|y|)^{-j-1},\qquad j=0,1,2,
+\]
+and
+\[
+\|\nabla q(s,y)\|\le C(1+|y|)^{-3}.
+\]
+The same definition requires smoothness, the similarity residual equation, and incompressibility. The pressure-gradient bound is an explicit hypothesis; it is not derived merely from the velocity decay in that structure. The source implementation is in `Breakdown/Profile/Slice.lean`, where the pressure-gradient estimate is used directly in the similarity-derivative bound.
+
+This gives a useful conditional test. If a leading homogeneous velocity tail \(a=r^{-1}A(\theta)\) exists with enough derivative convergence to pass to the pressure Poisson equation, then a nonzero degree-one component of \(G_A\) would force an \(r^{-2}\log r\) pressure term. Its gradient is of order \(r^{-3}\log r\), which violates the formal uniform \(C(1+r)^{-3}\) pressure-gradient bound. Hence any such asymptotic leading field compatible with the formal profile hypotheses must satisfy \(\Pi_{\ell=1}G_A=0\).
+
+Important limitation: the formal profile structure supplies upper bounds, not the homogeneous asymptotic expansion \(W=r^{-1}A+o(r^{-1})\), nor convergence of derivatives to a limiting angular field. The compatibility condition is therefore not yet an unconditional theorem about the profile. First prove existence of the leading angular trace and convergence strong enough to pass to the pressure Poisson equation; only then apply the degree-one projection test.
