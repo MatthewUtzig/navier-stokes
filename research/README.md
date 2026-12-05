@@ -544,7 +544,8 @@ These are outer-tail coefficient and selection-rule calculations only. They do n
 - [Mean-zero periodic Sobolev bound](DSS_PERIODIC_RESOLVENT_SOBOLEV_BOUND_20261205.md) establishes the sharp nonzero-mode (H^r) resolvent constant and the derivative multiplier bound.
 - [Floquet-shifted resolvent](DSS_FLOQUET_SHIFTED_RESOLVENT_20261205.md) incorporates constant skew-adjoint angular phase generators; the correct gap is measured against the shifted spectrum, not the untwisted temporal frequency.
 - [Periodic monodromy resolvent](DSS_PERIODIC_MONODROMY_RESOLVENT_20261205.md) handles time-dependent, potentially noncommuting skew-adjoint generators through the one-period unitary evolution and its fixed space.
-- Exact-rational finite-mode checkers: `check_dss_periodic_coefficient_resolvent.py`, `check_dss_periodic_resolvent_sobolev.py`, `check_dss_floquet_shifted_resolvent.py`, and `check_dss_periodic_monodromy.py`.
+- [Uniform H1 monodromy resolvent bound](DSS_PERIODIC_MONODROMY_H1_RESOLVENT_BOUND_20261205.md) upgrades the boundary map to an explicit periodic H1 estimate for bounded skew-adjoint K(s), with the exact nonresonant monodromy gap and a gauge-fixed resonant estimate.
+- Exact-rational finite-mode checkers: `check_dss_periodic_coefficient_resolvent.py`, `check_dss_periodic_resolvent_sobolev.py`, `check_dss_floquet_shifted_resolvent.py`, `check_dss_periodic_monodromy.py`, and `check_dss_periodic_monodromy_h1_resolvent.py`.
 
 These are coefficient-level ODE and finite-dimensional evolution lemmas. Their application to a Navier–Stokes DSS profile remains conditional on deriving the coefficient equations, co-moving frame, pressure matching, and controlled asymptotic remainder from the PDE.
 
