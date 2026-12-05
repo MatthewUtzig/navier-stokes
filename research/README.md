@@ -181,3 +181,8 @@ Run the regression with:
 
 ## Lean profile to vorticity-enstrophy bridge
 - [Lean-to-enstrophy bridge audit](LEAN_PROFILE_TO_ENSTROPHY_BRIDGE_AUDIT_20261205.md) maps the strong DSS profile hypotheses to the nontrivial-profile enstrophy lemma, checks the vorticity drift sign and cutoff flux powers, and isolates the still-unformalized enstrophy identity.
+
+
+## Canonical-pressure zero-trace DSS bridge
+- [Canonical Riesz-pressure control in the zero-trace DSS bootstrap](ZERO_TRACE_CANONICAL_PRESSURE_HMINUS1_20261205.md) proves the canonical pressure estimate in global homogeneous `H^-1` under the stated `W=O(r^-1)` tail and Riesz-pressure gauge, then records its logarithmic-annulus pullback and conditional zero-trace consequences.
+- `check_zero_trace_canonical_pressure_hminus1.py` checks the multiplier normalization, exact rational contraction inequalities, annular scaling, interpolation exponents, and critical `L^3` tail powers. It does not prove the analytic PDE hypotheses or profile existence.
