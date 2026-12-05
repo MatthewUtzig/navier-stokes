@@ -655,3 +655,8 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - [Local period-error stability implies BKM divergence](DSS_LOCAL_PERIOD_ERROR_TO_BKM_TRANSFER.md) weakens global homogeneous-\dot H^1 tracking to an eventual per-period local curl-error budget on the finite ball carrying positive profile vorticity mass. The exact-rational checker and unit tests certify only the scalar bound propagation; the profile mass and local error receipt remain analytic inputs. This is a conditional transfer theorem, not a blow-up construction.
 - Run: `python3 -B research/test_dss_local_period_error_to_bkm_transfer.py`.
+## Swirl-dependent cancellation of the first axisymmetric pressure resonance
+
+- [Swirl-dependent first pressure resonance](AXISYMMETRIC_SWIRL_PRESSURE_RESONANCE_20261205.md) extends the no-swirl \(r^{-1}\) axisymmetric tail calculation by including an azimuthal swirl component. The first \(l=3\) pressure source becomes \(-93\alpha^3/10+18\alpha\sigma^2\), independent of viscosity and the harmonic \(l=1\) pressure dipole.
+- The forced \(r^{-4}\log r\,P_3\) pressure coefficient is \(L_3=3\alpha(60\sigma^2-31\alpha^2)/70\), so this first resonance cancels at \(\sigma^2/\alpha^2=31/60\). The result is conditional on the stated stationary, differentiated axisymmetric far-field expansion; it does not show that the actual DSS profile has this tail or ratio.
+- Exact-rational companion: check_axisymmetric_swirl_pressure_resonance.py checks 240 parameter tuples; test_axisymmetric_swirl_pressure_resonance.py contains 17 tests. Both use only the Python standard library.
