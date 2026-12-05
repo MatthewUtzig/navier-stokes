@@ -289,3 +289,9 @@ Run the regression with:
 ## Pointwise logarithmic L3 blow-up sequence
 - [Pointwise sequence extraction from the DSS physical L3 phase-set bound](DSS_POINTWISE_L3_LOG_SEQUENCE_20261205.md) selects one physical time from each positive-measure geometric window and obtains an explicit logarithmic lower bound on the cube of the critical L3 norm.
 - Exact-rational sequence checker: `check_dss_pointwise_l3_log_sequence.py`.
+
+
+## Physical-time exponential-window correction
+
+- [Physical-time exponential window floor correction](PHYSICAL_TIME_EXPONENTIAL_WINDOW_FLOOR_CORRECTION.md) corrects the invalid reciprocal-polynomial lower bound sometimes inferred from similarity-time phase sets. The valid physical-time measure bound decays geometrically; an exact-rational positive enclosure is supplied for reproducible interval bookkeeping.
+- `check_physical_time_exponential_window_floor.py` validates the rational enclosure factors and positivity for representative rational window lengths. It does not verify the underlying PDE phase-set estimate or prove a blow-up theorem.
