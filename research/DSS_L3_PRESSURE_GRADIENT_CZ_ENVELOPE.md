@@ -66,10 +66,10 @@ Substitution into the parent local estimate gives the sufficient bound
 L_R^{\rm PDE}
 \le \nu A_2(R)+A_\infty(R)A_1(R)
 +\frac R2A_1(R)+\frac12A_0(R)
-+6C_{R,3}A_\infty^{\rm glob}A_1^{\rm glob}.
++3\sqrt3 C_{R,3}A_\infty^{\rm glob}A_1^{\rm glob}.
 }
 \]
-This replaces the separately certified local pressure-gradient term by two global velocity envelopes and a fixed Calderón–Zygmund operator constant.
+Using the divergence-free reduction in Section 7, this replaces the separately certified local pressure-gradient term by two global velocity envelopes and a fixed Calderón–Zygmund operator constant, with the reduced three-composition prefactor.
 
 ## 5. Hypotheses that remain substantive
 
