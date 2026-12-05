@@ -103,6 +103,14 @@ the best single impulse gives \(-1/6\), and the PR's split schedule gives \(-7/2
 \]
 Thus the two-impulse counterexample is not merely a counterexample to single-impulse concentration: the entire nonnegative-measure control problem has an exact solution with at most two endpoint atoms.
 
+## Pointwise lower envelope
+
+For \(m_0>0\), \(D<m_0\), and \(b=m_0-D\), the same linearization proof applies on every prefix \([0,t]\). For every \(t<T_*=(\kappa b)^{-1}\),
+\[
+m(t^+)\ge\frac{b}{1-\kappa bt}.
+\]
+This remains valid when \(D\) is only an upper bound, \(\mu([0,T])\le D\): the proof uses the full budget \(D\), even if some of it is never spent. The lower envelope diverges as \(t\uparrow T_*\). Thus the scalar model has a sharp budget-only survival barrier, not merely a terminal-state estimate.
+
 ## PDE interface and limitations
 
 This result closes only the scalar measure-control subproblem. A Q5 application still has to derive the correct distributional comparison, for example an observable \(M\) satisfying

@@ -99,6 +99,24 @@ def check_parameter_case(m0, horizon, debt, kappa=F(1), units=8):
             "linearized/direct Riccati recurrence mismatch",
             m0, horizon, debt, kappa, atoms, observed, direct,
         ))
+        if F(m0) > 0 and F(debt) < F(m0):
+            residual = F(m0) - F(debt)
+            for prefix_time in times:
+                if F(kappa) * prefix_time * residual < 1:
+                    prefix_atoms = [(t, d) for t, d in atoms if t <= prefix_time]
+                    prefix = terminal_from_atoms(m0, prefix_time, prefix_atoms, kappa)
+                    direct_prefix = terminal_direct_from_atoms(
+                        m0, prefix_time, prefix_atoms, kappa
+                    )
+                    require(prefix == direct_prefix, (
+                        "prefix recurrence mismatch", prefix_time, prefix, direct_prefix
+                    ))
+                    if prefix is not None:
+                        barrier = residual / (1 - F(kappa) * prefix_time * residual)
+                        require(prefix >= barrier, (
+                            "prefix state beats pointwise budget barrier",
+                            m0, horizon, debt, kappa, prefix_time, prefix, barrier,
+                        ))
         if expected is None:
             require(observed is None, (
                 "finite schedule contradicts no-survival case",
