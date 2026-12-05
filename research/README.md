@@ -523,3 +523,20 @@ Run the regression with:
 - [Two-mode axisymmetric pressure resonance audit](DSS_PRESSURE_L3_RESONANCE_TWO_MODE_AUDIT_20261205.md) generalizes the pure-l=1 r^-1 tail calculation to a divergence-free l=1+l=2 no-swirl tail. It derives the r^-3 velocity correction from the backward similarity dilation operator and the r^-5 pressure source from the next coefficient equation. The first P3 pressure resonance is the exact cubic compatibility polynomial in the two tail amplitudes, viscosity, and the harmonic pressure dipole; it can cancel for nonzero mixed modes, so the one-mode logarithm is not a universal obstruction.
 - Exact-rational checker: check_dss_pressure_l3_resonance_two_mode.py; it verifies the leading pressure source, pressure solve, divergence constraints, cross-interaction, and P3 projection using only fractions.Fraction.
 - Independent cylindrical-coordinate regression: check_dss_pressure_l3_resonance_cylindrical.py re-derives the vector Laplacian and quadratic cross-interaction from cylindrical derivatives and compares them with the spherical formulas over 226 exact-rational parameter cases. This is a coordinate-level algebra check, not a profile or blow-up proof.
+
+## L=3 pressure-resonance selection rules
+- [DSS pressure L3 selection rules](DSS_PRESSURE_L3_SELECTION_RULES_20261205.md) gives parity, SO(3) triangle, azimuthal-index, and C_N necessary conditions for the first r^-4 P3 pressure logarithm. For N>=4, a C_N-symmetric profile can source only the axisymmetric pressure component M=0, although non-axisymmetric velocity modes can contribute through cancelling m-indices.
+- Integer-only checker: `check_dss_pressure_l3_selection_rules.py`. It tests pair/triad selection predicates and the N=38 examples; allowed couplings are not asserted to have nonzero coefficients.
+
+## Toroidal-mode pressure-resonance parity
+- [Toroidal parity in the DSS pressure L=3 resonance](DSS_PRESSURE_L3_TOROIDAL_PARITY_20261205.md) extends the poloidal-only selection rules to toroidal vector spherical harmonics. It identifies additional parity-permitted channels; the companion [axisymmetric toroidal–dipole cancellation](DSS_AXISYMMETRIC_TOROIDAL_DIPOLE_CANCELLATION_20261205.md) shows that the T30 pressure-dipole cross term is nevertheless divergence-free.
+- Integer-only checker: `check_dss_pressure_l3_toroidal_parity.py`; it validates poloidal/toroidal parity, triangle, and C_38 azimuthal filters. Permitted channels still require exact coefficient evaluation.
+
+## Axisymmetric toroidal–dipole cancellation
+- [Axisymmetric toroidal–pressure-dipole cancellation](DSS_AXISYMMETRIC_TOROIDAL_DIPOLE_CANCELLATION_20261205.md) computes the exact cross term between an axisymmetric toroidal mode and the harmonic pressure dipole. It is purely azimuthal and divergence-free, so the parity-permitted T30 dipole channel produces no scalar pressure source.
+- Exact-rational checker: `check_dss_axisymmetric_toroidal_dipole_cancellation.py`; it reconstructs Legendre polynomials and verifies the T3 angular factor.
+
+## Poloidal pressure-dipole L=3 coefficients
+- [Axisymmetric poloidal pressure-dipole coupling](DSS_AXISYMMETRIC_POLOIDAL_PRESSURE_DIPOLE_L2_L4_20261205.md) derives the exact general degree-ell source, reduces it to adjacent Legendre degrees `ell±1`, and shows the only axisymmetric poloidal dipole contributions to P3 are `-6 beta a2` and `-20 beta a4`. It matches the earlier P2 coefficient and adds the P4 channel.
+- Exact-rational checker: `check_dss_axisymmetric_poloidal_pressure_dipole_l2_l4.py`; it compares direct and Legendre-ODE-simplified sources for ell=1..10 and computes exact P3 projections.
+

@@ -1,6 +1,6 @@
 # Moana Kernal: four-x24 worker admission and runtime design
 
-This directory contains a conservative admission-gate prototype for coordinating four 24-vCPU x24 workers from an x48 coordinator. It is deliberately separate from the installed Moana/Kukulu release until its live worker schema and enrollment process are confirmed.
+This directory contains a conservative admission-gate prototype for coordinating four heterogeneous X24 worker instances from an X48 coordinator. The worker manifest records their actual 64- or 96-core allocations. The preflight and resource governor are read-only safeguards, deliberately separate from the installed Moana/Kukulu release until its live worker schema and enrollment process are confirmed.
 
 ## Current operational finding
 
@@ -73,3 +73,24 @@ This allows the same orchestration kernel to host later math/physics domains wit
 7. Only then assign the certificate, pressure, log-periodic-tail, and independent-review research slices.
 
 Until steps 1–4 pass, no x24 compute is dispatched. This avoids bypassing Moana's scheduler or guessing at worker credentials and network topology.
+
+## Advisory resource governor
+
+`resource_governor.py` has two read-only operations:
+
+- `snapshot` collects local CPU utilization, load per core, CPU/I/O pressure, available memory, scratch/data free space, and D-state process counts. It reads procfs and filesystem metadata only; it makes no network calls and writes no files.
+- `advise` evaluates a coordinator snapshot and four worker snapshots against the manifest resource policy and the existing identity/private-route preflight. It returns `READY_FOR_SIGNED_LEASE_REVIEW` or `HOLD`; `dispatch_enabled` is always false.
+
+Example local snapshot:
+
+    python3 -B infra/moana-kernel/resource_governor.py snapshot --scratch-path /srv/x24-1-scratch --data-path /srv/x24-1/data --interval 1
+
+Example fleet evaluation:
+
+    python3 -B infra/moana-kernel/resource_governor.py advise --manifest infra/moana-kernel/workers.template.json --coordinator-snapshot coordinator.json --worker-snapshots workers.json
+
+The resource policy is read from `resource_policy` in `workers.template.json`. Missing, malformed, non-finite, stale, or over-threshold telemetry fails closed. The governor caps active workers at two, checks scratch-device separation and per-job resource budgets, and never starts, stops, or dispatches processes. A positive recommendation is only a precondition for signed-lease review; it is not worker identity, route verification, or authorization.
+
+Run the standard-library regression suite with:
+
+    python3 -B -m unittest discover -s infra/moana-kernel -p 'test_*.py' -v
