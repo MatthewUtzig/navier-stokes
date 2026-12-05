@@ -26,6 +26,8 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 
 ## DSS analytical audits
 
+- [BETCHOV_PEAK_TO_PERIOD_ENSTROPHY_FLOOR.md](BETCHOV_PEAK_TO_PERIOD_ENSTROPHY_FLOOR.md) — valid peak-persistence argument converting the pointwise enstrophy peak into a profile-constant-dependent period-integrated floor, without the invalid time-Hölder step.
+
 - [BETCHOV_TIME_HOLDER_OBSTRUCTION.md](BETCHOV_TIME_HOLDER_OBSTRUCTION.md) — exact smooth synchronized-spike counterexample showing that the unweighted time-Hölder step in PR #77 is invalid; records the valid peak-factor repair and the already-merged residual-budget result in PR #230. The checker verifies scaling only, not a Navier–Stokes counterexample.
 
 - [Finite-radius critical-tail coefficient enclosure](FINITE_RADIUS_CRITICAL_TAIL_COEFFICIENT_ENCLOSURE_20261205.md) — corrected sign; lower/upper L bounds use E-4 nu G and explicitly retain the zero-trace branch when the certified lower endpoint is zero.
