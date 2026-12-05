@@ -534,3 +534,13 @@ Run the regression with:
 - Exact-rational/integer-only checkers: `check_dss_axisymmetric_poloidal_pressure_dipole_l2_l4.py`, `check_dss_axisymmetric_toroidal_dipole_cancellation.py`, `check_dss_pressure_l3_selection_rules.py`, and `check_dss_pressure_l3_toroidal_parity.py`.
 
 These are outer-tail coefficient and selection-rule calculations only. They do not certify a global DSS profile, close the profile equations, establish stability, or prove finite-time blow-up.
+
+## Periodic DSS coefficient resolvents and monodromy
+- [Periodic coefficient forcing audit](DSS_PERIODIC_COEFFICIENT_FORCING_AUDIT.md) records why periodicity alone does not imply coefficient stationarity: a nonconstant periodic forcing generally produces a nonconstant periodic response.
+- [Quantitative periodic coefficient resolvent](DSS_PERIODIC_COEFFICIENT_RESOLVENT_LEMMA_20261205.md) gives the exact Fourier-mode inverse and separates the resonant mean from nonzero modes.
+- [Mean-zero periodic Sobolev bound](DSS_PERIODIC_RESOLVENT_SOBOLEV_BOUND_20261205.md) establishes the sharp nonzero-mode (H^r) resolvent constant and the derivative multiplier bound.
+- [Floquet-shifted resolvent](DSS_FLOQUET_SHIFTED_RESOLVENT_20261205.md) incorporates constant skew-adjoint angular phase generators; the correct gap is measured against the shifted spectrum, not the untwisted temporal frequency.
+- [Periodic monodromy resolvent](DSS_PERIODIC_MONODROMY_RESOLVENT_20261205.md) handles time-dependent, potentially noncommuting skew-adjoint generators through the one-period unitary evolution and its fixed space.
+- Exact-rational finite-mode checkers: `check_dss_periodic_coefficient_resolvent.py`, `check_dss_periodic_resolvent_sobolev.py`, `check_dss_floquet_shifted_resolvent.py`, and `check_dss_periodic_monodromy.py`.
+
+These are coefficient-level ODE and finite-dimensional evolution lemmas. Their application to a Navier–Stokes DSS profile remains conditional on deriving the coefficient equations, co-moving frame, pressure matching, and controlled asymptotic remainder from the PDE.
