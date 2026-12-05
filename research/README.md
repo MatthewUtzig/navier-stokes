@@ -327,3 +327,8 @@ Run the regression with:
 
 - [Finite-rotation symmetry gaps for DSS radial tails](DSS_FINITE_ROTATION_GROUP_SPECTRAL_GAPS_20261205.md) classifies the first invariant spherical-harmonic degree for all finite rotation groups in three dimensions: cyclic, dihedral, tetrahedral, octahedral, and icosahedral. It converts each exact gap into the sharp quintic-cutoff energy coefficient. Application to the published profile remains conditional on its actual certificate symmetry group.
 - Exact-integer/Fraction checker: `check_finite_rotation_group_spectral_gaps.py`; no floating-point trigonometry or external packages are used.
+
+## Exact rational O(3) symmetry verifier
+
+- [Exact O(3) symmetry verification for DSS harmonic gaps](DSS_EXACT_ORTHOGONAL_GROUP_HARMONIC_GAPS_20261205.md) extends the named finite-rotation classification to arbitrary finite groups supplied as exact rational orthogonal matrices, including improper transformations. It verifies group closure and computes invariant-harmonic dimensions by exact Chebyshev character recurrence.
+- Exact matrix/character regression: `check_exact_orthogonal_group_harmonic_gaps.py`; it cross-checks tetrahedral and octahedral matrix averages against the independent class formulas.
