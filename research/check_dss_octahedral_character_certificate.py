@@ -24,15 +24,15 @@ def invariant_dimension(ell: int) -> int:
 
 def run() -> None:
     assert [invariant_dimension(k) for k in range(5)] == [1, 0, 0, 0, 1]
-    assert invariant_dimension(0) == 1  # constants
-    assert invariant_dimension(4) == 1  # first nonconstant invariant
+    assert invariant_dimension(0) == 1
+    assert invariant_dimension(4) == 1
     for ell in range(257):
         d = invariant_dimension(ell)
         assert d >= 0
         assert isinstance(d, int)
         assert invariant_dimension(ell + 12) == invariant_dimension(ell) + 1
-    # The degree-four invariant improves the cutoff envelope:
-    # (10/7 + 40/20) / (10/7 + 40/2) = (24/7)/(150/7) = 4/25.
+    # For H4=sum(x_i^4)-(3/5)r^4, Delta H4=(12-3*20/5)r^2=0.
+    assert Fraction(12) - Fraction(3, 5) * 20 == 0
     unrestricted = Fraction(150, 7)
     octahedral = Fraction(24, 7)
     assert octahedral / unrestricted == Fraction(4, 25)
@@ -46,4 +46,4 @@ def run() -> None:
 
 if __name__ == "__main__":
     run()
-    print("PASS: octahedral invariant dimensions and DSS cutoff factor")
+    print("PASS: octahedral invariant dimensions, H4 harmonicity, and DSS cutoff factor")
