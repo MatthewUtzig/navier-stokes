@@ -106,3 +106,6 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 
 - research/APPENDIX_B_INTERFACE_SURFACE_TERM.md gives an explicit C5 bump and exact positive order-epsilon coefficient for the Appendix B.1 plane-jump term; its checker verifies the surface contribution only, not the complete (B.20) inequality.
+
+- `research/DILATION_DEFECT_TEMPORAL_MOMENT_CLOSURE.md` derives a conditional profile-equation estimate that bounds the cubic temporal dissipation moment using the combined similarity transport derivative `T W = ∂s W + 1/2(y·∇W + W)`, then closes the weighted strain second-moment bound. It derives the necessary transport law for an `r^-1` log-periodic far-field trace and an annular counterexample showing the paper's listed C1/energy bounds alone do not control `T W ∈ L^3_s L^2_y`; a PDE or certificate derivative bound is still required.
+- `research/check_dilation_defect_temporal_closure.py` checks the interpolation exponents and Young-square identity with exact rational arithmetic; it is an algebra checker, not a PDE proof.
