@@ -11,7 +11,7 @@ Let \(Z(s,\rho,\theta)=rW(s,r\theta)\), \(\rho=\log r\), be the rescaled profile
 \qquad
 \mathcal R=\mathcal N(Z)+\mathcal G(\Pi)-\nu\mathcal LZ,
 \]
-where \(\Pi=r^2Q\) is the canonically normalized rescaled pressure and \(\mathcal L\) is a second-order spatial operator with smooth bounded coefficients on compact cylinders.
+where \(\Pi=r^2p\) is the canonically normalized rescaled pressure and \(\mathcal L\) is a second-order spatial operator with smooth bounded coefficients on compact cylinders.
 
 Assume:
 
@@ -22,9 +22,9 @@ Assume:
    \le C_I(1+s)^m,\qquad s\ge s_0.
    \]
    Here \(W^{-2}\) is the dual of \(W^{2,1}_0\) on the three-dimensional cylinder. A sufficient condition is a polynomial-in-\(\rho\) bound on the canonical pressure value \(\Pi\), together with the first-order tail bounds: the nonlinear term is locally bounded, the pressure gradient is a first distributional derivative of \(\Pi\), and the viscous term is a second distributional derivative of bounded \(Z\).
-3. **DSS covariance:** for a period \(P>0\) and orthogonal map \(Q\),
+3. **DSS covariance:** for a period \(P>0\) and orthogonal map \(O\),
    \[
-   Z(s+P,\rho,\theta)=QZ(s,\rho,Q^{-1}\theta).
+   Z(s+P,\rho,\theta)=OZ(s,\rho,O^{-1}\theta).
    \]
 4. **Positive shell trace:** the preceding positive-trace theorem supplies
    \[
@@ -99,7 +99,7 @@ Fix \(\xi\) and choose \(\rho_n=\xi+nP/2\). For \(s\in[0,P]\), the characteristi
 \[
 \rho_n-\frac{s+nP}{2}=\xi-\frac{s}{2}.
 \]
-DSS covariance and orthogonality of \(Q\) give
+DSS covariance and orthogonality of \(O\) give
 \[
 \int_{S^2}|Z(s,\rho_n,\theta)|^2\,d\theta
 =
@@ -116,7 +116,7 @@ This is the positive trace of the unique tangent. It is a period average; it doe
 
 The DSS relation also passes to the limit:
 \[
-F(\xi-P/2,\theta)=QF(\xi,Q^{-1}\theta).
+F(\xi-P/2,\theta)=OF(\xi,O^{-1}\theta).
 \]
 In particular, the angular energy of \(F\) is \(P/2\)-periodic.
 
