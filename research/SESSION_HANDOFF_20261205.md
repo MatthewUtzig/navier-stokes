@@ -37,3 +37,42 @@
 4. Improve the independent verifier only with Arb-supported outward-rounded operations and tests; avoid unverified interval endpoint comparisons.
 5. Run the Lean comparator/build on a properly admitted x24 worker, respecting Moana CPU admission and VPC-only artifact transfer.
 6. Keep forced and unforced blow-up claims separate; no result in this handoff establishes an unforced singularity.
+
+
+## Continuation update — 2026-12-05 07:55 UTC
+
+### Mathematical and repository progress
+
+- Merged PR #1 (`9b258493`): added an exact-rational compact-support interface-jump witness and regression script. The script verifies m=4,6,8 with Fraction arithmetic.
+- Merged PR #2 (`ccf9ed7`): extended self-similar derivative/Lp scaling and critical-exponent bookkeeping.
+- Merged PR #4 (`727a153`): proved that a nonzero periodic profile with positive critical-norm mass over one similarity period forces divergence of the terminal critical Serrin integral, without requiring a pointwise-in-s lower bound. The p=6, q=4 case is tied to the weak-profile conditions in `lean/Challenge.lean`.
+- The shared research fork also now contains the periodic-profile enstrophy balance (merge `d33d76c`) and higher-derivative mixed-norm scaling/regression (merge `2191881`). These are conditional identities and diagnostics, not a completed blow-up proof.
+- The canonical fork `main` was fast-forwarded to `2191881` during this continuation. The checkout `/home/ubuntu/navier-stokes-upstream` is the working repository; no upstream `tristanbuckmaster/navier-stokes` source files were changed.
+
+### Validation actually run
+
+On x48, each Python regression was run at low priority pinned to one CPU, followed by byte-compilation and `git diff --check`:
+
+- `research/verify_interface_jump_witness.py` — passed for m=4,6,8.
+- `research/check_critical_mixed_norm_scaling.py` — passed.
+- `research/check_derivative_mixed_norm_scaling.py` — passed.
+- `research/check_periodic_profile_enstrophy_balance.py` — passed for d=2,3,4.
+- `research/verify_similarity_chain_rule.py` — passed three manufactured-profile cases.
+- `python3 -m py_compile research/*.py` and `git diff --check` — passed.
+
+No full Lean build or external Arb/FLINT certificate replay was run. The certificate is not present in the checkout.
+
+### Fleet / Moana / Kernal
+
+- The live topology audit is recorded in `research/FLEET_EXECUTION_STATUS_20261205.md`.
+- x48 has no installed `moana-fleet`/`kukulu-fleet` command, wrapper, or user worker config. x24-01 and x24-02 lack worker config/wrappers. x24-original has pinned release files/wrappers but lacks the required worker configuration; no credentials were synthesized or copied.
+- The prior Moana audit records a policy/enrollment mismatch and zero eligible workers. No Moana jobs, compiles, cross-host transfers, or worker process changes were attempted in this continuation. No AI subagent-spawn endpoint was exposed.
+- Keep the Moana Kernal as a design roadmap. Exact-rational scripts have not shown a CPU bottleneck; no Zig port or custom assembly is justified. Preserve Python as the reference oracle and require a measured hot loop, deterministic parity tests, signed/hashed artifacts and rollback before any kernel promotion.
+
+### Remaining blockers and next smallest task
+
+1. Restore/confirm the exact authorized worker identity/config and align the enrolled worker policy with the coordinator policy; obtain a fresh authenticated admission snapshot before dispatch.
+2. Continue the end-to-end certificate -> Appendix B -> Lean predicates -> profile -> solution audit when the actual certificate, manifest and verifier artifacts are available.
+3. Extend the period-averaged profile identities only where the hypotheses and boundary terms are explicitly justified; keep numerical candidates separate from proofs.
+
+This continuation did not run for a full hour. No claim of one-hour execution is made; the fleet admission blocker prevents the requested distributed session, and no background compute was left running.
