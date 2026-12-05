@@ -58,6 +58,32 @@ class IntervalTests(unittest.TestCase):
         self.assertEqual(product.lo, Fraction(-6))
         self.assertEqual(product.hi, Fraction(8))
 
+    def test_exact_rational_scalar_arithmetic_is_supported(self):
+        value = Interval(Fraction(1), Fraction(2))
+        self.assertEqual(
+            value * Fraction(1, 4),
+            Interval(Fraction(1, 4), Fraction(1, 2)),
+        )
+        self.assertEqual(
+            Fraction(2) * value,
+            Interval(Fraction(2), Fraction(4)),
+        )
+        self.assertEqual(
+            value + Fraction(1),
+            Interval(Fraction(2), Fraction(3)),
+        )
+        self.assertEqual(
+            Fraction(3) - value,
+            Interval(Fraction(1), Fraction(2)),
+        )
+
+    def test_interval_scalar_arithmetic_rejects_float_and_boolean(self):
+        value = Interval(Fraction(1), Fraction(2))
+        for scalar in (0.5, True):
+            with self.subTest(scalar=scalar):
+                with self.assertRaises(TypeError):
+                    value * scalar
+
 
 class B40Tests(unittest.TestCase):
     def test_exact_diagonal_identity_passes(self):
