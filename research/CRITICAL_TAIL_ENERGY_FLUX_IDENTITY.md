@@ -177,3 +177,10 @@ See WEAK_RADIAL_ENERGY_FLUX_CLOSURE.md for the shell identity and dominated-conv
 ## 8. Audit boundary
 
 The sign-corrected finite-part identity and the weak radial-flux closure establish \(L\ge0\) and quantitative trace control. They do not alone exclude \(L=0\). A strict-positivity claim must supply an independent zero-trace exclusion argument; it cannot use nonnegativity of \(E\) against a negative limiting constant.
+
+
+## 9. Strict positivity under annular time regularity
+
+The finite-part identity alone yields \(L\ge0\). Under the canonical-pressure annular time-modulus estimate and the weak radial shell-average rate, the zero-trace case is excluded for a nonzero profile: the cap-time argument gives \(W=O(r^{-11/9})\), hence a bounded \(L^3\) mild solution, contradicting the nonzero DSS blow-up sequence by the \(L^3\) continuation criterion. See DSS_ZERO_TRACE_EXCLUSION_FROM_SHELL_AVERAGE_AND_TIME_REGULARITY.md.
+
+Accordingly \(L>0\) for profiles satisfying all of those additional hypotheses. This is a conditional property of a profile; it does not construct one.
