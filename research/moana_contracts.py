@@ -5,6 +5,7 @@ artifact-transfer, or Git operations.
 """
 from __future__ import annotations
 
+import math
 import re
 from typing import Any, Mapping
 
@@ -201,7 +202,12 @@ def validate_result_manifest(
         errors.append("invalid:exit_code")
     for key in ("elapsed_seconds", "cpu_seconds"):
         value = result.get(key)
-        if not isinstance(value, (int, float)) or isinstance(value, bool) or value < 0:
+        valid_number = (
+            type(value) is int and value >= 0
+        ) or (
+            type(value) is float and math.isfinite(value) and value >= 0
+        )
+        if not valid_number:
             errors.append(f"invalid:{key}")
     rss = result.get("peak_rss_bytes")
     if type(rss) is not int or rss < 0:
