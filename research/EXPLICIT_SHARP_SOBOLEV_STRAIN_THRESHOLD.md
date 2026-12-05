@@ -76,14 +76,23 @@ Equivalently, C_GN^3/(3 sqrt(3)) = 2/(3^(9/4) pi).
 
 ## 4. Explicit necessary profile amplitude
 
-The profile enstrophy identity is
-
-  (1/2) d/ds X(s)^2 + nu Y(s)^2 + (1/4) X(s)^2 = N(W(s)).
-
-Choose s_* at a maximum of X over one similarity-time period. If W is nonzero and spatially decaying, X_* = X(s_*) > 0. The identity and the nonlinear estimate imply
-
-  nu Y_*^2 + (1/4) X_*^2
-    <= [2/(3^(9/4) pi)] X_*^(3/2) Y_*^(3/2).
+Use the sign convention in STRAIN_STRETCHING_SHARP_BOUND.md:
+~~~text
+N(W) = integral (W dot nabla)W dot (-Delta W) dy
+     = integral partial_j W_k partial_k W_i partial_j W_i dy
+     = - integral omega dot S omega dy.
+~~~
+With this convention the profile enstrophy identity is
+~~~text
+(1/2) d/ds X(s)^2 + nu Y(s)^2 + N(W(s)) + (1/4) X(s)^2 = 0.
+~~~
+Choose \(s_*\) at a maximum of \(X\) over one similarity-time period. If \(W\) is nonzero and spatially decaying, \(X_*=X(s_*)>0\). At this maximum the identity gives
+\[
+\nu Y_*^2 + \frac14 X_*^2
+= -N(W(s_*))
+\leq |N(W(s_*))|
+\leq \frac{2}{3^{9/4}\pi}X_*^{3/2}Y_*^{3/2}.
+\]
 
 Put r = Y_*/X_*. The decay assumptions rule out Y_* = 0 for a nonzero profile. Rearranging,
 
