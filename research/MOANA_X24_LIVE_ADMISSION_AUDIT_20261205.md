@@ -38,3 +38,31 @@ Next steps:
 7. Expand to four workers only after each individual receipt passes.
 
 A private route is not a guarantee of zero AWS transfer charges. Cross-VPC traffic remains prohibited by the active policy.
+
+
+## Fresh endpoint observation — 2026-12-05 10:02 UTC
+
+A second read-only sample was taken across the four reachable ARM64-looking candidate endpoints and the X48 coordinator. It does not replace the canonical fleet roster and does not authorize dispatch.
+
+| Endpoint | vCPUs | Load average | Available RAM | Scratch observed | I/O PSI some avg10 | D-state | Decision |
+|---|---:|---:|---:|---|---:|---:|---|
+| ip-10-74-16-123 | 64 | 2.26 | 470 GiB | No persistent scratch mount shown | 0.00% | 0 | Resource candidate only; identity/scratch gates fail |
+| ip-10-74-16-152 | 96 | 21.55 | 345 GiB | /voltmp: 9 GiB free | 0.00% | 0 | Pause: scratch below 32 GiB; load high |
+| ip-10-74-16-24 | 96 | 4.81 | 344 GiB | /srv/x24-3: 670 GiB free | 0.00% | 0 | Best local research workspace; not enrolled |
+| ip-10-75-48-125 | 64 | 44.60 | 481 GiB | No persistent scratch mount shown | 0.00% | 0 | Not a canonical X24 identity; pause |
+| gary-i8g48 (X48) | 192 | 68.77 | 949 GiB | X48 scratch not queried in this sample | 4.87% | 34 | Coordination only |
+
+The 10:02 sample also showed x24-152 and x24-48 with numerous long-lived Git sessions; x24-24 had active Git operations. Do not kill or overwrite those sessions. X48 had 34 D-state processes and dozens of long-running sessions. CPU PSI was low at the sample time, but load, I/O pressure, and D-state counts still argue against launching large jobs there.
+
+The device registry showed three canonical X24 candidate identities in the prior fleet audit, plus the additional ip-10-75-48-125 endpoint whose canonical role remains unverified. Do not treat four reachable device records as four enrolled X24 workers.
+
+The updated policy now requires:
+- canonical identity attestation and a verified signed heartbeat;
+- private route, private application handshake, and verified transfer-cost path;
+- telemetry and heartbeat age at most 30 seconds;
+- load per vCPU at most 0.75, memory at least 16 GiB;
+- CPU and I/O PSI some avg10 at most 10%;
+- a verified persistent scratch mount with at least 32 GiB free;
+- unique worker IDs, nonnegative counters, finite telemetry, and exact Boolean policy flags.
+
+**Decision remains: dispatch disabled.** The current X24-D host is usable for local, low-footprint research in its existing checkout, but it is not an authenticated Moana worker. No inter-host artifact transfer or remote job dispatch was performed.
