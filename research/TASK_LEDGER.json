@@ -169,6 +169,16 @@
       "base_sha": "cf273131a00ac0e02a156d49e6b94a18b6915a01",
       "notes": "PR 762 records the time-integrated weighted stress-tail pressure transfer, recovers the 352/7 pointwise-envelope coefficient, adds the Hardy weighted-H1 receipt, and makes C_P,3 <= 27 explicit. The actual weighted tail, trajectory matching, exact profile, and blow-up remain unproved.",
       "pr": 762
+    },
+    {
+      "id": "NS-23",
+      "priority": "P0",
+      "title": "Add live root-filesystem and shared-memory telemetry to the Moana resource governor",
+      "status": "in_progress",
+      "branch": "research/NS-23-root-shm-resource-governor-20261205-gpt62",
+      "base_sha": "0e6b7c524947913be751bd042be76e1d58c34ad5",
+      "parent_task": "NS-12",
+      "notes": "The live snapshot previously omitted root free/capacity and /dev/shm telemetry, although the brokered admission schema already required shared-memory percentage. This subtask adds exact byte samples, a 64 GiB root floor, a 10% shared-memory reserve, exact byte/percentage consistency checks, and verification that /dev/shm is a distinct tmpfs mount. It is advisory only and does not authorize worker dispatch or resolve identity, lease, route, or admission holds."
     }
   ],
   "evidence_levels": [
