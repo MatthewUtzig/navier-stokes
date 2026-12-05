@@ -518,3 +518,7 @@ Run the regression with:
 
 - [Quantitative 1/r DSS tail implies logarithmic L3 mass](DSS_TAIL_QUANTITATIVE_L3_ENDPOINT.md) turns a nonzero leading coefficient on a positive phase-angle patch and a uniform O(r^-2) remainder into an explicit logarithmic lower bound for local L3 mass. It gives the radius R_M needed by the local-L2/H1 ESS endpoint argument and makes the exponential-in-M^3 radius cost explicit.
 - Exact-rational checker: `check_dss_tail_quantitative_l3_endpoint.py` verifies the remainder threshold, logarithmic-radius constants, and beta=1 radial-integrability threshold only; it does not verify the profile expansion or PDE hypotheses.
+
+## Two-mode axisymmetric pressure resonance
+- [Two-mode axisymmetric pressure resonance audit](DSS_PRESSURE_L3_RESONANCE_TWO_MODE_AUDIT_20261205.md) generalizes the pure-l=1 r^-1 tail calculation to a divergence-free l=1+l=2 no-swirl tail. The first P3 pressure resonance is the exact cubic compatibility polynomial in the two tail amplitudes, viscosity, and the harmonic pressure dipole; it can cancel for nonzero mixed modes, so the one-mode logarithm is not a universal obstruction.
+- Exact-rational checker: check_dss_pressure_l3_resonance_two_mode.py; it verifies the leading pressure source, pressure solve, divergence constraints, cross-interaction, and P3 projection using only fractions.Fraction.
