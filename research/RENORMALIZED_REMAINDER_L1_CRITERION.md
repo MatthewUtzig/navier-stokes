@@ -1,4 +1,4 @@
-# An exact L1 criterion for bounded renormalized critical-tail energy
+# An exact L1 sufficient condition for bounded renormalized critical-tail energy
 
 **Date:** 2026-12-05
 **Status:** conditional asymptotic lemma; no Navier–Stokes profile existence or blow-up claim.

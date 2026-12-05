@@ -19,7 +19,7 @@ V\cdot\theta=0,\qquad \operatorname{div}_{S^2}V=0.
 \]
 For any radial scalar function \(g(r)\), the field \(g(r)V(\theta)\) is divergence-free on \(r>0\): its radial component is zero and its tangential surface divergence is zero. In particular, both \(r^{-1}V\) and \(r^{-2}(\log r)^{-1}V\) are divergence-free.
 
-Choose a smooth radial function \(\phi\) that vanishes near the origin and equals one for \(r\ge r_0>1\), and set
+Choose \(1<r_1<r_0\) and a smooth radial function \(\phi\) with \(\phi=0\) for \(r\le r_1\) and \(\phi=1\) for \(r\ge r_0\). This keeps the support away from the logarithmic singularity at \(r=1\). Set
 \[
 W(x)=\phi(|x|)\left(|x|^{-1}
 +\frac{|x|^{-2}}{\log |x|}\right)V\left(\frac{x}{|x|}\right),
@@ -47,7 +47,7 @@ q=\frac{r^{-2}}{\log r}C=o(r^{-2}).
 \]
 The cross term between the leading tail and \(q\), after the radial volume factor, is exactly
 \[
-2\int_{r_0}^{R}r\int_{S^2}r^{-1}A\cdot q\,d\theta\,dr
+2\int_{r_0}^{R}r^2\int_{S^2}r^{-1}A\cdot q\,d\theta\,dr
 =2c\int_{r_0}^{R}\frac{dr}{r\log r}
 =\frac{16\pi}{3}|e|^2
 \bigl(\log\log R-\log\log r_0\bigr).
