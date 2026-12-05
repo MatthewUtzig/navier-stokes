@@ -32,7 +32,25 @@ def main() -> None:
     # converts squared L2 mass to L1-in-time L2 mass.
     assert F(1, 4) / F(1) == F(1, 4)
 
+    # Phase alignment: h remains in the relative Kato window while
+    # s_n+h has profile phase theta+h (not theta+theta+h).
+    period, delta, theta = F(1), F(1, 5), F(2, 7)
+    h0 = delta / 2
+    assert 0 < h0 < delta <= period
+    for n in range(5):
+        center = n * period + theta
+        for h in (h0, delta):
+            actual_phase = center + h
+            assert actual_phase - n * period == theta + h
+            assert actual_phase - center == h
+
+    # The logarithmic derivative of exp(-3h/4)/sqrt(1-exp(-h))
+    # is -3/4 - q/(2(1-q)) < 0 for q=exp(-h) in (0,1).
+    for q in (F(1, 100), F(1, 2), F(99, 100)):
+        assert -F(3, 4) - q / (2 * (1 - q)) < 0
+
     print("PASS: rational volume, phase-measure, energy-floor, and BKM factors")
+    print("PASS: relative Kato-window phase translation and C_R monotonicity")
     print("Scope: Sobolev/div-curl and dominated-convergence steps are analytic.")
 
 
