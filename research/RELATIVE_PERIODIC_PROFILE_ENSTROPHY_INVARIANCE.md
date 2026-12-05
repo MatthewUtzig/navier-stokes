@@ -1,7 +1,6 @@
 # Relative-periodic invariance of self-similar profile balances
 
 **Date:** 2026-12-05
-
 **Status:** conditional analytic extension of the periodic-profile identities; not a profile-existence or blow-up theorem.
 **Target:** smooth unforced 3D incompressible Navier–Stokes profiles on \(\mathbb R^3\).
 
@@ -13,11 +12,11 @@ Let \(W(s,y)\) solve the backward self-similar profile equation
 +\tfrac12(y\cdot\nabla)W+\tfrac12W+\nabla q=0,
 \qquad \nabla\cdot W=0.
 \]
-A discretely self-similar profile need not satisfy \(W(s+S,y)=W(s,y)\). The more general recurrence is
+A discretely self-similar profile need not satisfy \(W(s+S,y)=W(s,y)\). The recurrence in the theorem's profile hypothesis is
 \[
-\boxed{W(s+S,y)=QW(s,Q^Ty),\qquad Q\in SO(3),\quad S>0,}
+\boxed{W(s+S,y)=QW(s,Q^Ty),\qquad Q\in O(3),\quad S>0,}
 \]
-where \(Q\) is a fixed proper rotation. This is relative periodicity: the profile returns after one similarity-time period modulo a spatial rotation.
+where \(Q\) is a fixed orthogonal isometry. It may be a proper rotation or an orientation-reversing reflection. This is relative periodicity: the profile returns after one similarity-time period modulo an orthogonal spatial symmetry. This is precisely the symmetry allowed by PeriodicSimilarityProfileExists in lean/README.md and by lean/NOTICE, which explicitly permits orientation-reversing isometries.
 
 Assume the profile is smooth and has enough spatial decay, uniformly on a period, for the integrations by parts and changes of variables below. These are hypotheses of this note, not properties established here for any particular numerical profile.
 
@@ -35,14 +34,14 @@ A(s+S,y)=Q A(s,Q^Ty)Q^T,
 \qquad
 S_W(s+S,y)=Q S_W(s,Q^Ty)Q^T.
 \]
-Because \(Q\) is orientation-preserving, curl commutes with this rotation:
+For \(Q\in O(3)\), curl transforms as an axial vector:
 \[
-\Omega(s+S,y)=Q\Omega(s,Q^Ty).
+\Omega(s+S,y)=\det(Q)\,Q\Omega(s,Q^Ty).
 \]
-Similarly,
+The determinant is the pseudovector sign under reflections. It is essential in the vector identity, but it disappears from quadratic enstrophy and stretching expressions because \(\det(Q)^2=1\). Similarly,
 \[
 \nabla\Omega(s+S,y)
-=Q[\nabla\Omega(s,Q^Ty)]Q^T,
+=\det(Q)\,Q[\nabla\Omega(s,Q^Ty)]Q^T,
 \qquad
 \Delta W(s+S,y)=Q\Delta W(s,Q^Ty).
 \]
@@ -53,7 +52,7 @@ The convective derivative transforms as
 \]
 These identities follow from the chain rule and orthogonality of \(Q\).
 
-The profile operator itself is \(SO(3)\)-equivariant. If
+The profile operator itself is \(O(3)\)-equivariant. If
 \[
 W_Q(s,y)=QW(s,Q^Ty),\qquad q_Q(s,y)=q(s,Q^Ty),
 \]
@@ -82,8 +81,12 @@ N(s)=\int_{\mathbb R^3}(W\cdot\nabla)W\cdot(-\Delta W)\,dy.
 \]
 For example,
 \[
-G(s+S)=\int|Q\Omega(s,Q^Ty)|^2dy
+G(s+S)=\int|\det(Q)Q\Omega(s,Q^Ty)|^2dy
 =\int|\Omega(s,z)|^2dz=G(s).
+\]
+For the stretching functional, both vorticity factors contribute the same determinant sign:
+\[
+T(s+S)=\int(\det Q\,Q\Omega)\cdot(QS_WQ^T)(\det Q\,Q\Omega)\,dy=T(s).
 \]
 The same change of variables proves the other assertions. In particular, \(G(s+S)=G(s)\), even though \(W(s+S,\cdot)\) need not equal \(W(s,\cdot)\).
 
@@ -97,22 +100,7 @@ The relative-periodic recurrence therefore supplies exactly the endpoint closure
 
 ## 4. Period-averaged vorticity identity
 
-Taking curl of the profile equation gives
-\[
-\partial_s\Omega-\nu\Delta\Omega
-+(W\cdot\nabla)\Omega-(\Omega\cdot\nabla)W
-+\frac12(y\cdot\nabla)\Omega+\Omega=0.
-\]
-Pair with \(\Omega\) and integrate over space. The transport term vanishes by
-\(\nabla\cdot W=0\). In three dimensions,
-\[
-\frac12\int (y\cdot\nabla\Omega)\cdot\Omega\,dy
-=\frac14\int (y\cdot\nabla)|\Omega|^2\,dy
-=-\frac34\|\Omega\|_2^2.
-\]
-
-So the two similarity-drift contributions combine to
-\( -\frac34G+G=\frac14G\). Thus
+The vorticity-form profile equation and its enstrophy pairing give
 \[
 \frac12G'(s)+\nu D(s)-T(s)+\frac14G(s)=0.
 \]
@@ -122,7 +110,7 @@ Integrate from any \(s_0\) to \(s_0+S\). Since \(G(s_0+S)=G(s_0)\), the endpoint
 \frac1S\int_{s_0}^{s_0+S}T(s)\,ds
 =
 \nu\frac1S\int_{s_0}^{s_0+S}D(s)\,ds
-+\frac14\frac1S\int_{s_0}^{s_0+S}G(s)\,ds}
++\frac14\frac1S\int_{s_0}^{s_0+S}G(s)\,ds.}
 \]
 Equivalently,
 \[
@@ -130,17 +118,20 @@ Equivalently,
 =\nu\,\overline{\|\nabla\Omega\|_2^2}
 +\frac14\,\overline{\|\Omega\|_2^2}.}
 \]
-The positive mean vortex-stretching requirement therefore holds for relative-periodic profiles. The derivation uses only the fixed-rotation recurrence to close the scalar endpoint term, not strict periodicity of the vector field.
+Thus the positive mean vortex-stretching requirement remains valid for relative-periodic profiles. No assumption that the vector field itself is periodic is needed.
+## 5. Consequence for maximum-amplitude and strain bounds
 
-## 5. Consequence for scalar profile estimates
+Because \(X(s)^2=\|\nabla W(s)\|_2^2\) is continuous and \(S\)-periodic, it attains a maximum on every similarity-time period. Therefore any argument that uses only:
 
-Because \(X(s)^2=\|\nabla W(s)\|_2^2\) and \(G(s)\) are continuous and \(S\)-periodic, each attains a maximum on every similarity-time period. The same is true of the other scalar functionals in Section 3 whenever their defining integrals are finite and continuous in \(s\).
+1. the pointwise-in-\(s\) profile enstrophy identity;
+2. periodic closure of \(X(s)^2\) or \(G(s)\);
+3. spatial inequalities at a maximizing time;
 
-Therefore, a pointwise-in-\(s\) estimate involving these scalar quantities may be evaluated at a maximizing time, while an averaged estimate may be integrated over one period. The vector field itself need not be strictly periodic. This supplies the temporal closure needed by maximum-enstrophy arguments under a fixed-rotation recurrence.
+continues to hold under the relative-periodic recurrence above.
 
-The result does not improve any spatial inequality or its constant. Smoothness, spatial decay, integrability, and every hypothesis used to justify a pointwise estimate remain separate proof obligations.
+In particular, the maximum-enstrophy argument and any strain-form stretching estimates derived from this identity do not require literal periodicity of \(W\). Their temporal hypothesis can be weakened to relative periodicity under a fixed orthogonal isometry, including orientation-reversing symmetries. Their other assumptions, including smoothness, spatial decay, integrability and the chosen Gagliardo–Nirenberg constant, remain unchanged.
 
-The rotation \(Q\) must be fixed in similarity time. If \(Q=Q(s)\), differentiating the recurrence introduces angular-velocity terms, and the vorticity equation and scalar balances require additional terms.
+This is useful for the proposed discretely self-similar construction: it removes a mismatch between a rotation-modulo recurrence and estimates previously stated for strictly periodic profiles.
 
 ## 6. Exact Fourier regression
 
@@ -150,8 +141,8 @@ The companion script check_relative_periodic_profile_invariance.py uses finite F
 - equality of the gradient and vorticity stretching contractions;
 - the integrated Betchov identity;
 - the two quadratic curl/gradient norm identities;
-- covariance of curl and strain under two proper quarter-turn rotations;
-- invariance of the scalar enstrophy, dissipation and stretching integrals.
+- covariance of curl and strain under two proper quarter-turn rotations and one orientation-reversing reflection, including the determinant sign in the curl transformation;
+- invariance of the scalar enstrophy, dissipation and stretching integrals under all three orthogonal maps.
 
 For the chosen field
 \[
@@ -186,4 +177,4 @@ This extension proves that relative periodicity is sufficient for the scalar per
 - prove nonlinear stability or localization to smooth finite-energy initial data;
 - establish finite-time blowup for Navier–Stokes.
 
-The next mathematical dependency is to verify that the exact recurrence used by the candidate profile has the fixed-rotation form above and that its analytic estimates justify the required integrations by parts (or the corresponding cutoff limits).
+The theorem's formal profile hypothesis already permits a fixed linear isometry, including reflections. The remaining mathematical dependency is to verify that the candidate profile satisfies the required spatial estimates and that its integrations by parts (or corresponding cutoff limits) are justified.

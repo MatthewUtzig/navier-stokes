@@ -15,6 +15,8 @@ def derivative_time_exponent(d: int, k: int, p: Optional[Fraction]) -> Fraction:
     """
     if d < 1 or k < 0:
         raise ValueError("dimension must be positive and derivative order nonnegative")
+    if p is not None and p < 1:
+        raise ValueError("spatial exponent p must be at least 1 (or None for infinity)")
     inv_p = Fraction(0) if p is None else 1 / p
     return Fraction(k + 1, 2) - Fraction(d, 2) * inv_p
 
@@ -45,6 +47,14 @@ def main() -> None:
     assert terminal_integral_status(4, 1, Fraction(4), Fraction(2)) == "log-divergent"
     assert derivative_time_exponent(3, 0, Fraction(2)) == Fraction(-1, 4)
     assert terminal_integral_status(3, 0, Fraction(2), Fraction(100)) == "finite"
+    assert derivative_time_exponent(3, 0, Fraction(1)) == Fraction(-1)
+    for invalid_p in (Fraction(0), Fraction(1, 2), Fraction(-1)):
+        try:
+            derivative_time_exponent(3, 0, invalid_p)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"invalid spatial exponent accepted: p={invalid_p}")
     print("PASS: exact-rational derivative mixed-norm scaling checks")
 
 if __name__ == "__main__":
