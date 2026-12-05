@@ -1,9 +1,11 @@
 """Exact-rational regression checks for the cutoff profile energy note.
 
-These checks validate two algebraic identities used in the note. They are
-not a PDE solver, profile existence test, or proof of a Navier--Stokes result.
+These checks validate cutoff algebra and an integration-by-parts sign. They
+are not a PDE solver, profile existence test, or proof of a Navier--Stokes
+result.
 """
 from fractions import Fraction as F
+import unittest
 
 
 def add(a, b):
@@ -47,11 +49,8 @@ def check_homogeneous_tail_cancellation():
     chi_sq = mul(chi, chi)
     d_chi_sq = derivative(chi_sq)
     rho_d_chi_sq = add(d_chi_sq, [F(0)] + d_chi_sq)
-
     energy = F(1) + integrate(chi_sq)
     dilation = integrate(rho_d_chi_sq)
-    assert dilation == -energy
-    assert energy + dilation == 0
     return energy, dilation
 
 
@@ -67,30 +66,11 @@ def check_diffusion_integration_by_parts_sign():
     lhs = -integrate(mul(mul(chi_sq, w), w_second))
     rhs = integrate(mul(chi_sq, mul(w_prime, w_prime)))
     rhs += 2 * integrate(mul(chi_chi_prime, mul(w, w_prime)))
-    assert lhs == rhs
-    assert integrate(mul(chi_sq, mul(w_prime, w_prime))) > 0
     return lhs, rhs
 
 
-if __name__ == "__main__":
-    energy, dilation = check_homogeneous_tail_cancellation()
-    diffusion_lhs, diffusion_rhs = check_diffusion_integration_by_parts_sign()
-    print({
-        "homogeneous_tail_energy_factor": str(energy),
-        "homogeneous_tail_dilation_factor": str(dilation),
-        "leading_tail_sum": "0",
-        "diffusion_ibp_lhs": str(diffusion_lhs),
-        "diffusion_ibp_rhs": str(diffusion_rhs),
-        "status": "PASS",
-        "scope": "exact algebraic regression only",
-    })
-
-
-import unittest
-
-
 class CutoffProfileEnergyIdentityTests(unittest.TestCase):
-    def test_homogeneous_tail_coefficients_cancel_exactly(self):
+    def test_homogeneous_tail_energy_and_dilation_cancel_exactly(self):
         energy, dilation = check_homogeneous_tail_cancellation()
         self.assertEqual(energy, F(643, 462))
         self.assertEqual(dilation, F(-643, 462))
@@ -102,12 +82,16 @@ class CutoffProfileEnergyIdentityTests(unittest.TestCase):
         self.assertEqual(lhs, rhs)
         self.assertGreater(lhs, F(0))
 
-    def test_quintic_cutoff_is_exactly_zero_at_outer_endpoint(self):
+    def test_quintic_cutoff_is_c2_at_outer_endpoint(self):
         chi = [F(1), F(0), F(0), F(-10), F(15), F(-6)]
         self.assertEqual(sum(chi), F(0))
         self.assertEqual(sum(F(i) * chi[i] for i in range(1, len(chi))), F(0))
+        self.assertEqual(
+            sum(F(i * (i - 1)) * chi[i] for i in range(2, len(chi))),
+            F(0),
+        )
 
-    def test_cutoff_transition_matches_constant_inner_region(self):
+    def test_quintic_cutoff_matches_constant_inner_region_to_second_order(self):
         chi = [F(1), F(0), F(0), F(-10), F(15), F(-6)]
         self.assertEqual(chi[0], F(1))
         self.assertEqual(derivative(chi)[0], F(0))
@@ -115,4 +99,4 @@ class CutoffProfileEnergyIdentityTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    unittest.main(verbosity=2)
