@@ -229,3 +229,8 @@ Run the regression with:
 ## Explicit profile enstrophy floor
 - [Explicit enstrophy floor from a nontrivial DSS profile witness](DSS_PROFILE_EXPLICIT_ENSTROPHY_FLOOR_20261205.md) converts one quantitative pointwise nontriviality witness, a uniform gradient bound, Sobolev, and relative-periodic enstrophy evolution into a period-wide positive enstrophy lower bound.
 - Exact-rational algebra checker: `check_dss_profile_explicit_enstrophy_floor.py`. It verifies the scalar lower-bound expression only; it does not validate profile inputs.
+
+
+## DSS profile witness to explicit local enstrophy
+- [From a DSS profile witness to an explicit local gradient lower bound](DSS_PROFILE_WITNESS_TO_LOCAL_ENSTROPHY_20261205.md) composes the witness-derived period-wide enstrophy floor with the certified vorticity-tail radius estimate.
+- Exact-rational composition checker: `check_dss_profile_witness_local_enstrophy.py`. It checks rational propagation and downward dyadic rounding only, not profile inputs.
