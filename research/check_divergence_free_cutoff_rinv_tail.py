@@ -47,6 +47,10 @@ def check_tangential_model() -> None:
     assert F(2) - F(2) == 0
     assert F(2) - F(3) == -1
     assert F(2) - F(6) == -4
+    # The corresponding radial norm/energy tails have the stated powers.
+    assert F(0) + F(1) == 1       # L2 squared inside B_R ~ R
+    assert F(-4) + F(1) == -3     # L6 sixth-power tail ~ R^-3
+    assert F(-2) + F(1) == -1     # gradient/enstrophy squared tail ~ R^-1
     # Radial cutoff source vanishes because x dot (a cross x) = 0.
     vectors = (
         ((F(1), F(2), F(-1)), (F(3), F(-2), F(4))),
