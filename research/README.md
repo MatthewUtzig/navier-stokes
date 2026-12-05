@@ -676,6 +676,9 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [SO(3) selection rule for the filtered 3D expansion](DSS_NONAXISYMMETRIC_HIGHER_RESONANCE_SELECTION_RULE_20261205.md) extends the angular-degree argument beyond axisymmetry: Clebsch-Gordan coupling bounds the generated source sectors by L<=2n, below the resonant L=2n+1. This is conditional on excluding extra high-angular-momentum homogeneous modes.
 - Exact integer companion: `check_dss_nonaxisymmetric_resonance_selection.py`; tests: `test_dss_nonaxisymmetric_resonance_selection.py`.
 
+- [Finite-energy cutoff scaling of free pressure harmonics](DSS_FINITE_ENERGY_CUTOFF_PRESSURE_MATCHING_20261205.md) shows that a 1/r similarity tail can have order-one physical energy under an outer cutoff R=L/sqrt(T-t), while the free r^-2n P_(2n-1) pressure coefficient scales as R^(2n-2) and can remain order one in physical variables. The annular STF stress moments must be computed; they cannot be discarded locally.
+- Exact-rational companion: `check_dss_finite_energy_cutoff_matching.py`; tests: `test_dss_finite_energy_cutoff_matching.py`.
+
 ## Next-order axisymmetric pressure selection rule
 
 - [No forced l=7 resonance at the next pressure order](DSS_NEXT_ORDER_NO_L7_RESONANCE_20261205.md) places the free r^-6 P5 pressure mode in the next velocity coefficient E (not D), then proves the combined a-E and C-D source at radial order r^-10 has angular degree at most six. Thus no r^-8 log(r) P7 term is forced under the stated axisymmetric polynomial-tail assumptions.
