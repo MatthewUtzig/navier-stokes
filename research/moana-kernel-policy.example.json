@@ -11,6 +11,7 @@
     "x24-03",
     "x24-04"
   ],
+  "required_worker_instances": {},
   "max_parallel_jobs": 2,
   "max_jobs_per_worker": 1,
   "max_cpu_slots_per_worker": 2,

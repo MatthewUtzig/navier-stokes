@@ -46,6 +46,14 @@ def make_policy(**overrides):
         "required_worker_count": 4,
         "min_ready_workers": 4,
         "required_worker_ids": ["x24-01", "x24-02", "x24-03", "x24-04"],
+        "required_worker_instances": {
+            worker_id: {
+                "instance_id": "i-" + worker_id,
+                "vpc_id": "vpc-a",
+                "availability_zone": "us-east-2b",
+            }
+            for worker_id in ("x24-01", "x24-02", "x24-03", "x24-04")
+        },
         "max_parallel_jobs": 2,
         "max_jobs_per_worker": 1,
         "max_cpu_slots_per_worker": 2,
@@ -313,6 +321,44 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(result["dispatch_allowed"])
         self.assertEqual(result["reason"], "worker_roster_does_not_match_pinned_ids")
         self.assertEqual(result["assignments"], [])
+
+    def test_missing_pinned_instance_map_blocks_all_dispatch(self):
+        policy = make_policy()
+        del policy["required_worker_instances"]
+        decision = evaluate_worker(make_worker("x24-01"), policy)
+        self.assertFalse(decision.admitted)
+        self.assertIn("worker_instance_not_pinned", decision.reasons)
+        result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "worker_instance_roster_not_pinned")
+        self.assertEqual(result["assignments"], [])
+
+    def test_incomplete_pinned_instance_map_blocks_all_dispatch(self):
+        policy = make_policy()
+        policy["required_worker_instances"]["x24-04"].pop("availability_zone")
+        result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "worker_instance_roster_incomplete")
+        self.assertEqual(result["assignments"], [])
+
+    def test_extra_pinned_instance_mapping_blocks_all_dispatch(self):
+        policy = make_policy()
+        policy["required_worker_instances"]["x24-05"] = {
+            "instance_id": "i-x24-05",
+            "vpc_id": "vpc-a",
+            "availability_zone": "us-east-2b",
+        }
+        result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "worker_instance_roster_not_pinned")
+        self.assertEqual(result["assignments"], [])
+
+    def test_physical_instance_and_vpc_must_match_pinned_identity(self):
+        for field, value in (("instance_id", "i-other"), ("vpc_id", "vpc-other")):
+            with self.subTest(field=field):
+                decision = evaluate_worker(make_worker("x24-01", **{field: value}), make_policy())
+                self.assertFalse(decision.admitted)
+                self.assertIn("worker_instance_identity_mismatch:" + field, decision.reasons)
 
     def test_one_unhealthy_worker_blocks_partial_dispatch(self):
         workers = four_workers()

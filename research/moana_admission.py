@@ -105,6 +105,26 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> Adm
     elif worker.get("role") != required_role:
         reasons.append("wrong_worker_role")
 
+    required_instances = policy.get("required_worker_instances")
+    expected_instance = (
+        required_instances.get(worker_id)
+        if isinstance(required_instances, Mapping)
+        else None
+    )
+    if not isinstance(expected_instance, Mapping):
+        reasons.append("worker_instance_not_pinned")
+    else:
+        for field in ("instance_id", "vpc_id", "availability_zone"):
+            expected = expected_instance.get(field)
+            if (
+                not isinstance(expected, str)
+                or not expected.strip()
+                or expected != expected.strip()
+            ):
+                reasons.append("worker_instance_policy_incomplete:" + field)
+            elif worker.get(field) != expected:
+                reasons.append("worker_instance_identity_mismatch:" + field)
+
     for field in ("instance_id", "vpc_id", "availability_zone"):
         value = worker.get(field)
         if not isinstance(value, str) or not value.strip():
@@ -337,6 +357,22 @@ def plan_dispatch(
         return _plan_result(False, "worker_roster_not_pinned", [], [])
     if set(required_ids) != set(worker_ids):
         return _plan_result(False, "worker_roster_does_not_match_pinned_ids", [], [])
+
+    required_instances = policy.get("required_worker_instances")
+    if (
+        not isinstance(required_instances, Mapping)
+        or set(required_instances.keys()) != set(required_ids)
+    ):
+        return _plan_result(False, "worker_instance_roster_not_pinned", [], [])
+    for worker_id in required_ids:
+        expected = required_instances.get(worker_id)
+        if not isinstance(expected, Mapping) or any(
+            not isinstance(expected.get(field), str)
+            or not expected.get(field).strip()
+            or expected.get(field) != expected.get(field).strip()
+            for field in ("instance_id", "vpc_id", "availability_zone")
+        ):
+            return _plan_result(False, "worker_instance_roster_incomplete", [], [])
 
     decisions = [evaluate_worker(worker, policy) for worker in workers]
     if not all(decision.admitted for decision in decisions):

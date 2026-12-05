@@ -19,18 +19,21 @@ These defaults are unsafe while the physical-to-logical worker mapping is unreso
 1. `required_worker_role` to be an explicit, nonblank, whitespace-canonical string. Missing or malformed role policy fails with `worker_role_not_pinned` at plan level and `required_worker_role_not_pinned` at worker level.
 2. `required_worker_ids` to be an explicit list or tuple containing exactly the required worker count of unique, nonblank, whitespace-canonical strings.
 3. The live worker IDs to match the pinned policy IDs exactly as a set. Missing or malformed policy rosters fail with `worker_roster_not_pinned`; a valid but mismatched roster fails with `worker_roster_does_not_match_pinned_ids`.
-4. No partial dispatch is returned on any roster failure.
+4. The policy must also contain a \`required_worker_instances\` mapping whose keys exactly equal the pinned logical IDs. Every entry must explicitly pin \`instance_id\`, \`vpc_id\`, and \`availability_zone\`.
+5. Each worker receipt must match its pinned physical EC2 identity and VPC exactly. Missing maps, incomplete maps, and identity mismatches fail closed; no partial dispatch is returned.
 
-The policy example already contains an explicit role and four IDs, so valid, fully admitted synthetic plans retain their prior behavior.
+The policy example deliberately contains an empty \`required_worker_instances\` map. It is therefore non-dispatchable until an operator reconciles and pins the actual physical instances. Synthetic tests use fake but internally consistent instance maps.
 
 ## Regression coverage
 
-The Moana admission suite passes **33 tests**. New tests cover:
+The Moana admission suite passes **37 tests**. New tests cover:
 
 - Missing required worker role.
 - Missing pinned worker IDs.
 - Malformed, empty, short, duplicate, whitespace-only and string-encoded rosters.
 - A well-formed pinned roster that does not match the worker records.
+- Missing, incomplete, or extra physical-instance mappings.
+- Worker instance-ID and VPC mismatches against the pinned physical identity.
 
 The tests run with:
 
