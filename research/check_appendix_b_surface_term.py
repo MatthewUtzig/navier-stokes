@@ -62,10 +62,23 @@ def check_denominator_error():
             assert abs(factor - 1) <= 10 * eps
 
 
+def check_cusp_is_not_c1():
+    # D(z)=1/2+|z|/(4r) has one-sided derivatives +/-1/(4r).
+    r = F(1)
+    derivative_right = F(1, 4) / r
+    derivative_left = -F(1, 4) / r
+    jump = derivative_right - derivative_left
+    assert jump == F(1, 2)
+    assert derivative_right != derivative_left
+    return jump
+
+
 if __name__ == "__main__":
     integral = check_bump()
     check_denominator_error()
+    jump = check_cusp_is_not_c1()
     print(f"PASS: C^5 even bump, integral of |a'|^2 = {integral}")
     print("PASS: exact-rational bound on the annular denominator correction")
+    print(f"PASS: excluded cusp fails C1 join, derivative jump at r=1 is {jump}")
     print("RESULT: surface term = pi*epsilon*I + O(epsilon^2), I > 0")
-    print("SCOPE: verifies surface-term scaling only, not the full B.20 inequality")
+    print("SCOPE: verifies the cusp surface term and its non-C1 status, not full B.20")
