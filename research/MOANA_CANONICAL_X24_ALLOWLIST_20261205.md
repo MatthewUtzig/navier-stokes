@@ -1,44 +1,47 @@
-# Canonical X24 identity allowlist and enrollment gate
+# Canonical X24 identity roster and enrollment gate
 
 **Date:** 2026-12-05  
-**Status:** policy hardening and deployment inventory; dispatch remains disabled.
+**Status:** user-confirmed logical roster; physical endpoint mapping and worker enrollment remain unverified; dispatch disabled.
 
-## Purpose
+## Canonical logical compute roster
 
-Bind Moana admission to the four canonical logical worker identities rather than accepting any reachable host label or private IP as a worker identity.
+The current user-confirmed four-worker roster is:
+- `x24-01` — compute candidate;
+- `x24-02` — compute candidate;
+- `x24-i8g` — compute candidate;
+- `lanai2` — fourth compute candidate.
 
-The coordinator's pinned roster is role-aware:
-- `x24-01`: conditional compute, only after admission;
-- `x24-02`: observer-only;
-- `x24-i8g`: repository observer;
-- `x24-original`: control-plane witness, not a compute worker.
+The original `sparking-x24-spares` registration is a separate control-plane/registration alias, not a compute worker. The stale `x24-coordinator-compute` and `x24-original` worker identities are not part of the current compute roster.
 
-Only `x24-01` is eligible for compute dispatch. These are logical enrollment identities, not assertions that a currently reachable Desktop Commander device has been cryptographically matched to one of them.
+These are logical identities, not assertions that any currently reachable Desktop Commander device has been cryptographically matched to them. In particular, the currently reachable lanai2 endpoint reports x86_64; its runtime ABI and task compatibility must be independently attested before it can run any task.
 
 ## Observed state
 
-The current device inventory exposes reachable endpoints `ip-10-74-16-24`, `ip-10-74-16-123`, and `ip-10-74-16-152`. The available observations do not authenticate those endpoints as any particular canonical worker. The original x24 registration is the control-plane witness; it is not an additional compute identity. The MainPC intake path is distinct from ordinary shell access.
+The connected inventory exposes endpoints `ip-10-74-16-24`, `ip-10-74-16-123`, `ip-10-74-16-152`, and `lanai2`, but no authenticated mapping from those endpoint labels to the four canonical logical identities has been established.
 
-At inspection:
-- `ip-10-74-16-24` had low load and a large persistent scratch filesystem, but no Kūkülü wrapper or signed worker config was present.
-- `ip-10-74-16-123` had low load, but no Kūkülü wrapper or signed worker config was present.
-- `ip-10-74-16-152` had a Kūkülü wrapper, but its worker configuration was missing. Its current load was elevated and its `health` / `workers` commands failed closed because `~/.config/kukulu-fleet/worker.json` was absent.
-- `gary-i8g48` is the canonical X48 hub. Its observed load was high and it had extensive existing Git activity; no new large workload was started there. The separate `ip-10-75-48-125` endpoint is not treated as X48 or as an enrolled X24 identity.
+- `ip-10-74-16-24`: low load, 96 logical CPUs, about 662 GiB free on `/srv/x24-3`; no Kūkülü worker config or signed enrollment.
+- `ip-10-74-16-123`: low load, but no Kūkülü worker config or signed enrollment; persistent worker scratch not verified.
+- `ip-10-74-16-152`: Kūkülü coordinator CA material only, no worker config/token; high load and almost-full scratch.
+- `lanai2`: x86_64 endpoint with no worker config; architecture-specific ABI validation is required.
+- `gary-i8g48`: canonical X48 coordinator; high I/O pressure and many D-state processes in the latest observation. No new large workload was started there.
 
-The device labels and private IP addresses are not substitutes for pinned worker identities, signed heartbeats, or VPC/transfer-cost attestation.
+The separate `ip-10-75-48-125` endpoint is not substituted for X48 or for a canonical X24 identity.
 
-## Admission change
+Hostnames, IP addresses, architecture, and local telemetry are not substitutes for pinned identities, signed heartbeats, private VPC routes, or transfer-cost attestation.
 
-`moana_admission.evaluate_worker` now requires `worker_pool.worker_roster` to be a nonempty role mapping and rejects any worker whose logical ID or signed role does not exactly match it. Only the `compute` role is admitted for compute tasks. The current pinned roster is `x24-01` (conditional compute), `x24-02` (observer), `x24-i8g` (repository observer), and `x24-original` (control-plane witness). This corrects the over-broad compute allowlist merged in PR #283.
+## Admission policy
+
+`moana_admission.evaluate_worker` uses a role-aware `worker_pool.worker_roster` mapping. The mapping contains exactly the four logical compute identities above, each with role `compute`. Admission still requires exact worker ID and signed role, authenticated registration, identity attestation, signed heartbeat, private route, private application handshake, transfer-cost verification, fresh telemetry, persistent scratch, resource limits, compatible ABI, verified kernel digest, and operator approval.
 
 The example policy retains:
-- dispatch disabled;
-- operator approval false;
+- dispatch disabled and operator approval false;
 - two-worker initial/active parallel cap;
 - four-worker absolute cap;
-- identity, signed heartbeat, private-route, handshake, transfer-cost, telemetry, scratch, and resource checks.
+- one job and one CPU slot per worker;
+- CPU, I/O PSI, memory, D-state, scratch, heartbeat, and telemetry freshness gates;
+- public worker-hub traffic disabled.
 
-The allowlist does not enroll a worker, attest a host, create a VPC route, or enable dispatch.
+The logical roster does not enroll a worker, authenticate a physical endpoint, establish a VPC route, or enable dispatch.
 
 ## Next deployment steps
 
@@ -46,7 +49,8 @@ The allowlist does not enroll a worker, attest a host, create a VPC route, or en
 2. Install the approved Kūkülü wrapper and signed worker configuration through the supported enrollment process.
 3. Verify coordinator-pinned identity, signed heartbeat, private application handshake, and transfer-cost path.
 4. Verify persistent scratch and fresh CPU/I/O PSI, load, memory, and D-state telemetry.
-5. Run a single-worker smoke test only after all gates and operator approval pass.
-6. Increase the active parallel cap only after all four workers have independent admission receipts.
+5. Validate the ARM64/x86_64 plugin ABI for each worker and task.
+6. Run a single-worker smoke test only after all gates and operator approval pass.
+7. Increase the active parallel cap only after independent admission receipts exist for each dispatched worker.
 
-**Decision:** this change makes identity matching stricter and the four-worker roster explicit. It intentionally does not activate remote dispatch.
+**Decision:** the four logical compute identities are configured, but no physical worker is admitted and remote dispatch remains disabled.

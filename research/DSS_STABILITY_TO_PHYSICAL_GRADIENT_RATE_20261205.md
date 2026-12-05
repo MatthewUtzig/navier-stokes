@@ -1,6 +1,6 @@
 # Transfer the DSS gradient blow-up rate through exponential stability
 
-**Date:** 2026-12-05  
+**Date:** 2026-12-05
 **Status:** conditional stability corollary. It combines the profile's explicit two-sided gradient rate with an assumed profile-to-solution stability estimate. It does not independently establish that stability theorem or profile existence.
 
 ## 1. Assumptions
