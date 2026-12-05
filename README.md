@@ -166,3 +166,6 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 - research/STABLE_MANIFOLD_CORRECTION_FOR_COMPACT_DSS_CUTOFFS.md gives a conditional finite-codimension implicit-function theorem: in dot-H1_sigma, surjectivity of the stable-manifold constraint derivative automatically supplies compactly supported solenoidal correction directions by density. An O(R^-1/2) divergence-free cutoff can then be corrected onto the manifold with O(R^-1/2) coefficients. The actual PDE stable manifold and surjectivity remain open.
 
 - research/COMPACT_SOLENOIDAL_DENSITY_IMP_USES_SURJECTIVITY.md proves that a continuous surjective map from a Banach space to finite-dimensional R^N maps any dense linear subspace onto R^N. Thus compact-support transversality is automatic when the chosen stability space is defined as the closure of compactly supported solenoidal fields.
+
+
+- `research/RADIAL_PROFILE_ALGEBRAIC_FAR_FIELD.md` derives the conditional algebraic tail `F(X) ~ C X^-p (1+b/X+...)` for the separable symmetry-plane profile, with `p=2+5/(lambda*kappa_h^2)>2` and `b=2*p*(p-1)*(lambda*kappa_h^2-1)/(3*kappa_s^2*lambda)`. Exact-rational checks verify both asymptotic balances. This gives a finite-energy-compatible far-field target for future shooting, not a global existence result.
