@@ -9,3 +9,4 @@
 
 Research notes are evidence-led. They do not replace the source paper, formal code, numerical certificate, or an independent mathematical review.
 - [Strain superlevel moment sharpness](STRAIN_SUPERLEVEL_MOMENT_SHARPNESS.md) — exact first-moment enstrophy-tail bound and proof that the lower q-moment hierarchy does not improve it; includes an exact-rational regression checker.
+- [Serrin-admissible-region obstruction](LOCAL_DSS_FULL_SERRIN_RAY.md) — under the DSS orbit and transfer hypotheses, proves divergence of every Serrin-admissible norm with 3<p≤∞, including q above the critical line; the p=3 endpoint remains open. Uses the formal strong-continuity, rotation, and dilation interfaces and includes exact-rational regression checks.
