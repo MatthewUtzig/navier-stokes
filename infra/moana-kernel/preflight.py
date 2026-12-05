@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import ipaddress
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -20,7 +21,16 @@ def _nonempty(value: Any) -> bool:
 
 
 def _number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
+def _nonnegative_number(value: Any) -> bool:
+    return _number(value) and value >= 0
 
 
 def _integer(value: Any) -> bool:
@@ -75,11 +85,18 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
     if network_policy.get("allow_public_egress") is not False:
         errors.append("network_policy.allow_public_egress must be false")
     allowed_raw = network_policy.get("allowed_path_kinds", [])
+    supported_private_path_kinds = {"same_vpc", "vpc_peering", "transit_gateway"}
     allowed_kinds = set(allowed_raw) if isinstance(allowed_raw, list) and all(
         isinstance(item, str) for item in allowed_raw
     ) else set()
-    if not {"same_vpc", "vpc_peering", "transit_gateway"}.issubset(allowed_kinds):
-        errors.append("network_policy must explicitly allow only supported private path kinds")
+    if (
+        not isinstance(allowed_raw, list)
+        or len(allowed_raw) != len(supported_private_path_kinds)
+        or allowed_kinds != supported_private_path_kinds
+    ):
+        errors.append(
+            "network_policy.allowed_path_kinds must contain exactly the supported private path kinds"
+        )
     if network_policy.get("require_private_route_verified") is not True:
         errors.append("private route verification must be required")
 
@@ -119,8 +136,8 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
             errors.append(f"resource_policy.{key} must be a nonnegative number")
 
     for key in ("cpu_psi_avg10", "io_psi_avg10", "io_full_psi_avg10", "memory_available_gib"):
-        if not _number(metrics.get(key)):
-            errors.append(f"coordinator metric {key} is missing or invalid")
+        if not _nonnegative_number(metrics.get(key)):
+            errors.append(f"coordinator metric {key} is missing, invalid, or negative")
     if _number(cpu_limit) and _number(metrics.get("cpu_psi_avg10")) and metrics["cpu_psi_avg10"] > cpu_limit:
         errors.append("coordinator CPU PSI exceeds admission threshold")
     if _number(io_limit) and _number(metrics.get("io_psi_avg10")) and metrics["io_psi_avg10"] > io_limit:
@@ -220,10 +237,22 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
             per_job_memory = 8
         if not _number(worker.get("free_memory_gib")) or worker["free_memory_gib"] < per_job_memory:
             errors.append(f"{label}: free memory is below the per-job memory budget")
-        if not _number(cpu_limit) or not _number(worker.get("cpu_psi_avg10")) or worker["cpu_psi_avg10"] > cpu_limit:
-            errors.append(f"{label}: CPU PSI is missing or exceeds admission threshold")
-        if not _number(io_limit) or not _number(worker.get("io_psi_avg10")) or worker["io_psi_avg10"] > io_limit:
-            errors.append(f"{label}: I/O PSI is missing or exceeds admission threshold")
+        if (
+            not _number(cpu_limit)
+            or not _nonnegative_number(worker.get("cpu_psi_avg10"))
+            or worker["cpu_psi_avg10"] > cpu_limit
+        ):
+            errors.append(
+                f"{label}: CPU PSI is missing, invalid, negative, or exceeds admission threshold"
+            )
+        if (
+            not _number(io_limit)
+            or not _nonnegative_number(worker.get("io_psi_avg10"))
+            or worker["io_psi_avg10"] > io_limit
+        ):
+            errors.append(
+                f"{label}: I/O PSI is missing, invalid, negative, or exceeds admission threshold"
+            )
 
         if len(errors) == before:
             ready_count += 1

@@ -132,6 +132,90 @@ class MoanaPreflightTests(unittest.TestCase):
         errors = validate_manifest(manifest, GOOD_METRICS)
         self.assertTrue(errors)
 
+    def test_non_finite_coordinator_metrics_are_rejected(self):
+        for key in GOOD_METRICS:
+            for value in (float("nan"), float("inf"), float("-inf"), 10**10000):
+                with self.subTest(metric=key, value_type=type(value).__name__):
+                    metrics = dict(GOOD_METRICS)
+                    metrics[key] = value
+                    errors = validate_manifest(ready_manifest(), metrics)
+                    self.assertTrue(
+                        any(f"coordinator metric {key}" in error for error in errors)
+                    )
+
+    def test_non_finite_worker_telemetry_is_rejected(self):
+        fields = {
+            "heartbeat_age_seconds": "heartbeat is missing, invalid, or stale",
+            "cpu_cores": "worker must expose at least",
+            "free_memory_gib": "free memory is below",
+            "cpu_psi_avg10": "CPU PSI is missing, invalid",
+            "io_psi_avg10": "I/O PSI is missing, invalid",
+        }
+        for field, expected in fields.items():
+            for value in (float("nan"), float("inf"), float("-inf"), 10**10000):
+                with self.subTest(field=field, value_type=type(value).__name__):
+                    manifest = ready_manifest()
+                    manifest["workers"][0][field] = value
+                    errors = validate_manifest(manifest, GOOD_METRICS)
+                    self.assertTrue(any(expected in error for error in errors))
+
+    def test_non_finite_resource_thresholds_are_rejected(self):
+        fields = (
+            "heartbeat_ttl_seconds",
+            "cpu_psi_avg10_max",
+            "io_psi_avg10_max",
+            "io_full_psi_avg10_max",
+            "coordinator_memory_reserve_gib",
+        )
+        for field in fields:
+            for value in (float("nan"), float("inf"), float("-inf"), 10**10000):
+                with self.subTest(field=field, value_type=type(value).__name__):
+                    manifest = ready_manifest()
+                    manifest["resource_policy"][field] = value
+                    errors = validate_manifest(manifest, GOOD_METRICS)
+                    self.assertTrue(
+                        any(f"resource_policy.{field}" in error for error in errors)
+                    )
+
+    def test_negative_pressure_metrics_are_rejected(self):
+        for key in ("cpu_psi_avg10", "io_psi_avg10", "io_full_psi_avg10"):
+            with self.subTest(coordinator_metric=key):
+                metrics = dict(GOOD_METRICS)
+                metrics[key] = -0.01
+                errors = validate_manifest(ready_manifest(), metrics)
+                self.assertTrue(
+                    any(f"coordinator metric {key}" in error for error in errors)
+                )
+        for key in ("cpu_psi_avg10", "io_psi_avg10"):
+            with self.subTest(worker_metric=key):
+                manifest = ready_manifest()
+                manifest["workers"][0][key] = -0.01
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(any("negative" in error for error in errors))
+
+    def test_json_nan_and_infinity_tokens_cannot_bypass_admission(self):
+        metrics = json.loads(
+            '{"cpu_psi_avg10": NaN, "io_psi_avg10": 1.0, '
+            '"io_full_psi_avg10": 0.1, "memory_available_gib": 64.0}'
+        )
+        manifest = ready_manifest()
+        manifest["resource_policy"]["heartbeat_ttl_seconds"] = float("inf")
+        errors = validate_manifest(manifest, metrics)
+        self.assertTrue(
+            any("coordinator metric cpu_psi_avg10" in error for error in errors)
+        )
+        self.assertTrue(
+            any("heartbeat_ttl_seconds must be positive" in error for error in errors)
+        )
+
+    def test_unknown_network_path_kinds_are_rejected(self):
+        manifest = ready_manifest()
+        manifest["network_policy"]["allowed_path_kinds"].append("public")
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(
+            any("allowed_path_kinds must contain exactly" in error for error in errors)
+        )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

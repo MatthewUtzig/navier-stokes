@@ -71,3 +71,8 @@ This allows the same orchestration kernel to host later math/physics domains wit
 7. Only then assign the certificate, pressure, log-periodic-tail, and independent-review research slices.
 
 Until steps 1–4 pass, no x24 compute is dispatched. This avoids bypassing Moana's scheduler or guessing at worker credentials and network topology.
+
+
+## Fail-closed telemetry validation
+
+The preflight rejects non-finite JSON numeric values (`NaN`, positive or negative infinity), integers too large to convert to finite telemetry values, and negative CPU/I/O pressure samples. This matters because Python's JSON decoder accepts non-standard `NaN`/`Infinity` tokens and ordinary threshold comparisons with `NaN` are always false. The network-path allowlist must also contain exactly the three supported private path kinds; unknown or public path kinds are rejected. Regression coverage lives in `test_preflight.py`.
