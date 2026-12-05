@@ -479,3 +479,7 @@ Run the regression with:
 
 - [External Arb verifier interval-semantics audit](EXTERNAL_ARB_VERIFIER_INTERVAL_SEMANTICS_AUDIT_20261205.md) records the binary64 equality defect in the inspected verifier main branch, the user's open upstream fix PR, its pending CI approval state, and the mathematical checks still missing before any certificate result is trustworthy.
 - [Serrin-admissible-region obstruction](LOCAL_DSS_FULL_SERRIN_RAY.md) — conditional divergence for every Serrin-admissible pair with 3<p≤∞, using strong orbit continuity, rotation/dilation covariance, and the transfer estimate; the p=3 endpoint remains open to this argument.
+
+## Full Serrin-ray divergence from local L2 tracking
+- [Full critical Serrin-ray divergence from local L2 tracking](LOCAL_DSS_FULL_SERRIN_RAY_FROM_L2.md) weakens the strong profile-space transfer hypothesis to periodwise local L2 convergence plus a bounded local L^{q0}_s H1_x moment for any q0>3. It combines the local interpolation bridge with a nonzero recurrent profile window to obtain divergence throughout the finite Serrin-admissible region p>3; all tracking/profile hypotheses remain conditional.
+- Exact-rational checker: `check_local_dss_full_serrin_ray_from_l2.py`; together with `check_dss_l3_local_interpolation_bridge.py`, it checks the interpolation threshold, Serrin scaling, and the p=3 endpoint distinction, not the PDE hypotheses.
