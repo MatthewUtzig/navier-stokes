@@ -71,3 +71,7 @@ execute pack entrypoints or dispatch jobs.
 ## Exact interval predicates
 
 The reference Interval type also exposes explicit zero-containment/exclusion, exact-singleton equality, definite ordering/disjointness, and sign-safe interval multiplication. It intentionally does not overload object equality as equality of represented real values. The regression suite includes the binary64 collision 1 versus 1 + 2^-60: both convert to the same float, but are distinct exact rationals. See research/INTERVAL_EQUALITY_AND_SEPARATION_AUDIT_20261205.md for the proof boundary.
+
+## Two-sided Neumann check
+
+The verifier computes both right and left residuals, I - V B and I - B V. Either strict infinity-norm bound below one certifies invertibility. If both pass, the smaller resulting inverse-norm bound is selected. This can certify nonnormal matrices for which one orientation has a large residual and the other a small one. See research/TWO_SIDED_NEUMANN_INTERVAL_MATRIX_CERTIFICATE_20261205.md for the proof and exact example.

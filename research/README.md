@@ -590,3 +590,7 @@ These are coefficient-level ODE and finite-dimensional evolution lemmas. Their a
 ## Exact first-correction L=3 pressure resonance for the axisymmetric U profile
 - [First-correction L=3 pressure resonance](DSS_FIRST_CORRECTION_L3_PRESSURE_RESONANCE_20261205.md) derives the actual first velocity coefficient W1=P((U·grad)U), rather than the guessed single V1 mode, and computes the complete U-W1 pressure source. Its zonal L=3 coefficient is -372/5, forcing the secular pressure term -372/35 eta P3; this excludes a periodic pressure expansion for this specified leading U.
 - Exact-rational checker: check_dss_first_correction_pressure_resonance.py. It verifies the first recurrence, W1, full source polynomial, Legendre projection, and secular coefficient.
+
+## Two-sided Neumann interval-matrix certificate
+
+- [Two-sided Neumann certificate](TWO_SIDED_NEUMANN_INTERVAL_MATRIX_CERTIFICATE_20261205.md) proves that either strict contraction of I - V B or I - B V certifies invertibility, with the corresponding inverse-norm bound. It includes an exact rational example where the right residual is 10 but the left residual is 1/10, so a one-sided check would miss a valid certificate.

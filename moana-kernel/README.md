@@ -182,3 +182,7 @@ The `packs/navier_stokes/interval_matrix_neumann/` pack implements an exact-rati
 ## Exact interval semantics
 
 The Navier–Stokes Neumann pack uses separate predicates for zero containment, strict zero exclusion, exact singleton equality, definite interval disjointness, and definite interval ordering. It avoids float-based equality and treats overlapping/touching intervals as inconclusive where strict separation is required. The tests include a binary64 collision witness for the distinct rationals 1 and 1 + 2^-60.
+
+## Two-sided Neumann certificates
+
+The interval-matrix pack checks both I - V B and I - B V. Either strict contraction is sufficient; the pack selects the tighter certified inverse bound and reports both residuals for audit. This avoids false inconclusiveness caused solely by the asymmetry of the induced infinity norm.

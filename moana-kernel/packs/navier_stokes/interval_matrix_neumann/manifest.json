@@ -4,7 +4,7 @@
     {
       "path": "verify.py",
       "role": "entrypoint",
-      "sha256": "563e6c4a8133310f637a520c8355fac9682d70c4fed591991c0995f411bf44c0"
+      "sha256": "2db2bc214c07267be96ee533e1f652876cb5d5739a6164d24761436e91e7bf59"
     },
     {
       "path": "certificate.schema.json",
@@ -14,14 +14,14 @@
     {
       "path": "result.schema.json",
       "role": "output-schema",
-      "sha256": "5a4edda1d3ffa48ed242220454d69b5e4c6ebcd673bfd40962103b911012b817"
+      "sha256": "a1a677bd7f655463803a47d41a4b753b3f8b2f0117053721bf24de93db91646e"
     }
   ],
   "backends": [
     {
       "abi_version": "moana.kernel.plugin.v1",
       "artifact_path": "verify.py",
-      "artifact_sha256": "563e6c4a8133310f637a520c8355fac9682d70c4fed591991c0995f411bf44c0",
+      "artifact_sha256": "2db2bc214c07267be96ee533e1f652876cb5d5739a6164d24761436e91e7bf59",
       "backend_id": "python-reference",
       "language": "python",
       "status": "enabled"
@@ -45,7 +45,7 @@
   "lifecycle": "experimental",
   "output_schema": "result.schema.json",
   "pack_id": "navier-stokes.interval-matrix-neumann",
-  "pack_version": "1.1.0",
+  "pack_version": "1.2.0",
   "resource_profile": {
     "max_cpu_threads": 1,
     "max_memory_mib": 128,

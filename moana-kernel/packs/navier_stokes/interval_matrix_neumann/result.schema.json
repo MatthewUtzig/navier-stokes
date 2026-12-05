@@ -6,10 +6,13 @@
   "additionalProperties": false,
   "required": [
     "schema_version", "certificate_id", "matrix_id", "dimension", "status",
-    "neumann_residual_norm_inf_upper", "contraction_margin_lower",
-    "approx_inverse_norm_inf", "inverse_norm_inf_upper", "example_only",
-    "proof_statement", "canonical_input_sha256",
-    "input_bounds_independently_validated", "evidence_hashes_rehashed", "notes"
+    "neumann_residual_norm_inf_upper", "right_residual_norm_inf_upper",
+    "left_residual_norm_inf_upper", "right_inverse_norm_inf_upper",
+    "left_inverse_norm_inf_upper", "selected_orientation",
+    "contraction_margin_lower", "approx_inverse_norm_inf",
+    "inverse_norm_inf_upper", "example_only", "proof_statement",
+    "canonical_input_sha256", "input_bounds_independently_validated",
+    "evidence_hashes_rehashed", "notes"
   ],
   "properties": {
     "schema_version": { "const": "moana.kernel.certificate-result.v1" },
@@ -24,6 +27,11 @@
       ]
     },
     "neumann_residual_norm_inf_upper": { "type": "string" },
+    "right_residual_norm_inf_upper": { "type": "string" },
+    "left_residual_norm_inf_upper": { "type": "string" },
+    "right_inverse_norm_inf_upper": { "type": ["string", "null"] },
+    "left_inverse_norm_inf_upper": { "type": ["string", "null"] },
+    "selected_orientation": { "enum": ["right", "left", "none"] },
     "contraction_margin_lower": { "type": ["string", "null"] },
     "approx_inverse_norm_inf": { "type": "string" },
     "inverse_norm_inf_upper": { "type": ["string", "null"] },
