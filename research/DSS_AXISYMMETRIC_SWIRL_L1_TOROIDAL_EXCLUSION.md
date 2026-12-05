@@ -1,8 +1,8 @@
-# Angular-momentum exclusion of the \(l=1\) toroidal DSS tangent
+# Full toroidal-tail exclusion from angular momentum for one-sign-swirl DSS tangents
 
 **Date:** 2026-12-05
 
-**Status:** Conditional analytic obstruction and spectral-gap improvement. For a one-sign-swirl axisymmetric Navier–Stokes solution, finite conserved angular momentum and a strict global \(L^6\) similarity-tracking rate exclude the lowest toroidal mode of an odd axisymmetric far-field tangent. Higher toroidal modes are not excluded. This is not a profile-existence or blow-up theorem.
+**Status:** Conditional analytic obstruction and spectral-gap improvement. For a one-sign-swirl axisymmetric Navier–Stokes solution, finite conserved angular momentum and a strict global \(L^6\) similarity-tracking rate force the entire leading \(\rho^{-1}\) toroidal far-field coefficient \(F_\theta\) to vanish, not only its \(l=1\) projection. This does not rule out subleading swirl terms or establish profile existence or blow-up.
 
 ## 1. Angular momentum for axisymmetric flow with swirl
 
@@ -159,37 +159,71 @@ But (4) bounds the left side by the same finite conserved number \(\sigma L_z\),
 
 The argument does not require the \(l=1\) coefficient to have one sign a priori. The physical one-sign condition and local \(L^6\) convergence force its sign; periodicity then makes every nonzero coefficient carry angular momentum growing like \(R^3\).
 
-## 4. Improved Hodge gap while retaining higher swirl modes
+## 4. Sign inheritance removes the entire leading toroidal tangent
+
+The preceding theorem gives \(a\equiv0\). The same hypotheses yield a stronger conclusion: the full leading azimuthal coefficient \(F_\theta\), not just its \(l=1\) projection, vanishes.
+
+**Lemma.** Under (1)–(9), \(\sigma F_\theta=0\) almost everywhere on the cylinder tangent. If the tangent representative is continuous, the equality holds pointwise.
+
+**Proof.** Fix a compact physical annulus \(A=\{r_-<|x|<r_+\}\). By sign preservation, \(\sigma u_\theta(t)\ge0\). For real-valued functions, if \(f\ge0\), then \(g_-\le |g-f|\), where \(g_-=\max\{-g,0\}\). Apply this with \(f=\sigma u_\theta(t)\) and \(g=\sigma u_{{\rm prof},\theta}(t)\). Equation (6) gives
+\[
+\left\|\big(\sigma u_{{\rm prof},\theta}(t)\big)_-\right\|_{L^6(A)}
+\le
+\|u_\theta(t)-u_{{\rm prof},\theta}(t)\|_{L^6(A)}
+\longrightarrow0.
+\tag{18}
+\]
+By the uniform expansion (9), \(u_{{\rm prof},\theta}(t)\) converges uniformly on \(A\) to
+\[
+\varrho^{-1}F_\theta(\log\varrho,\theta).
+\]
+The negative part of this limit is therefore zero almost everywhere on \(A\). A countable cover by compact annuli gives
+\[
+\sigma F_\theta(\xi,\theta)\ge0
+\quad\text{for almost every }(\xi,\theta).
+\tag{19}
+\]
+For almost every \(\xi\), use \(a(\xi)=0\) and (8):
+\[
+0=\sigma a(\xi)
+=\frac{3}{8\pi}\int_{\mathbb S^2}
+\sin\theta\,\sigma F_\theta(\xi,\theta)\,d\omega.
+\tag{20}
+\]
+The integrand is nonnegative and \(\sin\theta>0\) away from the axis, a set of full spherical measure. Hence \(F_\theta(\xi,\cdot)=0\) almost everywhere on \(\mathbb S^2\) for almost every \(\xi\). This is exactly the vanishing of the toroidal component in the tangent's \(L^2_{\rm loc}\) class. Continuity, when available, upgrades it to pointwise vanishing. \(\square\)
+
+The logical distinction is important: the finite-angular-momentum argument first kills the signed \(l=1\) projection; the closedness of the one-sign cone under the strong local \(L^6\) tracking then makes the whole angular profile one-signed. A one-signed angular profile with zero \(l=1\) projection must vanish. This excludes every toroidal harmonic at the leading \(\rho^{-1}\) order, while leaving possible faster-decaying swirl in the remainder of (7) untouched.
+
+## 5. Improved Hodge gap after full toroidal-tail exclusion
 
 Assume in addition that the cylinder tangent \(F\) is odd under the antipodal map and axisymmetric. The parity rules are those in [DSS_SYMMETRY_IMPROVED_HODGE_GAPS.md](DSS_SYMMETRY_IMPROVED_HODGE_GAPS.md):
 - poloidal modes have even degree \(l\ge2\);
 - toroidal modes have odd degree \(l\ge1\).
 
-The theorem removes only the toroidal \(l=1\) mode. It does **not** remove higher swirl modes, so the remaining toroidal degrees satisfy \(l\ge3\). With \(A_l=l(l+1)\), the mode ratios obey
+The lemma above removes **all** toroidal modes from the leading tangent, including the higher odd degrees. Thus only the poloidal mode ratios remain:
 \[
-R_{l,k}\ge\frac{A_l^2}{A_l+1},\qquad
-T_{l,k}\ge A_l.
+R_{l,k}\ge\frac{A_l^2}{A_l+1},\qquad A_l=l(l+1).
 \]
-The smallest remaining poloidal value is \(36/7\), at \(l=2,k=0\); the smallest remaining toroidal value is \(12\), at \(l=3,k=0\). Therefore
+The smallest remaining value is \(36/7\), attained at \(l=2,k=0\). Therefore
 \[
 \boxed{\displaystyle
 \|\mathcal C F\|_{L^2}^2
 \ge\frac{36}{7}\|F\|_{L^2}^2
 }
-\tag{17}
+\tag{21}
 \]
-for odd axisymmetric tangents satisfying the one-sign angular-momentum and strict-tracking hypotheses above. This extends the \(36/7\) result from the no-swirl class to a class that permits higher toroidal swirl modes.
+for odd axisymmetric tangents satisfying the one-sign angular-momentum and strict-tracking hypotheses above. The earlier toroidal lower bound \(T_{l,k}\ge12\) after removing \(l=1\) is consistent but no longer needed: no toroidal leading mode survives.
 
-**Relation to the periodic coefficient hierarchy.** The \(r^{-1}\) toroidal \(l=1\) term is the degree \(m=-1\) resonant channel in the periodic Fourier-resolvent analysis. This argument supplies an independent global angular-momentum matching condition \(a\equiv0\); it does not rely on nonresonance and does not imply that every degree-\(-1\) component vanishes. The zero-trace global-energy ODE condition \(L>0\) for a singular profile is a separate kinetic-tail constraint and is compatible with nonzero poloidal or higher-toroidal modes.
+**Relation to the periodic coefficient hierarchy.** The argument removes the complete leading toroidal coefficient function in (7), including the degree \(m=-1\) resonant \(l=1\) channel and all higher angular harmonics at that same radial order. It does not rule out subleading toroidal terms in the \(o(\rho^{-1})\) remainder, nor swirl confined to the physical core. The zero-trace global-energy ODE condition \(L>0\) for a singular profile is a separate kinetic-tail constraint.
 
-## 5. Exact scope and remaining obligations
+## 6. Exact scope and remaining obligations
 
 1. The sign condition is on the physical solution: \(\sigma r u_\theta\ge0\). It follows from one-sign initial angular momentum density by the maximum principle for (1), subject to the stated smoothness and decay.
 2. The total axial angular momentum must be finite and the integrations by parts in (3) justified.
 3. The global similarity tracking rate must be **strictly** faster than \(e^{-s/4}\) in \(L^6\). At \(\kappa=1/4\), (6) is only bounded and the local convergence used in (11) is not obtained.
 4. The far-field tangent expansion must be uniform on compact similarity-time periods and angular variables; the coefficient must be continuous and periodic.
 5. Axisymmetry and an axis-preserving rotational monodromy are needed to identify the \(m=0\) toroidal \(l=1\) coefficient.
-6. Odd parity is needed only for the spectral-gap corollary (17), not for the angular-momentum exclusion itself.
-7. This result does not construct the DSS profile, prove the tracking estimate, establish the far-field expansion, or prove finite-time blow-up. It is a conditional obstruction that can be used to reject profile certificates with a nonzero \(l=1\) swirl coefficient.
+6. Odd parity is needed only for the spectral-gap corollary (21), not for the angular-momentum or full-toroidal sign-inheritance conclusions.
+7. This result does not construct the DSS profile, prove the tracking estimate, establish the far-field expansion, or prove finite-time blow-up. It is a conditional obstruction that can be used to reject profile certificates with any nonzero leading toroidal far-field coefficient. It does not exclude faster-decaying swirl in the remainder or swirl in the core.
 
-**Evidence classification:** analytic conditional theorem with an exact-rational scaling/spectral regression. The checker samples even \(2\le l\le64\), odd \(3\le l\le65\), and \(k^2=j/32\) for \(0\le j\le256\); the all-mode lower bound follows from the displayed closed-form modal inequalities, not from this finite grid. The PDE sign and conservation identities are proved in the text; profile existence, tangent convergence, and the strict tracking rate remain external hypotheses.
+**Evidence classification:** the angular-momentum theorem and the full-toroidal sign-inheritance corollary are analytic conditional arguments. The exact-rational checker verifies the scaling thresholds, angular projection normalization, logarithmic shell scaling, and the existing modal inequalities; it does not numerically verify the sign-inheritance lemma. The all-mode poloidal lower bound follows from the displayed closed-form inequality, not from a finite grid. The PDE sign and conservation identities are proved in the text; profile existence, tangent convergence, and the strict tracking rate remain external hypotheses.

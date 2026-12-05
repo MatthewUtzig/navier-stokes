@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact-rational scaling and Hodge checks for the one-sign-swirl DSS lemma."""
+"""Exact-rational scaling/spectral checks; full sign inheritance is analytic."""
 from fractions import Fraction as F
 
 
