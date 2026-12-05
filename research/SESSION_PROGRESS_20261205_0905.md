@@ -17,7 +17,9 @@
   \]
   This is strictly positive for \(c>0\), \(Q>3c^2/2\), and supports safeguarded interval-Newton refinement of the minimum-gradient-cap root. Finite-difference regression tests passed.
 
-**Total:** ten PRs merged during this session (#65, #70, #84, #94, #114, #125, #134, #140, #151, #159).
+- **PR #163 — exact-rational interval root bracket.** Added dyadic square-root enclosures using integer arithmetic and Fraction-based outward evaluation, certifying the scalar minimum-cap root without binary64 or Arb/FLINT.
+
+**Total:** twelve PRs merged during this session (#65, #70, #84, #94, #114, #125, #134, #140, #151, #159, #162, #163).
 
 ## Verification sweep
 
