@@ -324,6 +324,8 @@ def validate_certificate(data: Any) -> dict[str, Any]:
         "dimension": n,
         "matrix": _parse_interval_matrix(data["matrix_interval"], n),
         "approx_inverse": _parse_rational_matrix(data["approx_inverse"], n),
+        "weights": weights,
+        "weights_supplied": weights_supplied,
         "evidence": evidence,
         "example_only": data["example_only"],
     }
