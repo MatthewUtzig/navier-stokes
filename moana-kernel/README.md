@@ -119,6 +119,19 @@ M1 runtime leases are local accounting records, not Moana worker leases.
 They must not be used to bypass the fleet planner or the installed
 Kūkülü/Moana scheduler.
 
+## Result evidence promotion gate
+
+The pure validator in `research/moana_contracts.py` must run before a result
+is classified. A result tied to an invalid task manifest is rejected, and
+every result requires an integer zero exit code. Interval-validated,
+Lean-kernel-checked, and independently-proved claims require at least one
+test and every listed test must pass; failed or skipped tests cannot support
+a proof-grade classification. Numerical results may retain failed exploratory
+tests, but remain numerical-only. `classify_claim` requires the explicit
+validation-error list rather than assuming that an omitted validation means
+success. These are structural evidence gates, not a substitute for checking
+the certificate, Lean proof, theorem correspondence, or independent review.
+
 The 2026-12-05 repository snapshots contain a roster conflict that must
 be resolved by the canonical x24-coordinator board before any dispatch:
 MOANA_CANONICAL_X24_ALLOWLIST_20261205.md records a four-compute-candidate
