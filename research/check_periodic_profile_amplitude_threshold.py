@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Numerical regression check for the algebraic minimizer in the profile threshold.
+"""Regression check for the minimizer in the sharpened profile threshold.
 
-This checks only the one-variable calculus/algebra. It does not certify the
-Gagliardo–Nirenberg constant or any Navier–Stokes profile.
+This checks only the one-variable calculus/algebra. The exact sharp 1/sqrt(6)
+matrix gain is checked separately by check_trace_free_gradient_stretching_bound.py.
+It does not certify the Gagliardo–Nirenberg constant or any profile.
 """
 from math import isclose, sqrt
 
