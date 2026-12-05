@@ -21,7 +21,22 @@ and assume the averaged vorticity identity
 \[
 \overline{\int\Omega\cdot S\Omega}=\nu A+\tfrac14B.
 \]
-The optimized \(q=2\) strain-excess moment inequality gives
+For every cutoff \(\delta>0\), integrate the threshold inequality
+\(\overline{\int(\lambda-\tfrac14-s)_+|\Omega|^2}
+\ge\nu A-sB\) over \(0\le s\le\delta\). Pointwise, for \(y\ge0\),
+\[
+\int_0^\delta(y-s)_+\,ds
+=\begin{cases}y^2/2,&y\le\delta,\\
+\delta y-\delta^2/2,&y>\delta,
+\end{cases}
+\le y^2/2.
+\]
+Tonelli therefore bounds the full second moment from below without assuming a global strain cap:
+\[
+\frac12\overline{\int(\lambda-\tfrac14)_+^2|\Omega|^2}
+\ge\nu A\delta-\frac12B\delta^2.
+\]
+Maximizing the right-hand side at \(\delta=\nu A/B\) gives the following optimized strain-excess moment inequality:
 \[
 \boxed{\quad
 \overline{\int(\lambda-\tfrac14)_+^2|\Omega|^2}
