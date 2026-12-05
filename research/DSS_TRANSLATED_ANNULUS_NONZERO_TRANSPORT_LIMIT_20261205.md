@@ -67,15 +67,34 @@ components it reads
 \bigl(Z_\infty-(Z_\infty\cdot\theta)\theta\bigr)=0.
 ]
 
-## 4. Scope and next obstruction
+## 4. The limiting system alone does not force zero
+
+There are explicit nonzero bounded solutions of the limiting transport and
+solenoidal equations. Take the untwisted case `Q=I` and define
+`F(xi,theta)=a cross theta`, where `a` is a fixed nonzero vector.
+This field is tangential to `S^2`, independent of `xi` and `s`, and is a
+Killing field on the sphere, hence has zero surface divergence. Therefore
+`Z_infty(s,xi,theta)=F(xi,theta)` satisfies both
+`partial_s Z_infty + (1/2) partial_xi Z_infty=0` and the limiting
+incompressibility constraint, while remaining nonzero and bounded. It also
+satisfies the untwisted period condition for every `P>0`.
+
+This is not a Navier–Stokes profile: it only demonstrates that the compactness
+limit equations and period condition by themselves cannot yield a
+contradiction. Any exclusion argument must use information lost in the
+leading-order limit, such as a next-order diffusion/nonlinearity balance,
+a stronger asymptotic expansion, or a coercive identity inherited from the
+full profile equation.
+
+## 5. Scope and next obstruction
 
 This proves that the assumed nonzero strong DSS profile has a nonzero
 translated far-field tangent satisfying a linear transport equation and the
 limiting solenoidal constraint. It does **not** contradict the existence of
-such a tangent: nonzero travelling profiles can satisfy these two equations.
-A further argument must use the twisted period condition, additional
-asymptotic information, or a coercive identity to rule out (or classify) the
-limit. No unforced blow-up conclusion follows from this lemma alone.
+such a tangent: the explicit rotational mode above shows why. A further
+argument must use next-order information or a coercive identity to rule out
+(or classify) the limit. No unforced blow-up conclusion follows from this
+lemma alone.
 
 The proof is conditional on the cited radial finite-part identity, profile
 decay, canonical-pressure estimate, and uniform log-annular derivative bound.
