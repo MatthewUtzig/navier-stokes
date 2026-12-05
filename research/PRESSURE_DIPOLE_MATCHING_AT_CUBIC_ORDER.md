@@ -119,9 +119,24 @@ Q=-\frac1{10}P_0-\frac13P_1+\frac5{14}P_2+\frac3{10}P_3+\frac8{105}P_4.
 \]
 The radial-mass coefficient for the amplitude-scaled field \(\lambda A\) is
 \[
-c_2(\lambda)=\frac{2\pi}{315}\lambda^2(840-131\lambda).
+c_2(\lambda)=\frac{2\pi}{315}\lambda^2(840\nu-131\lambda).
 \]
-It changes sign at \(\lambda=840/131\). Therefore \(c_2\) is not sign-definite on the class of smooth divergence-free homogeneous leading fields: one cannot assume that the radial mass approaches its plateau from above. A full DSS profile may impose further constraints; this example is an angular asymptotic test, not a profile.
+It changes sign at \(\lambda=840\nu/131\). Therefore \(c_2\) is not sign-definite on the class of smooth divergence-free homogeneous leading fields: one cannot assume that the radial mass approaches its plateau from above. A full DSS profile may impose further constraints; this example is an angular asymptotic test, not a profile.
+
+The sign change does not require a nonzero dipole. Take instead
+\[
+A_r=P_2(z),\qquad A_T=\frac z2(e_3-z\theta).
+\]
+This field is divergence-free and odd as an ambient vector field under \(\theta\mapsto-\theta\), so \(b=0\). Its angular pressure is
+\[
+Q=-\frac1{60}P_0+\frac1{42}P_2+\frac8{105}P_4,
+\]
+and
+\[
+c_2(\lambda)=2\pi\left(2\nu\lambda^2-\frac{\lambda^3}{14}\right)
+=\frac{\pi}{7}\lambda^2(28\nu-\lambda).
+\]
+Thus the coefficient can also be negative for an odd leading field with zero pressure dipole (for example, \(\lambda>28\nu\)).
 
 This also gives a symmetry test. If the profile is equivariant under an orthogonal rotation \(R\), then \(b=Rb\). For a nontrivial axial rotation, the pressure dipole must lie on its fixed axis; if \(R\) has no nonzero fixed vector, \(b=0\).
 
@@ -171,7 +186,7 @@ when \(A,C_*\) are time-independent. Direct angular integration by parts gives
 \boxed{
 c_2=\int_{\mathbb S^2}
 \left[
-|\nabla_{\mathbb S^2}A|^2
+\nu|\nabla_{\mathbb S^2}A|^2
 -\left(\frac12|A|^2+Q\right)A_r
 \right]d\theta.
 }
@@ -180,14 +195,14 @@ Here \(\nabla_{\mathbb S^2}A\) is the tangential derivative of the ambient vecto
 \[
 \int A\cdot B=-\tfrac12\int |A|^2A_r,\quad
 \int A\cdot(-2Q\theta+\nabla_{\mathbb S^2}Q)=-\int QA_r,\quad
-\int A\cdot\Delta(r^{-1}A)=-\int|\nabla_{\mathbb S^2}A|^2.
+\int A\cdot\nu\Delta(r^{-1}A)=-\nu\int|\nabla_{\mathbb S^2}A|^2.
 \]
 Thus the first \(r^{-2}\) correction to the radial mass is an explicit functional of \(A\), with the pressure dipole supplied by Section 3. No sign is asserted for general \(A\).
 
 As a check, for the purely tangential field \(A=e\times\theta\), \(A_r=0\), the formula gives
 \[
-c_2=\int_{\mathbb S^2}|\nabla_{\mathbb S^2}A|^2\,d\theta
-=\frac{16\pi}{3}|e|^2>0.
+c_2=\nu\int_{\mathbb S^2}|\nabla_{\mathbb S^2}A|^2\,d\theta
+=\frac{16\pi\nu}{3}|e|^2>0.
 \]
 For this example \(G_A=|e|^2-(e\cdot\theta)^2\), the angular pressure is
 \(Q=-|e|^2/3-|e|^2P_2(e\cdot\theta/|e|)/6\), and the pressure dipole vanishes by symmetry.

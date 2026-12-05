@@ -152,6 +152,82 @@ def mixed_mode_pressure_dipole() -> None:
     print("mixed-mode c2 sign change: PASS (lambda=1 positive, lambda=7 negative)")
 
 
+def odd_parity_zero_dipole_sign_change() -> None:
+    # A_r=P_2(z), A_T=(z/2)*(e_z-z*theta). This field is odd under
+    # theta -> -theta, so its global pressure dipole vanishes.
+    z = [F(0), F(1)]
+    one_minus_z2 = [F(1), F(0), F(-1)]
+    p0 = [F(1)]
+    p2 = [F(-1, 2), F(0), F(3, 2)]
+    p4 = [F(3, 8), F(0), F(-15, 4), F(0), F(35, 8)]
+    f = p2
+    h = [F(0), F(1, 2)]
+    fp, hp = deriv(f), deriv(h)
+
+    div_at = add(
+        mul(one_minus_z2, hp),
+        scale(mul(z, h), F(-2)),
+    )
+    assert equal_poly(div_at, scale(f, F(-1)))
+
+    at2 = mul(mul(h, h), one_minus_z2)
+    mass = add(mul(f, f), at2)
+    b_r = add(
+        mul(mul(h, fp), one_minus_z2),
+        scale(mass, F(-1)),
+    )
+    b_z = -F(1, 2) * integ(
+        add(scale(mul(mul(f, h), one_minus_z2), F(2)), mul(z, mass))
+    )
+    assert b_z == 0
+
+    pressure_flux = mul(
+        mul(h, one_minus_z2),
+        add(mul(hp, one_minus_z2), scale(mul(h, z), F(-1))),
+    )
+    g_a = add(scale(b_r, F(-1)), deriv(pressure_flux))
+    assert integ(mul(z, g_a)) == 0
+
+    q = add(
+        scale(p0, F(-1, 60)),
+        add(scale(p2, F(1, 42)), scale(p4, F(8, 105))),
+    )
+    lap_q = add(
+        mul(one_minus_z2, deriv(deriv(q))),
+        scale(mul(z, deriv(q)), F(-2)),
+    )
+    pressure_operator = scale(add(lap_q, scale(q, F(2))), F(-1))
+    assert equal_poly(pressure_operator, g_a)
+
+    alpha = add(fp, scale(h, F(-1)))
+    beta = add(f, scale(mul(h, z), F(-1)))
+    gamma = hp
+    grad_norm = add(
+        add(
+            mul(mul(alpha, alpha), one_minus_z2),
+            scale(mul(beta, beta), F(2)),
+        ),
+        add(
+            scale(mul(mul(beta, gamma), one_minus_z2), F(2)),
+            mul(mul(gamma, gamma), mul(one_minus_z2, one_minus_z2)),
+        ),
+    )
+    grad_integral = integ(grad_norm)
+    flux_integral = integ(mul(add(scale(mass, F(1, 2)), q), f))
+    assert grad_integral == F(2)
+    assert flux_integral == F(1, 14)
+
+    c2_at_one = grad_integral - flux_integral
+    c2_at_29 = F(29**2) * grad_integral - F(29**3) * flux_integral
+    c2_at_28 = F(28**2) * grad_integral - F(28**3) * flux_integral
+    assert c2_at_one == F(27, 14)
+    assert c2_at_29 == F(-841, 14)
+    assert c2_at_28 == 0
+
+    print("odd-parity zero-dipole pressure equation: PASS")
+    print("odd-parity c2 sign change: PASS (lambda=1 positive, lambda=29 negative)")
+
+
 def pure_swirl_pressure_and_mass() -> None:
     # A=e_z x theta: A_r=0, |A|^2=1-z^2, G_A=1-z^2.
     z = [F(0), F(1)]
@@ -180,6 +256,7 @@ def pure_swirl_pressure_and_mass() -> None:
 
 def main() -> None:
     mixed_mode_pressure_dipole()
+    odd_parity_zero_dipole_sign_change()
     pure_swirl_pressure_and_mass()
     print("PASS: all exact-rational cubic pressure-dipole checks")
 
