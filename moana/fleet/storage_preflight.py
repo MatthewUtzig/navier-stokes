@@ -42,19 +42,26 @@ def _valid_sample(value: Any) -> bool:
 
 def assess_storage(
     root: Any,
+    home: Any,
     scratch: Any,
     *,
     min_root_free_bytes: Any,
+    min_home_free_bytes: Any,
     min_scratch_free_bytes: Any,
 ) -> dict[str, Any]:
-    """Distinguish infeasible configured floors from temporary free-space debt."""
+    """Check root, home, and scratch capacity without authorizing dispatch.
+
+    Root and home may share a filesystem (a common Linux layout). Scratch
+    must be on a distinct device from both so a scratch workload cannot consume
+    the capacity reserved for the operating system or user workspace.
+    """
     invalid = []
-    if not _valid_sample(root):
-        invalid.append("root_sample_invalid")
-    if not _valid_sample(scratch):
-        invalid.append("scratch_sample_invalid")
+    for key, sample in (("root", root), ("home", home), ("scratch", scratch)):
+        if not _valid_sample(sample):
+            invalid.append(f"{key}_sample_invalid")
     for key, floor in (
         ("root", min_root_free_bytes),
+        ("home", min_home_free_bytes),
         ("scratch", min_scratch_free_bytes),
     ):
         if type(floor) is not int or floor <= 0:
@@ -62,12 +69,16 @@ def assess_storage(
 
     impossible, pressure = [], []
     if not invalid:
-        if (root["device_major"], root["device_minor"]) == (
-            scratch["device_major"], scratch["device_minor"]
-        ):
-            impossible.append("scratch_not_distinct_from_root")
+        scratch_device = (scratch["device_major"], scratch["device_minor"])
+        protected_devices = {
+            (root["device_major"], root["device_minor"]),
+            (home["device_major"], home["device_minor"]),
+        }
+        if scratch_device in protected_devices:
+            impossible.append("scratch_not_distinct_from_root_or_home")
         for name, sample, floor in (
             ("root", root, min_root_free_bytes),
+            ("home", home, min_home_free_bytes),
             ("scratch", scratch, min_scratch_free_bytes),
         ):
             if sample["total_bytes"] < floor:
