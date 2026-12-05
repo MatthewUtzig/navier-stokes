@@ -497,3 +497,10 @@ Run the regression with:
 
 - [Global characteristic tail profile](DSS_GLOBAL_CHARACTERISTIC_TAIL_PROFILE.md) constructs the log-periodic leading tail with an O(r^-2) remainder under uniform second-derivative and pressure-gradient bounds, then excludes a zero L2 tail trace using the Escauriaza–Seregin–Šverák endpoint theorem. The zero-trace contradiction explicitly verifies finite energy, pressure integrability, cutoff-flux decay, and recurring shrinking-ball gradient blow-up. The result remains conditional on the paper's smooth-profile theorem, canonical pressure identification, and the unavailable numerical certificate.
 - [Exact-rational regression](check_dss_global_characteristic_tail_profile.py) checks the averaging, scaling, tail-integrability, and cutoff-flux exponents only; it does not verify the PDE profile, certificate, or blow-up theorem.
+
+
+## Radial-profile algebraic tail and WKB stable-manifold audit
+
+- [Algebraic far-field expansion](RADIAL_PROFILE_ALGEBRAIC_FAR_FIELD.md) derives `F(X) ~ C X^-p (1+b/X+...)` for the reduced symmetry-plane ODE and gives an exact-rational coefficient checker. It is a conditional tail expansion, not global profile existence.
+- [Far-field WKB modes and shooting codimension](RADIAL_PROFILE_FAR_FIELD_STABLE_MANIFOLD_WKB_20261205.md) derives the algebraic mode, a stretched-exponential pair, and a fast exponential mode. Formal mode counting suggests two decaying directions and two growing directions, so a one-parameter axis shoot with fixed `F(0)` is generically under-parameterized. The exact-rational verifier checks six coefficient balances; it does not prove an exponential dichotomy or nonlinear stable manifold.
+- Verifiers: `verify_radial_profile_algebraic_tail.py` and `verify_radial_profile_wkb_mode_balance.py`; tests: `test_radial_profile_algebraic_tail.py` and `test_radial_profile_wkb_mode_balance.py`. Run from this directory with `python3 -B -W error -m unittest discover -s . -p 'test_radial_profile*.py'`.

@@ -170,3 +170,6 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 
 - `research/ALPOGE_BUCKMASTER_REPRODUCIBILITY_AUDIT.md` records a dated upstream repository inventory for the claimed Alpöge–Buckmaster unforced blowup construction, including certificate filename candidates, formalization grep matches, and Lean toolchain availability. It explicitly distinguishes repository inventory from mathematical verification.
+
+
+- `research/RADIAL_PROFILE_ALGEBRAIC_FAR_FIELD.md` derives the conditional algebraic tail for the separable symmetry-plane profile, with exact-rational checks. `research/RADIAL_PROFILE_FAR_FIELD_STABLE_MANIFOLD_WKB_20261205.md` adds the formal four-mode WKB count: one algebraic and one stretched-exponential decaying mode, plus two growing modes. The resulting two-dimensional stable-manifold picture motivates two-parameter axis shooting; `verify_radial_profile_wkb_mode_balance.py` checks six coefficient balances exactly. These are reduced-ODE asymptotics, not a global profile or Navier–Stokes blow-up proof.
