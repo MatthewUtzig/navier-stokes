@@ -655,3 +655,8 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - [Local period-error stability implies BKM divergence](DSS_LOCAL_PERIOD_ERROR_TO_BKM_TRANSFER.md) weakens global homogeneous-\dot H^1 tracking to an eventual per-period local curl-error budget on the finite ball carrying positive profile vorticity mass. The exact-rational checker and unit tests certify only the scalar bound propagation; the profile mass and local error receipt remain analytic inputs. This is a conditional transfer theorem, not a blow-up construction.
 - Run: `python3 -B research/test_dss_local_period_error_to_bkm_transfer.py`.
+
+## Critical-L3 cost of the DSS cutoff data
+
+- [DSS cutoff initial-data critical-L3 budget](DSS_CUTOFF_INITIAL_DATA_CRITICAL_L3_BUDGET_20261205_GPT62.md) shows that the smooth cutoff construction preserves (N_R=lfloor\log_\Lambda(R/(2r_*))\rfloor) equal-mass DSS shells, yielding (|u_0^{(R)}|_3^3=m_*N_R+O(1)=\Theta(\log R)) while the cutoff (\dot H^1) error decays like (R^{-1/2}).
+- [Exact-rational shell-count checker](check_dss_cutoff_critical_l3_shell_count.py) verifies the integer shell containment and monotonicity bookkeeping; it does not verify the DSS symmetry or annular mass identity.
