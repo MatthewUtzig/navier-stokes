@@ -148,73 +148,90 @@ regularity follows from the profile regularity/local interpolation package.
 
 ## 4. Aligning the phase set with the short Kato window
 
-The local lemma is stated on an arbitrary interval \(J\), not necessarily a
+The local lemma is stated on an arbitrary interval (J), not necessarily a
 full DSS period. This matters because the Kato smoothing estimate may only
 be available on a short similarity-time window.
 
-Let \(g(s)=\|W(s)\|_6^6\), extended periodically with period \(P\). For any
-fixed \(0<\ell\leq P\), define
-\[
-A(\theta)=\int_{\theta}^{\theta+\ell}g(s)\,ds.
-\]
+Let (g(s)=|W(s)|_6^6), extended periodically with period (P). For any
+(0<ellle P) and any interval ([h_0,h_0+ell]) inside the admissible
+Kato window, define
+[
+A(	heta)=int_{h_0}^{h_0+ell}g(	heta+h),dh.
+]
 Fubini and periodicity give
-\[
-\int_0^P A(\theta)\,d\theta
-=\ell\int_0^P g(s)\,ds.
-\tag{11}
-\]
-Thus if \(W\not\equiv0\), there is a phase shift \(\theta\) for which
-\(A(\theta)>0\). In particular, for the Kato window
-\(h\in[\delta/2,\delta]\), take \(\ell=\delta/2\) and choose \(\theta\)
-so that
-\[
-J=[\theta+\delta/2,\theta+\delta]
-\]
-has positive \(L^6\) spacetime mass. The preceding lemma then gives
-\(R\), \(E_R\subset J\), and \(E_J>0\) entirely inside the window where the
-Kato and interpolation estimates are available. Set \(s_n=nP+\theta\).
-Twisted DSS rotations preserve the ball, annulus, and all norms used above.
+[
+int_0^P A(	heta),d	heta
+=ellint_0^P g(s),ds.
+]
+Thus if (W
+otequiv0), there is a phase shift (	heta) for which
+(A(	heta)>0).
+
+For the Kato window (hin[delta/2,delta]), take
+(h_0=delta/2), (ell=delta/2), and choose such a (	heta). Define
+the shifted profile (W_	heta(h)=W(	heta+h)) on
+(J_0=[delta/2,delta]). Apply the local curl-energy lemma to
+(W_	heta) on (J_0). It supplies a finite radius (R), a measurable
+set (E_Rsubset J_0), and a positive energy receipt (E_J).
+
+Set the similarity-time centers (s_n=nP+	heta). On the (n)-th
+Kato window, (W(s_n+h)), (hin J_0), is (W_	heta(h)) up to the
+fixed DSS spatial rotation. The same (R) and (E_R) therefore lie
+inside every relative Kato window. Twisted DSS rotations preserve the
+centered ball, annulus, and all norms used above.
 
 ## 5. Consequence for the BKM transfer
 
-Suppose on this selected phase window \(J\) the rescaled solution satisfies
-\[
-\operatorname{curl}U(s_n+\cdot)\longrightarrow
-\operatorname{curl}W(\cdot)
-\quad\text{in }L^2(J\times B_{2R}),
-\tag{12}
-\]
-as supplied by the \(L^2_sH^1_y\) tracking conclusion. Let
-\[
-E_J=\int_{E_R\times B_{2R}}|\operatorname{curl}W|^2>0.
-\]
-For all sufficiently large \(n\), (12) implies
-\[
-\int_{E_R}\|\operatorname{curl}U(s_n+s)\|_{L^2(B_{2R})}^2\,ds
-\geq E_J/4.
-\tag{13}
-\]
-If the Kato/local-Caccioppoli estimates also give
-\[
-\sup_{s\in E_R}
-\|\operatorname{curl}U(s_n+s)\|_{L^2(B_{2R})}\leq C_R
-\tag{14}
-\]
-uniformly in \(n\), then
-\[
-\begin{aligned}
-\int_{E_R}\|\operatorname{curl}U(s_n+s)\|_\infty\,ds
-&\geq |B_{2R}|^{-1/2}
-\int_{E_R}\|\operatorname{curl}U(s_n+s)\|_2\,ds\\
-&\geq \frac{E_J}{4C_R|B_{2R}|^{1/2}}>0.
-\end{aligned}
-\tag{15}
-\]
-Here \(|B_{2R}|=(32\pi/3)R^3\). Since
-\(\omega(t,x)=\tau^{-1}\operatorname{curl}U(s,y)\) and \(dt=\tau\,ds\),
-the BKM integral is invariant under this change of variables. The sets
-\(s_n+E_R\) are disjoint because \(E_R\subset J\) and \(|J|\leq P\).
-Thus (15) gives a fixed positive BKM contribution on every period.
+Suppose the profile-to-solution theorem supplies the full-window tracking
+[
+|operatorname{curl}U(s_n+cdot)
+-operatorname{curl}W(s_n+cdot)|_{L^2(J_0	imes B_{2R})}
+longrightarrow0
+qquad(n	oinfty),
+	ag{12}
+]
+where (J_0=[delta/2,delta]) and (s_n=nP+	heta) as in Section 4.
+Let
+[
+E_J=int_{E_R}
+|operatorname{curl}W_	heta(h)|_{L^2(B_{2R})}^2,dh>0.
+]
+Relative DSS rotations preserve the centered-ball norm, so the reference
+profile energy on each (s_n+E_R) is exactly (E_J). For all sufficiently
+large (n), (12) implies
+[
+int_{E_R}
+|operatorname{curl}U(s_n+h)|_{L^2(B_{2R})}^2,dh
+geq E_J/4.
+	ag{13}
+]
+
+If
+[
+sup_{hin E_R}
+|operatorname{curl}U(s_n+h)|_{L^2(B_{2R})}leq C_R
+	ag{14}
+]
+uniformly in (n), then
+[
+egin{aligned}
+int_{E_R}|operatorname{curl}U(s_n+h)|_infty,dh
+&geq |B_{2R}|^{-1/2}
+int_{E_R}|operatorname{curl}U(s_n+h)|_2,dh\
+&geq rac{E_J}{4C_R|B_{2R}|^{1/2}}>0.
+end{aligned}
+	ag{15}
+]
+The companion Kato estimate supplies the explicit (C_R) below, so
+(14) is not an additional independent hypothesis once the uniform
+pointwise (L^6) bound on the Kato windows is available. Here
+(|B_{2R}|=(32pi/3)R^3).
+
+Since (omega(t,x)=	au^{-1}operatorname{curl}U(s,y)) and
+(dt=	au,ds), the BKM integral is invariant under this change of
+variables. The sets (s_n+E_R) are disjoint because
+(E_Rsubset J_0) and (|J_0|=delta/2le P). Thus (15) gives a fixed
+positive BKM contribution on every period.
 
 This is a measurable-phase version of the positive local curl-energy
 receipt. It does not require a contiguous phase interval.
