@@ -42,6 +42,8 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 - check_dss_subleading_tail_laplacian_l2.py — exact-rational regression for the radial integrability threshold \(\delta>1/2\), the leading \(r^{-1}\) nonintegrable tail, and the derivative/cutoff terms.
 - DSS_TAIL_TO_LAPLACIAN_L2_WITHOUT_TIME_DERIVATIVE_ASSUMPTION.md — an annular distributional test forces the leading homogeneous coefficient to be stationary without a bound on the time derivative of the remainder or exact DSS closure; heat-equation maximal regularity then yields local L2 control of the Laplacian for a subleading exponent delta>1/2.
 - check_dss_tail_annular_separation.py — exact-rational regression for the annular scaling exponents and the delta=1/2 endpoint; not a PDE proof.
+- DSS_GRADIENT_ENERGY_ZERO_SLICE_RIGIDITY.md — extends zero-slice uniqueness to non-L2 velocity profiles with finite L2 gradient/Laplacian; a trace-free gradient-energy identity plus relative DSS gives a positive uniform dot-H1 profile norm. Conditional on the subleading-tail and canonical-pressure bounds.
+- check_dss_gradient_energy_zero_slice_rigidity.py — exact-rational regression for the gradient-energy coefficients, Gagliardo–Nirenberg/Young exponents, and the sharp trace-free cubic matrix inequality; it does not prove the PDE identity or tail hypotheses.
 
 The global DSS plus uniform \(L^2\cap\dot H^1\) profile scenario would imply strong \(L^3\) control by interpolation and trigger the Escauriaza–Seregin–Šverák endpoint criterion. This is a conditional compatibility check, not a refutation: the exact spatial scope, profile norms, periodicity, and perturbation argument must be audited.
 
@@ -59,6 +61,12 @@ From the repository root:
     python3 -B research/test_dss_enstrophy_balance_check.py
 
 Latest recorded result: 146/146 synthetic tests pass (2026-12-05, after rebase onto current main).
+
+## Run the gradient-energy zero-slice checker
+
+    python3 -B research/check_dss_gradient_energy_zero_slice_rigidity.py
+
+This standalone exact-rational checker is not included in the 146-test suite. It checks algebraic coefficients and the trace-free cubic inequality on a finite exact test set; it does not verify the PDE integrations by parts, the tail lemma, or a DSS profile.
 
 ## Run the weak-L2 annular tail checker
 

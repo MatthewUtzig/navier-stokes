@@ -22,7 +22,7 @@ In three dimensions, with (\tau=T-t), (s=-\log\tau), (y=x/\sqrt\tau), (u(t,x)=\t
 
 ## 3. Energy identity
 
-Assume on a forward similarity-time interval that (W) is sufficiently regular to justify the (L^2(\mathbb R^3)) pairing, that (W\in L^2\cap H^1), that the drift pairing and cutoff limits are legitimate, and that the pressure term is orthogonal to divergence-free (W). A sufficient framework can be imposed using smooth spatial cutoffs and decay/weighted-integrability hypotheses; these must be checked for any proposed profile and are not automatic from (H^1) alone.
+Assume on a forward similarity-time interval that (W) is sufficiently regular to justify the (L^2(\mathbb R^3)) pairing, that (W\in L^2\cap H^1), that the drift pairing and cutoff limits are legitimate, and that the pressure term is orthogonal to divergence-free (W). A sufficient framework can be imposed using smooth spatial cutoffs and decay/weighted-integrability hypotheses; these must be checked for any proposed profile and are not automatic from (H^1) alone. For the borderline non-L2 velocity tail with only the gradient in L2, see `DSS_GRADIENT_ENERGY_ZERO_SLICE_RIGIDITY.md`, which uses the differentiated equation and the subleading-tail Laplacian lemma instead.
 
 Pair the equation with (W).
 
