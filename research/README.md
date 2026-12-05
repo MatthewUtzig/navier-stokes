@@ -208,3 +208,11 @@ Run the regression with:
 - [General solenoidal tail cutoff and Laplacian-energy closure](DSS_GENERAL_SOLENOIDAL_TAIL_LAPLACIAN_L2.md) extends the conditional \\(\\Delta W\\in L^2\\) reduction to a general critical \\(r^{-1}A(\\theta)\\) tail with radial component. It solves \\(\\Delta_{S^2}\\phi=A_r\\) and adds the annular correction \\(-\\chi'(r)\\nabla_{S^2}\\phi\\), giving an exactly divergence-free cutoff without assuming \\(A_r=0\\).
 - The proof first freezes \\(A\\) by the independent homogeneous-tail amplitude equation, then subtracts a stationary cutoff. This avoids inferring \\(\\partial_s A\\in L^2\\) from an equation in which the uncontrolled \\(\\Delta V\\) could cancel it. The remainder's \\(\\partial_sR\\in L^2\\) bound is derived from the profile equation, so it is not a separate tail hypothesis.
 - `check_dss_general_solenoidal_tail_cutoff.py` passes 12 exact Legendre eigen identities, 12 mean-zero/Poisson checks, and 972 exact-rational divergence-cancellation cases. This is a regression check, not a verification of the profile's tail hypotheses.
+
+
+## Nonzero DSS tangent from positive radial trace
+
+- [Conditional nonzero DSS velocity tangent](DSS_NONZERO_VELOCITY_TANGENT_FROM_POSITIVE_TRACE.md) — assumes an independently certified positive radial trace; derives a nonzero blow-down tangent and finite-Lorentz obstruction.
+- Under the uniform first-order critical tail |W| = O(r^-1), |∇W| = O(r^-2) and canonical pressure, every sequence of logarithmic blow-downs has a locally uniform subsequential tangent. The positive radial trace forces that tangent to be nonzero; no leading angular asymptotic is assumed.
+- The tangent has explicit L2 and L3 mass lower bounds, inherits the twisted DSS transport law, and supplies the nonzero input to the finite-Lorentz obstruction. With the separate L6 tracking estimate, this yields physical critical-Lorentz norm blow-up on a positive-measure recurrent phase set.
+- `check_dss_nonzero_tangent_from_positive_trace.py` propagates certified rational bounds for L, P, the radial-trace error, and the tail envelope to a trace-radius threshold and profile/physical phase-measure lower bounds. It checks arithmetic only; it does not validate the analytic or numerical hypotheses.

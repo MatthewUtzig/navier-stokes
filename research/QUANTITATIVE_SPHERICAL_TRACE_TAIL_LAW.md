@@ -8,12 +8,16 @@
 
 ## 1. Setup and hypotheses
 
-Use the notation and profile equation of the companion note. Assume a similarity-time period \(P\), orthogonal period matching, and uniform bounds
+Use the notation and profile equation of the companion note. Assume a similarity-time period \(P\), orthogonal period matching, and uniform first-order velocity bounds
 \[
-|W(s,y)|\le C_W(1+|y|)^{-1},\quad
-|\nabla W(s,y)|\le C_\nabla(1+|y|)^{-2},\quad
-|\nabla q(s,y)|\le C_q(1+|y|)^{-3}.
+|W(s,y)|\le C_W(1+|y|)^{-1},\qquad
+|\nabla W(s,y)|\le C_\nabla(1+|y|)^{-2}.
 \]
+Take the canonical whole-space pressure, up to \(c(s)\). By the C1 pressure-value lemma, assume the resulting certified pressure constant satisfies
+\[
+|q(s,y)-c(s)|\le C_{q,*}(1+|y|)^{-2}.
+\]
+This replaces the stronger pointwise pressure-gradient tail previously used in this note.
 Let
 \[
 E(R)=\int_0^P\int_{B_R}|W|^2,\quad
@@ -30,11 +34,12 @@ The exact finite-radius identity from the companion note is
 \[
 E(R)+4\nu G(R)=R S(R)+\mathcal R(R).
 \]
-The pressure normalization there gives
+The C1 pressure-value lemma gives
 \[
-|q(s,y)-c(s)|\le C_{q,*}(1+|y|)^{-2},
-\qquad C_{q,*}=(\pi+\tfrac12)C_q.
+|q(s,y)-c(s)|\le C_{q,*}(1+|y|)^{-2}.
 \]
+Here \(C_{q,*}\) is any independently certified uniform upper bound
+from that lemma; no \(C_q\) pressure-gradient constant is needed.
 For \(R\ge1\), one valid explicit remainder bound is
 \[
 |\mathcal R(R)|\le \frac{C_{\mathcal R}}R,

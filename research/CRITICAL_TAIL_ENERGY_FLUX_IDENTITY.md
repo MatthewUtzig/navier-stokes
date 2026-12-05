@@ -20,23 +20,27 @@ W(s+P,y)=U W(s,U^{-1}y),\qquad U^\mathsf TU=I.
 \]
 Assume uniform-in-\(s\) bounds
 \[
-|W(s,y)|\le C(1+|y|)^{-1},\quad
-|\nabla W(s,y)|\le C(1+|y|)^{-2},\quad
-|\nabla q(s,y)|\le C(1+|y|)^{-3}.
+|W(s,y)|\le C_W(1+|y|)^{-1},\qquad
+|\nabla W(s,y)|\le C_\nabla(1+|y|)^{-2}.
 \]
-These are the strong-profile bounds relevant to the Alpöge–Buckmaster profile theorem; its normalized profile has \(\nu=1\). The argument below uses no second-derivative bound on \(W\).
+Take \(q\) to be the canonical whole-space pressure associated with \(W\), up to an additive function \(c(s)\). The C1 pressure-value lemma `DSS_PRESSURE_VALUE_DECAY_FROM_C1_PROFILE.md` then supplies
+\[
+|q(s,y)-c(s)|\le C_{q,*}(1+|y|)^{-2}.
+\]
+No pointwise \(\nabla q\) tail and no second-derivative bound on \(W\) are assumed. These first-order velocity tails are the profile bounds to verify for the Alpöge–Buckmaster construction; its normalized profile has \(\nu=1\).
 
 ## 2. Pressure normalization
 
-The gradient bound implies that, for each \(s\), \(q(s,r\theta)\) has a limit \(c(s)\) as \(r\to\infty\), independent of \(\theta\). Indeed, the radial tail integral is bounded by
+For the canonical Riesz pressure, the C1 pressure-value lemma
+`DSS_PRESSURE_VALUE_DECAY_FROM_C1_PROFILE.md` proves that the first-order
+velocity tails above imply
 \[
-\int_r^\infty C(1+\rho)^{-3}\,d\rho
- \le \frac{C}{2(1+r)^2},
+|q(s,y)-c(s)|\le C_{q,*}(1+|y|)^{-2}
 \]
-and the difference between two directions on the sphere of radius \(r\) is at most \(C\pi r(1+r)^{-3}=O(r^{-2})\). Hence
-\[
-|q(s,y)-c(s)|\le C'(1+|y|)^{-2}.
-\]
+uniformly in \(s\). Its proof uses the divergence form of the pressure
+source and cancellation of the inner-region moment; it does not assume a
+Hessian tail or a pointwise pressure-gradient bound.
+
 Subtracting \(c(s)\) does not change the pressure flux, because
 \[
 \int_{\partial B_R}W\cdot n\,dS
