@@ -325,3 +325,23 @@ See research/RATIONAL_INTERVAL_GRADIENT_CAP_ROOT.md and research/check_rational_
 ## 2026-12-05 exact asymptotic regression
 
 The near-\(\rho=1/3\) gradient-cap asymptotic regression has been changed from binary floating-point to exact rational interval brackets. It now checks four rational epsilon values, certifies that the scaled \(Q_{\min}\) intervals increase while remaining below \(4/3\), and verifies that the final lower endpoint is within \(10^{-4}\) of the asymptotic coefficient. This validates finite samples of the asymptotic calculation; the analytic limit remains the proof.
+
+
+## 2026-12-05 sharp gradient-cap envelope
+
+A new finite-parameter envelope has been derived:
+\[
+\alpha(x)\le G(x)=16\frac{4\sqrt3+3x}{(4\sqrt3+9x)^3},
+\qquad x=c/\sqrt Q.
+\]
+The unique solution \(x_G(\rho)\) of \(G(x_G)=\rho\) yields the rigorous
+necessary lower bound \(Q_{\min}\ge c^2/x_G(\rho)^2\). Its asymptotic
+coefficient is sharp: \(Q_{\min}\) is bounded below by a quantity
+asymptotic to \(4c^2/[3(1/3-\rho)^2]\). A simpler explicit corollary is
+\(Q_{\min}\ge81c^2\rho/[16(1-\sqrt{3\rho})^2]\).
+
+The exact-rational regression brackets the envelope root using dyadic
+bounds for \(\sqrt3\), compares it with the independently certified exact
+alpha root, and checks convergence of their ratio. See
+research/GRADIENT_CAP_INVERSION_ASYMPTOTIC.md and
+research/check_gradient_cap_envelope_lower_bound.py.
