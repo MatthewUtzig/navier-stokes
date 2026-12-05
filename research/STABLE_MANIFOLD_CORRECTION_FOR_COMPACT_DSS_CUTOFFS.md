@@ -22,12 +22,14 @@ The local stable manifold is represented by
 \[
 \mathcal M=\{x\in U:\mathcal F(x)=0\}.
 \]
-Assume that there are smooth compactly supported divergence-free fields \(g_1,\ldots,g_N\in X\) for which the matrix
+For the standard choice \(X=\dot H^1_\sigma(\mathbb R^3)\), the compact-support spanning condition follows automatically from surjectivity in (1). Indeed, \(D=C^\infty_{c,\sigma}(\mathbb R^3)\) is dense in \(X\), so the continuous surjective map \(L=D\mathcal F(W)\) has dense linear image \(L(D)\subset\mathbb R^N\). Every linear subspace of finite-dimensional \(\mathbb R^N\) is closed; hence \(L(D)=\mathbb R^N\). Choose \(g_j\in C^\infty_{c,\sigma}\) with
 \[
-A_{ij}=D\mathcal F_i(W)[g_j]
+D\mathcal F(W)[g_j]=e_j.
 \tag{2}
 \]
-is invertible. This is the compact-support transversality condition: compactly supported solenoidal perturbations can independently correct all \(N\) unstable/stable-manifold constraints.
+Then \(A_{ij}=\delta_{ij}\). Thus no separate compact-support transversality assumption is needed in \(\dot H^1_\sigma\). For a different weighted, inhomogeneous, or profile-specific topology, verify density of \(C^\infty_{c,\sigma}\) in that exact space; otherwise retain the explicit spanning condition.
+
+See COMPACT_SOLENOIDAL_DENSITY_IMP_USES_SURJECTIVITY.md for the standalone lemma and proof.
 
 Define \(G:\mathbb R^N\to X\) by
 \[
@@ -103,11 +105,11 @@ The abstract theorem becomes useful for blow-up only after all of the following 
 
 1. The nonlinear stable manifold is a \(C^1\) finite-codimension submanifold in a topology controlled by the cutoff error.
 2. The stable-manifold constraint map \(\mathcal F\) is defined on a neighborhood containing the cutoff approximants.
-3. Compactly supported divergence-free directions \(g_j\) make the matrix (2) invertible.
+3. Verify that \(D\mathcal F(W)\) is surjective. In \(X=\dot H^1_\sigma\), density makes the compact-support directions automatic by the lemma above; in any other topology, prove the corresponding density or the explicit spanning condition.
 4. The divergence-free cutoff error is small in that same topology. The current cutoff lemma supplies this in \(\dot H^1\), not automatically in an arbitrary weighted or inhomogeneous norm.
 5. The stable-manifold trajectories correspond to genuine smooth Navier–Stokes solutions up to the singular time and retain the claimed profile asymptotics.
 6. The resulting initial data satisfy the exact finite-energy and smoothness conditions of the unforced Clay problem.
 
 If the actual stability norm is stronger than \(\dot H^1\), the cutoff estimate must be upgraded; the \(O(R^{-1/2})\) homogeneous-gradient bound cannot simply be substituted for an \(H^1\), weighted, or critical Besov bound.
 
-**Classification:** a finite-dimensional implicit-function theorem for compactly supported correction directions. It converts a quantitative divergence-free cutoff approximation into exact stable-manifold data, conditional on transversality and the existence of the nonlinear stable manifold. It does not prove those PDE hypotheses.
+**Classification:** a finite-dimensional implicit-function theorem for compactly supported correction directions. In the standard \(\dot H^1_\sigma\) topology, the compact-support spanning condition follows from surjectivity and density. The Navier–Stokes application remains conditional on existence and \(C^1\) regularity of the nonlinear stable manifold, surjectivity of its derivative, and the solution/profile persistence statements.

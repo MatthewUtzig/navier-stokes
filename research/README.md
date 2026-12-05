@@ -466,4 +466,6 @@ Run the regression with:
 
 - [Divergence-free cutoff for a 1/r DSS tail](DIVERGENCE_FREE_CUTOFF_FOR_RINV_DSS_TAIL.md) — constructs smooth compactly supported divergence-free finite-energy approximants with O(R^-1/2) homogeneous-H1 error using a right inverse of divergence on a reference annulus; the L2 norm grows like R^1/2 and stable-manifold persistence remains separate.
 
-- [Stable-manifold correction for compact DSS cutoffs](STABLE_MANIFOLD_CORRECTION_FOR_COMPACT_DSS_CUTOFFS.md) — quantitative IFT bridge from the O(R^-1/2) divergence-free cutoff to exact finite-codimension constraints, assuming compactly supported solenoidal transversality.
+- [Stable-manifold correction for compact DSS cutoffs](STABLE_MANIFOLD_CORRECTION_FOR_COMPACT_DSS_CUTOFFS.md) — quantitative IFT bridge from the O(R^-1/2) divergence-free cutoff to exact finite-codimension constraints. In dot-H1_sigma, compact-support transversality follows automatically from surjectivity by density; the actual PDE stable manifold and surjectivity remain open.
+
+- [Compact solenoidal density implies stable-manifold correction directions](COMPACT_SOLENOIDAL_DENSITY_IMP_USES_SURJECTIVITY.md) proves that a continuous surjective map from a Banach space to finite-dimensional R^N maps any dense linear subspace onto R^N. Thus, in dot-H1_sigma defined as the closure of compactly supported solenoidal fields, the finite-codimension stable-manifold correction directions are automatic.
