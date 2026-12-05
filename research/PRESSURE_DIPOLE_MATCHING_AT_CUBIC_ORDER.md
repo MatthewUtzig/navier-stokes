@@ -192,6 +192,19 @@ c_2=\int_{\mathbb S^2}|\nabla_{\mathbb S^2}A|^2\,d\theta
 For this example \(G_A=|e|^2-(e\cdot\theta)^2\), the angular pressure is
 \(Q=-|e|^2/3-|e|^2P_2(e\cdot\theta/|e|)/6\), and the pressure dipole vanishes by symmetry.
 
+If the global renormalized energy identity
+\[
+4\nu D=\int_0^\infty(m(r)-m_\infty)\,dr
+\]
+holds for the profile, the cubic expansion gives the finite-cutoff asymptotic
+\[
+\int_R^\infty(m(r)-m_\infty)\,dr
+=\frac{2c_2}{R}+o(R^{-1}),\qquad
+\int_0^R(m(r)-m_\infty)\,dr
+=4\nu D-\frac{2c_2}{R}+o(R^{-1}).
+\]
+Thus \(R[4\nu D-\int_0^R(m-m_\infty)\,dr]\to2c_2\). This is a quantitative diagnostic for numerical profile data: it tests the predicted tail coefficient and its sign without confusing a finite-radius truncation with the full energy identity.
+
 ## 6. Scope and limitations
 
 1. The result assumes a differentiated \(r^{-1}A+r^{-3}C+\cdots\) expansion. The coarse bounds \(W=O(r^{-1})\), \(\nabla W=O(r^{-2})\) do not imply it.
