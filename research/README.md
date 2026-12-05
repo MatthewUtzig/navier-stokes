@@ -6,6 +6,8 @@ This directory contains independent reference checks and analytical audits suppo
 - [MOVING_LATTICE_PROFILE_RIGIDITY.md](MOVING_LATTICE_PROFILE_RIGIDITY.md) — a continuous-period group argument ruling out nonconstant stationary spatial profiles on an expanding lattice.
 - [BETCHOV_L2_PERIOD_AVERAGED_RESIDUAL_FLOOR.md](BETCHOV_L2_PERIOD_AVERAGED_RESIDUAL_FLOOR.md) — explicit peak-strain lower bound from a period-averaged residual budget.
 
+- [DSS periodic-coefficient Fourier resolvent](DSS_PERIODIC_COEFFICIENT_FOURIER_RESOLVENT.md) — proves the full Fourier multiplier formula for periodic coefficient ODEs, including resonant mean compatibility and a sharp Sobolev multiplier bound; exact-rational regression included.
+
 ## Reference certificate checks
 
 | Area | Implementation | Tests | Scope |
