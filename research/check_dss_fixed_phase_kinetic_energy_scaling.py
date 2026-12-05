@@ -29,6 +29,13 @@ def main() -> None:
     assert bogovskii_gradient_power == F(-1, 2)
     assert bogovskii_l2_power == F(1, 2)
 
+    # For W=R^-1 Z and dy=R^3 d(log R) dtheta:
+    # L2 mass per fixed log-annulus scales like R, while L3 mass is O(1).
+    annular_l2_power = F(3) - 2
+    annular_l3_power = F(3) - 3
+    assert annular_l2_power == F(1)
+    assert annular_l3_power == 0
+
     # Profile cutoff and correction both have squared L2 size O(R).
     profile_mass_power = F(1)
     correction_mass_power = 2 * bogovskii_l2_power
@@ -52,6 +59,11 @@ def main() -> None:
     tau_minus_quarter_power_in_R = F(1, 2)
     physical_h1_error_power_in_R = tau_minus_quarter_power_in_R + gradient_tail_power
     assert physical_h1_error_power_in_R == 0
+
+    # Navier-Stokes scaling preserves the critical L3 norm:
+    # tau^-1/2 * tau^(3/6) = 1.
+    physical_l3_power = F(-3, 2) + F(3, 2)
+    assert physical_l3_power == 0
 
     print("PASS: phase equicontinuity, Bogovskii scaling, H1 tail error,")
     print("      and fixed-support physical kinetic-energy scaling.")
