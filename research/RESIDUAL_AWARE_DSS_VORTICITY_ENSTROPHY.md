@@ -181,9 +181,19 @@ and
 \int (W\cdot\nabla)W\cdot(-\Delta W)\,dy
 =-\mathcal S(s).
 \]
-Hence (1) is equivalent to the velocity-Laplacian balance in
-PERIODIC_SELF_SIMILAR_ENSTROPHY_BALANCE.md. This derivation makes the
-paper's vorticity formulation and the residual correction explicit.
+Moreover, integration by parts and \(\nabla\cdot W=0\) give the exact
+residual-pairing equivalence
+\[
+\langle\nabla\times\mathcal R,\Omega\rangle
+=\langle\mathcal R,\nabla\times\Omega\rangle
+=\langle\mathcal R,-\Delta W\rangle.
+\]
+Thus the curl-residual estimate here and the velocity-residual estimate
+in RESIDUAL_AWARE_PROFILE_ENSTROPHY_IDENTITY.md are two dual forms of the
+same correction. This note adds the vorticity formulation, cutoff
+justification for the \(O(|y|^{-1})\) velocity tail, and closure under
+periodicity up to an orthogonal isometry. The zero-residual identity also
+matches PERIODIC_SELF_SIMILAR_ENSTROPHY_BALANCE.md.
 
 ## 7. Scope and next verification step
 
