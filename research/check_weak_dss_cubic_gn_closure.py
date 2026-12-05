@@ -72,6 +72,20 @@ def test_tracefree_symmetric_cubic_bound_on_rational_eigenvalues():
         norm_sq = sum(x**2 for x in eigenvalues)
         assert 6 * cubic**2 <= norm_sq**3
 
+def test_optimizer_factorization_polynomial_coefficients():
+    # Coefficients in ascending powers of x, expanded exactly over Q.
+    lhs = (Q(27,16384), Q(27,1024), Q(81,512), Q(-37,64), Q(27,64))
+    rhs = (Q(27,16384), Q(432,16384), Q(2592,16384), Q(-9472,16384), Q(6912,16384))
+    assert lhs == rhs
+
+def test_optimizer_factorization_identity():
+    for x in [Q(1,100), Q(1,4), Q(1,2), Q(3,4), Q(1), Q(2), Q(10)]:
+        lhs = Q(4,3) * (Q(3,4)*x + Q(3,16))**4 - x**3
+        t = 4*x
+        rhs = (t-3)**2 * (27*t**2 + 14*t + 3) / 16384
+        assert lhs == rhs
+        assert rhs >= 0
+
 def test_optimizer_global_bound_by_exact_comparison():
     peak = ratio_fourth(Q(3, 4))
     for x in [Q(1,100), Q(1,4), Q(1,2), Q(3,4), Q(1), Q(2), Q(10), Q(100)]:
@@ -86,6 +100,8 @@ if __name__ == "__main__":
              test_A_constant_after_operator_conversion,
              test_fourier_symbol_strain_vorticity_identity,
              test_tracefree_symmetric_cubic_bound_on_rational_eigenvalues,
+             test_optimizer_factorization_polynomial_coefficients,
+             test_optimizer_factorization_identity,
              test_optimizer_global_bound_by_exact_comparison]
     for test in tests:
         test()
