@@ -4,7 +4,9 @@
 
 - **X48:** coordinator, canonical Git integration point, job scheduler, validation aggregator and only normal GitHub publisher.
 - **X24-01 .. X24-04:** isolated research workers. Each worker receives one leased task on a dedicated branch/worktree and returns a commit/result to X48 over the private VPC.
-- **No public-IP fallback:** worker-to-hub traffic must use verified RFC1918 addresses in the same VPC. Do not send bulk artifacts through public Git remotes from workers.
+- **No public-IP fallback:** worker-to-hub traffic must use verified RFC1918 addresses over a direct private path. Do not send bulk artifacts through public Git remotes from workers.
+- Same-VPC private routing remains the default. Cross-VPC operation is permitted only when explicitly enabled and backed by a route receipt for VPC peering or Transit Gateway, in the same region and AZ, with bidirectional direct-private-IP reachability and zero estimated egress cost.
+- Cross-VPC receipts must bind the connection ID, both VPC IDs, route/security-group SHA-256 digests, regions, AZs and a transfer-cost review ID. NAT, internet-gateway, public-IP fallback, cross-AZ and cross-region paths remain forbidden. A self-reported receipt never authenticates the path.
 - The four slot names are roles, not guessed device identities. Populate the manifest only after the actual Desktop Commander device, private IP, VPC ID and health are verified.
 
 ## Admission policy
@@ -76,7 +78,7 @@ The example manifest is deliberately unconfigured. No private IP, VPC ID, device
 
 ## Strict policy schema
 
-The admission validator rejects booleans, strings, complex values, non-finite values, and fractional values where JSON integers are required. Resource percentages must be finite numeric values within the conservative configured caps; the worker concurrency limit remains exactly one, heartbeat TTL and task runtime are bounded, and private-VPC, same-VPC, clean-workspace, and pinned-Git-base requirements cannot be disabled by manifest flags. Public-IP fallback must be explicitly false. Missing or malformed policy fields raise a validation error before any worker can be admitted.
+The admission validator rejects booleans, strings, complex values, non-finite values, and fractional values where JSON integers are required. Resource percentages must be finite numeric values within the conservative configured caps; the worker concurrency limit remains exactly one, heartbeat TTL and task runtime are bounded, and private-VPC, same-region/same-AZ, clean-workspace, and pinned-Git-base requirements cannot be disabled. Same-VPC mode is the default. Cross-VPC mode requires `require_same_vpc=false`, `allow_cross_vpc_private=true`, a VPC-peering or Transit Gateway path, and a route receipt proving same-region, same-AZ, direct bidirectional private-IP reachability, zero estimated egress cost, no NAT/internet-gateway/public fallback, and matching connection/VPC/route/security-group identifiers. Cross-AZ and cross-region routes remain denied. The receipt is self-reported preflight evidence only; trusted control-plane authentication is still required. Missing or malformed policy fields fail closed.
 
 ## Git isolation preflight
 
@@ -95,11 +97,12 @@ a fenced lease, a private route, or any authority to dispatch.
 
 Each worker's route_attestation object must contain:
 - receipt_sha256: exactly 64 hexadecimal characters;
-- exact true flags: same_vpc, same_region, same_az, direct_private_ip, bidirectional;
-- exact false flags: cross_vpc, cross_az, cross_region, nat_gateway, internet_gateway, public_ip_fallback;
+- exact true flags: same_region, same_az, direct_private_ip, bidirectional;
+- exact false flags: nat_gateway, internet_gateway, cross_az, cross_region, public_ip_fallback;
+- same_vpc/cross_vpc: exact complementary Booleans matching the hub/worker VPC IDs;
 - estimated_egress_usd_per_gb: a finite numeric value equal to zero.
 
-All flags are exact Booleans; missing, string-valued, numeric, or unknown flags fail closed. The digest is only a content pin. It does not prove who signed the receipt or whether the receipt matches live AWS configuration.
+For cross-VPC routes, also require connection_id, hub_vpc_id, worker_vpc_id, network_path, hub_region, worker_region, hub_availability_zone, worker_availability_zone, transfer_cost_review_id, route_table_sha256 and security_group_sha256. The identifiers and digests must match the manifest and the route receipt. Same-VPC paths use `network_path=vpc-private`; cross-VPC paths use `vpc-peering` or `transit-gateway`. All flags are exact Booleans; missing, string-valued, numeric, or unknown flags fail closed. The digest is only a content pin. It does not prove who signed the receipt or whether the receipt matches live AWS configuration.
 
 ## Validation
 

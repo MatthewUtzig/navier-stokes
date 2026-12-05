@@ -112,38 +112,67 @@ def _zero_cost(value: Any) -> bool:
     return math.isfinite(numeric) and numeric == 0.0
 
 
-def _route_attestation_reasons(worker: dict[str, Any]) -> list[str]:
-    """Check only the self-reported receipt shape; never authenticate it here."""
+def _route_attestation_reasons(
+    worker: dict[str, Any], hub: dict[str, Any], network_path: Any
+) -> list[str]:
+    """Check self-reported route receipt shape; live trust remains external."""
     reasons: list[str] = []
     attestation = worker.get("route_attestation")
     if not isinstance(attestation, dict):
         return ["private_route_attestation_missing_or_invalid"]
-
     if not _sha256_digest(attestation.get("receipt_sha256")):
         reasons.append("private_route_receipt_hash_missing_or_invalid")
-    required_true = (
-        "same_vpc",
-        "same_region",
-        "same_az",
-        "direct_private_ip",
-        "bidirectional",
-    )
-    for field in required_true:
-        if attestation.get(field) is not True:
-            reasons.append(f"private_route_{field}_not_verified")
-    required_false = (
-        "nat_gateway",
-        "internet_gateway",
-        "cross_vpc",
-        "cross_az",
-        "cross_region",
-        "public_ip_fallback",
-    )
-    for field in required_false:
-        if attestation.get(field) is not False:
-            reasons.append(f"private_route_{field}_forbidden")
+
+    same_vpc = worker.get("vpc_id") == hub.get("vpc_id")
+    expected_flags = {
+        "same_vpc": same_vpc,
+        "cross_vpc": not same_vpc,
+        "same_region": True,
+        "same_az": True,
+        "direct_private_ip": True,
+        "bidirectional": True,
+        "nat_gateway": False,
+        "internet_gateway": False,
+        "cross_az": False,
+        "cross_region": False,
+        "public_ip_fallback": False,
+    }
+    for field, expected in expected_flags.items():
+        if attestation.get(field) is not expected:
+            reasons.append(f"private_route_{field}_not_verified" if expected else f"private_route_{field}_forbidden")
     if not _zero_cost(attestation.get("estimated_egress_usd_per_gb")):
         reasons.append("private_route_nonzero_or_unknown_egress_cost")
+
+    if same_vpc:
+        if network_path != "vpc-private":
+            reasons.append("same_vpc_network_path_mismatch")
+        return reasons
+
+    if not isinstance(network_path, str) or network_path not in ("vpc-peering", "transit-gateway"):
+        reasons.append("cross_vpc_network_path_unsupported")
+    required_strings = (
+        "connection_id", "hub_vpc_id", "worker_vpc_id", "network_path",
+        "hub_region", "worker_region", "hub_availability_zone",
+        "worker_availability_zone", "transfer_cost_review_id",
+    )
+    for key in required_strings:
+        if not _nonempty(attestation.get(key)):
+            reasons.append(f"cross_vpc_{key}_missing")
+    for key in ("route_table_sha256", "security_group_sha256"):
+        if not _sha256_digest(attestation.get(key)):
+            reasons.append(f"cross_vpc_{key}_invalid")
+    expected_values = {
+        "hub_vpc_id": hub.get("vpc_id"),
+        "worker_vpc_id": worker.get("vpc_id"),
+        "network_path": network_path,
+        "hub_region": hub.get("region"),
+        "worker_region": worker.get("region"),
+        "hub_availability_zone": hub.get("availability_zone"),
+        "worker_availability_zone": worker.get("availability_zone"),
+    }
+    for key, expected in expected_values.items():
+        if attestation.get(key) != expected:
+            reasons.append(f"cross_vpc_{key}_mismatch")
     return reasons
 
 
@@ -189,18 +218,23 @@ def _worker_reasons(
         reasons.append("worker_device_id_missing")
     if policy.get("require_private_vpc", True) and not _private_vpc_ipv4(worker.get("private_ip")):
         reasons.append("worker_private_vpc_ip_missing_or_invalid")
-    if policy.get("require_same_vpc", True) and worker.get("vpc_id") != hub.get("vpc_id"):
+    same_vpc = worker.get("vpc_id") == hub.get("vpc_id")
+    network_path = worker.get("network_path")
+    if same_vpc:
+        if network_path != "vpc-private":
+            reasons.append("same_vpc_network_path_mismatch")
+    elif policy.get("require_same_vpc", True):
         reasons.append("worker_vpc_mismatch")
+    elif not policy.get("allow_cross_vpc_private", False):
+        reasons.append("cross_vpc_private_path_disabled")
     if policy.get("require_same_az_private_path", True):
         if not _nonempty(worker.get("region")) or worker.get("region") != hub.get("region"):
             reasons.append("worker_region_mismatch")
         if not _nonempty(worker.get("availability_zone")) or worker.get("availability_zone") != hub.get("availability_zone"):
             reasons.append("worker_availability_zone_mismatch")
-        reasons.extend(_route_attestation_reasons(worker))
+        reasons.extend(_route_attestation_reasons(worker, hub, network_path))
     if worker.get("route_verified") is not True:
         reasons.append("private_vpc_route_not_verified")
-    if worker.get("network_path") != "vpc-private":
-        reasons.append("network_path_not_private_vpc")
     if worker.get("public_ip_fallback_used") is not False:
         reasons.append("public_ip_fallback_forbidden")
     cpu = worker.get("cpu_busy_pct")
@@ -266,7 +300,6 @@ def _validate_policy(policy: dict[str, Any], minimum_workers: int) -> int:
 
     required_flags = {
         "require_private_vpc": True,
-        "require_same_vpc": True,
         "require_clean_workspace": True,
         "require_git_base_match": True,
         "require_same_az_private_path": True,
@@ -276,6 +309,12 @@ def _validate_policy(policy: dict[str, Any], minimum_workers: int) -> int:
         value = policy.get(key)
         if type(value) is not bool or value is not expected:
             raise ValueError(f"{key} must be exactly {expected}")
+    if type(policy.get("require_same_vpc")) is not bool:
+        raise ValueError("require_same_vpc must be a boolean")
+    if type(policy.get("allow_cross_vpc_private")) is not bool:
+        raise ValueError("allow_cross_vpc_private must be a boolean")
+    if not policy["require_same_vpc"] and not policy["allow_cross_vpc_private"]:
+        raise ValueError("cross-VPC mode requires allow_cross_vpc_private=true")
 
     return max_workers
 

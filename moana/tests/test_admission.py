@@ -72,6 +72,7 @@ def valid_manifest():
             "max_task_runtime_sec": 3600,
             "require_private_vpc": True,
             "require_same_vpc": True,
+            "allow_cross_vpc_private": False,
             "require_same_az_private_path": True,
             "require_clean_workspace": True,
             "require_git_base_match": True,
@@ -140,6 +141,82 @@ class MoanaFleetAdmissionTests(unittest.TestCase):
         self.assertEqual(report["preflight_eligible_count"], 3)
         self.assertEqual(report["admitted_count"], 0)
         self.assertIn("worker_private_vpc_ip_missing_or_invalid", report["denied_workers"]["x24-01"])
+
+    def _cross_vpc_manifest(self):
+        manifest = valid_manifest()
+        manifest["policy"]["require_same_vpc"] = False
+        manifest["policy"]["allow_cross_vpc_private"] = True
+        worker = manifest["workers"][0]
+        worker["vpc_id"] = "vpc-worker"
+        worker["network_path"] = "vpc-peering"
+        worker["route_attestation"] = {
+            "receipt_sha256": "c" * 64,
+            "same_vpc": False, "cross_vpc": True,
+            "same_region": True, "same_az": True,
+            "direct_private_ip": True, "bidirectional": True,
+            "nat_gateway": False, "internet_gateway": False,
+            "cross_az": False, "cross_region": False,
+            "public_ip_fallback": False,
+            "estimated_egress_usd_per_gb": 0,
+            "connection_id": "pcx-001",
+            "hub_vpc_id": "vpc-test", "worker_vpc_id": "vpc-worker",
+            "network_path": "vpc-peering",
+            "hub_region": "us-east-1", "worker_region": "us-east-1",
+            "hub_availability_zone": "us-east-1a",
+            "worker_availability_zone": "us-east-1a",
+            "route_table_sha256": "d" * 64,
+            "security_group_sha256": "e" * 64,
+            "transfer_cost_review_id": "review-001",
+        }
+        return manifest
+
+    def test_cross_vpc_private_peering_passes_preflight_but_never_dispatches(self):
+        manifest = self._cross_vpc_manifest()
+        report = evaluate_manifest(manifest, minimum_workers=4)
+        self.assertTrue(report["preflight_passed"])
+        self.assertEqual(report["preflight_eligible_count"], 4)
+        self.assertFalse(report["dispatch_permitted"])
+        self.assertEqual(report["admitted_workers"], [])
+
+    def test_cross_vpc_without_attestation_is_denied(self):
+        manifest = self._cross_vpc_manifest()
+        manifest["workers"][0]["route_attestation"] = None
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        self.assertIn("private_route_attestation_missing_or_invalid", report["denied_workers"]["x24-01"])
+
+    def test_cross_vpc_wrong_vpc_or_digest_is_denied(self):
+        manifest = self._cross_vpc_manifest()
+        att = manifest["workers"][0]["route_attestation"]
+        att["hub_vpc_id"] = "vpc-wrong"
+        att["route_table_sha256"] = "bad"
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        reasons = report["denied_workers"]["x24-01"]
+        self.assertIn("cross_vpc_hub_vpc_id_mismatch", reasons)
+        self.assertIn("cross_vpc_route_table_sha256_invalid", reasons)
+
+    def test_cross_vpc_same_az_and_zero_egress_are_mandatory(self):
+        manifest = self._cross_vpc_manifest()
+        att = manifest["workers"][0]["route_attestation"]
+        att["same_az"] = False
+        att["cross_az"] = True
+        att["estimated_egress_usd_per_gb"] = 0.02
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        reasons = report["denied_workers"]["x24-01"]
+        self.assertIn("private_route_same_az_not_verified", reasons)
+        self.assertIn("private_route_cross_az_forbidden", reasons)
+        self.assertIn("private_route_nonzero_or_unknown_egress_cost", reasons)
+
+    def test_cross_vpc_unhashable_network_path_is_denied_not_raised(self):
+        manifest = self._cross_vpc_manifest()
+        manifest["workers"][0]["network_path"] = {"path": "vpc-peering"}
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        self.assertIn("cross_vpc_network_path_unsupported", report["denied_workers"]["x24-01"])
+
+    def test_cross_vpc_requires_explicit_policy_enablement(self):
+        manifest = self._cross_vpc_manifest()
+        manifest["policy"]["allow_cross_vpc_private"] = False
+        with self.assertRaises(ValueError):
+            evaluate_manifest(manifest, minimum_workers=3)
 
     def test_vpc_mismatch_is_rejected(self):
         manifest = valid_manifest()
@@ -303,7 +380,7 @@ class MoanaFleetAdmissionTests(unittest.TestCase):
     def test_policy_cannot_disable_private_route_or_workspace_gates(self):
         for field, value in (
             ("require_private_vpc", False),
-            ("require_same_vpc", False),
+            ("allow_cross_vpc_private", "true"),
             ("require_same_az_private_path", False),
             ("require_clean_workspace", False),
             ("require_git_base_match", False),
