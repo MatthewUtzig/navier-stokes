@@ -123,3 +123,10 @@ Run the regression with:
 
 - [Fractional homogeneous-Sobolev dilation coercivity](FRACTIONAL_HOMOGENEOUS_DSS_DILATION_COERCIVITY.md) extends the integer-order DSS temporal-dilation identity to homogeneous Sobolev order \(\sigma\in\mathbb R\) and spatial dimension \(d\), with exact shift \((\sigma-(d/2-1))/2\). It identifies the Navier–Stokes critical Sobolev index as the unique zero-gap order and gives a fractional low-frequency scale-family obstruction.
 - `check_fractional_homogeneous_dss_dilation_coercivity.py` checks the rational coefficients and scaling exponents; it does not prove the continuum operator identity or a blow-up theorem.
+
+
+## General non-tangential DSS tail cutoff
+
+- [General solenoidal tail cutoff and Laplacian-energy closure](DSS_GENERAL_SOLENOIDAL_TAIL_LAPLACIAN_L2.md) extends the conditional \(\Delta W\in L^2\) reduction to a general critical \(r^{-1}A(\theta)\) tail with radial component. It solves \(\Delta_{S^2}\phi=A_r\) and adds the annular correction \(-\chi'(r)\nabla_{S^2}\phi\), giving an exactly divergence-free cutoff without assuming \(A_r=0\).
+- The proof first freezes \(A\) by the independent homogeneous-tail amplitude equation, then subtracts a stationary cutoff. This avoids inferring \(\partial_s A\in L^2\) from an equation in which the uncontrolled \(\Delta V\) could cancel it. The remainder's \(\partial_sR\in L^2\) bound is derived from the profile equation, so it is not a separate tail hypothesis.
+- check_dss_general_solenoidal_tail_cutoff.py passes 12 exact Legendre eigen identities, 12 mean-zero/Poisson checks, and 972 exact-rational divergence-cancellation cases. This is a regression check, not a verification of the profile's tail hypotheses.
