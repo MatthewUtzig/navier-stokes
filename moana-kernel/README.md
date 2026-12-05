@@ -78,10 +78,12 @@ The repository's current pure fleet planner is research/moana_admission.py,
 with its example policy in research/moana-kernel-policy.example.json. It
 checks worker records for authenticated-registration, identity-attestation,
 signed-heartbeat, private-route, private application-handshake,
-transfer-cost-path, telemetry freshness, persistent scratch, resource limits,
-plugin ABI, and kernel-digest evidence. It does not contact hosts, verify
-cryptographic signatures itself, acquire real leases, transfer artifacts, or
-dispatch jobs. Its attestation booleans must be populated only by the
+transfer-cost-path, telemetry freshness, persistent scratch, CPU and I/O PSI,
+full I/O PSI, D-state process count, resource limits, plugin ABI, and
+kernel-digest evidence. The current example policy caps full I/O PSI avg10 at
+5% and D-state processes at two. It does not contact hosts, verify
+cryptographic signatures itself, acquire real worker leases, transfer
+artifacts, or dispatch jobs. Its attestation booleans must be populated only by the
 authenticated control plane after trusted verification; never copy them from
 an untrusted worker JSON payload.
 
