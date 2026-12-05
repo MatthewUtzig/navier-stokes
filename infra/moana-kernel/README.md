@@ -78,7 +78,7 @@ Until steps 1–4 pass, no x24 compute is dispatched. This avoids bypassing Moan
 
 `resource_governor.py` provides two read-only operations:
 
-- `snapshot` collects local CPU utilization, load per core, CPU/I/O pressure, available memory, scratch/data free space, and D-state process counts. It reads procfs and filesystem metadata only; it makes no network calls and writes no files.
+- `snapshot` collects local CPU utilization, load per core, CPU/I/O pressure, available memory, root/scratch/data free space, exact root and `/dev/shm` byte capacities, and D-state process counts. It verifies that `/dev/shm` is a tmpfs mount on a device separate from root. It reads procfs and filesystem metadata only; it makes no network calls and writes no files.
 - `advise` evaluates a coordinator snapshot and four worker snapshots against the manifest resource policy and the existing identity/private-route preflight. It returns `READY_FOR_SIGNED_LEASE_REVIEW` or `HOLD`; `dispatch_enabled` is always false.
 
 Example local snapshot:
@@ -89,11 +89,13 @@ Example fleet evaluation:
 
     python3 -B infra/moana-kernel/resource_governor.py advise --manifest infra/moana-kernel/workers.template.json --coordinator-snapshot coordinator.json --worker-snapshots workers.json
 
-The resource policy is read from `resource_policy` in `workers.template.json`. Missing, malformed, non-finite, stale, or over-threshold telemetry fails closed. The governor caps active workers at two, checks scratch-device separation and per-job resource budgets, and never starts, stops, or dispatches processes. A positive recommendation is only a precondition for signed-lease review; it is not worker identity, route verification, or authorization.
+The resource policy is read from `resource_policy` in `workers.template.json`. Missing, malformed, non-finite, stale, or over-threshold telemetry fails closed. The default admission floors require at least 64 GiB free on the root filesystem and at least 10% free on a verified `/dev/shm` tmpfs mount; exact integer byte counts are checked against the reported percentage. These floors intentionally reject undersized root volumes even when their current free space is high. The governor caps active workers at two, checks scratch/shared-memory device separation and per-job resource budgets, and never starts, stops, or dispatches processes. A positive recommendation is only a precondition for signed-lease review; it is not worker identity, route verification, or authorization.
 
 Run the standard-library regression suite with:
 
-    python3 -B -m unittest discover -s infra/moana-kernel -p 'test_*.py' -v\n## Architecture and private-transfer attestation
+    python3 -B -m unittest discover -s infra/moana-kernel -p 'test_*.py' -v
+
+## Architecture and private-transfer attestation
 
 The fleet preflight now requires the coordinator to declare compute role x48 and architecture aarch64, and each worker to declare compute role x24 and architecture aarch64. This is an explicit role/architecture check, not authentication: signed worker identity is still required before a lease. A host reporting x86_64 or a different compute role cannot satisfy an X24 slot.
 

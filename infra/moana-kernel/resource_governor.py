@@ -58,6 +58,19 @@ def _memory_available_gib(path: Path) -> float:
     raise ValueError(f"MemAvailable missing or invalid in {path}")
 
 
+def _mount_type_for(path: Path, mounts_path: Path) -> str:
+    """Return the exact mount type for path from procfs; fail closed if absent."""
+    target = str(path.resolve(strict=True))
+    mount_type = None
+    for line in mounts_path.read_text().splitlines():
+        fields = line.split()
+        if len(fields) >= 3 and fields[1].replace("\\040", " ") == target:
+            mount_type = fields[2]
+    if mount_type is None:
+        raise ValueError(f"mount entry for {target} is missing from {mounts_path}")
+    return mount_type
+
+
 def collect_local_snapshot(
     scratch_path: Path,
     data_path: Path,
@@ -89,9 +102,20 @@ def collect_local_snapshot(
         raise ValueError("could not obtain a complete D-state process count")
     scratch_usage = shutil.disk_usage(scratch_path)
     data_usage = shutil.disk_usage(data_path)
-    root_device = os.stat("/").st_dev
+    root_path = Path("/")
+    shm_path = Path("/dev/shm")
+    shm_mount_type = _mount_type_for(shm_path, proc_root / "mounts")
+    if shm_mount_type != "tmpfs":
+        raise ValueError(f"/dev/shm must be a tmpfs mount, found {shm_mount_type!r}")
+    root_usage = shutil.disk_usage(root_path)
+    shm_usage = shutil.disk_usage(shm_path)
+    for label, usage in (("root", root_usage), ("shared memory", shm_usage)):
+        if usage.total <= 0 or usage.free < 0 or usage.free > usage.total:
+            raise ValueError(f"{label} filesystem usage is invalid")
+    root_device = os.stat(root_path).st_dev
     scratch_device = os.stat(scratch_path).st_dev
     data_device = os.stat(data_path).st_dev
+    shm_device = os.stat(shm_path).st_dev
 
     return {
         "captured_at_epoch": time.time(),
@@ -104,10 +128,22 @@ def collect_local_snapshot(
         "io_psi_avg10": _read_avg10(proc_root / "pressure/io", "some"),
         "io_full_psi_avg10": _read_avg10(proc_root / "pressure/io", "full"),
         "memory_available_gib": round(memory_available_gib, 3),
+        "root_free_bytes": root_usage.free,
+        "root_total_bytes": root_usage.total,
+        "root_free_gib": round(root_usage.free / (1024 ** 3), 3),
+        "root_total_gib": round(root_usage.total / (1024 ** 3), 3),
         "scratch_free_gib": round(scratch_usage.free / (1024 ** 3), 3),
         "scratch_total_gib": round(scratch_usage.total / (1024 ** 3), 3),
         "data_free_gib": round(data_usage.free / (1024 ** 3), 3),
+        "shm_free_bytes": shm_usage.free,
+        "shm_total_bytes": shm_usage.total,
+        "shm_free_gib": round(shm_usage.free / (1024 ** 3), 3),
+        "shm_total_gib": round(shm_usage.total / (1024 ** 3), 3),
+        "shm_free_pct": round(100.0 * shm_usage.free / shm_usage.total, 3),
+        "shm_mount_type": shm_mount_type,
+        "shm_is_tmpfs": shm_mount_type == "tmpfs",
         "scratch_is_separate_device": scratch_device != data_device and scratch_device != root_device,
+        "shm_is_separate_device": shm_device != root_device,
         "d_state_processes": d_state_processes,
     }
 
@@ -145,6 +181,13 @@ def assess_snapshot(
             return None
         return float(value)
 
+    def integer_metric(name: str) -> int | None:
+        value = snapshot.get(name)
+        if type(value) is not int or value < 0:
+            reasons.append(f"{label}: missing or invalid {name}")
+            return None
+        return value
+
     cpu_cores = snapshot.get("cpu_cores")
     if type(cpu_cores) is not int or cpu_cores < 1:
         reasons.append(f"{label}: cpu_cores must be a positive integer")
@@ -155,8 +198,13 @@ def assess_snapshot(
     cpu_util = metric("cpu_utilization_pct")
     load_per_core = metric("load1_per_core")
     memory_gib = metric("memory_available_gib")
+    root_free_bytes = integer_metric("root_free_bytes")
+    root_total_bytes = integer_metric("root_total_bytes")
     scratch_gib = metric("scratch_free_gib")
     data_gib = metric("data_free_gib")
+    shm_free_bytes = integer_metric("shm_free_bytes")
+    shm_total_bytes = integer_metric("shm_total_bytes")
+    shm_free_pct = metric("shm_free_pct")
     cpu_psi = metric("cpu_psi_avg10")
     io_psi = metric("io_psi_avg10")
     io_full_psi = metric("io_full_psi_avg10")
@@ -165,6 +213,12 @@ def assess_snapshot(
     max_load_per_core = _policy_number(policy, "max_load1_per_core", 0.75)
     min_memory = _policy_number(policy, "min_free_memory_gib", 32.0)
     per_job_memory = _policy_number(policy, "per_job_memory_gib", 8.0)
+    min_root = _policy_number(policy, "min_free_root_gib", 64.0)
+    min_shm_pct = _policy_number(policy, "min_free_shm_pct", 10.0)
+    if min_root <= 0:
+        raise ValueError("resource policy min_free_root_gib must be positive")
+    if not 0 < min_shm_pct <= 100:
+        raise ValueError("resource policy min_free_shm_pct must be in (0, 100]")
     min_scratch = _policy_number(policy, "min_free_scratch_gib", 100.0)
     per_job_scratch = _policy_number(policy, "per_job_scratch_gib", 8.0)
     min_data = _policy_number(policy, "min_free_data_gib", 1.0)
@@ -180,6 +234,39 @@ def assess_snapshot(
         reasons.append(f"{label}: load/core {load_per_core:.3f} exceeds {max_load_per_core:.3f}")
     if memory_gib is not None and memory_gib < min_memory + per_job_memory:
         reasons.append(f"{label}: available memory {memory_gib:.1f} GiB is below reserve plus job budget")
+    root_floor_bytes = min_root * (1024 ** 3)
+    if root_total_bytes is not None and root_free_bytes is not None:
+        if root_total_bytes < root_floor_bytes:
+            reasons.append(f"{label}: root capacity {root_total_bytes / (1024 ** 3):.1f} GiB is below the {min_root:.1f} GiB admission floor")
+        elif root_free_bytes > root_total_bytes:
+            reasons.append(f"{label}: root free space exceeds reported capacity")
+        elif root_free_bytes < root_floor_bytes:
+            reasons.append(f"{label}: root free space {root_free_bytes / (1024 ** 3):.1f} GiB is below the {min_root:.1f} GiB reserve")
+    if shm_free_bytes is not None and shm_total_bytes is not None:
+        if shm_total_bytes <= 0:
+            reasons.append(f"{label}: shared-memory capacity must be positive")
+        elif shm_free_bytes > shm_total_bytes:
+            reasons.append(f"{label}: shared-memory free space exceeds reported capacity")
+        else:
+            measured_shm_pct = 100.0 * shm_free_bytes / shm_total_bytes
+            if shm_free_pct is not None and abs(shm_free_pct - measured_shm_pct) > 0.001:
+                reasons.append(f"{label}: shared-memory percentage is inconsistent with exact byte-capacity fields")
+            if measured_shm_pct < min_shm_pct:
+                reasons.append(f"{label}: shared-memory free {measured_shm_pct:.2f}% is below the {min_shm_pct:.2f}% reserve")
+    if shm_free_pct is not None and shm_free_pct > 100.0:
+        reasons.append(f"{label}: shared-memory free percentage exceeds 100%")
+    require_separate_shm_device = policy.get("require_separate_shm_device", True)
+    if type(require_separate_shm_device) is not bool:
+        raise ValueError("resource policy require_separate_shm_device must be boolean")
+    if require_separate_shm_device and snapshot.get("shm_is_separate_device") is not True:
+        reasons.append(f"{label}: shared memory must be on a device separate from root")
+    require_shm_tmpfs = policy.get("require_shm_tmpfs", True)
+    if type(require_shm_tmpfs) is not bool:
+        raise ValueError("resource policy require_shm_tmpfs must be boolean")
+    if require_shm_tmpfs and (
+        snapshot.get("shm_is_tmpfs") is not True or snapshot.get("shm_mount_type") != "tmpfs"
+    ):
+        reasons.append(f"{label}: shared-memory path must be verified as tmpfs")
     if scratch_gib is not None and scratch_gib < min_scratch + per_job_scratch:
         reasons.append(f"{label}: scratch {scratch_gib:.1f} GiB is below reserve plus job budget")
     if data_gib is not None and data_gib < min_data:
@@ -257,6 +344,18 @@ def build_advice(
     if not isinstance(policy, dict):
         raise ValueError("manifest resource_policy must be an object")
     heartbeat_ttl = _policy_number(policy, "heartbeat_ttl_seconds", 60.0)
+    min_root = _policy_number(policy, "min_free_root_gib", 64.0)
+    min_shm_pct = _policy_number(policy, "min_free_shm_pct", 10.0)
+    if min_root <= 0:
+        raise ValueError("resource policy min_free_root_gib must be positive")
+    if not 0 < min_shm_pct <= 100:
+        raise ValueError("resource policy min_free_shm_pct must be in (0, 100]")
+    require_separate_shm_device = policy.get("require_separate_shm_device", True)
+    if type(require_separate_shm_device) is not bool:
+        raise ValueError("resource policy require_separate_shm_device must be boolean")
+    require_shm_tmpfs = policy.get("require_shm_tmpfs", True)
+    if type(require_shm_tmpfs) is not bool:
+        raise ValueError("resource policy require_shm_tmpfs must be boolean")
     snapshot_errors: list[str] = []
 
     coordinator_assessment = assess_snapshot(
@@ -294,6 +393,18 @@ def build_advice(
 
         worker.update({
             "free_memory_gib": snapshot.get("memory_available_gib"),
+            "root_free_bytes": snapshot.get("root_free_bytes"),
+            "root_total_bytes": snapshot.get("root_total_bytes"),
+            "root_free_gib": snapshot.get("root_free_gib"),
+            "root_total_gib": snapshot.get("root_total_gib"),
+            "shm_free_bytes": snapshot.get("shm_free_bytes"),
+            "shm_total_bytes": snapshot.get("shm_total_bytes"),
+            "shm_free_gib": snapshot.get("shm_free_gib"),
+            "shm_total_gib": snapshot.get("shm_total_gib"),
+            "shm_free_pct": snapshot.get("shm_free_pct"),
+            "shm_is_separate_device": snapshot.get("shm_is_separate_device"),
+            "shm_mount_type": snapshot.get("shm_mount_type"),
+            "shm_is_tmpfs": snapshot.get("shm_is_tmpfs"),
             "cpu_psi_avg10": snapshot.get("cpu_psi_avg10"),
             "io_psi_avg10": snapshot.get("io_psi_avg10"),
             "io_full_psi_avg10": snapshot.get("io_full_psi_avg10"),
@@ -349,6 +460,10 @@ def build_advice(
             "max_jobs_per_worker": _policy_integer(policy, "max_jobs_per_worker", 1),
             "per_job_cpu_slots": per_job_cpu_slots,
             "per_job_memory_gib": _policy_number(policy, "per_job_memory_gib", 8.0),
+            "min_free_root_gib": min_root,
+            "min_free_shm_pct": min_shm_pct,
+            "require_separate_shm_device": require_separate_shm_device,
+            "require_shm_tmpfs": require_shm_tmpfs,
             "per_job_scratch_gib": _policy_number(policy, "per_job_scratch_gib", 8.0),
             "max_runtime_seconds": _policy_integer(policy, "max_runtime_seconds", 1800),
             "nice": _policy_integer(policy, "nice", 19),

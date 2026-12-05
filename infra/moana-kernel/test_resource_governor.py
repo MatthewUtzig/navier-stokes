@@ -1,6 +1,16 @@
 import unittest
+import tempfile
+from collections import namedtuple
+from pathlib import Path
+from unittest.mock import patch
 
-from resource_governor import assess_snapshot, build_advice, cpu_utilization_from_totals
+from resource_governor import (
+    assess_snapshot,
+    build_advice,
+    _mount_type_for,
+    collect_local_snapshot,
+    cpu_utilization_from_totals,
+)
 from test_preflight import ready_manifest
 
 
@@ -15,6 +25,10 @@ def policy():
         "max_cpu_utilization_pct": 70,
         "max_load1_per_core": 0.75,
         "min_free_memory_gib": 32,
+        "min_free_root_gib": 64,
+        "min_free_shm_pct": 10,
+        "require_separate_shm_device": True,
+        "require_shm_tmpfs": True,
         "min_free_scratch_gib": 100,
         "min_free_data_gib": 1,
         "warn_data_free_gib_below": 10,
@@ -44,9 +58,21 @@ def snapshot(cores=64, now=1000.0):
         "io_psi_avg10": 1.0,
         "io_full_psi_avg10": 0.1,
         "memory_available_gib": 128.0,
+        "root_free_bytes": 496 * (1 << 30),
+        "root_total_bytes": 526 * (1 << 30),
+        "root_free_gib": 496.0,
+        "root_total_gib": 526.0,
         "scratch_free_gib": 512.0,
         "scratch_total_gib": 1024.0,
         "data_free_gib": 128.0,
+        "shm_free_bytes": 200 * (1 << 30),
+        "shm_total_bytes": 249 * (1 << 30),
+        "shm_free_gib": 200.0,
+        "shm_total_gib": 249.0,
+        "shm_free_pct": round(100.0 * 200 / 249, 3),
+        "shm_mount_type": "tmpfs",
+        "shm_is_tmpfs": True,
+        "shm_is_separate_device": True,
         "scratch_is_separate_device": True,
         "d_state_processes": 0,
     }
@@ -60,6 +86,24 @@ def ready_inputs(now=1000.0):
         for worker in manifest["workers"]
     }
     return manifest, coordinator, workers
+
+
+class MountTypeTests(unittest.TestCase):
+    def test_exact_mountpoint_uses_topmost_matching_entry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            mounts = Path(tmp) / "mounts"
+            mounts.write_text(
+                "disk /dev/shm ext4 rw 0 0\n"
+                "tmpfs /dev/shm tmpfs rw,nosuid,nodev 0 0\n"
+            )
+            self.assertEqual(_mount_type_for(Path("/dev/shm"), mounts), "tmpfs")
+
+    def test_missing_mountpoint_fails_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            mounts = Path(tmp) / "mounts"
+            mounts.write_text("tmpfs /run tmpfs rw 0 0\\n")
+            with self.assertRaisesRegex(ValueError, "mount entry"):
+                _mount_type_for(Path("/dev/shm"), mounts)
 
 
 class CpuUtilizationTests(unittest.TestCase):
@@ -95,6 +139,121 @@ class ResourceAssessmentTests(unittest.TestCase):
         self.assertFalse(result["eligible"])
         self.assertTrue(any("scratch" in reason for reason in result["reasons"]))
 
+    def test_root_capacity_below_floor_is_infeasible_even_when_empty(self):
+        sample = snapshot()
+        sample["root_total_bytes"] = 30 * (1 << 30)
+        sample["root_free_bytes"] = 29 * (1 << 30)
+        sample["root_total_gib"] = 30.0
+        sample["root_free_gib"] = 29.0
+        result = assess_snapshot(sample, policy(), expected_cores=64)
+        self.assertFalse(result["eligible"])
+        self.assertTrue(any("root capacity" in reason for reason in result["reasons"]))
+
+    def test_low_root_free_space_holds_worker(self):
+        sample = snapshot()
+        sample["root_free_bytes"] = 20 * (1 << 30)
+        sample["root_free_gib"] = 20.0
+        result = assess_snapshot(sample, policy(), expected_cores=64)
+        self.assertFalse(result["eligible"])
+        self.assertTrue(any("root free space" in reason for reason in result["reasons"]))
+
+    def test_shared_memory_exhaustion_holds_worker(self):
+        sample = snapshot()
+        sample["shm_free_bytes"] = 0
+        sample["shm_free_gib"] = 0.0
+        sample["shm_free_pct"] = 0.0
+        result = assess_snapshot(sample, policy(), expected_cores=64)
+        self.assertFalse(result["eligible"])
+        self.assertTrue(any("shared-memory free" in reason for reason in result["reasons"]))
+
+    def test_missing_or_inconsistent_shared_memory_receipt_fails_closed(self):
+        sample = snapshot()
+        del sample["shm_free_bytes"]
+        result = assess_snapshot(sample, policy(), expected_cores=64)
+        self.assertFalse(result["eligible"])
+        self.assertTrue(any("shm_free_bytes" in reason for reason in result["reasons"]))
+
+        sample = snapshot()
+        sample["shm_free_pct"] = 100.0
+        result = assess_snapshot(sample, policy(), expected_cores=64)
+        self.assertFalse(result["eligible"])
+        self.assertTrue(any("inconsistent" in reason for reason in result["reasons"]))
+
+    def test_missing_root_receipt_fails_closed(self):
+        sample = snapshot()
+        del sample["root_total_bytes"]
+        result = assess_snapshot(sample, policy(), expected_cores=64)
+        self.assertFalse(result["eligible"])
+        self.assertTrue(any("root_total_bytes" in reason for reason in result["reasons"]))
+
+    def test_free_byte_counts_cannot_exceed_capacity(self):
+        sample = snapshot()
+        sample["root_free_bytes"] = sample["root_total_bytes"] + 1
+        result = assess_snapshot(sample, policy(), expected_cores=64)
+        self.assertFalse(result["eligible"])
+        self.assertTrue(any("root free space exceeds" in reason for reason in result["reasons"]))
+
+        sample = snapshot()
+        sample["shm_free_bytes"] = sample["shm_total_bytes"] + 1
+        result = assess_snapshot(sample, policy(), expected_cores=64)
+        self.assertFalse(result["eligible"])
+        self.assertTrue(any("shared-memory free space exceeds" in reason for reason in result["reasons"]))
+
+    def test_invalid_shared_memory_policy_fails_closed(self):
+        with self.assertRaisesRegex(ValueError, "min_free_shm_pct"):
+            assess_snapshot(snapshot(), {**policy(), "min_free_shm_pct": 100.1})
+        with self.assertRaisesRegex(ValueError, "require_shm_tmpfs"):
+            assess_snapshot(snapshot(), {**policy(), "require_shm_tmpfs": "true"})
+
+    def test_non_tmpfs_shared_memory_mount_holds_worker(self):
+        sample = snapshot()
+        sample["shm_mount_type"] = "ext4"
+        sample["shm_is_tmpfs"] = False
+        result = assess_snapshot(sample, policy(), expected_cores=64)
+        self.assertFalse(result["eligible"])
+        self.assertTrue(any("verified as tmpfs" in reason for reason in result["reasons"]))
+
+    def test_nonseparate_shared_memory_device_holds_worker(self):
+        sample = snapshot()
+        sample["shm_is_separate_device"] = False
+        result = assess_snapshot(sample, policy(), expected_cores=64)
+        self.assertFalse(result["eligible"])
+        self.assertTrue(any("shared memory must be on a device" in reason for reason in result["reasons"]))
+
+    def test_snapshot_collector_reports_exact_root_and_shared_memory_capacity(self):
+        usage = namedtuple("usage", "total used free")
+        gib = 1 << 30
+        samples = [
+            usage(1024 * gib, 512 * gib, 512 * gib),  # scratch
+            usage(512 * gib, 256 * gib, 256 * gib),   # data
+            usage(256 * gib, 128 * gib, 128 * gib),   # root
+            usage(64 * gib, 48 * gib, 16 * gib),      # /dev/shm
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            scratch = Path(tmp) / "scratch"
+            data = Path(tmp) / "data"
+            scratch.mkdir()
+            data.mkdir()
+            with (
+                patch("resource_governor._read_cpu_totals", side_effect=[(100, 50), (200, 100)]),
+                patch("resource_governor._memory_available_gib", return_value=128.0),
+                patch("resource_governor._count_d_state_processes", return_value=0),
+                patch("resource_governor._read_avg10", return_value=0.5),
+                patch("resource_governor.shutil.disk_usage", side_effect=samples),
+                patch("resource_governor.os.cpu_count", return_value=64),
+            ):
+                result = collect_local_snapshot(
+                    scratch, data, sample_interval_s=0.2, sleep=lambda _: None
+                )
+        self.assertEqual(result["root_free_bytes"], 128 * gib)
+        self.assertEqual(result["root_total_bytes"], 256 * gib)
+        self.assertEqual(result["shm_free_bytes"], 16 * gib)
+        self.assertEqual(result["shm_total_bytes"], 64 * gib)
+        self.assertEqual(result["shm_free_pct"], 25.0)
+        self.assertEqual(result["shm_mount_type"], "tmpfs")
+        self.assertTrue(result["shm_is_tmpfs"])
+        self.assertIsInstance(result["shm_is_separate_device"], bool)
+
     def test_low_data_volume_is_warning_when_scratch_is_separate(self):
         sample = snapshot(cores=96)
         sample["data_free_gib"] = 4.6
@@ -118,6 +277,17 @@ class ResourceAssessmentTests(unittest.TestCase):
 
 
 class FleetAdviceTests(unittest.TestCase):
+    def test_coordinator_shared_memory_exhaustion_holds_fleet(self):
+        manifest, coordinator, workers = ready_inputs()
+        coordinator["shm_free_bytes"] = 0
+        coordinator["shm_free_gib"] = 0.0
+        coordinator["shm_free_pct"] = 0.0
+        result = build_advice(manifest, coordinator, workers, now_epoch=1000.0)
+        self.assertEqual(result["status"], "HOLD")
+        self.assertFalse(result["coordinator_assessment"]["eligible"])
+        self.assertFalse(result["dispatch_enabled"])
+        self.assertEqual(result["selected_workers"], [])
+
     def test_ready_fleet_is_capped_at_two_and_never_dispatched(self):
         manifest, coordinator, workers = ready_inputs()
         result = build_advice(manifest, coordinator, workers, now_epoch=1000.0)
