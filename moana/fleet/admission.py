@@ -8,6 +8,7 @@ verifies a private route, acquires a lease, or authorizes/launches jobs.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import ipaddress
 import json
 import math
@@ -194,25 +195,22 @@ def evaluate_manifest(manifest: dict[str, Any], minimum_workers: int = 1) -> dic
     hub_reasons = _hub_reasons(hub, policy)
     preflight_eligible: list[str] = []
     denied: dict[str, list[str]] = {}
-    seen_device_ids = {hub["device_id"]} if _nonempty(hub.get("device_id")) else set()
-    seen_private_ips = {hub["private_ip"]} if _private_vpc_ipv4(hub.get("private_ip")) else set()
+    # Count the entire roster before judging any slot. A first claimant is
+    # no more trustworthy than a later claimant in self-reported telemetry.
+    nodes = [hub, *workers]
+    device_counts = Counter(node["device_id"] for node in nodes if _nonempty(node.get("device_id")))
+    private_ip_counts = Counter(node["private_ip"] for node in nodes if _private_vpc_ipv4(node.get("private_ip")))
     for worker in workers:
         slot = str(worker["slot"])
         reasons = list(hub_reasons)
         if not hub_reasons:
             reasons.extend(_worker_reasons(worker, hub, policy))
             device_id = worker.get("device_id")
-            if _nonempty(device_id):
-                if device_id in seen_device_ids:
-                    reasons.append("worker_device_identity_duplicate")
-                else:
-                    seen_device_ids.add(device_id)
+            if _nonempty(device_id) and device_counts[device_id] > 1:
+                reasons.append("worker_device_identity_duplicate")
             private_ip = worker.get("private_ip")
-            if _private_vpc_ipv4(private_ip):
-                if private_ip in seen_private_ips:
-                    reasons.append("worker_private_ip_duplicate")
-                else:
-                    seen_private_ips.add(private_ip)
+            if _private_vpc_ipv4(private_ip) and private_ip_counts[private_ip] > 1:
+                reasons.append("worker_private_ip_duplicate")
         else:
             reasons.append("hub_not_admitted")
         if reasons:

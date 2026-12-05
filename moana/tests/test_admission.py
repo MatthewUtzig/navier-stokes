@@ -174,18 +174,41 @@ class MoanaFleetAdmissionTests(unittest.TestCase):
         manifest["workers"][1]["device_id"] = manifest["workers"][0]["device_id"]
         report = evaluate_manifest(manifest, minimum_workers=3)
         self.assertFalse(report["dispatch_permitted"])
-        self.assertEqual(report["preflight_eligible_count"], 3)
+        self.assertEqual(report["preflight_eligible_count"], 2)
+        self.assertFalse(report["preflight_passed"])
         self.assertEqual(report["admitted_count"], 0)
-        self.assertIn("worker_device_identity_duplicate", report["denied_workers"]["x24-02"])
+        for slot in ("x24-01", "x24-02"):
+            self.assertIn("worker_device_identity_duplicate", report["denied_workers"][slot])
 
     def test_duplicate_private_ips_are_rejected_from_preflight_candidates(self):
         manifest = valid_manifest()
         manifest["workers"][1]["private_ip"] = manifest["workers"][0]["private_ip"]
         report = evaluate_manifest(manifest, minimum_workers=3)
         self.assertFalse(report["dispatch_permitted"])
-        self.assertEqual(report["preflight_eligible_count"], 3)
+        self.assertEqual(report["preflight_eligible_count"], 2)
+        self.assertFalse(report["preflight_passed"])
         self.assertEqual(report["admitted_count"], 0)
-        self.assertIn("worker_private_ip_duplicate", report["denied_workers"]["x24-02"])
+        for slot in ("x24-01", "x24-02"):
+            self.assertIn("worker_private_ip_duplicate", report["denied_workers"][slot])
+
+    def test_duplicate_claimants_are_denied_independent_of_roster_order(self):
+        from itertools import permutations
+        manifest = valid_manifest()
+        workers = manifest["workers"]
+        workers[1]["device_id"] = workers[0]["device_id"]
+        workers[2]["private_ip"] = workers[1]["private_ip"]
+        workers[2]["status"] = "offline"
+        for order in permutations(workers):
+            manifest["workers"] = list(order)
+            report = evaluate_manifest(manifest, minimum_workers=2)
+            self.assertEqual(report["preflight_eligible_workers"], ["x24-04"])
+            self.assertFalse(report["preflight_passed"])
+            self.assertFalse(report["dispatch_permitted"])
+            self.assertEqual(report["admitted_workers"], [])
+            self.assertIn("worker_device_identity_duplicate", report["denied_workers"]["x24-01"])
+            self.assertIn("worker_device_identity_duplicate", report["denied_workers"]["x24-02"])
+            self.assertIn("worker_private_ip_duplicate", report["denied_workers"]["x24-02"])
+            self.assertIn("worker_private_ip_duplicate", report["denied_workers"]["x24-03"])
 
     def test_worker_cannot_reuse_hub_device_or_ip(self):
         manifest = valid_manifest()

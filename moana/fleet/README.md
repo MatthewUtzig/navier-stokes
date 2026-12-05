@@ -25,7 +25,7 @@ Default conservative limits:
 | Workspace state | clean |
 | Git base | pinned to X48 main SHA |
 
-These are admission limits, not a promise that four machines are currently online. Unknown telemetry is a denial, not a zero.
+These are admission limits, not a promise that four machines are currently online. Unknown telemetry is a denial, not a zero. If a device ID or private IPv4 address is claimed by multiple roster entries, every worker making that claim is denied preflight, regardless of roster order or the other claimant's health. A worker cannot reuse the hub's identity or address. The trusted control plane remains responsible for authenticating identities.
 
 ## Preflight
 
