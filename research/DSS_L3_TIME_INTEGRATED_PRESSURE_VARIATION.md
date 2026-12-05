@@ -77,4 +77,27 @@ A use in a profile theorem must separately justify:
 4. Every other time-integrability assumption in the displayed total-variation estimate.
 5. Uniform integrability if a profile-family-uniform phase window is needed.
 
+## 6. Scale-critical mixed-norm family
+
+The same argument works for any conjugate time exponents \(1\le p,q\le\infty\), \(1/p+1/q=1\):
+\[
+\int_0^P\|\nabla q(s)\|_3\,ds
+\le 2C_{p,3}
+\|W\|_{L^p(0,P;L^\infty_x)}
+\|\nabla W\|_{L^q(0,P;L^3_x)}.
+\]
+This is time Hölder after the same spatial product and Calderón–Zygmund estimate. The \(p=q=2\) case is a symmetric interior point; \(p=\infty,q=1\) and \(p=1,q=\infty\) are endpoint alternatives when the corresponding Bochner spaces are meaningful.
+
+The factors have the following scaling laws under Navier–Stokes scaling \(W_\lambda(x,t)=\lambda W(\lambda x,\lambda^2t)\):
+\[
+\|W_\lambda\|_{L^p_tL^\infty_x}
+=\lambda^{1-2/p}\|W\|_{L^p_tL^\infty_x},
+\qquad
+\|\nabla W_\lambda\|_{L^q_tL^3_x}
+=\lambda^{1-2/q}\|\nabla W\|_{L^q_tL^3_x}.
+\]
+Since \(1/p+1/q=1\), the product scaling exponent is zero. Thus the pressure-variation control is critical under physical Navier–Stokes scaling.
+
+Important distinction: finiteness on one similarity period is not finiteness of the corresponding physical-time Serrin norm on the entire interval approaching a putative singular time. A discretely self-similar solution repeats a scale-invariant period indefinitely in logarithmic time, so the physical-time integral can still diverge through accumulation of periods. No contradiction with a blow-up scenario follows from a single-period bound alone.
+
 **Classification:** conditional mixed-norm refinement of phase tracking, not a singularity construction.
