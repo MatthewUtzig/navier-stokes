@@ -28,11 +28,13 @@ Two companion estimates are used.
 1. The C1 pressure-value estimate and weak radial-flux closure give
 \[
 N(\rho):=\frac1P\int_0^P\int_{S^2}|Z(s,\rho,\theta)|^2\,d\theta\,ds
-=L+O(e^{-2\rho}),
+=\Lambda_{\rm tr}+O(e^{-2\rho}),
 \]
 where
 \[
-L=\lim_{R\to\infty}\frac{E(R)}R\ge0.
+L=\lim_{R\to\infty}\frac{E(R)}R\ge0,
+\qquad
+\Lambda_{\rm tr}:=\frac{L}{P}.
 \]
 See DSS_PRESSURE_VALUE_DECAY_FROM_C1_PROFILE.md and WEAK_RADIAL_ENERGY_FLUX_CLOSURE.md.
 
@@ -144,10 +146,15 @@ Hence \(L\ne0\). Since \(L\ge0\),
 
 Combining this theorem with the corrected finite-part trace estimate gives
 \[
+S(R)=P N(\log R)\longrightarrow L,
+\qquad
 S(R)\ge \frac L2
-\quad\text{for all sufficiently large }R,
+\quad\text{for all sufficiently large }R.
 \]
-and therefore a positive annular space-time \(L^2\) lower bound and the associated critical \(L^3\) lower bound.
+Thus \(L\) is the unnormalized period-integrated trace coefficient, while
+\(\Lambda_{\rm tr}=L/P\) is the normalized period average. The result gives a
+positive annular space-time \(L^2\) lower bound and the associated critical
+\(L^3\) lower bound.
 
 The result is conditional on the stated profile class, canonical pressure, shell-average closure, annular time modulus, and \(L^3\) mild continuation criterion. It proves strict positivity of the radial trace coefficient for a nonzero profile in that class. It does **not** prove that such a profile exists, validate any external numerical certificate, or by itself establish an unforced Navier–Stokes blow-up solution.
 
