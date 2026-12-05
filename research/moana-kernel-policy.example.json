@@ -34,9 +34,9 @@
     "max_cpu_slots_per_worker": 1,
     "worker_roster": {
       "x24-01": "compute",
-      "x24-02": "observer",
-      "x24-i8g": "repository-observer",
-      "x24-original": "control-plane-witness"
+      "x24-02": "compute",
+      "x24-i8g": "compute",
+      "lanai2": "compute"
     }
   },
   "control_plane": {
