@@ -14,6 +14,13 @@ For the profile moment hierarchy L=q*r-(q-1), with 0<=r<=1. Hence
 `P_eta >= max(0,(q*r-(q-1)-(1-eta)^q)/(1-(1-eta)^q))`
 for eta<1. At eta=1, the superlevel set is {X>0}; the formula has zero denominator and should be handled separately, not evaluated by division.
 
+## Optimize over the moment order
+
+For 0<eta<1, write a=1-eta, b=-log(a)>0, epsilon=1-r, and
+`F(q)=(1-epsilon*q-a^q)/(1-a^q)`. Differentiating for real q>=2 gives
+`F'(q)=epsilon*(-1+(1+b*q)*a^q)/(1-a^q)^2`.
+Since exp(b*q)>1+b*q for b*q>0, we have (1+b*q)*a^q<1. Thus F is strictly decreasing when r<1, and constant at 1 when r=1. Clipping at zero preserves non-increase. Therefore, among all real moment orders q>=2, **q=2 gives the strongest superlevel-mass lower bound**. There is no need to search over higher integer moments for this particular tail estimate, even though higher moments remain useful for other consequences.
+
 ## Exact rational example
 For r=9/10 and eta=1/2:
 - q=2: L=4/5, alpha=1/4, P>=((4/5)-(1/4))/(3/4)=11/15.

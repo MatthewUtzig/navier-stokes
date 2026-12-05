@@ -35,6 +35,14 @@ def main() -> None:
     assert mass_lower_bound(l2, alpha2) == F(11, 15)
     assert mass_lower_bound(l3, alpha3) == F(23, 35)
     assert F(11, 15) > F(23, 35)
+    # The q=2 bound dominates all higher integer orders in representative
+    # exact-rational parameter cases (the all-real-q proof is in the audit).
+    for rr in (F(1, 5), F(1, 2), F(9, 10), F(1)):
+        for ee in (F(1, 4), F(1, 2), F(3, 4)):
+            q2 = mass_lower_bound(profile_moment_lower_bound(rr, 2), (1-ee)**2)
+            for q in range(3, 33):
+                qn = mass_lower_bound(profile_moment_lower_bound(rr, q), (1-ee)**q)
+                assert q2 >= qn, (rr, ee, q, q2, qn)
     # Vacuous moment lower bounds clip at zero.
     assert mass_lower_bound(F(1, 10), F(1, 4)) == 0
     # Reject the degenerate alpha=1 endpoint: eta=0 is excluded.
