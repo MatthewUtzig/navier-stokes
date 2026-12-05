@@ -46,24 +46,19 @@ a((r-1)/\varepsilon)\,a(z/\varepsilon),
 \]
 with \(a\) an even bump and \(a(0)=1\). The asserted scaling is a positive surface contribution of order \(\varepsilon\) against bulk error \(O(\varepsilon^2)\), making the right side of (B.20) exceed the left for sufficiently small \(\varepsilon\).
 
-This is an author/community issue report, not an independently reproduced proof in this repository. It is nevertheless a concrete counterexample candidate that must be resolved before accepting the Appendix B.1 multiplier inequality.
+Important qualification from the official 25 November paper PDF: Appendix B.1, page 54 (PDF text lines 3824–3834), explicitly states that D_l and Z_l are piecewise polynomials in (sigma, |eta|) of class C^2. The cusp D displayed above is not C^1 across z=0, so it is outside that stated class if it is intended to model D_l. Therefore issue #3 does not by itself refute Proposition B.1 as printed; it demonstrates that the C^2 join condition is load-bearing. The surface-term calculation in APPENDIX_B_INTERFACE_SURFACE_TERM.md verifies the interface contribution for this inadmissible cusp only.
 
 ### Formal side
 
-In lean/CellLayerChallenge.lean, the structure IsJoinedScalar imposes:
-- matching time breaks for upper and lower spline pieces;
-- plane_joins: equality across the plane for every derivative order o ≤ a.
-
-This is stronger than merely having piecewise-defined upper/lower splines. The issue #3 author specifically notes that the order-one plane_joins condition rules out the displayed D. The audit question is whether the paper's certificate definition and Appendix B.1 hypotheses explicitly require the same join regularity, or whether the formal statement silently adds a condition that the written proposition needs but does not state.
+In lean/CellLayerChallenge.lean, IsJoinedScalar imposes matching time breaks and the parity-correct plane_joins relation for every derivative order o ≤ a. The cell-layer data use IsJoinedScalar 2 for the strainWeight and vorticityWeight fields and IsJoinedScalar 0 for eps/mu weights. This is consistent with the paper's C^2 regularity requirement for D_l/Z_l, including the first-normal-derivative join that excludes the cusp example. The remaining check is to map the paper's D_l/Z_l to the exact certificate fields and verify that the released data satisfy the same joins.
 
 ### Required resolution
 
-1. Locate every use of D and Z in the paper's (B.20) integration-by-parts identity.
-2. Derive the distributional interface term for the actual spline chart and all upper/lower joins.
-3. Verify whether the certificate schema forces matching first/second normal derivatives at every interface, especially y3=0.
-4. Reproduce the axisymmetric test with interval arithmetic and a public bump specification.
-5. Compare paper hypotheses, certificate fields, IsJoinedScalar, plane_joins, and the Lean theorem statement line by line.
-6. If the paper already assumes the joins, document the exact passage and add a certificate-level test. If not, mark the proposition/certificate implication as unresolved pending correction.
+1. Confirm the exact field mapping from paper D_l/Z_l to certificate strainWeight/vorticityWeight.
+2. Verify that the actual certificate schema and eventual data satisfy the paper's C^2 join requirement at every interface, especially eta=0.
+3. Compare the paper's C^2-in-|eta| condition with the parity-correct IsJoinedScalar 2 / plane_joins encoding line by line.
+4. Keep the explicit cusp test as a negative schema test: the certificate parser should reject it because it is not C^1 at the plane.
+5. Once the certificate is released, run the independent interval verifier and include a check for all required join equalities.
 
 ## 4. Broader proof/formalization distinctions
 
@@ -78,6 +73,14 @@ These differences may be mathematically reconcilable, as the README argues, but 
 
 ## 5. Current status and next decisive action
 
-The certificate is still absent from the upstream repository; the independent verifier is ready but cannot be run on the real data. The D-term join objection is open and concrete. No full Lean build or certificate verification was run in this session because the certificate is missing and Moana/Kukulu admission is unavailable.
+The certificate is still absent from the upstream repository; the independent verifier is ready but cannot be run on the real data. The issue #3 cusp example is outside the paper's stated C^2 class, so it is not a counterexample to Proposition B.1 under the printed hypotheses. The remaining join audit is to verify the exact certificate-field mapping and actual data. No full Lean build or certificate verification was run in this session because the certificate is missing and Moana/Kukulu admission is unavailable.
 
-**Priority:** resolve the Appendix B.1 interface-join condition and obtain the actual certificate/manifest. Do not treat the unforced blow-up claim as independently verified until both are addressed.
+**Priority:** obtain the actual certificate/manifest, verify all C^2 joins against the paper and Lean schema, and run the independent interval verifier. Do not treat the unforced blow-up claim as independently verified until the numerical certificate and proof-to-formal correspondence are independently checked.
+
+
+## Sources
+- Official 25 November paper PDF, Appendix B.1, page 54: https://github.com/tristanbuckmaster/navier-stokes/blob/main/paper/finite-time-blow-up-navier-stokes.pdf
+- Upstream issue #3 (D-term interface calculation): https://github.com/tristanbuckmaster/navier-stokes/issues/3
+- Lean cell-layer join structure: https://github.com/tristanbuckmaster/navier-stokes/blob/main/lean/CellLayerChallenge.lean
+- Certificate manifest/hash questions: https://github.com/tristanbuckmaster/navier-stokes/issues/8
+- Independent verifier readiness / missing certificate: https://github.com/tristanbuckmaster/navier-stokes/issues/9
