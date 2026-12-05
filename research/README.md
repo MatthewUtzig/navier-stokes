@@ -460,3 +460,12 @@ Run the regression with:
 
 - [DSS inverse-radius fractional Sobolev membership](DSS_PROFILE_INVERSE_RADIUS_FRACTIONAL_SOBOLEV.md) proves by dyadic Littlewood–Paley estimates that smooth profiles with `W=O(r^-1)` and `grad W=O(r^-2)` belong to global homogeneous `dot H^sigma` for `1/2 < sigma < 1`, with `dot H^1` membership from the gradient tail. This supplies the profile-side norm hypothesis for the fractional tracking bridge, but not global perturbation tracking.
 - [Exact-rational dyadic exponent checker](check_dss_profile_inverse_radius_fractional_sobolev.py) verifies the low/high frequency convergence window and endpoint exponents; it does not verify the profile's pointwise tail constants.
+- [Moana fleet integration](MOANA_FLEET_INTEGRATION_20261205.md) — sanitized EC2 identity audit, corrected X48/X24 role map, VPC/billing guardrails, worker admission thresholds, signed enrollment contract, and safe Zig/Python Moana Kernel architecture; no unverified worker dispatch is claimed.
+
+- [DSS L3 endpoint from an r^-1 tail](LOCAL_DSS_L3_ENDPOINT_FROM_RINV_TAIL.md) — derives logarithmic L3 growth on expanding similarity balls and the exact global Lm transfer-rate threshold needed to carry it to fixed physical space; for m=6, kappa≥1/4.
+
+- [Divergence-free cutoff for a 1/r DSS tail](DIVERGENCE_FREE_CUTOFF_FOR_RINV_DSS_TAIL.md) — constructs smooth compactly supported divergence-free finite-energy approximants with O(R^-1/2) homogeneous-H1 error using a right inverse of divergence on a reference annulus; the L2 norm grows like R^1/2 and stable-manifold persistence remains separate.
+
+- [Stable-manifold correction for compact DSS cutoffs](STABLE_MANIFOLD_CORRECTION_FOR_COMPACT_DSS_CUTOFFS.md) — quantitative IFT bridge from the O(R^-1/2) divergence-free cutoff to exact finite-codimension constraints. In dot-H1_sigma, compact-support transversality follows automatically from surjectivity by density; the actual PDE stable manifold and surjectivity remain open.
+
+- [Compact solenoidal density implies stable-manifold correction directions](COMPACT_SOLENOIDAL_DENSITY_IMP_USES_SURJECTIVITY.md) proves that a continuous surjective map from a Banach space to finite-dimensional R^N maps any dense linear subspace onto R^N. Thus, in dot-H1_sigma defined as the closure of compactly supported solenoidal fields, the finite-codimension stable-manifold correction directions are automatic.
