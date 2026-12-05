@@ -28,6 +28,17 @@ def main() -> None:
     require(tangent_l3_coefficient_squared > profile_l3_coefficient_squared,
             "tangent shell bound should be sharper")
 
+    # The O(e^{-2 rho}) shell-average error contributes an O(1) term:
+    # e^rho*e^{-2 rho}d rho = r^{-2}dr, whose integral is bounded by 1/R0.
+    for R0, R in ((F(1), F(2)), (F(2), F(5)),
+                  (F(3), F(10)), (F(5), F(13))):
+        require(R >= R0 > 0, "annulus radii must satisfy R >= R0 > 0")
+        remainder_integral = F(1, R0) - F(1, R)
+        require(remainder_integral == (R - R0) / (R * R0),
+                "exact L2 remainder integral mismatch")
+        require(F(0) <= remainder_integral <= F(1, R0),
+                "L2 remainder must be bounded independently of R")
+
     # Exact primitive identities used in the radial integrations.
     # Integral_{R0}^R dr = R-R0; integral_{R0}^R dr/r = log(R/R0).
     require(F(1) > 0, "linear-radius L2 growth coefficient")
