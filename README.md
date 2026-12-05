@@ -62,3 +62,4 @@ These notes are diagnostics, not claims that the announced theorem is false or i
 - `research/SIMILARITY_DRIFT_FLUX_CANCELLATION.md` corrects the cutoff-energy interpretation by proving that the leading order-`R` volume and dilation terms cancel.
 - `research/RESONANT_CUBIC_FAR_FIELD_EQUATION.md` derives the degree-`-3` resonant coefficient equation where pressure, viscosity, and quadratic convection enter at the same order.
 - `research/PRESSURE_RESONANCE_FAR_FIELD_COMPATIBILITY.md` derives the degree-one pressure resonance and proves its source orthogonality for a homogeneous divergence-free leading velocity; `research/check_pressure_resonance.py` checks the exact spectral and logarithmic coefficients.
+- `research/BORDERLINE_LOGLOG_REMAINDER_SHARPNESS.md` shows that a bare little-o two-term tail yields only an o(log R) remainder, not O(1); `research/check_borderline_loglog_remainder.py` illustrates the log-log counterexample.

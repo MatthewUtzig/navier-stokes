@@ -77,7 +77,7 @@ Thus a nonzero angular cross moment \(a(s)\) produces a sublinear power divergen
 Now the cross term is \(2a(s)r^{-3}\) in \(|W|^2\), so after the radial volume factor it is \(2a(s)r^{-1}\,dr\). On the uncut core-to-\(R\) interval, \(K(r/R)=1\). Therefore
 \[
 \boxed{
-E_R+D_R=2a(s)\log R+O(1),
+E_R+D_R=2a(s)\log R+o(\log R).
 }
 \]
 where changing the fixed reference length inside the logarithm changes only the \(O(1)\) term. The coefficient \(2a(s)\) is independent of the detailed transition shape of \(\chi\).
