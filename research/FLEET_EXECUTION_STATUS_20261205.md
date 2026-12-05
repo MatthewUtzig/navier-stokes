@@ -1,25 +1,41 @@
-# Fleet execution status — 2026-12-05 07:50 UTC
+# Fleet execution status — 2026-12-05 07:54–08:10 UTC
 
-## Topology observed
+## Hub and repository
 
-- Hub candidate `ip-10-75-48-125` (x48 role by private address): online, Linux ARM64, 64 CPUs visible to the container. `/home/ubuntu/navier-stokes` is the active Git clone. No `moana-fleet` or `kukulu-fleet` command/wrapper or corresponding `~/.config/*-fleet` worker configuration was found on this host.
-- Worker `ip-10-74-16-123`: online, Linux ARM64, 64 CPUs. No Moana/Kukulu command or worker configuration found.
-- Worker `ip-10-74-16-24`: online, Linux ARM64, 96 CPUs. No Moana/Kukulu command or worker configuration found. A Python process was observed near 100% CPU during the read-only inspection; it was not interrupted.
-- Worker `ip-10-74-16-152`: online, Linux ARM64, 96 CPUs. Pinned Kukulu and Moana release files exist under `~/.local/lib`, with wrappers under `~/.local/bin`. However `~/.config/kukulu-fleet/worker.json` is absent; only `coordinator-ca.crt` is present. `~/.config/moana-fleet/worker.json` is absent. The documented worker client cannot be safely authenticated/admitted without the missing config.
+- `ip-10-75-48-125` is online and is the active x48 research hub for this session.
+- Repository: `/home/ubuntu/navier-stokes-upstream`, fork remote `https://github.com/MatthewUtzig/navier-stokes.git`, upstream remote `https://github.com/tristanbuckmaster/navier-stokes.git`.
+- Added and validated `research/WEIGHTED_STRAIN_THRESHOLD.md` with exact-rational regression helper. Commit `64032af`; merged locally with concurrent research updates and pushed to fork `main` as merge commit `7c16b8a`.
+- Existing unrelated working-tree changes in `research/INTERFACE_JUMP_AUDIT.md`, `research/INTERFACE_JUMP_AUDIT_STATUS.md`, and `research/verify_interface_jump_witness.py` were preserved and not staged.
 
-## Resource and safety observations
+## Mathematical result
 
-- x48 load average was 22.09 at 07:50 UTC with numerous Git processes consuming CPU concurrently. No extra high-cost computation was launched.
-- x24-152 load average was 12.97; multiple Git processes were active. x24-01 was lightly loaded at the sample; x24-02 had an active Python workload. Existing processes were left untouched.
-- `zig` was not found on the x48 PATH. The new scaling verifier is small and exact-rational; it is not CPU-bound, so a Zig port would add complexity without benefit.
-- No Moana job was submitted, no compilation was started, and no cross-host artifact transfer was attempted. Dispatch must wait for authenticated worker configs and a fresh coordinator admission/CPU offer. This preserves the VPC-only transfer requirement and avoids bypassing Kukulu.
+For smooth, spatially decaying, similarity-time-periodic unforced 3D profiles, the period-averaged enstrophy identity and the pointwise cubic bound imply
 
-## Next safe steps
+`avg(||grad W||_infty ||grad W||_2^2) >= nu avg(||Delta W||_2^2) + (1/4) avg(||grad W||_2^2)`.
 
-1. Restore/confirm the authorized Moana worker config and Kukulu worker identity for each x24 host; do not synthesize credentials or copy coordinator identities between machines.
-2. Query fresh authenticated fleet health and eligible CPU offers before staging any job.
-3. Stage immutable, content-addressed research manifests on the worker scratch filesystem and use the documented Moana/Kukulu admission/receipt path for VPC-local transfer.
-4. Keep the x48 hub as control/aggregation only; distribute bounded jobs to x24 workers once admitted.
-5. Recheck current CPU/I/O pressure and active process ownership before adding load.
+This is a necessary weighted-strain condition under the stated integration-by-parts hypotheses. It is a diagnostic, not an existence or blow-up theorem. The repository also contains a concurrent, complementary L2 strain-energy lower bound derived using Gagliardo–Nirenberg interpolation; the two diagnostics use different norms and should not be conflated.
 
-**Status:** Fleet connectivity verified, execution admission blocked by missing worker credentials/config on the required roster. No process was killed or repurposed.
+## Validation
+
+Passed on x48:
+
+- `research/check_weighted_strain_threshold.py` — 81 exact-rational 2x2 matrix cases.
+- `research/check_strain_energy_lower_bound.py` — exact-rational minimization check.
+- `research/check_vorticity_profile_balance.py` — exact-rational coefficient checks.
+- `research/check_enstrophy_critical_tail_boundary.py` — critical-tail volume and flux checks.
+- `research/check_periodic_profile_enstrophy_balance.py` — exact-rational dimension-dependent drift checks.
+- Python byte-compilation and `git diff --check` for the new helper/artifacts.
+
+## Fleet and Moana admission
+
+- Desktop Commander reports `ip-10-74-16-123`, `ip-10-74-16-24`, `ip-10-74-16-152`, `lanai2`, and x48 online. The canonical remembered x24 worker registrations x24-01, x24-02, and x24-i8g are offline; do not alias these online machines to canonical workers without identity evidence.
+- `ip-10-74-16-123` and `ip-10-74-16-24` have no `~/.config/kukulu-fleet` worker configuration. `lanai2` also has no such configuration and is occupied by its own database/application workloads.
+- `ip-10-74-16-152` has only a coordinator CA certificate in `~/.config/kukulu-fleet`, not a worker config/token; it showed substantial CPU pressure and many concurrent Git/Python processes. It is not admitted for new research dispatch on this observation.
+- The x48 host does not have the configured shared tracker path `/mnt/voltmp/moana-tracker-20261117/moana/run.py` and no `moana-fleet` executable was found on PATH. Do not substitute an archived local Moana checkout or bypass the central scheduler.
+- Therefore no x24 research dispatch or Moana job registration was attempted. No private worker fan-out was performed. Keep CPU-heavy work on hold until canonical worker identity, enrollment, live scheduler capacity, scratch, and route evidence are all verified.
+
+## Handoff
+
+- Continue with the unforced discretely self-similar profile reconstruction and independent certificate-verifier audit.
+- Obtain the missing numerical certificate and reproduce its 128-bit Arb/FLINT interval checks before treating the claimed unforced blow-up result as verified.
+- Next mathematical branch: compare the new weighted L-infinity strain condition with the vorticity/strain L2 lower bound and derive certificate-ready interval observables. Keep the unforced/forced distinction explicit.
