@@ -483,3 +483,8 @@ Run the regression with:
 ## Full Serrin-ray divergence from local L2 tracking
 - [Full critical Serrin-ray divergence from local L2 tracking](LOCAL_DSS_FULL_SERRIN_RAY_FROM_L2.md) weakens the strong profile-space transfer hypothesis to periodwise local L2 convergence plus a bounded local L^{q0}_s H1_x moment for any q0>3. It combines the local interpolation bridge with a nonzero recurrent profile window to obtain divergence throughout the finite Serrin-admissible region p>3; all tracking/profile hypotheses remain conditional.
 - Exact-rational checker: `check_local_dss_full_serrin_ray_from_l2.py`; together with `check_dss_l3_local_interpolation_bridge.py`, it checks the interpolation threshold, Serrin scaling, and the p=3 endpoint distinction, not the PDE hypotheses.
+
+## DSS characteristic tail and ESS zero-trace exclusion
+
+- [Global characteristic tail profile](DSS_GLOBAL_CHARACTERISTIC_TAIL_PROFILE.md) constructs the log-periodic leading tail with an O(r^-2) remainder under uniform second-derivative and pressure-gradient bounds, then excludes a zero L2 tail trace using the Escauriaza–Seregin–Šverák endpoint theorem. The zero-trace contradiction explicitly verifies finite energy, pressure integrability, cutoff-flux decay, and recurring shrinking-ball gradient blow-up. The result remains conditional on the paper's smooth-profile theorem, canonical pressure identification, and the unavailable numerical certificate.
+- [Exact-rational regression](check_dss_global_characteristic_tail_profile.py) checks the averaging, scaling, tail-integrability, and cutoff-flux exponents only; it does not verify the PDE profile, certificate, or blow-up theorem.

@@ -71,11 +71,43 @@ def main():
         assert (2 - p) - 2 == -p
         assert 1 - p < 0
 
+    # If C2=0, then W=O(r^-3) and grad W=O(r^-2). These tails give
+    # finite L2 energy, finite L3, and finite L2 enstrophy.
+    assert 2 - 3 * 2 == -4  # W L2 radial power
+    assert 2 - 3 * 3 == -7  # W L3 radial power
+    assert 2 - 2 * 2 == -2  # grad W L2 radial power
+    assert all(power < -1 for power in (-4, -7, -2))
+
+    # The normalized pressure q=O(r^-2) has a logarithmic spatial
+    # L^(3/2) tail; the resulting |log tau| is time-integrable.
+    pressure_l32_radial_power = Q(2) - Q(2) * Q(3, 2)
+    assert pressure_l32_radial_power == Q(-1)
+
+    # The exact similarity scaling gives dissipation weight tau^(1/2) ds
+    # and local gradient growth tau^(-1/4); bounded gradients on shrinking
+    # balls would instead give a tau^(3/4) upper bound.
+    dissipation_exponent = Q(1, 2)
+    singular_gradient_exponent = Q(-1, 4)
+    bounded_ball_exponent = Q(3, 4)
+    assert dissipation_exponent > 0
+    assert singular_gradient_exponent < 0 < bounded_ball_exponent
+
+    # Local-energy cutoff fluxes on R<|x|<2R, using
+    # u=O(R^-3), grad u=O(R^-2), p=O(R^-2), |grad chi_R|=O(R^-1).
+    flux_powers = (
+        3 * (-3) - 1 + 3,
+        (-2) + (-3) - 1 + 3,
+        (-3) + (-2) - 1 + 3,
+    )
+    assert flux_powers == (-7, -3, -3)
+    assert all(power < 0 for power in flux_powers)
+
     print("PASS: the full-period moment average is phase-independent.")
     print("PASS: the phasewise L3 oscillatory remainder is uniformly bounded.")
     print("PASS: C3/P equals the log-radius mean of the periodic L3 tail.")
     print("PASS: the characteristic residual is O(r^-2) at the endpoint.")
-    print("PASS: the radial error is integrable for every p >= 2.")
+    print("PASS: the zero-trace case has finite energy and vanishing cutoff flux.")
+    print("PASS: the ESS contradiction has the expected shrinking-ball exponents.")
     print("LIMIT: no PDE profile, certificate, or blow-up theorem is verified.")
 
 
