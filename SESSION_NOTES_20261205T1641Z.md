@@ -27,17 +27,17 @@ For a normed-space pair with ||u(s)-v(s)||_X <= C exp(-delta(s-s0)) and both nor
 Integration yields the exact tail bound a K^(a-1) C / delta for every real a >= 1, delta > 0. The note states all hypotheses and explicitly records that the uniform norm cap and exponential tracking estimate are inputs, not derived by the lemma.
 
 Hardened research/check_dss_exponential_profile_defect.py:
-- exact-rational bounded-interval power inequality checks for integer exponents 1 through 5;
+- exact-rational bounded-interval power inequality checks for integer exponents 1 through 5 and rational half-integer exponents 3/2, 5/2, 7/2 on perfect-square inputs;
 - exact rational prefactor checks;
 - zero-boundary cases;
 - rejection of non-integer checker exponents and invalid parameters;
-- documentation that the analytic proof handles real a >= 1 while the rational checker intentionally checks integer exponents.
+- exact rational root helper for rational powers when the required roots exist in Q; the analytic proof remains valid for all real a >= 1.
 
 ## Validation
 - python3 -B research/check_dss_exponential_profile_defect.py: PASS.
 - python3 -B -m py_compile research/check_dss_exponential_profile_defect.py: PASS.
 - git diff --check: PASS.
-- Normal, optimized, and double-optimized interpreter runs still to be recorded if performed.
+- Normal, optimized (-O), and double-optimized (-OO) interpreter runs: PASS.
 - This verifies the exact-rational algebraic regression only; it does not numerically certify a transcendental integral, establish a DSS profile, verify a certificate, or prove blow-up.
 
 ## Git publication

@@ -47,7 +47,7 @@ The bound requires a uniform (X)-norm cap (K). It does not provide that cap, est
 
 ## Verification boundary
 
-The companion checker uses exact rational arithmetic for the bounded-interval power inequality, its prefactor, and the algebraic integration factor (1/\delta). The exponential integral itself is evaluated analytically in the proof above; the rational checker does not numerically certify a transcendental integral.
+The companion checker uses exact rational arithmetic for integer powers and rational half-integer powers on inputs whose required roots are rational. It checks the bounded-interval power inequality, the exact prefactor, and the algebraic integration factor (1/\delta). The exponential integral itself is evaluated analytically in the proof above; the rational checker does not numerically certify a transcendental integral.
 
 Run:
 ```sh
