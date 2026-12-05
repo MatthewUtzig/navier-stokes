@@ -1,7 +1,7 @@
 # Homogeneous power-tail coefficients in the localized similarity-energy identity
 
-**Date:** 2026-12-05  
-**Status:** exact conditional asymptotic identity  
+**Date:** 2026-12-05
+**Status:** exact conditional asymptotic identity
 **Scope:** dimension (d), velocity tail (W(r\theta)=r^{-\alpha}A(\theta)+o(r^{-\alpha})); not a profile construction.
 
 ## Setup
