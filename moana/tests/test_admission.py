@@ -12,6 +12,8 @@ def valid_manifest():
         "device_id": "hub-device",
         "private_ip": "10.20.0.10",
         "vpc_id": "vpc-test",
+        "region": "us-east-1",
+        "availability_zone": "us-east-1a",
         "cpu_busy_pct": 35,
         "memory_available_pct": 55,
         "heartbeat_age_sec": 5,
@@ -26,9 +28,26 @@ def valid_manifest():
             "device_id": f"worker-{index}",
             "private_ip": f"10.20.1.{index}",
             "vpc_id": "vpc-test",
+            "region": "us-east-1",
+            "availability_zone": "us-east-1a",
             "route_verified": True,
             "network_path": "vpc-private",
             "public_ip_fallback_used": False,
+            "route_attestation": {
+                "receipt_sha256": "a" * 64,
+                "same_vpc": True,
+                "same_region": True,
+                "same_az": True,
+                "direct_private_ip": True,
+                "bidirectional": True,
+                "nat_gateway": False,
+                "cross_vpc": False,
+                "internet_gateway": False,
+                "cross_az": False,
+                "cross_region": False,
+                "public_ip_fallback": False,
+                "estimated_egress_usd_per_gb": 0,
+            },
             "cpu_busy_pct": 30 + index,
             "memory_available_pct": 50,
             "heartbeat_age_sec": 10,
@@ -53,6 +72,7 @@ def valid_manifest():
             "max_task_runtime_sec": 3600,
             "require_private_vpc": True,
             "require_same_vpc": True,
+            "require_same_az_private_path": True,
             "require_clean_workspace": True,
             "require_git_base_match": True,
             "allow_public_ip_fallback": False,
@@ -284,6 +304,7 @@ class MoanaFleetAdmissionTests(unittest.TestCase):
         for field, value in (
             ("require_private_vpc", False),
             ("require_same_vpc", False),
+            ("require_same_az_private_path", False),
             ("require_clean_workspace", False),
             ("require_git_base_match", False),
             ("allow_public_ip_fallback", True),
@@ -389,6 +410,101 @@ class MoanaFleetAdmissionTests(unittest.TestCase):
         del manifest["policy"]["heartbeat_ttl_sec"]
         with self.assertRaises(ValueError):
             evaluate_manifest(manifest)
+
+
+    def test_cross_az_worker_is_rejected_even_inside_same_vpc(self):
+        manifest = valid_manifest()
+        manifest["workers"][0]["availability_zone"] = "us-east-1b"
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        self.assertIn(
+            "worker_availability_zone_mismatch",
+            report["denied_workers"]["x24-01"],
+        )
+        self.assertEqual(report["admitted_count"], 0)
+
+    def test_cross_region_worker_is_rejected(self):
+        manifest = valid_manifest()
+        manifest["workers"][0]["region"] = "us-west-2"
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        self.assertIn("worker_region_mismatch", report["denied_workers"]["x24-01"])
+
+    def test_missing_or_malformed_route_receipt_is_rejected(self):
+        manifest = valid_manifest()
+        manifest["workers"][0]["route_attestation"] = None
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        self.assertIn(
+            "private_route_attestation_missing_or_invalid",
+            report["denied_workers"]["x24-01"],
+        )
+
+        manifest = valid_manifest()
+        manifest["workers"][0]["route_attestation"]["receipt_sha256"] = "not-a-digest"
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        self.assertIn(
+            "private_route_receipt_hash_missing_or_invalid",
+            report["denied_workers"]["x24-01"],
+        )
+
+    def test_nat_gateway_internet_gateway_and_public_fallback_are_rejected(self):
+        manifest = valid_manifest()
+        attestation = manifest["workers"][0]["route_attestation"]
+        attestation["nat_gateway"] = True
+        attestation["internet_gateway"] = True
+        attestation["public_ip_fallback"] = True
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        reasons = report["denied_workers"]["x24-01"]
+        self.assertIn("private_route_nat_gateway_forbidden", reasons)
+        self.assertIn("private_route_internet_gateway_forbidden", reasons)
+        self.assertIn("private_route_public_ip_fallback_forbidden", reasons)
+
+    def test_cross_az_and_cross_region_route_claims_are_rejected(self):
+        manifest = valid_manifest()
+        attestation = manifest["workers"][0]["route_attestation"]
+        attestation["cross_vpc"] = True
+        attestation["cross_az"] = True
+        attestation["cross_region"] = True
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        reasons = report["denied_workers"]["x24-01"]
+        self.assertIn("private_route_cross_vpc_forbidden", reasons)
+        self.assertIn("private_route_cross_az_forbidden", reasons)
+        self.assertIn("private_route_cross_region_forbidden", reasons)
+
+    def test_nonzero_or_unknown_egress_cost_is_rejected(self):
+        for value in (0.01, None, True, float("nan"), float("inf")):
+            with self.subTest(value=value):
+                manifest = valid_manifest()
+                manifest["workers"][0]["route_attestation"][
+                    "estimated_egress_usd_per_gb"
+                ] = value
+                report = evaluate_manifest(manifest, minimum_workers=3)
+                self.assertIn(
+                    "private_route_nonzero_or_unknown_egress_cost",
+                    report["denied_workers"]["x24-01"],
+                )
+
+    def test_hub_requires_region_and_availability_zone(self):
+        manifest = valid_manifest()
+        manifest["hub"]["availability_zone"] = None
+        report = evaluate_manifest(manifest, minimum_workers=1)
+        self.assertIn("hub_availability_zone_missing", report["hub_denied_reasons"])
+        self.assertEqual(report["admitted_count"], 0)
+
+    def test_route_attestation_flags_must_be_exact_booleans(self):
+        manifest = valid_manifest()
+        manifest["workers"][0]["route_attestation"]["same_az"] = 1
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        self.assertIn(
+            "private_route_same_az_not_verified",
+            report["denied_workers"]["x24-01"],
+        )
+
+        manifest = valid_manifest()
+        manifest["workers"][0]["route_attestation"]["bidirectional"] = False
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        self.assertIn(
+            "private_route_bidirectional_not_verified",
+            report["denied_workers"]["x24-01"],
+        )
 
 
 if __name__ == "__main__":
