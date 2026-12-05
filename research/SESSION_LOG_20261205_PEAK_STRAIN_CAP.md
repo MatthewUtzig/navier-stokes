@@ -71,3 +71,15 @@ enclosures for irrational constants. It reports REJECT only when certified
 intervals contradict a necessary inequality; otherwise it distinguishes
 PASS, INCONCLUSIVE, and NOT_REJECTED_BY_NECESSARY_TESTS. Its synthetic
 self-tests pass. No actual Appendix B certificate was available or evaluated.
+
+
+## Kato refinement obstruction
+
+Added an explicit divergence-free polynomial velocity field, localized by
+taking the curl of a compactly supported vector-potential cutoff, for which
+`|grad |S||^2 = |grad S|^2` at every point in an interior ball where
+`S != 0`. This proves that no uniform pointwise Kato factor below one
+is available even in the divergence-free symmetric-gradient class. The
+exact-rational sample checker passes. Any improved strain Sobolev estimate
+must exploit global compatibility/decay or the DSS equation, not a
+pointwise Kato refinement.
