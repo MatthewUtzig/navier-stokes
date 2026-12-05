@@ -20,13 +20,22 @@ GOOD_METRICS = {
 
 def ready_manifest():
     manifest = json.loads(TEMPLATE.read_text())
-    manifest["coordinator"].update({"vpc_id": "vpc-test", "private_ip": "10.42.0.1"})
+    manifest["coordinator"].update({
+        "vpc_id": "vpc-test",
+        "private_ip": "10.42.0.1",
+        "compute_role": "x48",
+        "architecture": "aarch64",
+        "region": "us-east-2",
+    })
     for i, worker in enumerate(manifest["workers"], start=1):
         worker.update({
             "worker_id": f"test-worker-{i}",
             "status": "ready",
             "private_ip": f"10.42.0.{i+10}",
             "vpc_id": "vpc-test",
+            "compute_role": "x24",
+            "architecture": "aarch64",
+            "region": "us-east-2",
             "auth_ref": f"secrets://moana/test-worker-{i}",
             "heartbeat_age_seconds": 5,
             "free_memory_gib": 32,
@@ -39,6 +48,17 @@ def ready_manifest():
             "kind": "same_vpc",
             "private_route_verified": True,
             "public_egress": False,
+            "source_vpc_id": "vpc-test",
+            "destination_vpc_id": "vpc-test",
+            "region": "us-east-2",
+            "transfer_cost_attestation": {
+                "attestation_id": f"synthetic-cost-attestation-{i}",
+                "billing_class": "same_vpc_reviewed",
+                "estimated_gib": 1.0,
+                "estimated_cost_usd": 0.1,
+                "approved_budget_usd": 1.0,
+                "verified_age_seconds": 5,
+            },
         })
     return manifest
 
@@ -226,8 +246,120 @@ class MoanaPreflightTests(unittest.TestCase):
             "route_id": "pcx-test",
             "private_route_verified": True,
             "public_egress": False,
+            "source_vpc_id": "vpc-test",
+            "destination_vpc_id": "vpc-peer",
+            "region": "us-east-2",
+            "transfer_cost_attestation": {
+                "attestation_id": "synthetic-peering-cost-attestation",
+                "billing_class": "vpc_peering_metered",
+                "estimated_gib": 2.0,
+                "estimated_cost_usd": 0.25,
+                "approved_budget_usd": 1.0,
+                "verified_age_seconds": 5,
+            },
         })
         self.assertEqual(validate_manifest(manifest, GOOD_METRICS), [])
+
+    def test_cross_vpc_route_endpoints_and_region_must_match(self):
+        manifest = ready_manifest()
+        worker = manifest["workers"][0]
+        worker["vpc_id"] = "vpc-peer"
+        worker["network_path"].update({
+            "kind": "vpc_peering",
+            "route_id": "pcx-test",
+            "private_route_verified": True,
+            "public_egress": False,
+            "source_vpc_id": "vpc-wrong",
+            "destination_vpc_id": "vpc-peer",
+            "region": "us-east-1",
+            "transfer_cost_attestation": {
+                "attestation_id": "synthetic-peering-cost-attestation",
+                "billing_class": "vpc_peering_metered",
+                "estimated_gib": 2.0,
+                "estimated_cost_usd": 0.25,
+                "approved_budget_usd": 1.0,
+                "verified_age_seconds": 5,
+            },
+        })
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("source_vpc_id" in error for error in errors))
+        self.assertTrue(any("route region" in error for error in errors))
+
+    def test_transfer_cost_attestation_is_required_fresh_and_within_budget(self):
+        for mutate, expected in (
+            (lambda transfer: transfer.update({"attestation_id": None}), "attestation_id"),
+            (lambda transfer: transfer.update({"verified_age_seconds": 61}), "stale"),
+            (lambda transfer: transfer.update({"estimated_cost_usd": 2.0}), "exceeds the approved budget"),
+            (lambda transfer: transfer.update({"billing_class": "unmetered"}), "billing_class"),
+        ):
+            with self.subTest(expected=expected):
+                manifest = ready_manifest()
+                worker = manifest["workers"][0]
+                worker["vpc_id"] = "vpc-peer"
+                path = worker["network_path"]
+                path.update({
+                    "kind": "vpc_peering",
+                    "route_id": "pcx-test",
+                    "private_route_verified": True,
+                    "public_egress": False,
+                    "source_vpc_id": "vpc-test",
+                    "destination_vpc_id": "vpc-peer",
+                    "region": "us-east-2",
+                })
+                transfer = path["transfer_cost_attestation"]
+                transfer.update({
+                    "billing_class": "vpc_peering_metered",
+                    "estimated_gib": 2.0,
+                    "estimated_cost_usd": 0.25,
+                    "approved_budget_usd": 1.0,
+                    "verified_age_seconds": 5,
+                })
+                mutate(transfer)
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(any(expected in error for error in errors), errors)
+
+    def test_same_vpc_path_requires_cost_review(self):
+        manifest = ready_manifest()
+        manifest["workers"][0]["network_path"]["transfer_cost_attestation"] = None
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("transfer_cost_attestation" in error for error in errors))
+
+    def test_verified_private_transit_gateway_is_allowed(self):
+        manifest = ready_manifest()
+        worker = manifest["workers"][0]
+        worker["vpc_id"] = "vpc-transit"
+        worker["network_path"].update({
+            "kind": "transit_gateway",
+            "route_id": "tgw-attach-test",
+            "private_route_verified": True,
+            "public_egress": False,
+            "source_vpc_id": "vpc-test",
+            "destination_vpc_id": "vpc-transit",
+            "region": "us-east-2",
+            "transfer_cost_attestation": {
+                "attestation_id": "synthetic-tgw-cost-attestation",
+                "billing_class": "transit_gateway_metered",
+                "estimated_gib": 2.0,
+                "estimated_cost_usd": 0.5,
+                "approved_budget_usd": 1.0,
+                "verified_age_seconds": 5,
+            },
+        })
+        self.assertEqual(validate_manifest(manifest, GOOD_METRICS), [])
+
+    def test_worker_and_coordinator_roles_and_architecture_are_enforced(self):
+        cases = (
+            ("worker-role", lambda manifest: manifest["workers"][0].update({"compute_role": "x64"}), "compute_role"),
+            ("worker-arch", lambda manifest: manifest["workers"][0].update({"architecture": "x86_64"}), "architecture"),
+            ("hub-role", lambda manifest: manifest["coordinator"].update({"compute_role": "x64"}), "coordinator.compute_role"),
+            ("hub-arch", lambda manifest: manifest["coordinator"].update({"architecture": "x86_64"}), "coordinator.architecture"),
+        )
+        for name, mutate, expected in cases:
+            with self.subTest(case=name):
+                manifest = ready_manifest()
+                mutate(manifest)
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(any(expected in error for error in errors), errors)
 
     def test_malformed_policy_fails_closed_without_crashing(self):
         manifest = ready_manifest()

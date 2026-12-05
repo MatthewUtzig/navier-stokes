@@ -10,7 +10,10 @@
     "private_ip": null,
     "vpc_id": null,
     "vpc_group": "hub-vpc-a",
-    "auth_ref": null
+    "auth_ref": null,
+    "compute_role": "x48",
+    "architecture": null,
+    "region": null
   },
   "network_policy": {
     "allow_public_egress": false,
@@ -19,7 +22,10 @@
       "vpc_peering",
       "transit_gateway"
     ],
-    "require_private_route_verified": true
+    "require_private_route_verified": true,
+    "require_same_region": true,
+    "require_transfer_cost_attestation": true,
+    "required_architecture": "aarch64"
   },
   "resource_policy": {
     "min_ready_workers": 4,
@@ -71,8 +77,22 @@
         "kind": "unverified_cross_vpc",
         "route_id": null,
         "private_route_verified": false,
-        "public_egress": null
-      }
+        "public_egress": null,
+        "source_vpc_id": null,
+        "destination_vpc_id": null,
+        "region": null,
+        "transfer_cost_attestation": {
+          "attestation_id": null,
+          "billing_class": null,
+          "estimated_gib": null,
+          "estimated_cost_usd": null,
+          "approved_budget_usd": null,
+          "verified_age_seconds": null
+        }
+      },
+      "compute_role": "x24",
+      "architecture": null,
+      "region": null
     },
     {
       "name": "x24-2",
@@ -95,8 +115,22 @@
         "kind": "unverified_cross_vpc",
         "route_id": null,
         "private_route_verified": false,
-        "public_egress": null
-      }
+        "public_egress": null,
+        "source_vpc_id": null,
+        "destination_vpc_id": null,
+        "region": null,
+        "transfer_cost_attestation": {
+          "attestation_id": null,
+          "billing_class": null,
+          "estimated_gib": null,
+          "estimated_cost_usd": null,
+          "approved_budget_usd": null,
+          "verified_age_seconds": null
+        }
+      },
+      "compute_role": "x24",
+      "architecture": null,
+      "region": null
     },
     {
       "name": "x24-3",
@@ -119,8 +153,22 @@
         "kind": "unverified_cross_vpc",
         "route_id": null,
         "private_route_verified": false,
-        "public_egress": null
-      }
+        "public_egress": null,
+        "source_vpc_id": null,
+        "destination_vpc_id": null,
+        "region": null,
+        "transfer_cost_attestation": {
+          "attestation_id": null,
+          "billing_class": null,
+          "estimated_gib": null,
+          "estimated_cost_usd": null,
+          "approved_budget_usd": null,
+          "verified_age_seconds": null
+        }
+      },
+      "compute_role": "x24",
+      "architecture": null,
+      "region": null
     },
     {
       "name": "x24-4",
@@ -143,8 +191,22 @@
         "kind": "same_vpc",
         "route_id": null,
         "private_route_verified": false,
-        "public_egress": null
-      }
+        "public_egress": null,
+        "source_vpc_id": null,
+        "destination_vpc_id": null,
+        "region": null,
+        "transfer_cost_attestation": {
+          "attestation_id": null,
+          "billing_class": null,
+          "estimated_gib": null,
+          "estimated_cost_usd": null,
+          "approved_budget_usd": null,
+          "verified_age_seconds": null
+        }
+      },
+      "compute_role": "x24",
+      "architecture": null,
+      "region": null
     }
   ]
 }

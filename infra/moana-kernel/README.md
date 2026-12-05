@@ -93,4 +93,10 @@ The resource policy is read from `resource_policy` in `workers.template.json`. M
 
 Run the standard-library regression suite with:
 
-    python3 -B -m unittest discover -s infra/moana-kernel -p 'test_*.py' -v
+    python3 -B -m unittest discover -s infra/moana-kernel -p 'test_*.py' -v\n## Architecture and private-transfer attestation
+
+The fleet preflight now requires the coordinator to declare compute role x48 and architecture aarch64, and each worker to declare compute role x24 and architecture aarch64. This is an explicit role/architecture check, not authentication: signed worker identity is still required before a lease. A host reporting x86_64 or a different compute role cannot satisfy an X24 slot.
+
+Every worker route must identify source and destination VPC IDs and a region matching both endpoints. Same-VPC paths use billing class same_vpc_reviewed; VPC peering uses vpc_peering_metered; transit gateway uses transit_gateway_metered. Each path must carry a fresh transfer-cost attestation containing an ID, estimated GiB, estimated USD cost, approved USD budget, and attestation age. The preflight rejects stale attestations and estimates above budget.
+
+Private VPC peering and transit gateway avoid public-network fallback when correctly configured, but they do not guarantee zero AWS data-transfer charges. In particular, cross-VPC and cross-AZ transfer may be metered. The manifest must record the applicable billing class and budget; do not infer a zero-cost route from an RFC1918 address or a private route. All attestation fields are self-reported preflight data and must be authenticated by the trusted control plane before signed-lease review. Dispatch remains disabled by this tool.
