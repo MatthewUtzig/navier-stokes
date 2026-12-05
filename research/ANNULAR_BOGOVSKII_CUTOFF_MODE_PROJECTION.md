@@ -210,3 +210,31 @@ If all modes satisfy the (p_j>2) decay hypothesis, then
 For critical logarithmic modes with (\gamma_j>1), the corresponding correction is (O((\log R)^{1-\gamma_*})). Since each (h_k) is smooth, compactly supported and divergence-free, the corrected data remain finite-energy and divergence-free.
 
 For smooth data, mollify (W_R) first, recompute the finite-dimensional projection vector, and apply the same correction; the mollification changes the pairings by an arbitrarily small amount because each (phi_jin L^2). This only cancels the selected *linear* adjoint coordinates. It does not prove that the corrected data lie on the nonlinear stable manifold, that the mode family is complete, or that the blow-up stability theorem applies. Those are separate obligations. The useful conclusion is narrower: once the actual adjoint modes and a nondegenerate solenoidal test family are known, the annular cutoff error can be removed by a quantitatively small finite-dimensional correction.
+
+## 9. Sharp kinetic-energy growth: an unavoidable limitation
+
+Suppose the profile has a nontrivial leading tail
+[
+W(r,\theta)=r^{-1}A(\theta)+o(r^{-1})
+quad\text{in }L^2(S^2),\qquad
+\|A\|_{L^2(S^2)}>0.
+]
+Because the annular correction leaves the core unchanged, (W_R=W) on (B_R). Therefore
+[
+\begin{aligned}
+\|W_R\|_2^2
+&\ge \int_{|y|<R}|W(y)|^2dy\\
+&=\int_{r_0}^R r^2
+\left[\int_{S^2}|W(r,\theta)|^2d\theta\right]dr\\
+&=\int_{r_0}^R\left(\|A\|_{L^2(S^2)}^2+o(1)\right)dr\\
+&=R\|A\|_{L^2(S^2)}^2+o(R).
+\end{aligned}
+]
+Thus the (O(R)) upper bound is sharp whenever the (r^{-1}) tail is nonzero. No core-preserving cutoff sequence can have uniformly bounded kinetic energy while converging to this profile on expanding balls.
+
+This does **not** invalidate the finite-energy approximation: each fixed (W_R) has finite energy. It does mean that a stability theorem requiring a uniform (L^2) bound along the approximation sequence cannot be invoked without additional work. The relevant theorem must either:
+- depend only on the small homogeneous-(H^1) distance and tolerate the finite (possibly large) (L^2) norm of each datum; or
+- provide estimates whose constants remain controlled as the (L^2) norm grows; or
+- use a different profile/tail with better (L^2) behavior.
+
+This is now an explicit audit item for the finite-energy-to-blow-up stability step.
