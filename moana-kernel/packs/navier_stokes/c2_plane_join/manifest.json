@@ -1,0 +1,50 @@
+{
+  "manifest_version": "1.0",
+  "pack_id": "navier-stokes.c2-plane-join",
+  "pack_version": "0.1.0",
+  "domain_id": "pde.navier-stokes",
+  "kind": "certificate-verifier",
+  "lifecycle": "experimental",
+  "trust_state": "unsigned-development",
+  "runtime_execution": false,
+  "capabilities": [
+    "read-artifact"
+  ],
+  "resource_profile": {
+    "max_cpu_threads": 1,
+    "max_memory_mib": 64,
+    "max_runtime_seconds": 10,
+    "priority": "low",
+    "network": false,
+    "remote_dispatch": false,
+    "native_build": false
+  },
+  "artifacts": [
+    {
+      "path": "verify.py",
+      "role": "entrypoint",
+      "sha256": "2bed52fb5e941e4cf3daae35373c944a850f7941fb367fa516f49b92bd5ee5b0"
+    },
+    {
+      "path": "certificate.schema.json",
+      "role": "input-schema",
+      "sha256": "fae83a5699ba94e614731d3d849927c58f6eb7cda2d6a404d00d3fcb97350a71"
+    },
+    {
+      "path": "result.schema.json",
+      "role": "output-schema",
+      "sha256": "8f9f8960b862ee7cc2ef6fbe175c30cee94fac79ba3c4b5b89fe5c54d1738521"
+    }
+  ],
+  "entrypoint": "verify.py",
+  "input_schema": "certificate.schema.json",
+  "output_schema": "result.schema.json",
+  "description": "Exact-rational reference checker for one-sided value, first-derivative, and second-derivative matching at the eta=0 plane interface, including reflected-coordinate sign conversion. Not mapped to the unpublished upstream certificate.",
+  "metadata": {
+    "reference_schema_only": true,
+    "upstream_certificate_available": false,
+    "upstream_mapping_verified": false,
+    "lean_reference": "IsJoinedScalar 2 (reference to be mapped)",
+    "network_required": false
+  }
+}

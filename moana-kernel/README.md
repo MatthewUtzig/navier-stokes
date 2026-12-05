@@ -200,3 +200,12 @@ root-front PSD Gram witness, real/complex column bijection and global
 column-count bound used by Appendix B.41. It is deliberately marked
 reference-only: no upstream certificate field mapping or numerical data is
 included, and a passing synthetic fixture is not a blowup verification.
+
+
+## Piecewise C2 plane-join pack
+
+`packs/navier_stokes/c2_plane_join` is an experimental exact-rational
+reference checker for matching one-sided jets through second order at
+`eta=0`. It explicitly handles the reflected coordinate (s=-\eta), where
+the first derivative changes sign and the second derivative does not. It is
+not mapped to the upstream certificate.
