@@ -35,6 +35,8 @@ rollback candidate until it is finalized.
 
 ## API sketch
 
+    import sys
+    sys.path.insert(0, "moana-kernel")
     from runtime import MoanaKernelRuntime
 
     runtime = MoanaKernelRuntime(trust_verifier=host_signature_verifier)
