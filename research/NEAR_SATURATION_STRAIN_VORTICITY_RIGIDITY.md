@@ -20,11 +20,22 @@ A=\overline{\|\nabla\Omega\|_2^2}>0,\qquad
 B=\overline{\|\Omega\|_2^2}>0,\qquad
 a=\frac{\nu A}{B}.
 \]
-Assume
+In the standard backward self-similar normalization, assume
+\[
+\partial_\tau W+\frac12W+\frac12(y\cdot\nabla)W
+ +(W\cdot\nabla)W=-\nabla P+\nu\Delta W,
+\qquad \nabla\cdot W=0.
+\]
+If the profile is periodic in \(\tau\), sufficiently decaying, and smooth enough for integration by parts, its vorticity equation gives
+\[
+\mathcal S(\tau)=\nu A(\tau)+\frac14B(\tau)+\frac12B'(\tau).
+\]
+Averaging over one period yields the identity
 \[
 \overline{\int\Omega\cdot S\Omega}
-=\nu A+\alpha B.
+=\nu A+\alpha B,\qquad \alpha=\frac14.
 \]
+If the profile uses a different similarity normalization or has nonzero boundary flux, this identity must be rederived with the corresponding drift/boundary terms.
 Normalize the vorticity-weighted space-time measure by
 \[
 d\mu=\frac{|\Omega(y,\tau)|^2\,dy\,d\tau}{P B},
