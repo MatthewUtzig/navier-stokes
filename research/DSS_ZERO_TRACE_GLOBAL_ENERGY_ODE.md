@@ -58,7 +58,7 @@ Here \(G_\infty=\lim_{R\to\infty}G(R)<\infty\) and \(L\ge0\) is the critical kin
 +\sup_{s\in\mathbb R}\|W(s)\|_{L^3(\mathbb R^3)}<\infty.
 \tag{8}
 \]
-Consequently, the reconstructed physical solution has bounded critical \(L^3\) norm and cannot develop a finite-time singularity at its DSS terminal time by the standard \(L^3\) mild-solution continuation criterion. Thus any profile in this class that genuinely generates a finite-time singularity must have \(L>0\).
+Consequently, the exact inverse-similarity reconstruction \(u_W\) has bounded critical \(L^3\) norm. Under \(L=0\), its data at any fixed \(t_0<T\) are finite-energy, so the standard \(L^3\) mild-solution continuation criterion gives a regular continuation across \(T\). Section 8 proves that every nonzero relative-DSS profile forces a point singularity at \((T,x_0)\) under this same exact reconstruction. Hence \(L=0\) implies \(W\equiv0\), and every nonzero profile in this class has \(L>0\).
 
 ## 2. Zero trace improves the radial shell flux
 
@@ -225,7 +225,7 @@ with the corresponding orthogonal rotation in the relative-periodic case, the \(
 \|u(t)\|_{L^3_x}=\|W(-\log(T-t))\|_{L^3_y}.
 \tag{29}
 \]
-Thus (27) gives \(u\in L^\infty((t_0,T);L^3(\mathbb R^3))\). The standard Kato \(L^3\) continuation theorem extends the mild solution beyond \(T\), contradicting a claimed finite-time singularity. Hence \(L=0\) is excluded for a profile that genuinely reconstructs such a singular solution.
+Thus (27) gives \(u_W\in L^\infty((t_0,T);L^3(\mathbb R^3))\). The standard Kato \(L^3\) continuation theorem extends this finite-energy mild solution regularly beyond \(T\). Section 8 shows that such a regular continuation is impossible for a nonzero relative-DSS profile. Hence \(L=0\) forces \(W\equiv0\), and every nonzero profile in this class has \(L>0\).
 
 ## 7. Exact scope and remaining obligations
 
@@ -237,7 +237,7 @@ This route replaces the phase-Hölder/\(H^{-1}\) interpolation step with a phase
 4. A valid distributional passage in (16); the vanishing dilation flux specifically uses the nonnegative phase shell density and (11).
 5. The actual profile-to-physical reconstruction (28) and the standard uniqueness/continuation hypotheses for the \(L^3\) mild solution.
 
-The result does **not** construct the DSS profile, verify the external numerical certificate, establish its tail hypotheses, prove the stable-manifold transfer to smooth finite-energy initial data, or solve the Clay problem. It is a conditional exclusion of the \(L=0\) branch for the stated strong profile class.
+The result does **not** construct the DSS profile, verify the external numerical certificate, establish its tail hypotheses, prove the stable-manifold transfer to smooth finite-energy initial data, or solve the Clay problem. It is a conditional proof that \(W\not\equiv0\Rightarrow L>0\) for the stated strong profile class.
 
 ## References within this repository
 
@@ -245,3 +245,59 @@ The result does **not** construct the DSS profile, verify the external numerical
 - DSS_PRESSURE_VALUE_DECAY_FROM_C1_PROFILE.md — canonical pressure-value decay from the \(C^1\) velocity tail.
 - ANISOTROPIC_PHASE_INTERPOLATION_ZERO_TRACE.md — the alternative phase-interpolation route and its separate hypotheses.
 - DSS_L3_NONEXTENDIBILITY_FINAL_GATE_20261205.md — endpoint regularity/continuation hypotheses.
+
+
+## 8. A nonzero relative-DSS profile forces a point singularity
+
+This closes the final logical step needed to turn the zero-trace exclusion into strict positivity of \(L\), without assuming a separate blow-up theorem.
+
+Let \(u_W\) be the exact inverse-similarity reconstruction
+\[
+u_W(t,x)=(T-t)^{-1/2}
+W\left(-\log(T-t),\frac{x-x_0}{\sqrt{T-t}}\right).
+\tag{30}
+\]
+Suppose \(W(s_0,y_0)\ne0\) at some phase and point. Put
+\[
+s_n=s_0+nP,\qquad \tau_n=e^{-s_n},\qquad
+t_n=T-\tau_n,\qquad
+y_n=Q^ny_0,\qquad
+x_n=x_0+\sqrt{\tau_n}\,y_n.
+\tag{31}
+\]
+By relative periodicity and orthogonality,
+\[
+W(s_n,y_n)=Q^nW(s_0,y_0),\qquad
+|W(s_n,y_n)|=|W(s_0,y_0)|.
+\tag{32}
+\]
+The points approach the candidate singular point:
+\[
+t_n\uparrow T,\qquad
+|x_n-x_0|=e^{-s_n/2}|y_0|\longrightarrow0.
+\tag{33}
+\]
+But the reconstructed velocity satisfies the exact identity
+\[
+\boxed{
+|u_W(t_n,x_n)|
+=e^{s_n/2}|W(s_0,y_0)|
+=e^{(s_0+nP)/2}|W(s_0,y_0)|
+\longrightarrow\infty.
+}
+\tag{34}
+\]
+Thus every nonzero relative-DSS profile has a point singularity at \((T,x_0)\) in its exact physical reconstruction. In particular, it cannot have a bounded or regular extension through that point.
+
+Now combine this with the zero-trace theorem. If \(L=0\), (8) gives
+\[
+\sup_{t_0<t<T}\|u_W(t)\|_3
+=\sup_{s>s_0}\|W(s)\|_3<\infty.
+\]
+The finite-energy data at \(t_0<T\) and the \(L^\infty_tL^3_x\) continuation criterion extend \(u_W\) regularly across \(T\), contradicting (34) unless \(W\equiv0\). Therefore
+\[
+\boxed{W\not\equiv0\quad\Longrightarrow\quad L>0.}
+\tag{35}
+\]
+
+This is an exact profile-to-physical scaling argument. It does not establish existence of a nonzero profile, verify a numerical certificate, or prove that a stable perturbation of the profile exists. It does remove the independent \(L>0\) assumption for any nonzero profile satisfying the strong hypotheses (1)–(7).

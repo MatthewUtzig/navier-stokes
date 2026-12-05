@@ -3,7 +3,7 @@
 **Date:** 2026-12-05
 **Status:** conditional theorem derived from the smooth periodic-profile energy and trace laws; not a profile-existence or blow-up theorem.
 
-**Depends on:** \`CRITICAL_TAIL_ENERGY_FLUX_IDENTITY.md\` and \`QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md\`.
+**Depends on:** `CRITICAL_TAIL_ENERGY_FLUX_IDENTITY.md` and `QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md`.
 
 ## 1. Hypotheses and previously established trace estimate
 
@@ -26,7 +26,7 @@ The period-averaged radial energy identity gives a finite limit
 \[
 L=\lim_{R\to\infty}\frac{E(R)}R.
 \]
-The corrected finite-part identity proves only \(L\ge0\). This theorem is conditional on an independently established \(L>0\); the radial identity alone does not exclude the zero-trace branch.
+The corrected finite-part identity alone proves only \(L\ge0\). The zero-trace global-energy ODE theorem, together with the exact relative-DSS point-singularity sequence in Section 8 of `DSS_ZERO_TRACE_GLOBAL_ENERGY_ODE.md`, now proves \(L>0\) for every nonzero profile satisfying the same strong hypotheses: if \(L=0\), the reconstructed solution continues regularly, while any nonzero relative-DSS profile has pointwise amplitude growing like \(e^{s/2}\) along a sequence approaching \((T,x_0)\). Thus the positive-\(L\) input below is no longer an independent assumption for that profile class.
 
 The quantitative spherical-trace estimate gives
 \[
@@ -97,7 +97,7 @@ In particular,
 \qquad
 \operatorname*{ess\,sup}_{s\in[0,P]}\|W(s)\|_{L^3}=\infty.
 \]
-The second conclusion follows because a finite essential supremum would make the period integral finite. This lower bound is conditional on an independently established L>0; the radial finite-part identity alone does not provide that positivity.
+The second conclusion follows because a finite essential supremum would make the period integral finite. This lower bound is conditional on a nonzero profile satisfying the strong hypotheses. Strict positivity \(L>0\) now follows from the zero-trace global-energy ODE and the nonzero relative-DSS point-singularity argument in \`DSS_ZERO_TRACE_GLOBAL_ENERGY_ODE.md\`; the radial finite-part identity alone still provides only \(L\ge0\).
 
 This is a quantitative critical-tail obstruction obtained **without** assuming a pointwise asymptotic coefficient \(A(s,\theta)\), a uniform-in-\(s\) lower bound on a sphere, or a far-field expansion. It uses the period-averaged energy identity, the every-sphere trace estimate, and finite-measure Hölder only.
 
@@ -112,7 +112,7 @@ the critical norm is scale invariant:
 \[
 \|u(t)\|_{L^3_x}^3=\|W(s(t))\|_{L^3_y}^3.
 \]
-Conditional on the independently established L>0, the profile cannot supply a uniform \(L^\infty_sL^3_y\) bound. This is consistent with the Escauriaza–Seregin–Šverák endpoint criterion: the profile necessarily lies outside the critical class that would preclude a singularity.
+For a nonzero profile satisfying the strong hypotheses, the derived \(L>0\) implies that the profile cannot supply a uniform \(L^\infty_sL^3_y\) bound. This is consistent with the Escauriaza–Seregin–Šverák endpoint criterion: the profile necessarily lies outside the critical class that would preclude a singularity.
 
 This is not a contradiction to the proposed construction. The profile already has infinite kinetic energy, since \(E(R)\sim LR\); the construction uses finite-radius localization to obtain finite-energy initial data. The new estimate shows that the profile's critical \(L^3\) mass also diverges, at least logarithmically after averaging over one similarity period.
 
@@ -128,7 +128,7 @@ The logarithmic lower-bound coefficient is determined by \(L\) and the similarit
 \[
 K_{P,L}^2=\frac{L^3}{32\pi P}.
 \]
-A numerical certificate or an independent interval enclosure of the profile must still establish a positive lower bound for \(L\), together with the constants in the strong-profile estimates. Once those inputs are available, outward-rounded interval arithmetic can certify \(R_*\) and \(K_{P,L}\).
+The analytic zero-trace argument establishes strict positivity \(L>0\) for nonzero profiles satisfying the strong hypotheses, but it does not give a quantitative numerical lower bound. A numerical certificate or independent interval enclosure must still provide a certified positive lower bound for \(L\), together with the constants in the strong-profile estimates. Once those inputs are available, outward-rounded interval arithmetic can certify \(R_*\) and \(K_{P,L}\).
 
 For a rational-only conservative radius calculation, use \(\pi<22/7\) and
 \[

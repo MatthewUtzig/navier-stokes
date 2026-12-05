@@ -69,16 +69,16 @@ Hence
 
 ## 4. What can be concluded
 
-The finite-part identity alone proves only L>=0. If an independent argument supplies L>0, then
+The finite-part identity alone proves only L>=0. The zero-trace global-energy ODE theorem and its nonzero relative-DSS point-singularity argument (Section 8 of `DSS_ZERO_TRACE_GLOBAL_ENERGY_ODE.md`) supply L>0 for every nonzero profile in the same strong class. Consequently, for a nonzero profile satisfying these hypotheses,
 \[
 S(R)\ge L/2
 \quad\text{for}\quad
 R\ge\max\left(1,\sqrt{\frac{2(6\nu C_G+\tfrac32C_{\mathcal R})}{L}}\right).
 \]
-If L=0, the same estimate gives S(R)=O(R^{-2}); it does not exclude a nonzero profile. One proposed independent route is the conditional anisotropic phase-interpolation/Kato argument in ANISOTROPIC_PHASE_INTERPOLATION_ZERO_TRACE.md; its regularity, pressure, mild-solution, and nontriviality gates must be independently verified.
+If L=0, the zero-trace theorem forces W=0 under the same strong hypotheses. Thus the nonzero-profile case has L>0 and the displayed positive trace bound applies.
 
-If a uniform angular asymptotic W(s,r theta)=r^{-1}A(s,theta)+o(r^{-1}) is independently established with a dominated remainder, then L is the period-averaged angular L2 mass of A. This is a conditional identification, not a proof that L>0.
+If a uniform angular asymptotic W(s,r theta)=r^{-1}A(s,theta)+o(r^{-1}) is independently established with a dominated remainder, then L is the period-averaged angular L2 mass of A. This is a conditional identification of L; strict positivity for nonzero profiles follows from the zero-trace theorem under its stated hypotheses.
 
 ## 5. Evidence boundary
 
-The exact-rational checker validates the finite-part and trace algebra only. It does not verify the PDE, the profile hypotheses, or the analytic tail estimates. Any downstream critical-L3 lower bound must explicitly assume a positive L until the zero-trace branch is excluded independently.
+The exact-rational checker validates the finite-part and trace algebra only. It does not verify the PDE, the profile hypotheses, or the analytic tail estimates. The zero-trace theorem now excludes L=0 for nonzero profiles in the same strong class, but does not provide a quantitative numerical lower bound for L.
