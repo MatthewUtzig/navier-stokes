@@ -349,3 +349,8 @@ DSS_CRITICAL_TAIL_MASS_LAW_FROM_POSITIVE_TRACE.md converts the positive shell-av
 ## Tangent transport limit
 
 DSS_TANGENT_TRANSPORT_LIMIT.md derives the distributional far-field equation \(\partial_s Z_\infty+\frac12\partial_\sigma Z_\infty=0\) for the explicit backward DSS convention, together with the log-spherical divergence constraint, zero mean radial flux, and \(P/2\)-periodic angular energy. It is a necessary asymptotic system, not a contradiction; next work must retain the \(e^{-2\rho}\) pressure/nonlinear/viscous corrections. Checker: check_dss_tangent_transport_limit.py.
+
+
+## Tangent-mode classification
+
+The leading far-field tangent system admits a full spherical-harmonic decomposition: the radial monopole vanishes, each higher radial mode is paired with a determined poloidal mode, and toroidal modes are unconstrained by divergence (subject to the relative-periodicity condition). The explicit nonzero witness \(F_T=e_3\times\theta\) has positive angular trace \(8\pi/3\) in the untwisted case. This demonstrates that the leading transport/divergence/trace system is not itself a contradiction; the next step must use the \(e^{-2\rho}\) pressure, nonlinear, and viscous corrections. The exact-rational regression checker now includes the mode relation and toroidal witness.

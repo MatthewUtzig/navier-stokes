@@ -132,3 +132,80 @@ For the inverse convention, replace \(Q\) by \(Q^{-1}\).
 ## 5. Scope and next gate
 
 This establishes a nonzero bounded tangent satisfying a linear transport equation, a divergence constraint, zero mean radial flux, and a periodic angular energy. It is not a contradiction: nonzero tangential divergence-free fields are compatible with the leading system. The next gate is to retain and control the \(e^{-2\rho}\) correction terms, including the canonical pressure, and derive a solvability condition that uses the nonlinear/viscous Q5 structure.
+
+
+## 6. Spherical-harmonic classification of the leading tangent
+
+The leading system can be described mode by mode. Let \(Y_{\ell m}\) be scalar spherical harmonics normalized in any fixed convention, so
+\[
+\Delta_{S^2}Y_{\ell m}=-\ell(\ell+1)Y_{\ell m}.
+\]
+For a smooth tangent write its radial and tangential parts as
+\[
+F_r(\xi,\theta)=\sum_{\ell\ge0,m}a_{\ell m}(\xi)Y_{\ell m}(\theta),
+\]
+\[
+F_T(\xi,\theta)=\sum_{\ell\ge1,m}
+\left[
+b_{\ell m}(\xi)\nabla_{S^2}Y_{\ell m}
++c_{\ell m}(\xi)\,\theta\times\nabla_{S^2}Y_{\ell m}
+\right].
+\]
+This is the Hodge decomposition of a smooth tangential field on \(S^2\): there are no nonzero harmonic one-forms on the sphere. The second, toroidal term is surface-divergence-free:
+\[
+\operatorname{div}_{S^2}(\theta\times\nabla_{S^2}Y_{\ell m})=0,
+\]
+whereas the poloidal term has divergence
+\[
+\operatorname{div}_{S^2}(\nabla_{S^2}Y_{\ell m})
+=-\ell(\ell+1)Y_{\ell m}.
+\]
+Consequently the log-spherical divergence constraint is equivalent, mode by mode, to
+\[
+a'_{\ell m}+a_{\ell m}
+-\ell(\ell+1)b_{\ell m}=0
+\qquad(\ell\ge1),
+\]
+and
+\[
+a'_{00}+a_{00}=0
+\qquad(\ell=0).
+\]
+Boundedness for all \(\xi\in\mathbb R\) forces the monopole coefficient \(a_{00}=0\). For every \(\ell\ge1\),
+\[
+b_{\ell m}(\xi)
+=\frac{a'_{\ell m}(\xi)+a_{\ell m}(\xi)}
+{\ell(\ell+1)},
+\]
+while the toroidal coefficients \(c_{\ell m}\) are unconstrained by divergence. Thus the leading tangent space is infinite-dimensional. It contains toroidal modes whose coefficients are constrained only by relative periodicity and smoothness, together with radial/poloidal pairs linked by the displayed first-order relation. Smoothness imposes the usual convergence and angular regularity of the harmonic series.
+
+Relative periodicity twists each fixed-\(\ell\) coefficient block by the finite-dimensional orthogonal representation induced by \(Q\). In the untwisted case \(Q=I\), the coefficients are \(P/2\)-periodic in \(\xi\). The mode relation above is compatible with this periodicity.
+
+### An explicit nonzero tangent with positive trace
+
+Take the admissible untwisted case \(Q=I\), choose a nonzero constant vector \(a\), and set
+\[
+F_r=0,\qquad F_T(\xi,\theta)=a\times\theta.
+\]
+This is the toroidal \(\ell=1\) mode (up to sign and normalization). For \(a=e_3\), its spherical components are
+\[
+F_\theta=0,\qquad F_\phi=\sin\theta.
+\]
+The surface divergence is
+\[
+\operatorname{div}_{S^2}F_T
+=\frac1{\sin\theta}
+\left[
+\partial_\theta(\sin\theta F_\theta)
++\partial_\phi F_\phi
+\right]=0.
+\]
+The field is independent of \(s\) and \(\xi\), so it satisfies the transport equation, is bounded, and obeys the untwisted relative-periodicity condition. For \(a=e_3\), its angular energy is strictly positive and constant:
+\[
+E_F=\int_{S^2}|F_T|^2\,d\theta
+=2\pi\int_0^\pi\sin^3\theta\,d\theta
+=\frac{8\pi}{3}.
+\]
+Rotational invariance gives \(E_F=8\pi|a|^2/3\) for general \(a\). Therefore it satisfies the positive-trace conclusion with \(L=8\pi|a|^2/3\). This is a tangent of the limiting linear system, not a Navier--Stokes profile or a blow-up solution.
+
+The classification and this witness show exactly why the leading transport equation, divergence constraint, and positive trace do not by themselves yield a contradiction. Any exclusion argument must use additional information from the \(e^{-2\rho}\) nonlinear, pressure, and viscous corrections, together with the global pressure normalization and finite-energy matching. Merely sending the correction to zero on fixed translated cylinders loses the information needed to constrain these nonzero toroidal modes. The exact-rational checker covers the coefficient algebra and the explicit degree-one witness; it does not prove the Hodge decomposition, tangent compactness, or the Navier--Stokes remainder estimates.
