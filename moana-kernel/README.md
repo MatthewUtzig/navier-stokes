@@ -105,19 +105,29 @@ M1 runtime leases are local accounting records, not Moana worker leases.
 They must not be used to bypass the fleet planner or the installed
 Kūkülü/Moana scheduler.
 
-At the 2026-12-05 review, the design identifies gary-i8g48 as the X48
-coordinator and three canonical X24 candidates. The fourth canonical X24
-identity, signed worker configurations, authenticated subagent endpoint, and
-verified X48-to-X24 private route were not available in the connected
-environment. The example policy keeps dispatch and operator approval false.
-Therefore the fleet remains observation-only; no worker dispatch or bulk
-artifact transfer is authorized by M1.
+The 2026-12-05 repository snapshots contain a roster conflict that must
+be resolved by the canonical x24-coordinator board before any dispatch:
+MOANA_CANONICAL_X24_ALLOWLIST_20261205.md records a four-compute-candidate
+roster (x24-01, x24-02, x24-i8g, lanai2), while the example policy and older
+role-aware documentation assign observer/control-plane roles to x24-02,
+x24-i8g, and x24-original. The two rosters are not interchangeable, and
+lanai2 is an x86_64 auxiliary endpoint rather than evidence of a fourth
+ARM64 X24 spare. The canonical board was not accessible during this review.
+Until it resolves the conflict, no logical role is inferred from an IP or
+hostname and no dispatch is permitted. The reachable Desktop Commander
+endpoints were not cryptographically matched to any canonical identity;
+signed worker configurations, an authenticated subagent endpoint, and a
+verified X48-to-X24 private route were unavailable. The example policy keeps
+dispatch and operator approval false. Therefore the fleet remains
+observation-only; no worker dispatch or bulk artifact transfer is authorized
+by M1.
 
 ## Future stages
 
-- M2: connect the pure admission planner to the authoritative signed
-  X48/four-X24 enrollment and lease service, verify private-VPC routes and
-  transfer-cost paths, and add bounded dispatch only after operator approval.
+- M2: reconcile the conflicting worker rosters against the canonical
+  x24-coordinator board, then connect the pure admission planner to the
+  signed enrollment/lease service, verify private-VPC routes and transfer-cost
+  paths, and add bounded dispatch only after operator approval.
 - M3: sandboxed plugin ABI and native module loading.
 - M4: Python-to-Zig differential kernels, ARM64 feature detection, and
   task-boundary plugin replacement.

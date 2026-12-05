@@ -269,3 +269,6 @@ Run the regression with:
 - The federated admission policy pins four X24 worker identities, requires fresh attested telemetry, same-VPC/same-AZ private routes by default, verified persistent scratch, bounded memory/CPU/load, CPU and I/O PSI limits including full I/O pressure, zero D-state processes, and a clean coordinator envelope.
 - Dispatch is disabled by default and requires explicit operator approval. The planner does not itself spawn LLM subagents or establish remote sessions; no such launch API is exposed by the connected tool surface.
 - `test_moana_admission_strict_numeric.py` adds fail-closed validation for malformed numeric telemetry, huge integer overflow, negative policy limits, and invalid PSI percentage thresholds.
+
+## Moana fleet roster conflict
+- [Moana X24 roster conflict — dispatch blocker](MOANA_ROLE_ROSTER_CONFLICT_20261205.md) records the conflicting logical rosters and the required canonical-board reconciliation. Dispatch remains disabled until the x24-coordinator board resolves roles and signed worker enrollment is complete.

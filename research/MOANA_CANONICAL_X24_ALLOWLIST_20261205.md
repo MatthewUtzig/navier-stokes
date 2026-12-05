@@ -54,3 +54,7 @@ The logical roster does not enroll a worker, authenticate a physical endpoint, e
 7. Increase the active parallel cap only after independent admission receipts exist for each dispatched worker.
 
 **Decision:** the four logical compute identities are configured, but no physical worker is admitted and remote dispatch remains disabled.
+
+
+## Roster reconciliation blocker
+This logical roster conflicts with the role map in research/moana-kernel-policy.example.json and older role-aware documentation, which assign x24-02 and x24-i8g observer roles and use x24-original as a control-plane witness. The canonical x24-coordinator board must resolve this discrepancy before any role is inferred or dispatch is enabled. See [MOANA_ROLE_ROSTER_CONFLICT_20261205.md](MOANA_ROLE_ROSTER_CONFLICT_20261205.md). Until then, this file is an inventory claim only, not a worker admission or dispatch authorization.
