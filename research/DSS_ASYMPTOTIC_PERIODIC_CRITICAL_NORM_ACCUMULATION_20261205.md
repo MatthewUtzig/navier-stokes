@@ -10,8 +10,8 @@ M = integral_0^P g(s) ds > 0. Let f be measurable on [s0,infinity), locally inte
 f(s) = g(s) + r(s) almost everywhere, where r belongs to L^1([s0,infinity)).
 
 Then for every integer N>=1,
-| integral_{s0}^{s0+NP} f(s) ds - N M | <= ||r||_{L^1([s0,infinity))},
-provided the periodic reference g is phase-aligned to s0 (equivalently, use g(s0+.) as the period representative).
+| integral_{s0}^{s0+NP} f(s) ds - N M | <= ||r||_{L^1([s0,infinity))}.
+Since g is P-periodic, its integral over every interval of length P equals M; no phase-alignment assumption is needed.
 
 In particular,
 integral_{s0}^{s0+NP} f(s) ds = N M + O(1),

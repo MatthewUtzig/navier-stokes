@@ -5,7 +5,7 @@
 
 ## Theorem
 
-Let X be a normed space, a >= 1, and let W_per,W:[s0,infinity) -> X be strongly measurable. Assume
+Let X be a normed space, a >= 1, and let W_per,W:[s0,infinity) -> X be strongly measurable. Assume for some finite K>=0
 
 - ||W_per(s)||_X <= K and ||W(s)||_X <= K almost everywhere;
 - ||W(s)-W_per(s)||_X -> 0 as s -> infinity;
@@ -22,11 +22,11 @@ No integrable convergence rate is required.
 
 ## Proof
 
-The reverse triangle inequality and the mean-value inequality on [0,K] give
+Let h(s)=|f(s)-g(s)|. The reverse triangle inequality and the mean-value inequality on [0,K] give
 
-  |f(s)-g(s)| <= a K^(a-1) ||W(s)-W_per(s)||_X =: h(s).
+  0 <= h(s) <= a K^(a-1) ||W(s)-W_per(s)||_X.
 
-The assumptions imply h(s)->0 almost everywhere in the essential-tail sense (if the norm convergence is stated pointwise, the same conclusion is pointwise). For every epsilon>0, choose S so that h(s)<=epsilon for almost every s>=S. Since h<=a K^a, the initial integral C_S=integral_[s0,S] h(s) ds is finite. Thus
+The assumptions imply h(s)->0 almost everywhere in the essential-tail sense (if the norm convergence is stated pointwise, the same conclusion is pointwise). Also 0<=f(s),g(s)<=K^a, so h(s)<=K^a and the initial integral C_S=integral_[s0,S] h(s) ds is finite. For every epsilon>0, choose S so that h(s)<=epsilon for almost every s>=S. Thus
 
   integral_[s0,s0+NP] |f-g| ds <= C_S + epsilon NP.
 

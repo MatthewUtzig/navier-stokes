@@ -5,6 +5,7 @@ This checks the scalar Lipschitz inequality and representative convergence
 sequences. It is not a PDE solver or a proof of profile convergence.
 """
 from fractions import Fraction as F
+from math import isqrt
 
 
 def power_lipschitz(a: int, K: F, x: F, y: F) -> bool:
@@ -47,12 +48,14 @@ def check_cesaro_examples() -> None:
             assert error_per_period < previous_average
         previous_average = error_per_period
 
-    # The slower 1/sqrt(n+1) defect is also non-summable but has vanishing
-    # Cesaro average, as predicted by the rate-free theorem.
+    # The integer-floor envelope 1/floor(sqrt(n+1)) is non-summable,
+    # tends to zero, and has cumulative growth comparable to sqrt(N).
+    # It therefore shows that the o(N) remainder need not be o(sqrt(N)).
     previous_average = None
     for N in (25, 100, 400):
-        defect_sum = sum((F(1, n + 1) for n in range(2 * N)), F(0))
+        defect_sum = sum((F(1, isqrt(n + 1)) for n in range(2 * N)), F(0))
         average = defect_sum / N
+        assert defect_sum * defect_sum > N
         assert average > 0
         if previous_average is not None:
             assert average < previous_average

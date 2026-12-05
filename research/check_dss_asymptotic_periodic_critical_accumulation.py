@@ -20,16 +20,16 @@ def check_exact_block_defect_bound():
 def check_zero_mean_and_nonintegrable_defect_boundaries():
     # The positive period mass is essential: M=0 gives no forced divergence.
     assert F(0) * 100 == 0
-    # A merely bounded non-decaying defect is not L1 and cannot be absorbed
-    # into a uniform O(1) error; this guards against overstating the lemma.
+    # A bounded non-decaying defect is not L1 and cannot be absorbed
+    # into a uniform O(1) error; its cumulative contribution grows linearly.
+    defect = F(1, 10)
     for n in (1, 2, 10, 100):
-        defect = F(n, 10)
-        assert defect > 0
-        # Its cumulative contribution grows with the number of periods.
-        assert n * defect == F(n * n, 10)
+        cumulative = n * defect
+        assert cumulative == F(n, 10)
+        assert cumulative > 0
 
 if __name__ == "__main__":
     check_exact_block_defect_bound()
     check_zero_mean_and_nonintegrable_defect_boundaries()
     print("PASS: exact-rational asymptotically periodic critical accumulation regression")
-    print("PASS: positive period mass and L1 defect hypotheses are logically necessary")
+    print("PASS: positive period mass and non-decaying-defect boundary examples")
