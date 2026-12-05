@@ -1,6 +1,6 @@
 # Moana live fleet admission snapshot — 2026-12-05 21:11 UTC
 
-**Trust level:** direct read-only host observations through Desktop Commander; not signed Kūkülü attestations.  
+**Trust level:** direct read-only host observations through Desktop Commander; not signed Kūkülü attestations.
 **Dispatch decision:** DISABLED. No worker was admitted, no task was dispatched, and no inter-host artifact was copied.
 
 ## Coordinator

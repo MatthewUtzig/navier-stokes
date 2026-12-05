@@ -1,7 +1,7 @@
 # Exact octahedral character certificate for the first invariant spherical harmonic
 
-**Date:** 2026-12-05  
-**Parent:** `DSS_SYMMETRY_IMPROVED_TAIL_SPECTRAL_ENVELOPE_20261205.md`  
+**Date:** 2026-12-05
+**Parent:** `DSS_SYMMETRY_IMPROVED_TAIL_SPECTRAL_ENVELOPE_20261205.md`
 **Status:** exact finite-group representation calculation; conditional application to a Navier–Stokes profile.
 
 ## Statement
