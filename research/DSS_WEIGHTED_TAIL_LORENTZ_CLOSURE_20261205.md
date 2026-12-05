@@ -163,3 +163,28 @@ This tail estimate is distinct from the pressure-operator bound \(C_T\) in PR #7
 - Nonzero exact DSS profile existence, finite-energy reconstruction, and finite-time blow-up remain open.
 
 **Classification:** R1 — exact Lorentz weighted-tail closure under explicit critical-space hypotheses.
+
+
+## 7. Physical-time interpretation
+
+Let \(w(t,x)=\tau^{-1/2}W(s,x/\sqrt\tau)\) and \(e=u-w\), so
+\[
+E(s,y)=\sqrt\tau\,e(t,\sqrt\tau y),\qquad
+F(s,y)=\tau\,[e\otimes u+w\otimes e](t,\sqrt\tau y).
+\]
+Since \(|y|^{-3}=\tau^{3/2}|x|^{-3}\), \(dy=\tau^{-3/2}dx\), and \(ds=dt/\tau\), the weighted tail has the exact physical-space representation
+\[
+\mathfrak T_{n,R}
+=\int_{t_n}^{t_{n+1}}\int_{|x|>4R\sqrt{T-t}}
+|x|^{-3}|e\otimes u+w\otimes e|_{\rm F}\,dx\,dt.
+\]
+Critical Lorentz norms are invariant under the Navier–Stokes scaling, so (1.1) is equivalently
+\[
+\mathfrak T_{n,R}
+\leq \frac{3}{4R^2}
+\int_{t_n}^{t_{n+1}}\frac{
+\|e(t)\|_{L^{3,2}}
+(\|u(t)\|_{L^{3,\infty}}+\|w(t)\|_{L^{3,\infty}})
+}{T-t}\,dt.
+\]
+The time weight \((T-t)^{-1}\) is essential. The finite-energy inequality alone does not control this critical weighted integral; no such implication is used here. The Lorentz receipts are an additional, explicit hypothesis on the actual trajectory and comparison profile.
