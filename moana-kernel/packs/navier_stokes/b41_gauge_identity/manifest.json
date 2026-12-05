@@ -1,0 +1,59 @@
+{
+  "abi_version": "moana.kernel.pack.v1",
+  "artifacts": [
+    {
+      "path": "verify.py",
+      "role": "entrypoint",
+      "sha256": "8df0149cbd74cf4839a600c17ab03058fdf89bbf311e62346a7722885f6f6540"
+    },
+    {
+      "path": "certificate.schema.json",
+      "role": "input-schema",
+      "sha256": "4d91c4ec355058ac95a9732f20bb71fd6df0e48c1429e88d75d5c89bced1e992"
+    },
+    {
+      "path": "result.schema.json",
+      "role": "output-schema",
+      "sha256": "f9870e937bd7cdd439f712850e3a7b6e3d1eb25ab0d5a78e8f6f97a44ac2d164"
+    }
+  ],
+  "backends": [
+    {
+      "abi_version": "moana.kernel.plugin.v1",
+      "artifact_path": "verify.py",
+      "artifact_sha256": "8df0149cbd74cf4839a600c17ab03058fdf89bbf311e62346a7722885f6f6540",
+      "backend_id": "python-reference",
+      "language": "python",
+      "status": "enabled"
+    },
+    {
+      "backend_id": "zig-accelerator",
+      "language": "zig",
+      "reason": "No measured CPU bottleneck; exact equivalence and bounded ABI benchmark required.",
+      "status": "disabled"
+    }
+  ],
+  "capabilities": [
+    "read-artifact"
+  ],
+  "deterministic": true,
+  "domain_id": "pde.navier-stokes",
+  "entrypoint": "verify.py",
+  "input_schema": "certificate.schema.json",
+  "kind": "certificate-verifier",
+  "lifecycle": "experimental",
+  "output_schema": "result.schema.json",
+  "pack_id": "navier-stokes.b41-gauge-identity",
+  "pack_version": "1.0.0",
+  "resource_profile": {
+    "max_cpu_threads": 1,
+    "max_memory_mib": 128,
+    "max_runtime_seconds": 30,
+    "native_build": false,
+    "network": false,
+    "priority": "low",
+    "remote_dispatch": false
+  },
+  "runtime_execution": false,
+  "trust_state": "unsigned-development"
+}
