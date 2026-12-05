@@ -1,76 +1,140 @@
 #!/usr/bin/env python3
-"""Exact-rational regression checks for the full finite DSS Serrin ray.
+"""Exact-rational scaling checks for the local DSS Serrin-region result.
 
-This checks scaling exponents and the finite-volume embedding regimes.
-It does not verify a profile, transfer estimate, or PDE solution.
+This checks exponent algebra and finite-measure embedding signs only.
+It does not verify the profile, orbit, rotation covariance, transfer estimate,
+numerical certificate, or PDE solution.
 """
 from fractions import Fraction as F
 
 
-def critical_pair(p: F) -> tuple[F, F, F]:
+def serrin_critical_q(p: F) -> F:
     if p <= 3:
-        raise ValueError("finite Serrin exponents require p > 3")
-    q = 2 * p / (p - 3)
-    physical_amplitude = -F(1, 2) + F(3, 2) / p
-    band_exponent = q * physical_amplitude + 1
-    return q, physical_amplitude, band_exponent
+        raise ValueError("finite Serrin time exponent requires p > 3")
+    return 2 * p / (p - 3)
 
 
-def main() -> None:
-    cases = (
-        F(31, 10), F(7, 2), F(4), F(9, 2), F(5), F(11, 2),
-        F(6), F(7), F(8), F(12), F(24), F(100), F(1000),
-    )
+def similarity_lp_exponent(p: F) -> F:
+    if p <= 0:
+        raise ValueError("spatial exponent must be positive")
+    return -F(1, 2) + F(3, 2) / p
+
+
+def local_l6_to_lp_embedding_power(p: F) -> F:
+    """Exponent in ||f||_Lp <= |B_R|^(1/p-1/6) ||f||_L6."""
+    if not 0 < p <= 6:
+        raise ValueError("finite-ball L6-to-Lp embedding requires 0 < p <= 6")
+    return F(1, p) - F(1, 6)
+
+
+def finite_volume_lower_bound_power(p: F) -> F:
+    """Exponent in |B_(R sqrt(tau))|^(1/p-1/6) ||u||_L6."""
+    if p < 6:
+        raise ValueError("finite-volume L6-to-Lp lower bound requires p >= 6")
+    return F(-1, 4) + F(3, 2) * (F(1, p) - F(1, 6))
+
+
+def check_local_profile_range() -> int:
+    cases = (F(31, 10), F(7, 2), F(4), F(9, 2), F(5), F(59, 10), F(6))
     for p in cases:
-        q, amplitude, band_exponent = critical_pair(p)
-        assert 2 / q + 3 / p == 1
-        assert q * amplitude == -1
-        assert band_exponent == 0
+        q_c = serrin_critical_q(p)
+        alpha = similarity_lp_exponent(p)
+        assert local_l6_to_lp_embedding_power(p) >= 0
+        assert alpha < 0
+        assert q_c * alpha == -1
+        assert F(2, 1) / q_c + F(3, 1) / p == 1
+    return len(cases)
 
-        if p < 6:
-            # L6(B_R) -> Lp(B_R) is bounded on finite volume.
-            assert F(1, 1) / p - F(1, 6) > 0
-        elif p > 6:
-            # Holder gives an Lp lower bound from a local L6 lower bound.
-            assert F(1, 6) - F(1, 1) / p > 0
-        else:
-            assert p == 6
 
-        print(
-            f"p={p}, q={q}, physical amplitude={amplitude}, "
-            f"band exponent={band_exponent}"
-        )
+def check_finite_volume_range() -> int:
+    cases = (F(6), F(8), F(12), F(24), F(100), F(1000))
+    for p in cases:
+        q_c = serrin_critical_q(p)
+        derived = finite_volume_lower_bound_power(p)
+        expected = similarity_lp_exponent(p)
+        assert derived == expected
+        assert q_c * derived == -1
+        assert F(2, 1) / q_c + F(3, 1) / p == 1
+    return len(cases)
 
-    # A concentrating family has fixed L6, growing Linfinity, but
-    # vanishing Lp for p<6. This catches the invalid lower-bound shortcut.
-    for p in (F(7, 2), F(4), F(9, 2), F(5), F(11, 2)):
-        spike_lp_power = F(3, 1) / p - F(1, 2)
-        assert spike_lp_power > 0
-        assert F(3, 1) / 6 - F(1, 2) == 0
-        assert spike_lp_power < 0 if p > 6 else True
 
-    # p=3 is the L-infinity_t L3_x endpoint: amplitude zero, so
-    # this gives nonvanishing, not time-integral divergence.
-    p3_amplitude = -F(1, 2) + F(3, 2) / 3
-    assert p3_amplitude == 0
+def check_admissible_finite_q_region() -> int:
+    checked = 0
+    for p in (F(31, 10), F(7, 2), F(4), F(5), F(6), F(8), F(12), F(30)):
+        q_c = serrin_critical_q(p)
+        alpha = similarity_lp_exponent(p)
+        for factor in (F(1), F(5, 4), F(2), F(3)):
+            q = factor * q_c
+            gamma = q / q_c - 1
+            assert q >= q_c
+            assert gamma >= 0
+            assert F(2, 1) / q + F(3, 1) / p <= 1
+            assert -(q * alpha + 1) == gamma
+            if factor == 1:
+                assert gamma == 0
+            else:
+                assert gamma > 0
+            checked += 1
+    return checked
 
-    # p=infinity is the scale-critical L2_t L-infinity_x endpoint.
-    pinf_amplitude = -F(1, 2)
-    qinf = F(2)
-    assert qinf * pinf_amplitude + 1 == 0
 
+def check_infinite_p_region() -> int:
+    checked = 0
+    alpha = F(-1, 2)
+    for q in (F(2), F(3), F(4), F(8), F(20)):
+        gamma = q / 2 - 1
+        assert gamma >= 0
+        assert F(2, 1) / q <= 1
+        assert -(q * alpha + 1) == gamma
+        checked += 1
+    return checked
+
+
+def check_endpoints() -> None:
+    # p=3 has alpha=0, so this local argument supplies only a positive floor.
+    assert similarity_lp_exponent(F(3)) == 0
     try:
-        critical_pair(F(3))
+        serrin_critical_q(F(3))
     except ValueError:
         pass
     else:
-        raise AssertionError("p=3 must be handled as the L-infinity_t endpoint")
+        raise AssertionError("p=3 must remain the q=infinity endpoint")
 
-    print("PASS: full finite Serrin ray 3<p<infinity is scale-critical")
-    print("PASS: p<6 uses local Lp positivity/continuity, not a false Holder lower bound")
-    print("PASS: p>6 uses finite-volume Holder for the lower bound")
-    print("PASS: concentrating spike refutes the L6/L-infinity lower-bound shortcut")
-    print("PASS: p=3 is nonvanishing only; p=infinity has q=2 band divergence")
+    # For every fixed p>3, alpha<0 gives pointwise divergence when q=infinity.
+    for p in (F(31, 10), F(4), F(6), F(20)):
+        assert similarity_lp_exponent(p) < 0
+
+    # At p=infinity the lower-bound exponent is -1/2 and q_c=2.
+    assert F(2) * F(-1, 2) + 1 == 0
+
+
+
+def check_invalid_interpolation_counterexample() -> int:
+    # For f_eps(x)=eps^(-1/2) phi(x/eps), L6 is fixed,
+    # Linfinity grows, and Lp vanishes when 3<p<6.
+    cases = (F(7, 2), F(4), F(9, 2), F(5), F(11, 2))
+    for p in cases:
+        lp_power = F(3, 1) / p - F(1, 2)
+        assert lp_power > 0
+    assert F(3, 6) - F(1, 2) == 0
+    assert F(-1, 2) < 0
+    return len(cases)
+
+
+def main() -> None:
+    low = check_local_profile_range()
+    high = check_finite_volume_range()
+    finite = check_admissible_finite_q_region()
+    infinite = check_infinite_p_region()
+    check_endpoints()
+    spike = check_invalid_interpolation_counterexample()
+    print(f"PASS: {low} local-profile cases (3 < p <= 6)")
+    print(f"PASS: {high} finite-volume cases (p >= 6)")
+    print(f"PASS: {finite} finite-p Serrin-admissible q cases (q >= q_c)")
+    print(f"PASS: {infinite} p=infinity Serrin-admissible q cases (q >= 2)")
+    print("PASS: q=infinity pointwise divergence for p>3")
+    print("PASS: p=3,q=infinity endpoint correctly excluded")
+    print(f"PASS: {spike} concentrating-spike cases refute the false L6/Linfinity lower-bound shortcut")
 
 
 if __name__ == "__main__":
