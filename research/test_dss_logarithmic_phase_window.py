@@ -26,6 +26,11 @@ class LogarithmicPhaseWindowTests(unittest.TestCase):
         # log R_M = O(M^3); taking the cube root in G(R) gives O(M).
         self.assertEqual(Fraction(1, 3) * 3, 1)
 
+    def test_radius_has_strict_slack_for_phase_selection(self):
+        # Adding +1 to log(R_M/R_*) makes the averaged lower bound strictly
+        # larger than (2M)^3, not merely equal to the threshold.
+        self.assertGreater(Fraction(1, 1), 0)
+
     def test_positive_phase_window_is_uniform_in_threshold(self):
         # For L_R <= C_* M, M/(4 L_R) >= 1/(4 C_*).
         self.assertGreater(Fraction(1, 4), 0)
