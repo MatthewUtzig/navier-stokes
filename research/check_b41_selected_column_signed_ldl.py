@@ -31,12 +31,11 @@ def positive_ldl(matrix):
     return True, min_p
 
 
-def certify_signed(d, lo, hi, selected, tau=F(1), weights=None):
-    """Return (certified, g_lower, smallest encountered LDL pivot).
+def signed_margin_matrix(d, lo, hi, selected, tau=F(1), weights=None):
+    """Return (g_lower, exact signed midpoint-radius margin matrix).
 
-    This conditional certificate uses signed midpoint entries, charges
-    all interval radii by a diagonal weighted-Young majorant, and checks
-    strict positive definiteness with exact arithmetic.
+    (None, []) is the immediate rank case; (0, None) is an
+    inconclusive anchor. No positive-definiteness assertion is made.
     """
     selected = tuple(selected)
     tau = rat(tau)
@@ -46,14 +45,24 @@ def certify_signed(d, lo, hi, selected, tau=F(1), weights=None):
     q = len(lo[0])-len(selected)
     w = checked_weights(q,weights)
     if g is None:
-        return True, None, None
+        return None, []
     if m is None:
-        return False, g, None
+        return g, None
     c = [[(l+h)/2 for l,h in row] for row in m]
     r = [[(h-l)/2 for l,h in row] for row in m]
     delta = [sum(r[i][j]*w[j]/w[i] for j in range(q)) for i in range(q)]
     s = [[-c[i][j] + (tau*g-delta[i] if i==j else F(0))
           for j in range(q)] for i in range(q)]
+    return g, s
+
+
+def certify_signed(d, lo, hi, selected, tau=F(1), weights=None):
+    """Return (certified, g_lower, smallest encountered LDL pivot)."""
+    g, s = signed_margin_matrix(d, lo, hi, selected, tau, weights)
+    if g is None:
+        return True, None, None
+    if s is None:
+        return False, g, None
     ok, pivot = positive_ldl(s)
     return ok, g, pivot
 
