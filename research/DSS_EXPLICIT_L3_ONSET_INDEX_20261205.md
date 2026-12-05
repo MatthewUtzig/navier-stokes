@@ -82,3 +82,74 @@ The checker accepts one-sided rational enclosures:
 These values must come from independently verified profile and stability estimates. The checker only propagates rational inequalities. It does not validate the profile-tail theorem, the numerical profile certificate, the stability estimate, or existence of the physical solution.
 
 **Classification:** explicit quantitative corollary; no independent blow-up theorem claimed.
+
+
+## 5. Optimize the radius-growth exponent
+
+The onset can be minimized over all admissible \(0<\alpha<2\kappa\), rather
+than requiring the caller to guess \(\alpha\). Write
+\[
+C_{\rm req}=1024\frac{88}{21}C_e^6R_*^3,\qquad
+A_n=1+6\kappa Pn.
+\]
+For a fixed period index \(n\), the right side of (2) is
+\[
+F_n(\alpha)=K^2n^2\alpha^2(A_n-3Pn\alpha).
+\]
+Its derivative is
+\[
+F_n'(\alpha)=K^2n^2\alpha(2A_n-9Pn\alpha).
+\]
+The unconstrained maximizer is
+\[
+\alpha_*(n)=\frac{2A_n}{9Pn}.
+\]
+It lies in the admissible interval exactly when \(3\kappa Pn>1\).
+Consequently the supremum over \(0<\alpha<2\kappa\) is
+\[
+G(n)=
+\begin{cases}
+4K^2\kappa^2n^2,&3\kappa Pn\le1,\\[2mm]
+\displaystyle\frac{4K^2(1+6\kappa Pn)^3}{243P^2},
+&3\kappa Pn>1.
+\end{cases}
+\]
+In the first regime the supremum is at the excluded endpoint
+\(\alpha=2\kappa\), so feasibility requires \(G(n)>C_{\rm req}\).
+In the second regime the interior maximizer is admissible, so
+\(G(n)\ge C_{\rm req}\) suffices. The two formulas agree at
+\(3\kappa Pn=1\), and \(G(n)\) is increasing.
+
+Thus the globally earliest admissible period is the smallest integer
+\[
+n_{\rm opt}\ge\max\{1,\lceil s_0/P\rceil\}
+\]
+satisfying the appropriate strict/non-strict comparison above. It can be
+found by monotone doubling and binary search using rational arithmetic.
+
+An exact rational exponent is then selected:
+- If \(3\kappa Pn_{\rm opt}>1\), take
+  \(\alpha=\alpha_*(n_{\rm opt})\).
+- Otherwise set
+  \(\Delta=G(n_{\rm opt})-C_{\rm req}>0\),
+  \(A=A_{n_{\rm opt}}\), and
+  \[
+  \epsilon=\frac{\Delta}
+  {8K^2\kappa A n_{\rm opt}^2},\qquad
+  \alpha=2\kappa-\epsilon.
+  \]
+  Since \(\Delta\le4K^2\kappa^2n_{\rm opt}^2\), we have
+  \(0<\epsilon\le\kappa/(2A)<2\kappa\). In the boundary regime,
+  \(0\le F_n'(\alpha)\le4K^2\kappa A n^2\) for
+  \(0\le\alpha\le2\kappa\). The mean-value theorem therefore bounds the
+  loss from the supremum by at most \(\Delta/2\), so the selected rational
+  \(\alpha<2\kappa\) still satisfies (2).
+
+For this fixed selected \(\alpha\), the right side of (2) increases with
+every later integer \(n\), so the onset remains valid for all
+\(n\ge n_{\rm opt}\). The exact-rational checker now implements this
+global optimization, returns the chosen \(\alpha\) and \(\beta\), and
+cross-checks the result against the original fixed-\(\alpha\) onset
+search. This minimizes the onset of the sufficient annular comparison;
+it does not improve or replace the profile-existence or stability
+hypotheses.

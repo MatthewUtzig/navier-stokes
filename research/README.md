@@ -339,7 +339,7 @@ Run the regression with:
 
 
 ## Explicit onset for the DSS physical L3 lower bound
-- [Explicit onset index for the DSS-to-physical L3 lower bound](DSS_EXPLICIT_L3_ONSET_INDEX_20261205.md) replaces the qualitative “sufficiently large n” stability comparison with a monotone exact-rational cubic inequality and a minimal integer onset search.
+- [Explicit onset index for the DSS-to-physical L3 lower bound](DSS_EXPLICIT_L3_ONSET_INDEX_20261205.md) replaces the qualitative “sufficiently large n” stability comparison with a monotone exact-rational cubic inequality and a minimal integer onset search; its new optimizer minimizes the certified onset over all admissible radius-growth exponents and returns an exact rational exponent in both the interior and boundary regimes.
 - Exact-rational onset checker: `check_dss_explicit_l3_onset_index.py`.
 
 
