@@ -1,0 +1,27 @@
+{
+  "schema": "moana.federation.policy.v2",
+  "coordinator_id": "x48",
+  "workers": {
+    "x24-01": {"machine_id": "00000000000000000000000000000001", "scratch_root": "/voltmp", "enabled": false},
+    "x24-02": {"machine_id": "00000000000000000000000000000002", "scratch_root": "/voltmp", "enabled": false},
+    "x24-03": {"machine_id": "00000000000000000000000000000003", "scratch_root": "/voltmp", "enabled": false},
+    "x24-04": {"machine_id": "00000000000000000000000000000004", "scratch_root": "/voltmp", "enabled": false}
+  },
+  "per_job_limits": {"cpu_slots": 2, "memory_gib": 8, "io_slots": 1, "gpu_slots": 0},
+  "admission": {
+    "min_scratch_free_gib": 32,
+    "min_available_memory_gib": 16,
+    "max_load_per_cpu": 0.875,
+    "max_cpu_psi": 20.0,
+    "max_io_psi": 15.0,
+    "max_root_used_percent": 98.0,
+    "max_telemetry_age_seconds": 15
+  },
+  "capacity": {
+    "mode": "available_cpu",
+    "min_jobs_per_host": 1,
+    "queue_mode": "open",
+    "global_active_job_cap": 4,
+    "per_worker_active_job_cap": 1
+  }
+}
