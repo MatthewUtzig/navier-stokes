@@ -655,3 +655,8 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - [Local period-error stability implies BKM divergence](DSS_LOCAL_PERIOD_ERROR_TO_BKM_TRANSFER.md) weakens global homogeneous-\dot H^1 tracking to an eventual per-period local curl-error budget on the finite ball carrying positive profile vorticity mass. The exact-rational checker and unit tests certify only the scalar bound propagation; the profile mass and local error receipt remain analytic inputs. This is a conditional transfer theorem, not a blow-up construction.
 - Run: `python3 -B research/test_dss_local_period_error_to_bkm_transfer.py`.
+
+## DSS pressure-gradient kernel cancellation — 2026-12-05
+
+- `DSS_PRESSURE_GRADIENT_NOLOG_CANCELLATION_GPT62_20261205.md` gives a conditional whole-space pressure estimate `|∇q(y)| = O((1+|y|)^-3)` for the canonical Riesz pressure, using the vanishing zeroth and first spherical moments of the differentiated pressure kernel. It sharpens the prior logarithmic tail bound and feeds the radial spherical-trace law; it does not construct a profile or prove blow-up.
+- `check_dss_pressure_gradient_nolog_cancellation_gpt62_20261205.py` verifies all 81 exact-rational first-moment index cases and the near/middle/outer radial power ledger. It does not verify the singular-integral theorem, pressure normalization, or PDE hypotheses.
