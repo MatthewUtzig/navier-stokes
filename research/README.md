@@ -671,6 +671,9 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [Global stress-moment hierarchy for free harmonic pressure modes](DSS_FREE_HARMONIC_MODE_MULTIPOLE_HIERARCHY_20261205.md) identifies the free \(r^{-2n}P_{2n-1}\) coefficient with the rank-\(2n-1\) STF moment of \(u\otimes u\) at moment order \(2n-3\). For a \(1/r\) tail, its natural cutoff scale is \(R^{2n-2}\) absent angular cancellation.
 - Exact-rational companion: `check_dss_free_harmonic_mode_multipole_hierarchy.py`; tests: `test_dss_free_harmonic_mode_multipole_hierarchy.py`.
 
+- [SO(3) selection rule for the filtered 3D expansion](DSS_NONAXISYMMETRIC_HIGHER_RESONANCE_SELECTION_RULE_20261205.md) extends the angular-degree argument beyond axisymmetry: Clebsch-Gordan coupling bounds the generated source sectors by L<=2n, below the resonant L=2n+1. This is conditional on excluding extra high-angular-momentum homogeneous modes.
+- Exact integer companion: `check_dss_nonaxisymmetric_resonance_selection.py`; tests: `test_dss_nonaxisymmetric_resonance_selection.py`.
+
 ## Next-order axisymmetric pressure selection rule
 
 - [No forced l=7 resonance at the next pressure order](DSS_NEXT_ORDER_NO_L7_RESONANCE_20261205.md) places the free r^-6 P5 pressure mode in the next velocity coefficient E (not D), then proves the combined a-E and C-D source at radial order r^-10 has angular degree at most six. Thus no r^-8 log(r) P7 term is forced under the stated axisymmetric polynomial-tail assumptions.
