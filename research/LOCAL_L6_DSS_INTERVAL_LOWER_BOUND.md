@@ -1,16 +1,27 @@
 # Interval-wise DSS concentration and critical Serrin divergence
 
-**Status:** conditional corollary requiring strong continuity of the DSS orbit in the profile space. The discrete-time lower bound does not require this additional continuity. This note is not a certificate replay or a new Lean theorem.
+**Status:** conditional corollary under the DSS orbit and transfer hypotheses; the strong-continuity input is already included in the formal `IsOrbit` structure. The discrete-time lower bound does not need this continuity. This note is not a certificate replay or a new Lean theorem.
 
-## Additional hypothesis
+## Continuity supplied by the orbit definition
 
-In addition to the setup in `LOCAL_L6_DSS_ORBIT_LOWER_BOUND.md`, assume \(s\mapsto w(s)\) is continuous in \(X\). Since the field-reading map \(V:X\to L^6\) is bounded, the function
+No additional continuity hypothesis is needed when `w` satisfies `MildFramework.IsOrbit`. In `lean/Breakdown/Base/Framework.lean`, the structure has the field `cont : Continuous w`. The realized field-reading map is the continuous linear map `Freq.velocity : X →L[ℝ] L6R` (`lean/Breakdown/FreqTr/Basic.lean`, definition `velocity`). Restriction from global L6 to L6(B_R) is bounded, so the composition F(s) = ||V(w(s))||_{L6(B_R)} is continuous. Thus the phase-window step below follows directly from the orbit hypothesis. The remaining transfer estimate and profile/solution hypotheses remain conditional.
+
+## Phase-window argument
+
+Assume `w : ℝ → X` is an `IsOrbit` with period `P` and orthogonal spatial action `ρ`. Let `V : X →L[ℝ] L6R` be the bounded field-reading map. For a physical solution `u` on `[0,1)`, assume the transfer estimate
+
+\[
+\|D_{e^{-s}}u(1-e^{-s})-w(s)\|_X\le C e^{-\kappa s}
+\quad(s\ge s_*)
+\]
+
+for constants `C, κ > 0`. Continuity of the orbit and boundedness of the field-reading map give the continuous function
 
 \[
 F(s)=\|V(w(s))\|_{L^6(B_R)}
 \]
 
-is continuous. Choose \(s_0\) and \(R>0\) with \(F(s_0)=N>0\). Shrink \(\delta>0\), if necessary, so that \(\delta<P/2\) and
+Choose \(s_0\) and \(R>0\) with \(F(s_0)=N>0\). Shrink \(\delta>0\), if necessary, so that \(\delta<P/2\) and
 
 \[
 F(s_0+\tau)\ge 3N/4
@@ -103,8 +114,8 @@ The repository already records periodic critical-norm divergence by integrating 
 
 ## Formalization gate
 
-1. Confirm that the existing `IsOrbit` structure supplies strong continuity of \(w\) in \(X\). If it supplies only weak continuity, prove strong continuity from the profile equation or keep this result explicitly conditional.
-2. Formalize continuity of \(F(s)\) from boundedness of \(V\) and continuity of restriction to \(B_R\).
+1. **Checked in source:** `MildFramework.IsOrbit.cont` in `lean/Breakdown/Base/Framework.lean` is `Continuous w`, i.e. norm-topology (strong) continuity in X. `Freq.velocity : X →L[ℝ] L6R` in `lean/Breakdown/FreqTr/Basic.lean` is a bounded linear field-reading map. Thus the orbit-continuity premise is not an additional hypothesis.
+2. Formalize the restriction map from global L6 to L6(B_R) and the composition estimate for F(s); this is a bounded restriction, not a new PDE estimate.
 3. Formalize the uniform transfer-error estimate on each compact phase window.
 4. Prove the disjoint-band integral lower bounds by the change of variables \(t=1-e^{-s}\).
 5. Compare the resulting critical Serrin divergence with the existing periodic mixed-norm argument to avoid duplicate claims.
