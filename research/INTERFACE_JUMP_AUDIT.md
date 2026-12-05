@@ -59,3 +59,20 @@ A piecewise formula is safe only if the interface measure is included explicitly
 - Alpoge-Buckmaster, Finite-time blow-up for the Navier-Stokes equations, 20 November 2026, Appendix B.
 - Lean declarations: lean/ExtendedCoerciveChallenge.lean, lean/CellLayerChallenge.lean, and corresponding lean/Breakdown/Cert/ proofs.
 - This note records an elementary distributional calculation and explicit test field; it is not a replacement for the complete theorem audit.
+
+## 6. Source-level join conditions found in the Lean model
+
+Inspection of the pinned shallow clone at commit ad53419de079eb8f95f60313473374624a348546 found explicit join predicates in lean/CellLayerChallenge.lean:
+
+- ChartScalar is assembled from upper and lower splines on the two sides of the plane y3 = 0.
+- SplineJoins a requires matching t- and x-derivatives of orders o <= a at every interior mesh break.
+- IsJoinedScalar a additionally requires matching time breaks and plane_joins for every derivative order o <= a. The lower-side trace is multiplied by (-1)^o, reflecting the chart's mirrored normal coordinate.
+- IsWeightValues requires strainWeight and vorticityWeight to be IsJoinedScalar 2, while eps and mu weights are IsJoinedScalar 0. Thus the two main weights explicitly require second-order matching, and the auxiliary weights require continuity-level matching, in this formal data model.
+
+Relevant source locations in this checkout: CellLayerChallenge.lean around lines 2360-2380 (SplineJoins/IsJoinedScalar) and 2500-2525 (IsWeightValues). This is positive evidence that the formal cell-layer data model encodes interface matching; it should be checked against the exact PDF definitions and actual certificate serialization before concluding that the numerical certificate satisfies those joins.
+
+The statement file ExtendedCoerciveChallenge.lean declares PieceMultiplierDensityWeakHolds and leaves pieceMultiplierDensityWeak with sorry (around lines 342-368). The repository README says Solution.lean supplies the proof. This is a statement/proof packaging distinction, not evidence that the final package omits the theorem. The audit still needs to verify the comparator and build for the exact pinned toolchain.
+
+### Updated conditional conclusion
+
+The distributional jump concern is mathematically real for merely continuous piecewise-C2 weights. The current Lean cell-layer schema, however, appears to impose explicit joins of the required orders on the weight data. Therefore the correct next question is not simply whether joins are absent from Lean: it is whether the paper's Appendix B assumptions, the formal join predicates, and the certificate's serialized fields agree exactly, and whether the external verifier checks those fields. No conclusion about the actual claimed certificate follows until those three layers are reconciled.
