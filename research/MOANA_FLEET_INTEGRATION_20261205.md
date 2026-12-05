@@ -1,6 +1,6 @@
 # Moana fleet integration: verified topology and safe execution plan
 
-**Survey date:** 2026-12-05  
+**Survey date:** 2026-12-05
 **Purpose:** Correct the worker-role map, prevent accidental cross-VPC data movement, and define the admission and plugin-runtime contracts needed before distributing Navier–Stokes research.
 
 ## 1. Executive status
