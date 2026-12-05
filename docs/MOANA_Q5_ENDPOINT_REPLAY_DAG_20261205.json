@@ -1,0 +1,105 @@
+{
+  "schema": "moana.q5.endpoint_replay_dag.v1",
+  "mode": "plan_only",
+  "dispatch_state": "HOLD",
+  "research_repository": "AvenueCo/nat-navier-stokes-no-29",
+  "research_branch": "research/q5-circulation-enstrophy-action-20261205",
+  "source_commit": "219aed347065a3680e1d2ca5cae7eda6405838e6",
+  "source_coefficient": 1397689981,
+  "parent_endpoint_replay": "pending",
+  "blowup_established": false,
+  "logical_roles": {
+    "x24-01": {
+      "capability": "conditional_compute",
+      "cpu_slots": 1,
+      "io_slots": 1,
+      "memory_gib": 8,
+      "cpu_seconds": 600,
+      "wall_seconds": 900,
+      "output_mib": 64
+    },
+    "x24-02": {
+      "capability": "observer_only"
+    },
+    "x24-i8g": {
+      "capability": "repository_observation_only"
+    },
+    "x24-original": {
+      "capability": "control_plane_witness_only"
+    },
+    "x48": {
+      "capability": "coordination_only"
+    }
+  },
+  "tasks": [
+    {
+      "id": "Q5-01",
+      "role": "x24-01",
+      "kind": "exact_replay",
+      "depends_on": [
+        "Q5-04"
+      ],
+      "status": "blocked_unadmitted"
+    },
+    {
+      "id": "Q5-02",
+      "role": "x24-02",
+      "kind": "independent_proof_review",
+      "depends_on": [],
+      "status": "blocked_identity_unverified"
+    },
+    {
+      "id": "Q5-03",
+      "role": "x24-i8g",
+      "kind": "source_lineage_audit",
+      "depends_on": [],
+      "status": "blocked_identity_unverified"
+    },
+    {
+      "id": "Q5-04",
+      "role": "x24-original",
+      "kind": "signed_identity_and_route_witness",
+      "depends_on": [],
+      "status": "blocked_provider_unavailable"
+    },
+    {
+      "id": "Q5-05",
+      "role": "x48",
+      "kind": "integration",
+      "depends_on": [
+        "Q5-01",
+        "Q5-02",
+        "Q5-03"
+      ],
+      "status": "blocked"
+    }
+  ],
+  "sync_policy": {
+    "require_bidirectional_provider_route_receipt": true,
+    "public_fallback": false,
+    "cross_vpc_transfer_authorized": false,
+    "per_file_sha256_and_byte_count": true,
+    "immutable_source_commit": true,
+    "atomic_fenced_claim": true
+  },
+  "resource_policy": {
+    "x24_root_used_max_percent": 90,
+    "max_cpu_utilization_percent": 70,
+    "max_cpu_psi_percent": 20,
+    "max_io_psi_some_percent": 10,
+    "max_io_psi_full_percent": 5,
+    "min_memory_gib": 16,
+    "min_scratch_gib": 10,
+    "max_d_state_processes": 2,
+    "max_sample_age_seconds": 10
+  },
+  "limitations": [
+    "No live X24 worker admitted",
+    "Logical X24 identities are not mapped to reachable private-IP registrations",
+    "No provider-authoritative VPC route evidence",
+    "No live Moana/Kukulu worker credential provider",
+    "No separate subagent spawn endpoint exposed",
+    "No endpoint replay with the refined coefficient yet",
+    "No finite-time blow-up theorem established"
+  ]
+}
