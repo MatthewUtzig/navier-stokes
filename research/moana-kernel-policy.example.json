@@ -1,0 +1,29 @@
+{
+  "schema": "moana.policy.v1",
+  "deployment_state": {
+    "dispatch_enabled": false,
+    "operator_approval": false
+  },
+  "admission": {
+    "require_private_application_handshake": true,
+    "require_verified_transfer_cost_path": true,
+    "require_same_availability_zone": true,
+    "max_load1_per_vcpu": 0.75,
+    "min_available_memory_gib": 8,
+    "require_cpu_pressure_telemetry": true,
+    "max_cpu_psi_some_avg10_percent": 10
+  },
+  "transport": {
+    "allow_public_worker_hub_traffic": false
+  },
+  "worker_pool": {
+    "require_authenticated_registration": true,
+    "max_jobs_per_worker": 1,
+    "max_cpu_slots_per_worker": 1
+  },
+  "control_plane": {
+    "max_parallel_workers_initial": 2,
+    "max_parallel_workers_active": 2,
+    "max_parallel_workers_absolute": 4
+  }
+}
