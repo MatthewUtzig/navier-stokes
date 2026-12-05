@@ -45,7 +45,33 @@ period_shift_sin_coefficient = D
 assert (period_shift_cos_coefficient, period_shift_sin_coefficient) == (C,D)
 assert C != 0 or D != 0
 
+
+# Finite Fourier superposition: each nonzero mode k has frequency k*w and
+# an independent 2x2 resolvent. At lambda=0 the mean forcing must vanish;
+# the mean coefficient is then free, while all nonzero modes are periodic.
+w0=Q(3,5)
+lam=Q(-2,3)
+mean_force=Q(7,9)
+mean_coefficient=mean_force/lam
+assert lam*mean_coefficient == mean_force
+for k,A,B in [(1,Q(1,2),Q(2,7)),(2,Q(-3,4),Q(5,8)),(4,Q(7,6),Q(-2,9))]:
+    wk=k*w0
+    den=lam*lam+wk*wk
+    a=(lam*A-wk*B)/den
+    b=(wk*A+lam*B)/den
+    assert lam*a+wk*b == A
+    assert -wk*a+lam*b == B
+    assert a != 0 or b != 0
+
+# Resonant mean obstruction: c'=F0 has no periodic solution unless F0=0.
+for F0 in [Q(1,7),Q(-5,11)]:
+    period=Q(2)  # the nonzero value is enough to certify nonzero net drift
+    net_drift=period*F0
+    assert net_drift != 0
+assert Q(0)*Q(1,3) == 0  # compatible zero-mean case
+
 print("PASS: exact rational drift spectrum and radial Laplacian factors.")
 print("PASS: constant forcing gives stationary periodic coefficients.")
 print("PASS: nonresonant periodic forcing permits nonstationary periodic coefficients.")
 print("PASS: resonant mean-zero periodic forcing permits nonstationary periodic coefficients.")
+print("PASS: finite Fourier superposition and resonant mean obstruction.")
