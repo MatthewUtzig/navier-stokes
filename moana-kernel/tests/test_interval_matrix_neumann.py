@@ -2,6 +2,7 @@
 import importlib.util
 import sys
 import unittest
+from fractions import Fraction
 from pathlib import Path
 
 PACK = (
@@ -146,6 +147,64 @@ class IntervalMatrixNeumannTests(unittest.TestCase):
         cert["approx_inverse"][0][0] = "1" * (VERIFIER.MAX_RATIONAL_CHARS + 1)
         with self.assertRaises(ValueError):
             VERIFIER.verify_certificate(cert)
+
+    def test_closed_interval_zero_semantics(self):
+        cases = [
+            (VERIFIER.Interval(Fraction(-1), Fraction(1)), True, False),
+            (VERIFIER.Interval(Fraction(0), Fraction(1)), True, False),
+            (VERIFIER.Interval(Fraction(-1), Fraction(0)), True, False),
+            (VERIFIER.Interval(Fraction(0), Fraction(0)), True, False),
+            (VERIFIER.Interval(Fraction(1), Fraction(2)), False, True),
+            (VERIFIER.Interval(Fraction(-2), Fraction(-1)), False, True),
+        ]
+        for interval, contains, excludes in cases:
+            self.assertEqual(interval.contains_zero(), contains)
+            self.assertEqual(interval.excludes_zero(), excludes)
+
+    def test_exact_rational_equality_requires_singletons(self):
+        value = Fraction(39, 50)
+        point = VERIFIER.Interval(value)
+        same_point = VERIFIER.Interval(value)
+        widened = VERIFIER.Interval(value, value + Fraction(1, 10**30))
+        self.assertTrue(point.is_exactly(value))
+        self.assertTrue(point.equals_exact_singleton(same_point))
+        self.assertFalse(widened.is_exactly(value))
+        self.assertFalse(widened.equals_exact_singleton(widened))
+
+    def test_binary64_collision_is_not_exact_interval_equality(self):
+        left = VERIFIER.Interval(Fraction(1))
+        right = VERIFIER.Interval(Fraction(2**60 + 1, 2**60))
+        self.assertEqual(float(left.lo), float(right.lo))
+        self.assertNotEqual(left.lo, right.lo)
+        self.assertFalse(left.equals_exact_singleton(right))
+        self.assertTrue(left.definitely_disjoint(right))
+
+    def test_interval_objects_do_not_overload_value_equality(self):
+        self.assertIs(VERIFIER.Interval.__eq__, object.__eq__)
+        self.assertIs(VERIFIER.Interval.__ne__, object.__ne__)
+
+    def test_interval_ordering_fails_closed_on_overlap_and_touch(self):
+        left = VERIFIER.Interval(Fraction(0), Fraction(1))
+        touching = VERIFIER.Interval(Fraction(1), Fraction(2))
+        separated = VERIFIER.Interval(Fraction(2), Fraction(3))
+        self.assertFalse(left.definitely_less_than(touching))
+        self.assertFalse(left.definitely_disjoint(touching))
+        self.assertTrue(left.definitely_leq(touching))
+        self.assertTrue(left.definitely_less_than(separated))
+        self.assertTrue(left.definitely_disjoint(separated))
+        self.assertTrue(left.definitely_leq(separated))
+        self.assertFalse(separated.definitely_less_than(touching))
+
+    def test_exact_interval_product_handles_signs(self):
+        a = VERIFIER.Interval(Fraction(-1), Fraction(2))
+        b = VERIFIER.Interval(Fraction(3), Fraction(4))
+        self.assertEqual(a.multiply(b).lo, Fraction(-4))
+        self.assertEqual(a.multiply(b).hi, Fraction(8))
+        c = VERIFIER.Interval(Fraction(-2), Fraction(-1))
+        d = VERIFIER.Interval(Fraction(-3), Fraction(4))
+        product = c.multiply(d)
+        self.assertEqual(product.lo, Fraction(-8))
+        self.assertEqual(product.hi, Fraction(6))
 
 
 if __name__ == "__main__":

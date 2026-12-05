@@ -67,3 +67,7 @@ The synthetic 2x2 example has (q=1/200), (|B|_infty=3), and
 
 The pack is unsigned development material. The Moana M1 lifecycle does not
 execute pack entrypoints or dispatch jobs.
+
+## Exact interval predicates
+
+The reference Interval type also exposes explicit zero-containment/exclusion, exact-singleton equality, definite ordering/disjointness, and sign-safe interval multiplication. It intentionally does not overload object equality as equality of represented real values. The regression suite includes the binary64 collision 1 versus 1 + 2^-60: both convert to the same float, but are distinct exact rationals. See research/INTERVAL_EQUALITY_AND_SEPARATION_AUDIT_20261205.md for the proof boundary.

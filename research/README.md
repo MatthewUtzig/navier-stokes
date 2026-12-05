@@ -576,3 +576,7 @@ These are coefficient-level ODE and finite-dimensional evolution lemmas. Their a
 ## Parity closure of the DSS velocity recurrence
 - [Parity closure of the velocity-coefficient recurrence](DSS_PARITY_CLOSURE_OF_VELOCITY_RECURRENCE_20261205.md) derives the inversion-parity rules for the projected similarity recurrence. It explains why the leading even U is admissible at the first projected order because Delta U = 2 grad(z/r^3) is a pure gradient, then shows the prescribed even/odd U+sum a_k V_k pattern fails at the next order because the even U-V_1 solenoidal interaction has nonzero curl.
 - Exact-rational checker: check_dss_parity_recurrence.py; it verifies the leading gradient identity, harmonicity, and first-order curl witness. The conclusion excludes only the stated single-parity tail; mixed-parity coefficient families remain open.
+
+## Exact interval equality and separation audit
+
+- [Exact interval equality, separation, and ordering audit](INTERVAL_EQUALITY_AND_SEPARATION_AUDIT_20261205.md) gives a concrete binary64 collision witness (1 versus 1 + 2^-60) and supplies exact-rational reference predicates for equality of singleton enclosures, zero exclusion, and definite ordering/disjointness. It complements the Neumann invertibility pack; it does not validate Arb inputs or the missing DSS certificate.
