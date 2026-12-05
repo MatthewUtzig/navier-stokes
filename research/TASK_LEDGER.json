@@ -144,8 +144,11 @@
       "id": "NS-19",
       "priority": "P1",
       "title": "Bounded-rate approximation of the Q5 two-endpoint Riccati extremizer",
-      "status": "in_progress_model_side",
-      "notes": "Builds on merged PR #737 (6e1569bddadf68dfe700000ad8cd8ea1f0eb17c7) and merged PR #749 (single initial endpoint pulse); scalar-control regularization only, no PDE feedback closure."
+      "status": "in_progress_review",
+      "pr": 759,
+      "branch": "research/NS-19-q5-two-endpoint-bounded-rate-20261205",
+      "base_sha": "2a8dcf3e3bf361819d534b6035e6efe39e10289a",
+      "notes": "PR 759 adds the bounded-rate two-endpoint approximation; scalar-control regularization only, no PDE feedback closure."
     }
   ],
   "evidence_levels": [
