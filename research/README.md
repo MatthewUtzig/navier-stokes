@@ -566,3 +566,8 @@ These are coefficient-level ODE and finite-dimensional evolution lemmas. Their a
 ## Momentum-parity obstruction for the prescribed U + sum a_k V_k tail
 - [Momentum-parity obstruction](DSS_MOMENTUM_PARITY_OBSTRUCTION_U_V_TAIL_20261205.md) computes the even U-V_k cross-convection and shows its curl is nonzero at k=1: curl(C_1)_x(1,1,1) = -2 a_1/(3 sqrt(3)). The subleading V_i-V_j convection is odd and cannot cancel this even term; pressure can cancel it only if the cross convection is a gradient. This rules out the prescribed parity-restricted tail when a_1 is nonzero, not a general DSS profile.
 - Exact-rational polynomial checker: check_dss_momentum_parity_obstruction.py; it verifies the nonzero curl witness and the parity of all subleading cross terms through k=8.
+
+## Exponential profile-error to critical-observable accumulation
+
+- [Exponential profile-error to critical-observable accumulation](DSS_EXPONENTIAL_PROFILE_DEFECT_TO_CRITICAL_NORM_20261205.md) gives an explicit sufficient condition: uniform boundedness plus exponential convergence in the relevant profile norm makes the powered observable defect integrable, with error at most `a K^(a-1) C exp(-delta s0)/delta`. Proving the PDE provides that decay remains open.
+- Exact-rational regression: `check_dss_exponential_profile_defect.py` checks the bounded-interval power inequality and integrated prefactor; it does not establish a PDE stability estimate.
