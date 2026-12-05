@@ -1,0 +1,10 @@
+# Navier–Stokes research notes
+
+- [Master research prompt](MASTER_PROMPT.md) — governing scope, proof standards, workstreams, and execution rules.
+- [State of research (2026-12-05)](STATE_OF_RESEARCH_2026-12-05.md) — dated literature and claim-status survey.
+- [Formal join requirements](FORMAL_JOIN_REQUIREMENTS.md) — Lean interface predicates and remaining reconciliation.
+- [Interface jump audit](INTERFACE_JUMP_AUDIT.md) — distributional interface calculation and exact witness.
+- [Interface audit status](INTERFACE_JUMP_AUDIT_STATUS.md) — corrected conditional conclusion.
+- [Independent verifier audit](INDEPENDENT_VERIFIER_AUDIT.md) — static audit of the proposed external certificate verifier.
+
+Research notes are evidence-led. They do not replace the source paper, formal code, numerical certificate, or an independent mathematical review.
