@@ -128,3 +128,43 @@ It does not establish the required tail bound \(C_W<\nu\).
 **Next test:** obtain a rigorous \(C_W\) estimate for a candidate DSS profile,
 then investigate whether the weighted Betchov flux correction can be
 controlled without losing the positive enstrophy contribution.
+
+
+The weighted identity also gives a tail-gradient tradeoff. With
+\(G=\sup_{s,y}|\nabla W(s,y)|_F\), nontrivial profiles in this class satisfy
+\[
+\boxed{
+G+\frac{C_W}{4\nu}>\frac12,
+\qquad C_W=\sup_{s,y}|y||W(s,y)|.
+}
+\]
+In particular, if \(G<1/2\), then \(C_W>2\nu(1-2G)\). This follows by
+choosing \(\alpha=1-C_W/\nu\) when \(C_W<\nu\), and using the unweighted
+enstrophy identity when \(C_W\geq\nu\). It is a necessary condition, not
+an estimate of either quantity separately.
+
+
+## 8. Weighted Betchov tail-flux identity
+
+The note WEIGHTED_BETCHOV_TAIL_FLUX_IDENTITY_20261205.md gives an exact
+weighted divergence identity:
+\[
+\nabla\cdot\left(A^2W-\frac12W\,\operatorname{tr}(A^2)\right)
+=\operatorname{tr}(A^3),\qquad A=\nabla W.
+\]
+For \(w_\alpha=|y|^{-\alpha}\), it yields
+\[
+\mathcal C_\alpha+\frac34\mathcal T_\alpha
+=\alpha\mathcal F_\alpha,
+\]
+with an explicit tail-flux bound
+\[
+|\alpha\mathcal F_\alpha|
+\leq\frac{3\alpha}{2}C_W\mathcal H_\alpha,\qquad
+\mathcal H_\alpha=\overline{\int w_\alpha |y|^{-2}|A|_F^2\,dy}.
+\]
+Combining with weighted enstrophy gives a cubic-strain lower bound, but
+with the unresolved error moment \(\mathcal H_\alpha\). The exact
+Betchov decomposition and flux divergence were checked symbolically on
+rational polynomial examples. The next step is to control \(\mathcal H_\alpha\)
+without losing the positive weighted enstrophy contribution.
