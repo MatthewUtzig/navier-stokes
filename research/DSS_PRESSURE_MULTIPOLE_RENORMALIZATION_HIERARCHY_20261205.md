@@ -48,7 +48,12 @@ The constants are angular STF projections of the corresponding profile-order pai
 
 ## 3. The logarithmic coefficient is the local resonance
 
-The logarithm occurs precisely at \(i+j=n-1\). That is the same profile order that generates the local pressure source at radial degree \(r^{-2n-2}\). Its projection onto \(P_{2n-1}\) is the resonant coefficient in the local Poisson equation. Thus:
+The logarithm occurs precisely at \(i+j=n-1\). That is the same profile order that generates the local pressure source at radial degree \(r^{-2n-2}\). Its projection onto \(P_{2n-1}\) is the resonant coefficient in the local Poisson equation. The resonance is exact because, for \(l=2n-1\),
+\[
+-\Delta\left(r^{-2n}\log r\,P_{2n-1}(c)\right)
+=(4n-1)r^{-2n-2}P_{2n-1}(c).
+\]
+Therefore a source coefficient \(S_{n,l}\) forces the local logarithm with coefficient \(S_{n,l}/(4n-1)\). The same angular STF projection multiplies the \(\log R\) term in the global stress moment. Thus:
 
 - a nonzero local resonant projection produces \(B_n\ne0\) and a logarithmically divergent global stress moment;
 - cancellation of the local resonance is exactly the condition \(B_n=0\), removing this logarithm;
