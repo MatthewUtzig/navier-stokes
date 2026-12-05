@@ -1,6 +1,6 @@
 # Exponential physical-time measure floor for DSS L3 blow-up windows
 
-**Date:** 2026-12-05  
+**Date:** 2026-12-05
 **Status:** corrected quantitative addendum to `DSS_POINTWISE_L3_LOG_SEQUENCE_20261205.md`. It gives an exponential physical-time lower bound and an exact-rational enclosure.
 
 For every \(n\ge n_0\), the similarity phase set \(F_n\subset[nP,(n+1)P]\) has measure at least
