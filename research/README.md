@@ -19,6 +19,8 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 
 ## DSS analytical audits
 
+- DSS_LOGARITHMIC_PHASE_WINDOW_FROM_POINTWISE_TAILS.md — sharpens the local similarity-time derivative envelope from a crude O(R) drift bound to O((log R)^(1/3)) under uniform pointwise velocity, derivative, Laplacian, and pressure-gradient tails; at the logarithmic radius R(M), this gives L_R=O(M) and a uniform positive phase-window lower bound. Conditional on all four tail hypotheses.
+- check_dss_logarithmic_phase_window.py and test_dss_logarithmic_phase_window.py — exact beta-integral and scaling regressions; they do not certify the profile tails or construct a DSS profile.
 - ESS_DSS_L3_COMPATIBILITY.md — backward-DSS scaling and the conditional strong-\(L^3\) endpoint obstruction.
 - ess_dss_scaling.py — exact rational velocity norm scaling exponents; 9 tests.
 - DSS_VORTICITY_ENSTROPHY_BALANCE.md — rescaled vorticity equation and localized enstrophy identity, retaining all cutoff terms.
