@@ -31,6 +31,16 @@ q=O(r^{-2}).
 \]
 The harmonic-mode qualification is essential: a nonconstant harmonic pressure addition is not covered. Under the canonical \(L^2\) normalization, (4) follows from (3) without a pointwise bound on \(\nabla^2W\) or \(\nabla q\).
 
+For the target class of a smooth finite-energy physical solution, this pressure normalization is natural. At each \(t<T\), a classical solution has \(u(t)\in H^1(\mathbb R^3)\cap L^2(\mathbb R^3)\). Sobolev and interpolation give
+\[
+\|u(t)\|_4\leq \|u(t)\|_2^{1/4}\|u(t)\|_6^{3/4}<\infty,
+\]
+so \(u\otimes u\in L^2\) and the physical pressure \(p=R_iR_j(u_i u_j)\) is in \(L^2\). Under the similarity change \(q(s,y)=\tau p(t,\sqrt{\tau}\,y)\), \(\tau=T-t\),
+\[
+\|q(s)\|_{L^2_y}^2=\tau^{1/2}\|p(t)\|_{L^2_x}^2<\infty.
+\]
+Thus the \(L^2\) pressure representative excludes nonconstant entire harmonic additions for any such smooth finite-energy candidate, after fixing the spatially constant pressure gauge. This observation does not establish the critical velocity tail (3).
+
 ## 2. Local energy identity
 
 Dot (1) with \(W\). Incompressibility gives
