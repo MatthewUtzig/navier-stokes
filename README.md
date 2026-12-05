@@ -79,3 +79,8 @@ These notes are diagnostics, not claims that the announced theorem is false or i
 - `research/VORTICITY_WEIGHTED_STRAIN_TAIL_BOUND.md` derives the vorticity-weighted high-strain tail fraction from the averaged vorticity identity and a global strain cap; `research/check_vorticity_weighted_strain_tail.py` checks the bound exactly. `research/STRAIN_SUPERLEVEL_BOUND_SHARPNESS.md` proves the first-moment bound is sharp from mean/cap data and shows the q-moment route alone cannot improve it.
 - `research/LOGARITHMIC_ENDPOINT_DECAY_AUDIT.md` extends the cutoff identity to the critical power-decay endpoint with a logarithmic correction, requiring `beta>1/2`; `research/check_logarithmic_endpoint_decay.py` verifies the radial and cutoff exponents using exact rational arithmetic.
 - `research/INVERSE_STRAIN_CAP_FROM_WEIGHTED_TAIL.md` inverts the vorticity-weighted tail inequality: a certified upper bound on the tail fraction forces a quantitative lower bound on the global principal-strain cap; `research/check_inverse_strain_cap_from_tail.py` verifies the algebra with exact rational arithmetic.
+
+
+## Session handoff
+
+- `research/SESSION_HANDOFF_20261205_NAVIER_STOKES.md` records the mathematical results, regression commands, GitHub PRs, Moana fleet blockers, and next steps for continuation.
