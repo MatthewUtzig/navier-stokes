@@ -147,6 +147,15 @@ For \(n\ne0\), \(|D_{n,\ell}|\geq3|k_n|\geq6\pi/L\). For \(n=0\) and \(\ell\ne1\
 \]
 This is an \(L^2\) bound for the angular/log-periodic pressure coefficient, not a pointwise pressure estimate. The inverse multiplier is not uniform as \(L\to\infty\): the lowest nonzero frequency \(2\pi/L\) becomes small. This result removes the exact resonance, not all possible pressure amplification.
 
+## 4.1 Subcritical remainder modes are nonresonant
+
+If a stress remainder has radial degree \(-2-\delta\), with \(\delta>0\), and log-frequency \(k\), its pressure mode has exponent \(\alpha=-2-\delta+ik\). The degree-one multiplier is
+\[
+\alpha(\alpha+1)-2
+=\delta(\delta+3)-k^2-i(3+2\delta)k.
+\]
+It is nonzero for every real \(k\): at \(k=0\) it equals \(\delta(\delta+3)>0\), and at \(k\ne0\) its imaginary part is nonzero. Thus the exact degree-one resonance is confined to the critical zero-log-frequency mode, which the homogeneous-stress lemma cancels. The inverse constant can deteriorate as \(\delta\downarrow0\), so this is not a uniform endpoint estimate.
+
 ## 5. What this resolves—and what it does not
 
 This closes the degree-one compatibility question in the homogeneous/log-periodic pressure-tail calculation, provided the leading stress has the structure stated above.
