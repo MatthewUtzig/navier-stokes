@@ -668,6 +668,9 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [Global matching of the free r^-6 P5 pressure mode](DSS_FREE_HARMONIC_PRESSURE_GLOBAL_MATCHING_20261205.md) derives its exact rank-five STF stress-moment formula for compactly supported divergence-free data. A 1/r tail alone does not control the required third moment; cutoff dependence can be O(R^4) absent angular cancellation.
 - Exact-rational companion: `check_dss_free_harmonic_pressure_multipole.py`; tests: `test_dss_free_harmonic_pressure_multipole.py`. These verify normalization and scaling, not the unknown profile moment.
 
+- [Global stress-moment hierarchy for free harmonic pressure modes](DSS_FREE_HARMONIC_MODE_MULTIPOLE_HIERARCHY_20261205.md) identifies the free \(r^{-2n}P_{2n-1}\) coefficient with the rank-\(2n-1\) STF moment of \(u\otimes u\) at moment order \(2n-3\). For a \(1/r\) tail, its natural cutoff scale is \(R^{2n-2}\) absent angular cancellation.
+- Exact-rational companion: `check_dss_free_harmonic_mode_multipole_hierarchy.py`; tests: `test_dss_free_harmonic_mode_multipole_hierarchy.py`.
+
 ## Next-order axisymmetric pressure selection rule
 
 - [No forced l=7 resonance at the next pressure order](DSS_NEXT_ORDER_NO_L7_RESONANCE_20261205.md) places the free r^-6 P5 pressure mode in the next velocity coefficient E (not D), then proves the combined a-E and C-D source at radial order r^-10 has angular degree at most six. Thus no r^-8 log(r) P7 term is forced under the stated axisymmetric polynomial-tail assumptions.
