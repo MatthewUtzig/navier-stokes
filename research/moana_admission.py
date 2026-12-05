@@ -130,6 +130,22 @@ def _append_required_flag(worker, field, expected, reasons):
         reasons.append("required_flag_not_verified:" + field)
 
 
+def _append_required_text(worker, field, reason, reasons, *, absolute_path=False):
+    value = worker.get(field)
+    if (
+        not isinstance(value, str)
+        or not value.strip()
+        or value != value.strip()
+        or (absolute_path and not value.startswith("/"))
+    ):
+        reasons.append(reason)
+
+
+def _append_required_sha256(worker, field, reason, reasons):
+    if not _valid_sha256(worker.get(field)):
+        reasons.append(reason)
+
+
 def _check_metric(worker, policy, metric, limit_key, comparison, reasons):
     value = _finite_number(worker.get(metric))
     limit = _finite_number(policy.get(limit_key))
@@ -203,6 +219,82 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> Adm
     for field in ("identity_attestation_sha256", "route_evidence_sha256", "telemetry_snapshot_sha256"):
         if not _valid_sha256(worker.get(field)):
             reasons.append("missing_or_invalid_evidence_hash:" + field)
+
+    # These fields are normalized attestations from trusted host-side verifiers.
+    # This function checks their presence, integrity metadata, freshness and
+    # consistency; it does not perform cryptographic signature verification.
+    if worker.get("registration_attested") is not True:
+        reasons.append("registration_attested_missing")
+    _append_required_sha256(
+        worker,
+        "registration_attestation_sha256",
+        "missing_or_invalid_registration_attestation_sha256",
+        reasons,
+    )
+
+    if worker.get("signed_heartbeat_verified") is not True:
+        reasons.append("signed_heartbeat_verified_missing")
+    _append_required_sha256(
+        worker,
+        "signed_heartbeat_sha256",
+        "missing_or_invalid_signed_heartbeat_sha256",
+        reasons,
+    )
+    heartbeat_age = _finite_number(worker.get("heartbeat_age_seconds"))
+    heartbeat_limit = _finite_number(policy.get("max_heartbeat_age_seconds"))
+    if heartbeat_age is None or heartbeat_age < 0:
+        reasons.append("missing_or_invalid_heartbeat_age")
+    elif heartbeat_limit is None or heartbeat_limit <= 0:
+        reasons.append("missing_or_invalid_policy_limit:max_heartbeat_age_seconds")
+    elif heartbeat_age > heartbeat_limit:
+        reasons.append("stale_signed_heartbeat")
+
+    if worker.get("persistent_scratch_verified") is not True:
+        reasons.append("persistent_scratch_verified_missing")
+    _append_required_text(worker, "scratch_volume_id", "missing_scratch_volume_id", reasons)
+    _append_required_text(
+        worker,
+        "scratch_mountpoint",
+        "missing_scratch_mountpoint",
+        reasons,
+        absolute_path=True,
+    )
+    _append_required_text(
+        worker,
+        "scratch_filesystem_uuid",
+        "missing_scratch_filesystem_uuid",
+        reasons,
+    )
+    _append_required_sha256(
+        worker,
+        "scratch_mount_evidence_sha256",
+        "missing_or_invalid_scratch_mount_evidence_sha256",
+        reasons,
+    )
+
+    required_plugin_abi = policy.get("required_plugin_abi")
+    if not isinstance(required_plugin_abi, str) or not required_plugin_abi.strip():
+        reasons.append("required_plugin_abi_missing")
+    else:
+        if worker.get("plugin_abi") != required_plugin_abi:
+            reasons.append("plugin_abi_mismatch")
+    _append_required_flag(worker, "plugin_abi_verified", True, reasons)
+    _append_required_sha256(
+        worker,
+        "plugin_abi_sha256",
+        "missing_or_invalid_plugin_abi_sha256",
+        reasons,
+    )
+
+    required_kernel_digest = policy.get("required_kernel_digest_sha256")
+    if not _valid_sha256(required_kernel_digest):
+        reasons.append("required_kernel_digest_missing")
+    _append_required_flag(worker, "kernel_digest_verified", True, reasons)
+    worker_kernel_digest = worker.get("kernel_digest_sha256")
+    if not _valid_sha256(worker_kernel_digest):
+        reasons.append("missing_or_invalid_kernel_digest_sha256")
+    elif _valid_sha256(required_kernel_digest) and worker_kernel_digest.lower() != required_kernel_digest.lower():
+        reasons.append("kernel_digest_mismatch")
 
     network_path_kind = worker.get("network_path_kind")
     allowed_paths = policy.get("allowed_network_path_kinds", ["same_vpc"])
