@@ -662,6 +662,9 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - Exact-rational companion: check_axisymmetric_swirl_pressure_resonance.py checks 240 parameter tuples; test_axisymmetric_swirl_pressure_resonance.py contains 17 tests. Both use only the Python standard library.
 
 
+- [All higher forced axisymmetric pressure resonances excluded](DSS_ALL_HIGHER_PRESSURE_RESONANCES_SELECTION_RULE_20261205.md) proves by induction that, under the stated degree hierarchy including free harmonic modes, every pressure source at order n>=2 has angular degree at most 2n, while the resonant mode is l=2n+1. The first l=3 order remains exceptional.
+- Exact-rational companion: `check_dss_all_higher_pressure_resonances.py`; tests: `test_dss_all_higher_pressure_resonances.py`. These verify the degree algebra, not profile existence or blow-up.
+
 ## Next-order axisymmetric pressure selection rule
 
 - [No forced l=7 resonance at the next pressure order](DSS_NEXT_ORDER_NO_L7_RESONANCE_20261205.md) places the free r^-6 P5 pressure mode in the next velocity coefficient E (not D), then proves the combined a-E and C-D source at radial order r^-10 has angular degree at most six. Thus no r^-8 log(r) P7 term is forced under the stated axisymmetric polynomial-tail assumptions.
