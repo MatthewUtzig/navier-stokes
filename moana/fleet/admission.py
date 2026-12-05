@@ -56,6 +56,57 @@ def _age_ok(value: Any, ttl: int) -> bool:
     return math.isfinite(numeric) and 0 <= numeric <= ttl
 
 
+def _sha256_digest(value: Any) -> bool:
+    if not isinstance(value, str) or len(value) != 64:
+        return False
+    return all(character in "0123456789abcdefABCDEF" for character in value)
+
+
+def _zero_cost(value: Any) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        numeric = float(value)
+    except (OverflowError, TypeError, ValueError):
+        return False
+    return math.isfinite(numeric) and numeric == 0.0
+
+
+def _route_attestation_reasons(worker: dict[str, Any]) -> list[str]:
+    """Check only the self-reported receipt shape; never authenticate it here."""
+    reasons: list[str] = []
+    attestation = worker.get("route_attestation")
+    if not isinstance(attestation, dict):
+        return ["private_route_attestation_missing_or_invalid"]
+
+    if not _sha256_digest(attestation.get("receipt_sha256")):
+        reasons.append("private_route_receipt_hash_missing_or_invalid")
+    required_true = (
+        "same_vpc",
+        "same_region",
+        "same_az",
+        "direct_private_ip",
+        "bidirectional",
+    )
+    for field in required_true:
+        if attestation.get(field) is not True:
+            reasons.append(f"private_route_{field}_not_verified")
+    required_false = (
+        "nat_gateway",
+        "internet_gateway",
+        "cross_vpc",
+        "cross_az",
+        "cross_region",
+        "public_ip_fallback",
+    )
+    for field in required_false:
+        if attestation.get(field) is not False:
+            reasons.append(f"private_route_{field}_forbidden")
+    if not _zero_cost(attestation.get("estimated_egress_usd_per_gb")):
+        reasons.append("private_route_nonzero_or_unknown_egress_cost")
+    return reasons
+
+
 def _hub_reasons(hub: dict[str, Any], policy: dict[str, Any]) -> list[str]:
     reasons: list[str] = []
     if hub.get("status") != "online":
@@ -66,6 +117,11 @@ def _hub_reasons(hub: dict[str, Any], policy: dict[str, Any]) -> list[str]:
         reasons.append("hub_private_vpc_ip_missing_or_invalid")
     if not _nonempty(hub.get("vpc_id")):
         reasons.append("hub_vpc_id_missing")
+    if policy.get("require_same_az_private_path", True):
+        if not _nonempty(hub.get("region")):
+            reasons.append("hub_region_missing")
+        if not _nonempty(hub.get("availability_zone")):
+            reasons.append("hub_availability_zone_missing")
     cpu = hub.get("cpu_busy_pct")
     if not _percent(cpu) or float(cpu) > float(policy["hub_cpu_busy_pct_max"]):
         reasons.append("hub_cpu_budget_exceeded_or_unknown")
@@ -93,6 +149,12 @@ def _worker_reasons(
         reasons.append("worker_private_vpc_ip_missing_or_invalid")
     if policy.get("require_same_vpc", True) and worker.get("vpc_id") != hub.get("vpc_id"):
         reasons.append("worker_vpc_mismatch")
+    if policy.get("require_same_az_private_path", True):
+        if not _nonempty(worker.get("region")) or worker.get("region") != hub.get("region"):
+            reasons.append("worker_region_mismatch")
+        if not _nonempty(worker.get("availability_zone")) or worker.get("availability_zone") != hub.get("availability_zone"):
+            reasons.append("worker_availability_zone_mismatch")
+        reasons.extend(_route_attestation_reasons(worker))
     if worker.get("route_verified") is not True:
         reasons.append("private_vpc_route_not_verified")
     if worker.get("network_path") != "vpc-private":
@@ -163,6 +225,7 @@ def _validate_policy(policy: dict[str, Any], minimum_workers: int) -> int:
         "require_same_vpc": True,
         "require_clean_workspace": True,
         "require_git_base_match": True,
+        "require_same_az_private_path": True,
         "allow_public_ip_fallback": False,
     }
     for key, expected in required_flags.items():

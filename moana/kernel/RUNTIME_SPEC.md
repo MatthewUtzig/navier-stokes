@@ -70,6 +70,8 @@ Never unload or replace executable code while a task is using it. Every task rec
 - Use seccomp and a capability allowlist where available.
 - Default-deny network access from numerical plugins.
 - The coordinator/worker transport uses authenticated private-VPC endpoints only.
+- For zero-transfer-cost admission, require the same VPC, region and Availability Zone, bidirectional direct private-IP routing, no cross-VPC, NAT/internet gateway, cross-AZ or cross-region hop, and a route/transfer-cost receipt declaring zero estimated egress cost per GB.
+- The Python admission module only checks the receipt schema and digest shape. The trusted control plane must authenticate its signature and independently verify route tables, security groups, endpoint placement and billing assumptions before issuing a fenced lease.
 - No public-IP fallback and no worker-side GitHub publishing.
 - Verify plugin hash and source revision before loading.
 - Preserve the previous known-good module for rollback.

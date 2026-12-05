@@ -10,6 +10,8 @@ T. Buckmaster and the Lean 4 formalization that accompanies it.
   - `lean/README.md` explains how the formal statements relate to Theorem 1.1, Theorem 7.1, Corollary 7.2
     and Appendix B of the paper, and where the formal proofs differ from the proofs of the paper.
   - `lean/NOTICE` says in words what each statement file contains and what is proved.
+- `moana/fleet/`: fail-closed four-slot X24 fleet preflight, including same-VPC/region/AZ, bidirectional private-route and zero-egress receipt checks. It never authorizes dispatch.
+- `moana/kernel/`: Zig user-space module lifecycle/state-machine scaffold; not an OS kernel or a deployed dynamic loader.
 
 ## The Lean package
 
