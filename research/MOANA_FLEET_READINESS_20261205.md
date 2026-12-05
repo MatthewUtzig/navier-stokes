@@ -1,9 +1,10 @@
 # Moana fleet readiness — 2026-12-05 08:02 UTC
 
-## Session target topology
-- Hub: `gary-i8g48`, ARM64, 192 CPUs reported.
-- x24 workers observed online: `ip-10-74-16-152` (96 CPUs), `ip-10-75-48-125` (64 CPUs; active Navier–Stokes checkout), `ip-10-74-16-123` (64 CPUs), `ip-10-74-16-24` (96 CPUs).
-- The research checkout is on `ip-10-75-48-125:/home/ubuntu/navier-stokes`.
+## Session target topology (corrected from the 07:56 UTC fleet handoff)
+- x48 main hub and active Navier–Stokes checkout: `ip-10-75-48-125`, ARM64, 64 CPUs reported, `/home/ubuntu/navier-stokes`.
+- Three x24 worker candidates observed online: `ip-10-74-16-152` (96 CPUs), `ip-10-74-16-123` (64 CPUs), and `ip-10-74-16-24` (96 CPUs).
+- The fourth requested x24 spare was not positively identified as online in this session.
+- `gary-i8g48` is an additional connected machine (ARM64, 192 CPUs); it was not established as the designated x48 hub and should not be used as such without a control-plane identity check.
 
 ## Moana/Kukulu readiness findings
 - The Moana fleet Python release is installed on `ip-10-74-16-152` under `/home/ubuntu/.local/lib/moana-fleet/releases/4c486b173910693bbafe191907ad44faa1435a558b70e38dfa0356feb0e3b11a`.
