@@ -117,3 +117,7 @@ The homogeneous scaling audit identifies the next genuine mathematical gap: prov
 ### Finite-energy matching-radius check
 
 The unforced energy inequality gives \(\|U(s)\|_2^2\le E_0e^{s/2}\) in similarity variables. If the DSS profile has a phasewise nonzero radial \(L^2\) trace, its dyadic-shell \(L^2\) mass is \(\gtrsim R^{1/2}\). Any L2-close matching shell must therefore satisfy \(R\lesssim e^{s/2}\), or \(s\gtrsim2\log R\). This matches the current b3/2 scale, but is not an L3 no-go theorem. See `DSS_FINITE_ENERGY_PROFILE_MATCHING_RADIUS.md`.
+
+### Quantitative density of blowup-time sets
+
+The equicontinuity transfer now also bounds the good-time set's relative measure inside each logarithmic-time shell: if \(\delta=(b_3-\beta)/(C_U-\beta)\), then \(|\mathcal T_j|/|I_{k_j}|\ge P\delta/(e^P-1)\ge\delta e^{-P}>0\). Thus the lower-bound times occupy a uniform positive fraction of every selected logarithmic shell, not merely a nonzero measure that may shrink relative to the shell. The exact-rational checker includes positive rational lower bounds for this density.

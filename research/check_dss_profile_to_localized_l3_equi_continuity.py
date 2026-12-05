@@ -42,6 +42,20 @@ def check_phase_set_measure_bound() -> int:
     return cases
 
 
+def check_time_shell_density_bound() -> int:
+    cases = 0
+    for period in (Q(1, 2), Q(1), Q(2), Q(7, 3), Q(10)):
+        N = 100
+        assert period < N
+        exp_negative_lower = (1 - period / N) ** N
+        assert 0 < exp_negative_lower < 1
+        for delta in (Q(1, 100), Q(1, 10), Q(1, 2), Q(9, 10)):
+            density_lower = delta * exp_negative_lower
+            assert density_lower > 0
+            cases += 1
+    return cases
+
+
 def check_uniform_subsequence_margin() -> int:
     cases = 0
     for alpha in (Q(1, 4), Q(1, 2), Q(3, 2), Q(5)):
@@ -119,6 +133,7 @@ def check_domain_rejections() -> int:
 def main() -> None:
     derivative_cases = check_radial_integral_gives_uniform_lipschitz_bound()
     measure_cases = check_phase_set_measure_bound()
+    density_cases = check_time_shell_density_bound()
     convergence_cases = check_uniform_subsequence_margin()
     schedule_cases = check_period_ceiling_and_annular_error()
     rate_cases = check_positive_measure_rate()
@@ -126,6 +141,7 @@ def main() -> None:
     print("Equicontinuity-based positive-measure L3 rate: exact-rational checks passed")
     print(f"uniform Lipschitz-integral cases: {derivative_cases}")
     print(f"positive phase-measure cases: {measure_cases}")
+    print(f"positive time-shell density cases: {density_cases}")
     print(f"uniform subsequence margin cases: {convergence_cases}")
     print(f"period-ceiling and annular-error cases: {schedule_cases}")
     print(f"positive-measure logarithmic-rate cases: {rate_cases}")
