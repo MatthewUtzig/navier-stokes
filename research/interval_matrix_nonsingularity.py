@@ -114,6 +114,8 @@ def certify_nonsingular(matrix: Sequence[Sequence[object]]) -> dict:
     return {
         "status": "certified" if q < 1 else "inconclusive",
         "q": q,
+        "norm": "weighted_infinity",
+        "weights": w,
         "preconditioner": r,
         "residual": tuple(residual),
         "reason": "Neumann-series bound is strictly below one" if q < 1

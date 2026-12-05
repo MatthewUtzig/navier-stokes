@@ -20,21 +20,24 @@ Use exact interval arithmetic to enclose
 \[
 B=I-R[A].
 \]
-Define the rational upper bound
+Choose positive rational weights \(w_i>0\) (the default is \(w_i=1\)) and define the induced weighted infinity norm by
 \[
-q=\max_i\sum_j\sup\{|b|:b\in B_{ij}\}.
+\|x\|_{\infty,w}=\max_i\frac{|x_i|}{w_i},\qquad
+q_w=\max_i\frac{1}{w_i}\sum_j w_j\sup\{|b|:b\in B_{ij}\}.
 \]
 If
 \[
-\boxed{q<1,}
+\boxed{q_w<1,}
 \]
-then every point matrix \(A\in[A]\) is invertible.
+then every point matrix \(A\in[A]\) is invertible. Setting all weights to one recovers the ordinary infinity-norm test.
 
 **Proof.** For every represented matrix \(A\), the interval enclosure gives
 \(\|I-RA\|_\infty\leq q<1\). Hence
 \(RA=I-(I-RA)\) is invertible by the Neumann series. Since \(R=A_0^{-1}\) is invertible, \(A\) is invertible. All calculations of \(A_0^{-1}\), interval products, absolute endpoint bounds and \(q\) are exact rational operations.
 
-This is a sufficient test, not a necessary one. If the midpoint is singular or \(q\geq1\), the result is **inconclusive**, not a proof that the true matrix is singular.
+This is a sufficient test, not a necessary one. If the midpoint is singular (and no usable preconditioner is supplied) or \(q_w\geq1\), the result is **inconclusive**, not a proof that the true matrix is singular.
+
+For example, with \(A=\begin{pmatrix}1&-10\\-1/1000&1\end{pmatrix}\) and the exact preconditioner \(R=I\), the ordinary infinity-norm bound is 10 and is inconclusive. The rational weights \(w=(100,1)\) give \(q_w=1/10<1\), certifying invertibility. This illustrates why weighted norms are useful for badly scaled certificate matrices.
 
 ## 3. Implementation and regression coverage
 
