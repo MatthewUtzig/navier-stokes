@@ -44,6 +44,19 @@ u^{3/4}.
 ]
 The exact checker verifies the factorization coefficient-by-coefficient and the simplification of the powers of 2 and 3. It also samples positive rational (a) values to guard against transcription errors; the factorization, not the samples, is the proof.
 
-## 3. Logical scope
+## 3. Exact trace-free cubic inequality
+
+For eigenvalues (x,y,-x-y), let
+[
+p=x^3+y^3-(x+y)^3,qquad q=x^2+y^2+(x+y)^2.
+]
+A direct polynomial factorization gives
+[
+oxed{q^3-6p^2
+=2(x-y)^2(x+2y)^2(2x+y)^2ge0.}
+]
+Thus (|\operatorname{tr}(S^3)|\le |S|_F^3/\sqrt6). Equality is attained when two eigenvalues coincide (including permutations), so the constant is sharp over all symmetric trace-free (3\times3) matrices. The companion checker verifies this polynomial identity with exact rational polynomial arithmetic.
+
+## 4. Logical scope
 
 This audit verifies only the one-variable minimization and constant simplification used by the conditional periodic-profile barrier. It does not verify the PDE integrations by parts, the Betchov identity, the sharp Sobolev constant, profile hypotheses, or the tracking theorem. It does not prove a profile exists or that Navier–Stokes blows up.
