@@ -247,3 +247,8 @@ Run the regression with:
 ## Fully explicit Sobolev-four DSS local floor
 - [Explicit Sobolev constant and fully explicit DSS enstrophy floor](DSS_PROFILE_EXPLICIT_SOBOLEV4_LOCAL_FLOOR_20261205.md) proves the conservative vector Sobolev constant C_S=4 from the L1 Sobolev/Loomis–Whitney inequality, removing the free Sobolev input from the witness-to-local-gradient bound.
 - Exact-rational checker: check_dss_profile_sobolev4_local_floor.py.
+
+
+## Explicit physical gradient blow-up rate
+- [Explicit two-sided physical gradient blow-up rate from a DSS profile witness](DSS_EXPLICIT_PHYSICAL_GRADIENT_BLOWUP_RATE_20261205.md) combines the explicit profile enstrophy floor with the exact similarity change of variables to produce conditional lower and upper `(T-t)^(-1/4)` constants.
+- Exact-rational/dyadic checker: `check_dss_explicit_physical_gradient_rate.py`.
