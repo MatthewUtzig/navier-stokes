@@ -1,67 +1,87 @@
-# Explicit axisymmetric test of the spherical pressure Fredholm gate
+# Corrected exact pressure solve for the axisymmetric homogeneous swirl family
 
-**Date:** 2026-12-05  
-**Parent:** `SPHERICAL_PRESSURE_FREDHOLM_COMPATIBILITY.md`  
-**Status:** exact evaluation on a smooth divergence-free homogeneous tail; this is a compatibility test, not a profile construction.
+**Correction to commit 7e7212e / 778f143 (2026-12-05):** the earlier swirl calculation used an incorrect sign in the contraction \(\operatorname{tr}(M_A^2)\). The derivative matrix itself was correct; its off-diagonal products were multiplied with the wrong sign. The exact calculation below supersedes the earlier formula and retracts the claimed nonzero Fredholm projection and degree -3 divergence obstruction.
 
-## 1. A smooth swirl family
+## 1. Family and derivative matrix
 
-Let (r=|y|), (n=y/r), and use spherical coordinates ((r,\theta,\phi)). Consider
+Let
 \[
 a(y)=r^{-1}A(n),\qquad
-A(n)=f(\theta)e_\phi,\qquad
-f(\theta)=\sin\theta(1+\alpha\cos\theta),
+A=f(\theta)e_\phi,\qquad
+f(\theta)=\sin\theta(1+\alpha\cos\theta).
 \]
-with real parameter \(\alpha\). This is smooth as a vector field on the sphere: the factor \(\sin\theta e_\phi\) is the smooth azimuthal rotation field, and the remaining factor is smooth. It is divergence-free because it is axisymmetric, purely azimuthal, and independent of \(\phi\).
+This is smooth on \(S^2\) and divergence-free. In the orthonormal spherical frame,
+\[
+M_A=
+\begin{pmatrix}
+0&0&-f\\
+0&0&-f\cot\theta\\
+-f&f'&0
+\end{pmatrix}.
+\]
+Hence
+\[
+\boxed{G_A=\operatorname{tr}(M_A^2)=2f(f-\cot\theta f').}
+\]
+With \(c=\cos\theta\), this becomes
+\[
+G_A(c)=-2(1+\alpha c)(3\alpha c^3-2\alpha c+2c^2-1),
+\]
+or
+\[
+G_A=2+6\alpha c+(4\alpha^2-4)c^2-10\alpha c^3-6\alpha^2c^4.
+\]
 
-In the orthonormal spherical frame, the derivative matrix (M_A) from the parent note has columns
-\[
-M_A e_r=-f e_\phi,\quad
-M_A e_\theta=f' e_\phi,\quad
-M_A e_\phi=-f e_r-f\cot\theta e_\theta.
-\]
-Therefore
-\[
-G_A=\operatorname{tr}(M_A^2)
-=-2f(f+\cot\theta f').
-\]
-Writing (c=\cos\theta) and substituting the chosen (f) gives
-\[
-f+\cot\theta f'=\frac{1+\alpha c^3}{\sin\theta},
-\qquad
-\boxed{G_A(c)=-2(1+\alpha c)(1+\alpha c^3).}
-\]
+## 2. The degree-one Fredholm projection actually vanishes
 
-## 2. Exact degree-one projection
-
-The only possibly nonzero dipole is the axial one, by rotational symmetry:
-\[
-\int_{S^2}G_A n_x\,dS=
-\int_{S^2}G_A n_y\,dS=0.
-\]
-Using (dS=2\pi\,dc) after azimuthal integration,
+By axisymmetry, the x- and y-dipole projections vanish. The axial projection is
 \[
 \begin{aligned}
 \int_{S^2}G_A n_z\,dS
-&=-4\pi\int_{-1}^{1}(1+\alpha c)(1+\alpha c^3)c\,dc\\
-&=-4\pi\left(\frac{2\alpha}{3}+\frac{2\alpha}{5}\right)\\
-&=\boxed{-\frac{64\pi}{15}\alpha}.
+&=2\pi\int_{-1}^{1}G_A(c)c\,dc\\
+&=2\pi\left(6\alpha\frac{2}{3}-10\alpha\frac{2}{5}\right)=0.
 \end{aligned}
 \]
-Thus the Fredholm condition for ((\Delta_{S^2}+2)Q=-G_A) holds in this family if and only if \(\alpha=0\).
+Thus this entire family passes the degree-one Fredholm condition for every real \(\alpha\). The earlier claimed value \(-64\pi\alpha/15\) was erroneous and must not be used.
 
-- For \(\alpha\ne0\), no smooth degree-(-2) homogeneous pressure coefficient (Q) solves the leading pressure Poisson equation for this velocity tail.
-- For \(\alpha=0\), (G_A=-2) is constant, so the correctly signed equation has (Q=1) as one solution; the degree-one gauge freedom remains and later profile/correction equations still need checking.
+## 3. Explicit pressure coefficient
 
-## 3. Interpretation
+The pressure equation is
+\[
+-\Delta q=r^{-4}G_A,\qquad q=r^{-2}Q(c),
+\]
+so
+\[
+\left(\frac{d}{dc}\left((1-c^2)\frac{d}{dc}\right)+2\right)Q=-G_A.
+\]
+A polynomial solution is
+\[
+\boxed{Q(c)=-c^2-\alpha c^3+\frac{3\alpha}{5}c-\frac{\alpha^2}{3}c^4.}
+\]
+As expected, the solution remains free up to addition of the degree-one gauge term \(h c\). The exact checker verifies the differential equation coefficient-by-coefficient over rational arithmetic for several rational \(\alpha\).
 
-This gives an explicit smooth, divergence-free, axisymmetric swirl family for which the pressure Fredholm obstruction is nontrivial. It verifies concretely that divergence-free structure alone does not force the three degree-one projections to vanish. The parameter \(\alpha\) measures an odd-in-(c) perturbation that creates a nonzero axial dipole in the quadratic pressure source.
+## 4. Why the proposed degree -3 divergence gate is not independent
 
-This does **not** establish that the actual Alpöge–Buckmaster profile has this asymptotic tail, nor that the \(\alpha=0\) member extends to a full solution. The next decisive task is to extract the actual leading angular coefficient from the profile/certificate and evaluate its three projections, then impose the degree-(-3) correction-divergence condition.
+For any sufficiently smooth divergence-free leading field \(a\) and pressure satisfying
+\[
+-\Delta q=\partial_i a_j\,\partial_j a_i,
+\]
+the forced correction
+\[
+C_*=(a\cdot\nabla)a+\nabla q-\Delta a
+\]
+obeys
+\[
+\begin{aligned}
+\nabla\cdot C_*
+&=\partial_i a_j\,\partial_j a_i+\Delta q-\Delta(\nabla\cdot a)\\
+&=\partial_i a_j\,\partial_j a_i-\partial_i a_j\,\partial_j a_i=0.
+\end{aligned}
+\]
+Therefore the degree -3 divergence condition follows automatically from the leading pressure Poisson equation (provided all differentiations and asymptotic remainders are justified). It is not an independent compatibility gate. A separate obstruction may still arise from periodicity, boundary matching, solvability of the next profile equation, or remainder estimates.
 
-## 4. Reproduction
+## 5. Research conclusion
 
-Run:
-`python3 -B research/check_spherical_pressure_swirl_family.py`.
+The explicit swirl family does not provide a pressure-Fredholm obstruction. It is a useful exact positive control: the l=1 projections cancel, and the angular pressure can be solved explicitly. The key improvement is identifying that the previously proposed second divergence gate is algebraically redundant once the pressure equation is imposed consistently.
 
-The checker uses exact rational polynomial integration for the angular factor and verifies the coefficient (-64\alpha/15) after dividing out \(\pi\).
+This does not construct a full discretely self-similar profile or establish blow-up. The next useful task is to test genuinely independent conditions at the next order: the degree -3 profile equation's non-divergence components, pressure gauge/normalization, and decay/regularity matching.
