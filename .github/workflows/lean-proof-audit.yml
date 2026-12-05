@@ -29,7 +29,7 @@ jobs:
       run:
         working-directory: lean
     env:
-      LEAN_NUM_THREADS: "2"
+      LEAN_NUM_THREADS: "1"
     steps:
       - name: Check out source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -39,7 +39,6 @@ jobs:
         with:
           auto-config: false
           build: true
-          build-args: "-j 2"
           test: false
           use-mathlib-cache: true
           lake-package-directory: lean
