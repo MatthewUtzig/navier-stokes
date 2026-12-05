@@ -244,6 +244,44 @@ The last function is decreasing in \(h>0\). Thus the Kato-type interior
 smoothing input in PR #597 is obtained with \(C_2=8\) and the explicit
 positive lifespan constant \(c_0=(32C_B)^{-4}\).
 
+The same fixed-point estimate also gives the first-derivative bound.
+For local elapsed time (sigma=t-t_n) and
+(|u(t_n)|_6le M	au_n^{-1/4}),
+[
+|
+abla_xu(t)|_6
+le rac{8M	au_n^{-1/4}}{sqrt{
+usigma}}.
+]
+On the interior similarity window (s=s_n+h), where
+(sigma=	au_n(1-e^{-h})) and (	au=	au_ne^{-h}), this becomes
+[
+|
+abla_yU(s_n+h)|_6
+le rac{8M}{sqrt{
+u}},
+rac{e^{-3h/4}}{sqrt{1-e^{-h}}}.
+]
+Since (|operatorname{curl}U|lesqrt2|
+abla U|), Hölder on
+(B_{2R}) gives the uniform local curl bound
+[
+oxed{
+sup_{hin[delta/2,delta]}
+|operatorname{curl}U(s_n+h)|_{L^2(B_{2R})}
+le
+rac{8sqrt2,M}{sqrt{
+u}}
+left(rac{32pi}{3}
+ight)^{1/3}R,
+rac{e^{-3delta/8}}{sqrt{1-e^{-delta/2}}}.
+}
+]
+The right-hand side is independent of (n). The scalar factor
+(e^{-3h/4}(1-e^{-h})^{-1/2}) is decreasing for (h>0), so its
+maximum on the window occurs at (h=delta/2). This is the explicit
+(C_R) used in the companion local curl-energy/BKM transfer.
+
 ## 7. Scope and remaining obligations
 
 This proves a local \(L^6\) mild fixed point and its weighted second-derivative
