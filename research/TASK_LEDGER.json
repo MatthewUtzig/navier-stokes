@@ -27,7 +27,10 @@
       "id": "NS-03",
       "priority": "P0",
       "title": "Audit Lean theorem correspondence, axioms, and reproducibility",
-      "status": "unclaimed"
+      "status": "in_progress_review",
+      "pr": 761,
+      "notes": "PR 761 adds the theorem-scope crosswalk, a clean Lean build workflow, and curated axiom-output/comparator-coverage tests. Ten Python tests pass; clean Lean build and actual axiom replay remain pending GitHub Actions."
+
     },
     {
       "id": "NS-04",
