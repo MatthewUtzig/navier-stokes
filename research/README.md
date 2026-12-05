@@ -407,6 +407,10 @@ Run the regression with:
 - The global tracking-to-BKM estimate uses the homogeneous Hodge identity to obtain `||curl E||_2 = ||grad E||_2` for divergence-free tracking error, replacing the previous coarse `sqrt(2)`/`3/2` constant by `1`.
 - The exact-rational checker bounds the per-period curl-error integral from the tracking constant, period and exponential-decay envelope; regression tests verify the improved `2/3` error-budget factor.
 
+## Physical DSS mixed-norm period-sum audit
+
+- [DSS_PHYSICAL_MIXED_NORM_PERIOD_SUM_20261205.md](DSS_PHYSICAL_MIXED_NORM_PERIOD_SUM_20261205.md) — exact period decomposition of physical mixed norms under backward similarity variables; classifies terminal-time integrability by the scaling exponent and includes relative periodicity under orthogonal spatial monodromy.
+- [check_dss_physical_mixed_norm_period_sum.py](check_dss_physical_mixed_norm_period_sum.py) — exact-rational regression for critical velocity/gradient exponents, geometric period sums, and orthogonal invariance. It does not verify a PDE profile or construct blow-up.
 
 ## DSS gradient blow-up phase audit
 
