@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "coordinator": {
+    "host": "x48",
+    "vpc_id": null,
+    "private_ip": null,
+    "max_jobs": 1,
+    "cpu_slots": 1
+  },
+  "network_policy": {
+    "allow_public_egress": false,
+    "allowed_path_kinds": [
+      "same_vpc",
+      "vpc_peering",
+      "transit_gateway"
+    ],
+    "require_private_route_verified": true
+  },
+  "resource_policy": {
+    "min_ready_workers": 4,
+    "max_parallel_workers": 2,
+    "per_job_cpu_slots": 2,
+    "per_job_io_slots": 1,
+    "per_job_memory_gib": 8,
+    "coordinator_max_jobs": 1,
+    "coordinator_cpu_slots": 1,
+    "heartbeat_ttl_seconds": 60,
+    "worker_min_cpu_cores": 24,
+    "cpu_psi_avg10_max": 20,
+    "io_psi_avg10_max": 10,
+    "io_full_psi_avg10_max": 5,
+    "coordinator_memory_reserve_gib": 16
+  },
+  "workers": [
+    {
+      "name": "x24-1",
+      "worker_id": null,
+      "status": "unregistered",
+      "private_ip": null,
+      "vpc_id": null,
+      "network_path": {
+        "kind": "same_vpc",
+        "route_id": null,
+        "private_route_verified": false,
+        "public_egress": null
+      },
+      "auth_ref": null,
+      "heartbeat_age_seconds": null,
+      "cpu_cores": 24,
+      "free_memory_gib": null,
+      "cpu_psi_avg10": null,
+      "io_psi_avg10": null,
+      "role": "profile-pressure"
+    },
+    {
+      "name": "x24-2",
+      "worker_id": null,
+      "status": "unregistered",
+      "private_ip": null,
+      "vpc_id": null,
+      "network_path": {
+        "kind": "same_vpc",
+        "route_id": null,
+        "private_route_verified": false,
+        "public_egress": null
+      },
+      "auth_ref": null,
+      "heartbeat_age_seconds": null,
+      "cpu_cores": 24,
+      "free_memory_gib": null,
+      "cpu_psi_avg10": null,
+      "io_psi_avg10": null,
+      "role": "certificate-interval"
+    },
+    {
+      "name": "x24-3",
+      "worker_id": null,
+      "status": "unregistered",
+      "private_ip": null,
+      "vpc_id": null,
+      "network_path": {
+        "kind": "same_vpc",
+        "route_id": null,
+        "private_route_verified": false,
+        "public_egress": null
+      },
+      "auth_ref": null,
+      "heartbeat_age_seconds": null,
+      "cpu_cores": 24,
+      "free_memory_gib": null,
+      "cpu_psi_avg10": null,
+      "io_psi_avg10": null,
+      "role": "log-periodic-numerics"
+    },
+    {
+      "name": "x24-4",
+      "worker_id": null,
+      "status": "unregistered",
+      "private_ip": null,
+      "vpc_id": null,
+      "network_path": {
+        "kind": "same_vpc",
+        "route_id": null,
+        "private_route_verified": false,
+        "public_egress": null
+      },
+      "auth_ref": null,
+      "heartbeat_age_seconds": null,
+      "cpu_cores": 24,
+      "free_memory_gib": null,
+      "cpu_psi_avg10": null,
+      "io_psi_avg10": null,
+      "role": "independent-review"
+    }
+  ]
+}
