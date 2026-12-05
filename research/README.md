@@ -681,11 +681,15 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - [P versus NP bridge audit](P_NP_TO_NAVIER_STOKES_BLOWUP_BRIDGE_AUDIT_20261205.md) finds no direct implication for continuum blow-up. P=NP could accelerate finite Galerkin/constraint searches only after an independent, checkable approximation-to-PDE bridge is proved.
 
-- [Divergence-free cutoff annulus scaling](DSS_DIVERGENCE_FREE_CUTOFF_ANNULUS_SCALING_20261205.md) shows that a vector-potential cutoff adds an O(R^-1) annular correction for a 1/r tail; its energy is O(R) and its order-m stress contribution is O(R^(m+1)), the same scale as the free pressure moments. The cutoff gauge/profile and PDE residual therefore must be controlled.
+- [Divergence-free cutoff annulus scaling](DSS_DIVERGENCE_FREE_CUTOFF_ANNULUS_SCALING_20261205.md) gives an explicit smooth vector potential for the leading axisymmetric swirl field and its exactly solenoidal cutoff. The annular correction is O(R^-1), with O(R) energy and O(R^(m+1)) stress moments. The leading cutoff's rank-three and rank-five STF moments vanish by equatorial parity; higher-order cross terms still require calculation.
+- [Fixed-physical-radius cutoff identity](DSS_FIXED_PHYSICAL_CUTOFF_SIMILARITY_RESIDUAL_20261205.md) shows that the time-dependent similarity cutoff cancels the drift term exactly. Local annular diffusion/nonlinearity defects are O(R^-3) (L2 size O(R^-3/2)); nonlocal pressure matching remains the principal unresolved residual.
+- [Pressure multipole renormalization hierarchy](DSS_PRESSURE_MULTIPOLE_RENORMALIZATION_HIERARCHY_20261205.md) separates each global STF coefficient into outer-cutoff power terms, a resonant logarithm, and a finite part. The logarithm occurs exactly at the local resonance order; cancellation removes it but does not set the free global multipole to zero.
 - Exact exponent companion: `check_dss_divergence_free_cutoff_scaling.py`; tests: `test_dss_divergence_free_cutoff_scaling.py`.
 
-- [Alternating axisymmetric parity of free pressure modes](DSS_AXISYMMETRIC_ALTERNATING_PARITY_PRESSURE_MODES_20261205.md) shows that, within the generated parity class, the free odd resonant harmonic is excluded at even pressure orders (including the r^-6 P5 mode); odd-order free modes remain compatible but are not forced.
+- [Alternating axisymmetric parity of free pressure modes](DSS_AXISYMMETRIC_ALTERNATING_PARITY_PRESSURE_MODES_20261205.md) is a conditional invariant-subspace result only. The explicit viscous first correction has J1=2 nu sigma-alpha sigma c, so the assumed parity class fails for nonzero nu*sigma; the r^-6 P5 coefficient is not thereby excluded for the actual swirl profile. See the [first-correction audit](DSS_FIRST_CORRECTION_L3_RESONANCE_AUDIT_20261205.md).
 - Exact-rational companion: `check_dss_axisymmetric_alternating_parity.py`; tests: `test_dss_axisymmetric_alternating_parity.py`.
+
+- [First global STF matching moments](DSS_FIRST_GLOBAL_STF_MATCHING_20261205.md) computes the exact a×C rank-three and rank-five angular contractions. At the l=3 cancellation ratio the rank-three log moment vanishes, but the rank-five power moment remains nonzero; this identifies the P5 outer-matching term rather than discarding it by the conditional parity argument.
 
 ## Next-order axisymmetric pressure selection rule
 
@@ -728,3 +732,20 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [All vector-harmonic types can feed the first D19 pressure resonance](DSS_D19_VECTOR_TYPE_PRESSURE_COUPLINGS_20261205.md) derives the distinct inversion-parity filters for P-P/T-T versus P-T and gives exact divergence-free model pairs with nonzero projection in all three sectors at (L,M,N)=(39,38,0).
 - Exact Gaussian-rational companion: check_dss_d19_vector_type_pressure_couplings.py. It verifies divergence-free P/T modes, D19/Floquet and triangle constraints, half-turn compatibility, three nonzero couplings, and two parity-forbidden zero projections.
 - Scope: model-pair and selection-rule result only. The actual profile coefficients, complete order-19 sum, certified tail bounds, and numerical certificate remain outstanding.
+
+
+## 2026-12-05 — D19 resonant pressure stress-multipole improvements
+
+- \`DSS_D19_RESONANT_PRESSURE_STRESS_MULTIPOLE_IDENTITY_20261205.md\`: exact divergence-free stress/Hessian identity, ordered-mode formula for the complete order-19 coefficient, and exact model-pair coefficient \(6403/210\).
+- \`check_dss_d19_pressure_stress_multipole.py\`: separate exact-rational stress-Hessian calculation for the (9,10) poloidal model pair.
+- \`DSS_D19_STRESS_MULTIPOLE_SPECTRAL_TAIL_BOUND_20261205.md\`: explicit \(C_H=76\sqrt{1370}\) and angular/Floquet Fourier truncation bounds, including the nonvanishing test \(|\mathcal R_{N,M}|>E_{N,M}\).
+- \`check_dss_d19_stress_multipole_tail_bound.py\`: exact-integer verification of the uniform Hessian constant.
+
+## Log-periodic DSS far-field and critical-\(L^3\) transfer
+
+- [Identity-period log-periodic far-field profile](DSS_LOG_PERIODIC_FAR_FIELD_PROFILE_20261205.md) derives a nonzero Lipschitz \(r^{-1}\) coefficient \(F(\log r-s/2,\theta)\) with an \(O(r^{-7/5})\) remainder from the \(H^{-1}\)-to-\(L^\infty\) characteristic argument. Its trace coefficient is period-averaged \(L_{\rm av}\).
+- [Fixed-phase log-shell trace](DSS_FIXED_PHASE_LOG_SHELL_TRACE_FROM_LOG_RADIUS_TRANSPORT_20261205_GPT62.md) upgrades the phase-averaged trace to every physical phase for any orthogonal relative return map, under its stated pointwise profile and pressure-gradient tails. It yields a uniform \(L^2\) log-shell floor, an annular \(L^3\) floor, and an all-phase profile \(L^3\) tail.
+- [Relative-orthogonal \(H^{-1}\) log-cylinder tail](DSS_RELATIVE_ORTHOGONAL_HMINUS1_LOG_RADIUS_TAIL_20261205_GPT62.md) extends the \(H^{-1}\) tail argument to orthogonal monodromy under explicit slab bounds, without requiring the pointwise pressure-gradient estimate used by the preceding fixed-phase argument. Its trace coefficient is period-integrated \(L_{\rm int}\).
+- [Half-period rotation doubles the DSS critical-\(L^3\) shell density](DSS_HALF_PERIOD_ROTATION_DOUBLES_L3_SHELL_DENSITY.md) uses the exact \(\pi/19\) half-period screw symmetry to halve the log-shell spacing and double the explicit lower-bound coefficient. It remains conditional on profile existence, positive trace, far-field control, and the stated tracking estimate.
+- Exact-rational regression: check_dss_half_period_rotation_l3_shell_density.py; run python3 -B -W error research/check_dss_half_period_rotation_l3_shell_density.py. It checks algebraic constants and exponents, not the PDE hypotheses or numerical certificate.
+- The candidate-class strict positivity \(L_{\rm av}>0\) is supplied conditionally by the zero-trace/ESS exclusion audit (DSS_ZERO_TRACE_EXCLUSION_SUITABLE_WEAK_ESS_20261205.md). The identity-period note uses \(L_{\rm av}\); the fixed-phase and relative-\(H^{-1}\) notes use \(L_{\rm int}=P L_{\rm av}\). These results do not verify the missing numerical certificate or independently establish the full blow-up claim.

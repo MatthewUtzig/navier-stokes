@@ -19,8 +19,23 @@ def parity_field(rng,n):
     maxg=1 if n==1 else 2*n-2
     return random_parity_poly(rng,maxf,pf),random_parity_poly(rng,maxg,pg),random_parity_poly(rng,maxg,pg)
 
+def leading_stress_moment_parity(rng):
+    # Leading cutoff: u_r odd, scalar G/J even; h*G and h*J are
+    # the polar/azimuthal spherical components.
+    ur=random_parity_poly(rng,5,1)
+    G=random_parity_poly(rng,4,0)
+    J=random_parity_poly(rng,4,0)
+    uz=add(mul(ur,{1:F(1)}),scale(h2(G),F(-1)))
+    u2=add(mul(ur,ur),h2(add(mul(G,G),mul(J,J))))
+    c={1:F(1)}; c2={2:F(1)}; c3={3:F(1)}
+    k3=add(add(scale(mul(mul(uz,uz),c),F(5,2)),scale(mul(uz,ur),F(-1))),scale(mul(u2,c),F(-1,2)))
+    k5=add(add(add(scale(mul(mul(mul(uz,uz),c),c2),F(21,4)),scale(mul(mul(mul(uz,ur),c2),{0:F(1)}),F(-21,4))),scale(mul(u2,c3),F(-7,8))),add(add(scale(mul(uz,ur),F(3,4)),scale(mul(u2,c),F(3,8))),scale(mul(mul(ur,ur),c),F(3,4))))
+    assert parity(k3)==1
+    assert parity(k5)==1
+
 def check(max_order=10):
     rng=random.Random(20261205)
+    leading_stress_moment_parity(rng)
     for n in range(1,max_order+1):
         x=parity_field(rng,n)
         s0=cross0(n,F(2,3),F(-1,4),x)

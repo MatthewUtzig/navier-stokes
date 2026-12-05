@@ -17,3 +17,12 @@
 - Extended the identity to opposite logarithmic-radius Fourier modes, giving a gradient-free representation of the complete D19 order-19, (L=39), (m=38), zero-frequency pressure coefficient.
 - Added a separate exact-rational stress-Hessian checker, sharing the existing polynomial arithmetic helpers but using a different contraction identity from the gradient-matrix calculation. It recovers (C=6403/210) from the stress moment for the (9,10) poloidal model pair and computes the associated pressure-log coefficient (C/79=6403/16590).
 - This improves the certificate-facing computation by replacing profile-gradient contractions with profile-value/stress-Hessian contractions. It does not evaluate the actual certificate coefficients or prove that the full resonant sum is nonzero.
+
+
+## 2026-12-05 — D19 stress-multipole spectral truncation theorem
+
+- Computed the Cartesian Hessian of \(H_{39,38}=z(x+iy)^{38}\) and proved the uniform bound \(\sup_{S^2}\|D^2H\|_F\leq76\sqrt{1370}\).
+- Derived explicit \(O((N+1)^{-\alpha})\) angular spectral-tail and \(O((1+\xi_{M+1}^2)^{-\alpha/2})\) log-periodic Fourier-tail bounds for the ordered stress-multipole coefficient.
+- Combined the bounds over all 20 ordered radial splits \(a+b=19\) to obtain a finite approximation plus certified tail \(E_{N,M}\).
+- Established the exact nonvanishing criterion \(|\mathcal R_{N,M}|>E_{N,M}\Rightarrow\mathcal R_{39,38}^{(0)}\neq0\).
+- Added an exact-integer checker for the Hessian constant. The theorem is conditional on profile-coefficient Sobolev norms; those norms and the finite truncated coefficient remain to be extracted from the certificate.

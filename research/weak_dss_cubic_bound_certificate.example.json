@@ -1,0 +1,7 @@
+{
+  "certificate_available": false,
+  "note": "Synthetic empty template only. Replace endpoints with outward-certified certificate values before replay.",
+  "C_upper": null,
+  "A_lower": null,
+  "B_lower": null
+}

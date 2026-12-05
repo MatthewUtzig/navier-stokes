@@ -70,9 +70,15 @@ For the joint bound, put \(x=A/B>0\). Rearranging (*) gives
  \frac{3^{3/4}}{4\pi\sqrt6}C^{3/4}
  \frac{x^{3/4}}{3x/4+3/16}.
 \]
-The last factor has its global maximum at \(x=3/4\), with value
+Put \(t=4x\). The optimizer is certified without numerical calculus by the exact factorization
+\[
+ \frac43\left(\frac{3x}{4}+\frac3{16}\right)^4-x^3
+ =\frac{(4x-3)^2\bigl(27(4x)^2+14(4x)+3\bigr)}{16384}\ge0.
+\]
+For \(x>0\), the quadratic factor is positive, and equality occurs exactly at \(x=3/4\). Hence
 \[
  \max_{x>0}\frac{x^{3/4}}{3x/4+3/16}
+ =\left(\frac43\right)^{1/4}
  =\frac43\left(\frac34\right)^{3/4}.
 \]
 At \(x=3/4\), the right-hand side simplifies exactly to \(C^{3/4}/(4\pi)\). Raising to the fourth power gives \(B\le C^3/(256\pi^4)\).

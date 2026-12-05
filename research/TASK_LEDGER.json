@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "canonical_repository": "MatthewUtzig/navier-stokes",
+  "integration_branch": "main",
+  "tasks": [
+    {
+      "id": "NS-01",
+      "priority": "P0",
+      "title": "Obtain and verify Appendix B certificate artifact",
+      "status": "blocked_missing_external_artifact",
+      "notes": "Public-source survey on 2026-12-05 found no upstream release assets, no certificate file, no newer upstream main commit after 2026-11-20, and no response on upstream issue 9. The Appendix B artifact remains unavailable; certificate reproduction cannot begin."
+    },
+    {
+      "id": "NS-02",
+      "priority": "P0",
+      "title": "Complete independent interval-verifier soundness and predicate coverage",
+      "status": "in_progress_review",
+      "pr": 751,
+      "related_prs": [
+        724,
+        744,
+        751
+      ],
+      "notes": "PR 724 was closed unmerged after review found an undefined weight variable, an unweighted residual norm, and a preconditioner/example mismatch. Corrected weighted exact-rational implementation and regression coverage were integrated by PR 751 (main commit aff64659). PR 744 supplies the V-matrix companion adapter. The explicit q_infinity=10, q_weighted=1/10 example was independently recomputed. A clean-environment rerun of the repository unittest command remains outstanding, and no real Appendix B matrix or certificate is available."
+    },
+    {
+      "id": "NS-03",
+      "priority": "P0",
+      "title": "Audit Lean theorem correspondence, axioms, and reproducibility",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-04",
+      "priority": "P0",
+      "title": "Construct or independently certify a nonzero exact DSS profile",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-05",
+      "priority": "P1",
+      "title": "Prove D19 nonlinear convergence and solvability",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-06",
+      "priority": "P0",
+      "title": "Certify Floquet spectrum and stable-manifold construction",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-07",
+      "priority": "P0",
+      "title": "Complete smooth finite-energy initial-data reconstruction",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-08",
+      "priority": "P0",
+      "title": "Close DSS zero-trace ESS exclusion for smooth and weak profile classes",
+      "status": "conditional_merged",
+      "pr": 717,
+      "notes": "PR 491 merged after the physical clock correction s=-log(T-t) from PR 646. PR 717 extends strict positive radial trace to the literal WeakPeriodicSimilarityProfileExists class, derives a suitable weak physical reconstruction, local L3 essential-sup divergence, and q=6 time concentration |E_R| >= c log(R)/R^(7/2). This is conditional on a nontrivial weak profile; it does not construct one or replay Appendix B. The every-phase bound uses the periodic energy ODE/Fatou argument; a separate uniform phase modulus is not required.",
+      "related_prs": [
+        491,
+        646,
+        717
+      ]
+    },
+    {
+      "id": "NS-09",
+      "priority": "P1",
+      "title": "Close Q2 pressure and strain feedback on an actual PDE trajectory",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-10",
+      "priority": "P1",
+      "title": "Close Q4 localized vortex-compression feedback",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-11",
+      "priority": "P1",
+      "title": "Close Q5 moving-core mass, pressure, and Riccati/Fisher feedback",
+      "status": "in_progress_model_side",
+      "notes": "Sharp anisotropic, affine-covariant, covariance-ellipsoid localized, and Schur-complement cross-covariance floors staged; general covariance evolution and determinant-clock identity staged. Actual lifted Q5 source/gradient covariance bounds and PDE feedback remain open."
+    },
+    {
+      "id": "NS-12",
+      "priority": "P0",
+      "title": "Reconcile Moana roles, route, leases, resource gates, and task manifests",
+      "status": "blocked_admission",
+      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, Kūkülü lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
+    },
+    {
+      "id": "NS-13",
+      "priority": "P0",
+      "title": "Add exact rational interval semantics reference for certificate verifier audits",
+      "status": "staged_unpublished"
+    },
+    {
+      "id": "NS-14",
+      "priority": "P0",
+      "title": "Publish canonical master instructions, task ledger, and proof dependency graph",
+      "status": "merged",
+      "pr": 732,
+      "notes": "Merged into main on 2026-12-05. Canonical master instructions, task ledger, and proof dependency graph are published; this refresh reconciles subsequent merges."
+    },
+    {
+      "id": "NS-15",
+      "priority": "P0",
+      "title": "Audit DSS logarithmic-time normalization and phase-uniformity step",
+      "status": "in_progress_review",
+      "pr": 733,
+      "notes": "Open audit PR requires revision. PR 491 final merged state uses s=-log(T-t); PR 717 supplies the weak-profile periodic energy ODE/Fatou route and does not require a uniform phase modulus. Master integration comments are posted on PR 733."
+    },
+    {
+      "id": "NS-16",
+      "priority": "P1",
+      "title": "Audit weak DSS enstrophy and Betchov matrix signs",
+      "status": "merged_R2",
+      "pr": 738,
+      "notes": "PR 738 merged. The matrix decomposition and sign/factor identities passed 9,375 exact-rational matrix cases in an independent local check. This is an algebra/sign audit, not a proof of profile existence or the full weak PDE identity."
+    },
+    {
+      "id": "NS-17",
+      "priority": "P0",
+      "title": "Implement weighted exact interval Neumann verifier primitive",
+      "status": "merged_partial",
+      "pr": 751,
+      "notes": "PR 751 merged the positive-rational weighted infinity norm, exact interval example, and regression tests. The explicit q_infinity=10 and q_weighted=1/10 result was independently recomputed. The PR description still records a clean-environment unittest rerun as outstanding; actual Appendix B certificate verification remains blocked by missing data."
+    },
+    {
+      "id": "NS-18",
+      "priority": "P0",
+      "title": "Independently audit and correct the Sobolev-absorbed DSS Caccioppoli energy coefficient",
+      "status": "merged_R1",
+      "branch": "research/NS-18-dss-caccioppoli-factor-two-20261205",
+      "base_sha": "6e1569bddadf68dfe700000ad8cd8ea1f0eb17c7",
+      "notes": "PR 757 records the corrected one-half gradient coefficient and exact-rational absorption budget. The qualitative L(3,2) to BKM limit remains conditional; this is not a blow-up theorem.",
+      "pr": 757
+    }
+  ],
+  "evidence_levels": [
+    "R0",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit"
+}

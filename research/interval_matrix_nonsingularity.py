@@ -1,10 +1,4 @@
-"""Exact-rational sufficient test for nonsingularity of an interval matrix.
-
-Given a square interval matrix A, form its exact rational midpoint A0 and
-R = A0^{-1}. If ||I - R A||_infinity < 1 for the full interval enclosure,
-then every point matrix represented by A is nonsingular (Neumann series).
-A failed test is inconclusive, never a proof of singularity.
-"""
+"""Exact-rational sufficient test for nonsingularity of an interval matrix."""
 from fractions import Fraction
 from typing import Sequence
 
@@ -14,7 +8,7 @@ Matrix = tuple[tuple[Interval, ...], ...]
 
 def _q(value: object) -> Fraction:
     if isinstance(value, bool) or isinstance(value, float):
-        raise TypeError("use exact integers, Fractions, or rational strings; floats are forbidden")
+        raise TypeError("exact integers, Fractions, or rational strings required")
     if isinstance(value, Fraction):
         return value
     if isinstance(value, int):
@@ -27,7 +21,7 @@ def _q(value: object) -> Fraction:
 def _entry(value: object) -> Interval:
     if isinstance(value, (tuple, list)):
         if len(value) != 2:
-            raise ValueError("an interval entry must have exactly two endpoints")
+            raise ValueError("interval entry needs two endpoints")
         lo, hi = _q(value[0]), _q(value[1])
     else:
         lo = hi = _q(value)
@@ -54,11 +48,10 @@ def _inverse(a: tuple[tuple[Fraction, ...], ...]):
         scale = aug[col][col]
         aug[col] = [x / scale for x in aug[col]]
         for r in range(n):
-            if r == col:
-                continue
-            factor = aug[r][col]
-            if factor:
-                aug[r] = [x - factor * y for x, y in zip(aug[r], aug[col])]
+            if r != col:
+                factor = aug[r][col]
+                if factor:
+                    aug[r] = [x - factor * y for x, y in zip(aug[r], aug[col])]
     return tuple(tuple(row[n:]) for row in aug)
 
 
@@ -79,27 +72,22 @@ def _abs_bound(x: Interval) -> Fraction:
     return max(abs(x[0]), abs(x[1]))
 
 
-def certify_nonsingular(matrix: Sequence[Sequence[object]]) -> dict:
-    """Return a sound sufficient nonsingularity certificate for an interval box.
-
-    certified is true only if an exact rational Neumann-series bound is < 1.
-    inconclusive means the supplied enclosure/preconditioner did not certify
-    nonsingularity; it does not mean that the represented matrix is singular.
-    """
+def certify_nonsingular(matrix: Sequence[Sequence[object]],
+                        weights: Sequence[object] | None = None) -> dict:
+    """Exact weighted-Neumann certificate; q is the induced weighted norm bound."""
     a = normalize(matrix)
     n = len(a)
-    midpoint = tuple(
-        tuple((lo + hi) / 2 for lo, hi in row) for row in a
-    )
+    w = tuple(Fraction(1) for _ in range(n)) if weights is None else tuple(_q(x) for x in weights)
+    if len(w) != n:
+        raise ValueError("weights must have exactly one entry per matrix dimension")
+    if any(x <= 0 for x in w):
+        raise ValueError("weights must be strictly positive")
+    midpoint = tuple(tuple((lo + hi) / 2 for lo, hi in row) for row in a)
     r = _inverse(midpoint)
     if r is None:
-        return {
-            "status": "inconclusive",
-            "q": None,
-            "preconditioner": None,
-            "reason": "midpoint matrix is singular; interval box not certified",
-        }
-
+        return {"status": "inconclusive", "q": None, "norm": "weighted_infinity",
+                "weights": w, "preconditioner": None,
+                "reason": "midpoint matrix is singular; interval box not certified"}
     residual = []
     for i in range(n):
         row = []
@@ -109,13 +97,10 @@ def certify_nonsingular(matrix: Sequence[Sequence[object]]) -> dict:
                 product = _add(product, _scale(r[i][k], a[k][j]))
             row.append(_one_minus(product, int(i == j)))
         residual.append(tuple(row))
-
-    q = max(sum(_abs_bound(x) for x in row) for row in residual)
-    return {
-        "status": "certified" if q < 1 else "inconclusive",
-        "q": q,
-        "preconditioner": r,
-        "residual": tuple(residual),
-        "reason": "Neumann-series bound is strictly below one" if q < 1
-                  else "Neumann-series bound is not below one",
-    }
+    q_w = max(sum(w[j] * _abs_bound(residual[i][j]) for j in range(n)) / w[i]
+              for i in range(n))
+    return {"status": "certified" if q_w < 1 else "inconclusive",
+            "q": q_w, "norm": "weighted_infinity", "weights": w,
+            "preconditioner": r, "residual": tuple(residual),
+            "reason": "weighted Neumann bound is strictly below one" if q_w < 1
+                      else "weighted Neumann bound is not below one"}
