@@ -37,4 +37,4 @@ for delta in (Fraction(1, 4), Fraction(1, 2), Fraction(3, 4)):
           "radial integral coefficient is strictly positive")
 
 print("quintic cutoff integral chi^2 = 643/462")
-print("two-term coefficient identity checked symbolically for 0<delta<1")
+print("rational prefactors checked; positivity follows from chi^2 >= 0 and chi=1 on [0,1]")
