@@ -1,278 +1,360 @@
 import json
-import math
 import unittest
 from pathlib import Path
 
 from moana_admission import evaluate_worker, plan_dispatch
 
 
-POLICY_PATH = Path(__file__).with_name("moana-kernel-policy.example.json")
-POLICY = json.loads(POLICY_PATH.read_text())
+HASH_A = "a" * 64
+HASH_B = "b" * 64
+HASH_C = "c" * 64
 
 
-def ready_worker(worker_id="w1", load=0.25):
-    return {
-        "worker_id": worker_id,
-        "registered": True,
-        "identity_attestation_verified": True,
-        "signed_heartbeat_verified": True,
-        "private_route_verified": True,
-        "private_application_handshake": True,
-        "transfer_cost_path_verified": True,
-        "same_availability_zone": True,
-        "public_route_used": False,
-        "scratch_mount_verified": True,
-        "load1_per_vcpu": load,
-        "available_memory_gib": 64,
-        "scratch_free_gib": 128,
-        "cpu_psi_some_avg10_percent": 1.0,
-        "io_psi_some_avg10_percent": 1.0,
-        "io_psi_full_avg10_percent": 0.1,
-        "d_state_processes": 0,
-        "telemetry_age_seconds": 2.0,
-        "heartbeat_age_seconds": 1.0,
+def make_coordinator(**overrides):
+    record = {
+        "role": "x48-coordinator",
+        "instance_id": "i-x48-coordinator",
+        "vpc_id": "vpc-a",
+        "availability_zone": "us-east-2b",
+        "identity_attested": True,
+        "identity_attestation_sha256": HASH_A,
+        "telemetry_snapshot_sha256": HASH_C,
+        "max_jobs": 1,
+        "cpu_slots": 1,
+        "memory_budget_gib": 8,
         "active_jobs": 0,
         "cpu_slots_available": 1,
-        "plugin_abi_compatible": True,
-        "kernel_sha256_verified": True,
+        "load1_per_vcpu": 0.1,
+        "cpu_psi_some_avg10_pct": 0.5,
+        "io_psi_some_avg10_pct": 0.5,
+        "io_psi_full_avg10_pct": 0.1,
+        "d_state_processes": 0,
+        "memory_available_gib": 256,
+        "scratch_free_gib": 500,
+        "root_disk_used_pct": 30,
+        "telemetry_age_seconds": 3,
     }
+    record.update(overrides)
+    return record
+
+
+def make_policy(**overrides):
+    policy = {
+        "dispatch_enabled": True,
+        "operator_approval": True,
+        "required_worker_role": "x24-compute",
+        "required_worker_count": 4,
+        "min_ready_workers": 4,
+        "required_worker_ids": ["x24-01", "x24-02", "x24-03", "x24-04"],
+        "max_parallel_jobs": 2,
+        "max_jobs_per_worker": 1,
+        "max_cpu_slots_per_worker": 2,
+        "max_load1_per_vcpu": 0.5,
+        "max_cpu_psi_some_avg10_pct": 5.0,
+        "max_io_psi_some_avg10_pct": 5.0,
+        "max_io_psi_full_avg10_pct": 5.0,
+        "min_available_memory_gib": 64.0,
+        "min_scratch_free_gib": 32.0,
+        "max_root_disk_used_pct": 85.0,
+        "max_telemetry_age_seconds": 15.0,
+        "max_d_state_processes": 0,
+        "require_same_availability_zone": True,
+        "require_same_vpc": True,
+        "allow_cross_vpc_private_sync": False,
+        "allowed_network_path_kinds": ["same_vpc", "vpc_peering", "transit_gateway"],
+        "allowed_cross_vpc_private_path_kinds": ["vpc_peering", "transit_gateway"],
+        "max_coordinator_load1_per_vcpu": 0.5,
+        "max_coordinator_cpu_psi_some_avg10_pct": 5.0,
+        "max_coordinator_io_psi_some_avg10_pct": 5.0,
+        "max_coordinator_io_psi_full_avg10_pct": 5.0,
+        "min_coordinator_memory_available_gib": 64.0,
+        "min_coordinator_scratch_free_gib": 32.0,
+        "max_coordinator_root_disk_used_pct": 85.0,
+        "max_coordinator_telemetry_age_seconds": 15.0,
+        "max_coordinator_d_state_processes": 0,
+        "coordinator": make_coordinator(),
+    }
+    policy.update(overrides)
+    return policy
+
+
+def make_worker(worker_id, **overrides):
+    record = {
+        "worker_id": worker_id,
+        "role": "x24-compute",
+        "instance_id": "i-" + worker_id,
+        "vpc_id": "vpc-a",
+        "availability_zone": "us-east-2b",
+        "status": "ready",
+        "identity_attested": True,
+        "identity_attestation_sha256": HASH_A,
+        "private_application_handshake": True,
+        "private_route_verified": True,
+        "no_nat_or_igw_data_path": True,
+        "transfer_cost_path_verified": True,
+        "public_route_used": False,
+        "route_evidence_sha256": HASH_B,
+        "telemetry_snapshot_sha256": HASH_C,
+        "network_path_kind": "same_vpc",
+        "telemetry_age_seconds": 5,
+        "load1_per_vcpu": 0.2,
+        "cpu_psi_some_avg10_pct": 0.5,
+        "io_psi_some_avg10_pct": 0.5,
+        "io_psi_full_avg10_pct": 0.1,
+        "d_state_processes": 0,
+        "memory_available_gib": 128,
+        "scratch_free_gib": 200,
+        "root_disk_used_pct": 40,
+        "cpu_slots_available": 2,
+        "active_jobs": 0,
+    }
+    record.update(overrides)
+    return record
+
+
+def four_workers(**overrides):
+    return [
+        make_worker("x24-01", **overrides),
+        make_worker("x24-02", **overrides),
+        make_worker("x24-03", **overrides),
+        make_worker("x24-04", **overrides),
+    ]
 
 
 class MoanaAdmissionTests(unittest.TestCase):
-    def policy_enabled(self):
-        policy = json.loads(json.dumps(POLICY))
-        policy["deployment_state"]["dispatch_enabled"] = True
-        policy["deployment_state"]["operator_approval"] = True
-        return policy
+    def test_complete_worker_receipt_is_admitted(self):
+        decision = evaluate_worker(make_worker("x24-01"), make_policy())
+        self.assertTrue(decision.admitted)
+        self.assertEqual(decision.reasons, ())
 
-    def test_ready_worker_is_admitted(self):
-        decision = evaluate_worker(ready_worker(), self.policy_enabled())
-        self.assertTrue(decision["admitted"], decision["blockers"])
+    def test_missing_io_metric_fails_closed(self):
+        worker = make_worker("x24-01")
+        del worker["io_psi_full_avg10_pct"]
+        decision = evaluate_worker(worker, make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("missing_or_invalid_metric:io_psi_full_avg10_pct", decision.reasons)
 
-    def test_current_unregistered_worker_fails_closed(self):
-        worker = ready_worker()
-        worker.update({
-            "registered": False,
-            "private_application_handshake": False,
-            "transfer_cost_path_verified": False,
-        })
-        decision = evaluate_worker(worker, self.policy_enabled())
-        self.assertFalse(decision["admitted"])
-        self.assertIn("worker_not_authenticated_registered", decision["blockers"])
-        self.assertIn("private_application_handshake_not_verified", decision["blockers"])
-        self.assertIn("transfer_cost_path_not_verified", decision["blockers"])
+    def test_high_io_pressure_is_rejected(self):
+        decision = evaluate_worker(make_worker("x24-01", io_psi_some_avg10_pct=7), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("limit_exceeded:io_psi_some_avg10_pct", decision.reasons)
 
-    def test_load_memory_and_cpu_psi_limits_are_enforced(self):
-        worker = ready_worker(load=0.9)
-        worker["available_memory_gib"] = 4
-        worker["cpu_psi_some_avg10_percent"] = 15
-        decision = evaluate_worker(worker, self.policy_enabled())
-        self.assertFalse(decision["admitted"])
-        self.assertIn("load_average_per_vcpu_over_limit", decision["blockers"])
-        self.assertIn("available_memory_below_minimum", decision["blockers"])
-        self.assertIn("cpu_pressure_over_limit", decision["blockers"])
+    def test_nonzero_d_state_is_rejected(self):
+        decision = evaluate_worker(make_worker("x24-01", d_state_processes=1), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("limit_exceeded:d_state_processes", decision.reasons)
 
-    def test_missing_telemetry_fails_closed(self):
-        worker = ready_worker()
-        for key in (
-            "load1_per_vcpu",
-            "available_memory_gib",
-            "cpu_psi_some_avg10_percent",
-            "io_psi_some_avg10_percent",
-            "io_psi_full_avg10_percent",
-            "d_state_processes",
-            "scratch_free_gib",
-            "telemetry_age_seconds",
-            "heartbeat_age_seconds",
-        ):
-            worker.pop(key)
-        decision = evaluate_worker(worker, self.policy_enabled())
-        self.assertFalse(decision["admitted"])
-        self.assertIn("load_average_telemetry_missing", decision["blockers"])
-        self.assertIn("available_memory_telemetry_missing", decision["blockers"])
-        self.assertIn("cpu_pressure_telemetry_missing", decision["blockers"])
-        self.assertIn("io_pressure_telemetry_missing", decision["blockers"])
-        self.assertIn("scratch_capacity_telemetry_missing", decision["blockers"])
-        self.assertIn("telemetry_freshness_missing", decision["blockers"])
-        self.assertIn("heartbeat_freshness_missing", decision["blockers"])
+    def test_low_scratch_is_rejected(self):
+        decision = evaluate_worker(make_worker("x24-01", scratch_free_gib=31), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("below_minimum:scratch_free_gib", decision.reasons)
 
-    def test_io_pressure_and_scratch_limits_are_enforced(self):
-        worker = ready_worker()
-        worker["io_psi_some_avg10_percent"] = 12
-        worker["scratch_free_gib"] = 8
-        decision = evaluate_worker(worker, self.policy_enabled())
-        self.assertFalse(decision["admitted"])
-        self.assertIn("io_pressure_over_limit", decision["blockers"])
-        self.assertIn("scratch_capacity_below_minimum", decision["blockers"])
+    def test_full_root_disk_is_rejected(self):
+        decision = evaluate_worker(make_worker("x24-01", root_disk_used_pct=86), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("limit_exceeded:root_disk_used_pct", decision.reasons)
 
-    def test_full_io_pressure_and_d_state_limits_are_enforced(self):
-        worker = ready_worker()
-        worker["io_psi_full_avg10_percent"] = 6
-        worker["d_state_processes"] = 3
-        decision = evaluate_worker(worker, self.policy_enabled())
-        self.assertFalse(decision["admitted"])
-        self.assertIn("io_full_pressure_over_limit", decision["blockers"])
-        self.assertIn("d_state_processes_over_limit", decision["blockers"])
+    def test_stale_telemetry_is_rejected(self):
+        decision = evaluate_worker(make_worker("x24-01", telemetry_age_seconds=16), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("limit_exceeded:telemetry_age_seconds", decision.reasons)
 
-    def test_large_integer_telemetry_fails_closed_without_overflow(self):
-        worker = ready_worker()
-        worker["load1_per_vcpu"] = 10 ** 10000
-        decision = evaluate_worker(worker, self.policy_enabled())
-        self.assertFalse(decision["admitted"])
-        self.assertIn("load_average_per_vcpu_over_limit", decision["blockers"])
-
-    def test_persistent_scratch_mount_is_required(self):
-        worker = ready_worker()
-        worker["scratch_mount_verified"] = False
-        decision = evaluate_worker(worker, self.policy_enabled())
-        self.assertFalse(decision["admitted"])
-        self.assertIn("persistent_scratch_mount_not_verified", decision["blockers"])
-
-    def test_stale_telemetry_and_heartbeat_are_rejected(self):
-        worker = ready_worker()
-        worker["telemetry_age_seconds"] = 31
-        worker["heartbeat_age_seconds"] = 31
-        decision = evaluate_worker(worker, self.policy_enabled())
-        self.assertFalse(decision["admitted"])
-        self.assertIn("telemetry_stale", decision["blockers"])
-        self.assertIn("heartbeat_stale", decision["blockers"])
-
-    def test_identity_attestation_and_signed_heartbeat_are_required(self):
-        worker = ready_worker()
-        worker["identity_attestation_verified"] = False
-        worker["signed_heartbeat_verified"] = False
-        decision = evaluate_worker(worker, self.policy_enabled())
-        self.assertFalse(decision["admitted"])
-        self.assertIn("worker_identity_attestation_not_verified", decision["blockers"])
-        self.assertIn("signed_heartbeat_not_verified", decision["blockers"])
-
-    def test_private_route_is_required(self):
-        worker = ready_worker()
-        worker["private_route_verified"] = False
-        decision = evaluate_worker(worker, self.policy_enabled())
-        self.assertFalse(decision["admitted"])
-        self.assertIn("private_route_not_verified", decision["blockers"])
-
-    def test_public_route_is_rejected(self):
-        worker = ready_worker()
-        worker["public_route_used"] = True
-        decision = evaluate_worker(worker, self.policy_enabled())
-        self.assertFalse(decision["admitted"])
-        self.assertIn("public_route_not_excluded", decision["blockers"])
-
-    def test_nonfinite_resource_telemetry_fails_closed(self):
-        for field, value, blocker in (
-            ("load1_per_vcpu", math.nan, "load_average_telemetry_missing"),
-            ("available_memory_gib", math.inf, "available_memory_telemetry_missing"),
-            ("io_psi_some_avg10_percent", math.nan, "io_pressure_telemetry_missing"),
-        ):
+    def test_all_worker_resource_thresholds_are_enforced(self):
+        cases = (
+            ("load1_per_vcpu", 0.6, "limit_exceeded:load1_per_vcpu"),
+            ("cpu_psi_some_avg10_pct", 6, "limit_exceeded:cpu_psi_some_avg10_pct"),
+            ("io_psi_some_avg10_pct", 6, "limit_exceeded:io_psi_some_avg10_pct"),
+            ("io_psi_full_avg10_pct", 6, "limit_exceeded:io_psi_full_avg10_pct"),
+            ("memory_available_gib", 63, "below_minimum:memory_available_gib"),
+        )
+        for field, value, expected_reason in cases:
             with self.subTest(field=field):
-                worker = ready_worker()
-                worker[field] = value
-                decision = evaluate_worker(worker, self.policy_enabled())
-                self.assertFalse(decision["admitted"])
-                self.assertIn(blocker, decision["blockers"])
+                decision = evaluate_worker(make_worker("x24-01", **{field: value}), make_policy())
+                self.assertFalse(decision.admitted)
+                self.assertIn(expected_reason, decision.reasons)
 
-    def test_invalid_policy_threshold_fails_closed(self):
-        policy = self.policy_enabled()
-        del policy["admission"]["max_io_psi_some_avg10_percent"]
-        decision = evaluate_worker(ready_worker(), policy)
-        self.assertFalse(decision["admitted"])
-        self.assertIn("invalid_policy:max_io_psi_some_avg10_percent", decision["blockers"])
+    def test_public_route_or_missing_route_proof_is_rejected(self):
+        public = evaluate_worker(make_worker("x24-01", public_route_used=True), make_policy())
+        self.assertFalse(public.admitted)
+        self.assertIn("required_flag_not_verified:public_route_used", public.reasons)
+        missing = evaluate_worker(make_worker("x24-01", route_evidence_sha256=""), make_policy())
+        self.assertFalse(missing.admitted)
+        self.assertIn("missing_or_invalid_evidence_hash:route_evidence_sha256", missing.reasons)
 
-    def test_missing_worker_identity_fails_closed(self):
-        worker = ready_worker()
-        worker["worker_id"] = "  "
-        decision = evaluate_worker(worker, self.policy_enabled())
-        self.assertFalse(decision["admitted"])
-        self.assertIn("worker_identity_missing", decision["blockers"])
-
-    def test_negative_active_jobs_are_rejected(self):
-        worker = ready_worker()
-        worker["active_jobs"] = -1
-        decision = evaluate_worker(worker, self.policy_enabled())
-        self.assertFalse(decision["admitted"])
-        self.assertIn("active_job_count_missing_or_invalid", decision["blockers"])
-
-    def test_dispatch_disabled_returns_no_assignments(self):
-        workers = [ready_worker("w1"), ready_worker("w2")]
-        plan = plan_dispatch(workers, POLICY)
-        self.assertEqual(plan["assignments"], [])
-        self.assertEqual(plan["reason"], "dispatch_disabled")
-
-    def test_initial_parallel_cap_is_respected(self):
-        policy = self.policy_enabled()
-        workers = [ready_worker(f"w{i}", load=i / 10) for i in range(1, 5)]
-        plan = plan_dispatch(workers, policy)
-        self.assertEqual(plan["assignments"], ["w1", "w2"])
-        self.assertEqual(plan["parallel_cap"], 2)
-
-    def test_running_jobs_reduce_available_slots(self):
-        policy = self.policy_enabled()
-        workers = [ready_worker(f"w{i}", load=i / 10) for i in range(1, 5)]
-        plan = plan_dispatch(workers, policy, current_running_jobs=1)
-        self.assertEqual(plan["assignments"], ["w1"])
-
-    def test_four_worker_scale_up_requires_explicit_policy_change(self):
-        policy = self.policy_enabled()
-        policy["control_plane"]["max_parallel_workers_active"] = 4
-        workers = [ready_worker(f"w{i}", load=i / 10) for i in range(1, 5)]
-        plan = plan_dispatch(workers, policy)
-        self.assertEqual(plan["assignments"], ["w1", "w2", "w3", "w4"])
-        self.assertEqual(plan["parallel_cap"], 4)
-
-    def test_dispatch_requires_operator_approval(self):
-        policy = json.loads(json.dumps(POLICY))
-        policy["deployment_state"]["dispatch_enabled"] = True
-        policy["deployment_state"]["operator_approval"] = False
-        plan = plan_dispatch([ready_worker()], policy)
-        self.assertEqual(plan["assignments"], [])
-        self.assertEqual(plan["reason"], "operator_approval_required")
-
-    def test_invalid_running_job_count_fails_closed(self):
-        for value in (-1, True, 1.5, "1"):
-            with self.subTest(value=value):
-                plan = plan_dispatch([ready_worker()], self.policy_enabled(), current_running_jobs=value)
-                self.assertEqual(plan["assignments"], [])
-                self.assertEqual(plan["reason"], "invalid_current_running_jobs")
-
-    def test_invalid_worker_list_fails_closed(self):
-        for workers in (None, "w1", {"worker_id": "w1"}):
-            with self.subTest(workers=workers):
-                plan = plan_dispatch(workers, self.policy_enabled())
-                self.assertEqual(plan["assignments"], [])
-                self.assertEqual(plan["reason"], "invalid_worker_list")
-
-    def test_duplicate_worker_ids_fail_closed(self):
-        workers = [ready_worker("w1"), ready_worker("w1")]
-        plan = plan_dispatch(workers, self.policy_enabled())
-        self.assertEqual(plan["assignments"], [])
-        self.assertEqual(plan["eligible"], [])
-        self.assertTrue(all("duplicate_worker_id" in d["blockers"] for d in plan["decisions"]))
-
-    def test_invalid_parallel_cap_fails_closed(self):
-        policy = self.policy_enabled()
-        policy["control_plane"]["max_parallel_workers_active"] = -1
-        plan = plan_dispatch([ready_worker()], policy)
-        self.assertEqual(plan["assignments"], [])
-        self.assertEqual(plan["reason"], "invalid_policy_parallel_cap")
-
-    def test_non_boolean_dispatch_flags_fail_closed(self):
-        policy = self.policy_enabled()
-        policy["deployment_state"]["dispatch_enabled"] = "true"
-        plan = plan_dispatch([ready_worker()], policy)
-        self.assertEqual(plan["assignments"], [])
-        self.assertEqual(plan["reason"], "invalid_policy_dispatch_flags")
-
-    def test_non_boolean_public_route_policy_fails_closed(self):
-        worker = ready_worker()
-        worker["public_route_used"] = True
-        policy = self.policy_enabled()
-        policy["transport"]["allow_public_worker_hub_traffic"] = "false"
+    def test_cross_vpc_without_no_nat_evidence_is_rejected(self):
+        policy = make_policy(require_same_vpc=False, allow_cross_vpc_private_sync=True)
+        worker = make_worker(
+            "x24-01",
+            vpc_id="vpc-b",
+            network_path_kind="vpc_peering",
+            cross_vpc_transfer_cost_approved=True,
+            no_nat_or_igw_data_path=False,
+        )
         decision = evaluate_worker(worker, policy)
-        self.assertFalse(decision["admitted"])
-        self.assertIn("invalid_policy:allow_public_worker_hub_traffic", decision["blockers"])
-        self.assertIn("public_route_not_excluded", decision["blockers"])
+        self.assertFalse(decision.admitted)
+        self.assertIn("required_flag_not_verified:no_nat_or_igw_data_path", decision.reasons)
+
+    def test_missing_identity_hash_is_rejected(self):
+        decision = evaluate_worker(make_worker("x24-01", identity_attestation_sha256=""), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("missing_or_invalid_evidence_hash:identity_attestation_sha256", decision.reasons)
+
+    def test_wrong_worker_role_is_rejected(self):
+        decision = evaluate_worker(make_worker("x24-01", role="observer"), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("wrong_worker_role", decision.reasons)
+
+    def test_cross_vpc_is_blocked_by_default(self):
+        decision = evaluate_worker(
+            make_worker("x24-01", vpc_id="vpc-b", network_path_kind="vpc_peering"),
+            make_policy(),
+        )
+        self.assertFalse(decision.admitted)
+        self.assertIn("cross_vpc_sync_disabled_or_vpc_identity_missing", decision.reasons)
+
+    def test_cross_vpc_requires_explicit_private_route_and_cost_approval(self):
+        policy = make_policy(require_same_vpc=False, allow_cross_vpc_private_sync=True)
+        worker = make_worker(
+            "x24-01",
+            vpc_id="vpc-b",
+            network_path_kind="vpc_peering",
+            cross_vpc_transfer_cost_approved=True,
+        )
+        self.assertTrue(evaluate_worker(worker, policy).admitted)
+        worker["cross_vpc_transfer_cost_approved"] = False
+        decision = evaluate_worker(worker, policy)
+        self.assertFalse(decision.admitted)
+        self.assertIn("cross_vpc_transfer_cost_not_approved", decision.reasons)
+
+    def test_cross_availability_zone_is_rejected(self):
+        decision = evaluate_worker(
+            make_worker("x24-01", availability_zone="us-east-2a"),
+            make_policy(),
+        )
+        self.assertFalse(decision.admitted)
+        self.assertIn("cross_availability_zone_path_not_allowed", decision.reasons)
+
+    def test_policy_cannot_disable_same_az_requirement(self):
+        decision = evaluate_worker(
+            make_worker("x24-01"),
+            make_policy(require_same_availability_zone=False),
+        )
+        self.assertFalse(decision.admitted)
+        self.assertIn("same_availability_zone_requirement_not_enabled", decision.reasons)
+
+    def test_conflicting_vpc_policy_flags_fail_closed(self):
+        decision = evaluate_worker(
+            make_worker("x24-01"),
+            make_policy(require_same_vpc=True, allow_cross_vpc_private_sync=True),
+        )
+        self.assertFalse(decision.admitted)
+        self.assertIn("conflicting_vpc_policy_flags", decision.reasons)
+
+    def test_incomplete_four_worker_roster_blocks_all_dispatch(self):
+        result = plan_dispatch(
+            four_workers()[:3],
+            [{"task_id": "task-1", "cpu_slots": 2}],
+            make_policy(),
+        )
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "worker_roster_incomplete")
+        self.assertEqual(result["assignments"], [])
+
+    def test_duplicate_worker_ids_block_all_dispatch(self):
+        workers = four_workers()
+        workers[3]["worker_id"] = workers[2]["worker_id"]
+        result = plan_dispatch(workers, [{"task_id": "task-1"}], make_policy())
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "worker_roster_has_duplicate_identity")
+
+    def test_one_unhealthy_worker_blocks_partial_dispatch(self):
+        workers = four_workers()
+        workers[2]["io_psi_full_avg10_pct"] = 9
+        result = plan_dispatch(workers, [{"task_id": "task-1"}], make_policy())
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "worker_pool_not_fully_admitted")
+
+    def test_all_four_workers_allow_at_most_two_distinct_assignments(self):
+        tasks = [
+            {"task_id": "task-1", "cpu_slots": 2},
+            {"task_id": "task-2", "cpu_slots": 2},
+            {"task_id": "task-3", "cpu_slots": 2},
+        ]
+        result = plan_dispatch(four_workers(), tasks, make_policy())
+        self.assertTrue(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "admitted")
+        self.assertEqual(len(result["assignments"]), 2)
+        self.assertEqual(len({item["worker_id"] for item in result["assignments"]}), 2)
+
+    def test_coordinator_identity_is_required(self):
+        policy = make_policy()
+        policy["coordinator"]["identity_attested"] = False
+        result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "coordinator_identity_not_attested")
+
+    def test_coordinator_io_pressure_blocks_dispatch(self):
+        policy = make_policy()
+        policy["coordinator"]["io_psi_some_avg10_pct"] = 8
+        result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "coordinator_resource_envelope_not_admitted")
+
+    def test_policy_template_is_disabled_and_fails_closed(self):
+        policy_path = Path(__file__).with_name("moana-kernel-policy.example.json")
+        with policy_path.open("r", encoding="utf-8") as handle:
+            policy = json.load(handle)
+        self.assertFalse(policy["dispatch_enabled"])
+        self.assertFalse(policy["operator_approval"])
+        self.assertEqual(policy["required_worker_count"], 4)
+        self.assertFalse(policy["coordinator"]["identity_attested"])
+        self.assertIsNone(policy["coordinator"]["telemetry_age_seconds"])
+
+    def test_parallel_job_policy_cannot_exceed_two(self):
+        result = plan_dispatch(
+            four_workers(),
+            [{"task_id": "task-1"}],
+            make_policy(max_parallel_jobs=3),
+        )
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "parallel_job_policy_exceeds_cap")
+
+    def test_missing_operator_approval_blocks_dispatch(self):
+        result = plan_dispatch(
+            four_workers(),
+            [{"task_id": "task-1"}],
+            make_policy(operator_approval=False),
+        )
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "operator_approval_required")
+
+    def test_current_parallel_limit_blocks_dispatch(self):
+        result = plan_dispatch(
+            four_workers(),
+            [{"task_id": "task-1"}],
+            make_policy(),
+            current_running_jobs=2,
+        )
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "max_parallel_jobs_reached")
+
+    def test_duplicate_task_ids_block_the_plan(self):
+        result = plan_dispatch(
+            four_workers(),
+            [{"task_id": "same"}, {"task_id": "same"}],
+            make_policy(),
+        )
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "duplicate_task_id")
+
+    def test_task_cpu_request_over_worker_budget_blocks_the_plan(self):
+        result = plan_dispatch(
+            four_workers(),
+            [{"task_id": "task-1", "cpu_slots": 3}],
+            make_policy(),
+        )
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "task_cpu_request_exceeds_worker_budget")
 
 
 if __name__ == "__main__":

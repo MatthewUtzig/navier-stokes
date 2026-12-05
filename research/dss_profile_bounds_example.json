@@ -1,0 +1,13 @@
+{
+  "schema": "dss-profile-bounds-input-v1",
+  "inputs": {
+    "witness_velocity_lower": "1/2",
+    "gradient_decay_upper": "3",
+    "period_upper": "1/4",
+    "vorticity_tail_upper": "2",
+    "tail_onset_radius_upper": "1",
+    "stability_error_upper": "1",
+    "stability_rate_lower": "1/2",
+    "stability_start_time_lower": "0"
+  }
+}

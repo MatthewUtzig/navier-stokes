@@ -101,19 +101,32 @@ A numerical plot or ordinary floating-point residual is exploratory evidence onl
 
 ## 9. Live fleet snapshot for this session
 
-**Fresh observation:** 2026-12-05 10:02 UTC. These are device-endpoint observations, not authenticated Moana worker receipts.
+The connected X48 coordinator is gary-i8g48 (OS hostname ip-10-75-48-74), ARM64/aarch64, 192 vCPUs, and approximately 1.5 TiB RAM. At inspection, load average was about 81.10; I/O pressure reported avg10 about 7.37 for some and 6.55 for full. Keep it to coordination and one-core low-priority diagnostics; do not launch large simulations while competing Git and process activity remains.
 
-The connected X48 coordinator is gary-i8g48, ARM64/aarch64, 192 reported CPUs, and approximately 1.5 TiB RAM. At inspection, load average was 68.77; memory available was about 949 GiB; CPU PSI some-avg10 was 0.06%; I/O PSI some-avg10 was 4.87%; 34 processes were in D state; swap use was about 6.1 GiB. Keep it to coordination and low-priority diagnostics; do not launch large simulations while the existing session/process load remains. X48 has no verified Kūkülü worker configuration and remains coordinator-only.
+Three canonical X24 candidates were visible in the connected-device registry:
+- ip-10-74-16-123: 64 CPUs, load about 1.69, I/O pressure near zero; still not authenticated for dispatch.
+- ip-10-74-16-152: 96 CPUs, load about 36.18, I/O pressure avg10 about 53.4 for some and 53.2 for full; paused.
+- ip-10-74-16-24: 96 CPUs, load about 4.11, I/O pressure avg10 about 0.26; still not authenticated for dispatch.
 
-Three canonical X24 candidates were visible in the connected-device registry, but none has authenticated worker enrollment:
-- ip-10-74-16-123: 64 CPUs, load average 2.26, about 470 GiB memory available, no D-state processes, CPU and I/O PSI avg10 near zero; only the 30 GiB root filesystem was mounted in the observed filesystem output, so no persistent scratch volume was verified.
-- ip-10-74-16-152: 96 CPUs, load average 21.55, about 345 GiB memory available, no D-state processes; /voltmp had only about 9 GiB free, below the 32 GiB minimum; pause.
-- ip-10-74-16-24: 96 CPUs, load average 4.81, about 344 GiB memory available, no D-state processes; /srv/x24-3 had about 670 GiB free and is the best current research workspace, but no Kūkülü worker identity, signed heartbeat, or authenticated private application handshake was verified.
+An additional host, ip-10-75-48-125, has 64 CPUs and ARM64 architecture, but load about 39.55 and I/O pressure avg10 about 30.56. It is not authenticated as a canonical X24 worker and remains paused. The expected fourth canonical X24 identity was not present in the connected-device registry.
 
-An additional host, ip-10-75-48-125, has 64 CPUs and ARM64 architecture, but load average 44.60, about 481 GiB memory available, and many existing long-lived Git sessions. It is not authenticated as a canonical X24 worker and remains paused. The fourth canonical X24 identity is still not established by the device registry.
+The topology record places the X24 workers in a shared VPC and the X48 coordinator in a separate VPC, but route tables, security groups, network ACLs, DNS, and the private inter-VPC path were not verified during this snapshot. Keep all X48↔X24 bulk transfer disabled until that path and its cost are verified. The shared Moana tracker runtime and signed worker configs were absent on the inspected hosts. No worker job, subagent task, or VPC artifact transfer was launched.
 
-The X24-A, X24-B, and X24-D endpoints were observed on 10.74.16.0/24; the additional 10.75.48.125 endpoint is on a different subnet. The topology record places the canonical X24 workers and X48 coordinator in separate VPCs, but route tables, security groups, network ACLs, DNS, and the private inter-VPC path were not verified in this observation. Do not infer zero egress cost from private addressing. Keep X48↔X24 bulk transfer disabled until the private path and billing treatment are verified.
+**Conclusion:** preserve the X48-as-hub / X24-as-workers design, but keep dispatch fail-closed until authenticated Moana/Kūkülü admission is restored. The Moana Kernel remains a modular, versioned scientific runtime design; the Navier–Stokes proof remains the primary objective.
 
-The Moana/Kūkülü runtime executable and signed worker configurations were not found on the inspected X24-D host. The approved dispatch path and a subagent-spawn endpoint are not available in the current tool surface. No worker job, subagent task, or VPC artifact transfer was launched.
+## 2026-12-05 admission hardening: fail-closed four-worker federation
 
-**Conclusion:** preserve the X48-as-hub / X24-as-workers design, but keep dispatch fail-closed until authenticated Moana/Kūkülü admission is restored. Use X24-D for local low-cost proof work only while its active Git jobs remain healthy; use X48 only for light coordination. The Moana Kernel remains a modular, versioned user-space research runtime, not an OS-kernel patching system. The Navier–Stokes blow-up proof remains the primary objective.
+The reference admission planner now enforces the operational constraints below. It is a pure policy evaluator and planner; it does not contact instances, spawn processes, or launch jobs.
+
+- The worker roster must contain exactly four unique, pinned x24 identities. All four must pass admission before any task is assigned; partial-pool dispatch is forbidden.
+- Each worker must present a verified instance identity, attestation digest, private application handshake, route-evidence digest, and fresh telemetry snapshot.
+- Required resource evidence includes load per vCPU, CPU PSI, I/O PSI (some and full), D-state count, available memory, scratch free space, root-disk utilization, CPU slots, active-job count, and telemetry age. Missing, malformed, non-finite, or stale metrics fail closed.
+- Default worker limits are load1/vCPU <= 0.5, CPU PSI <= 5%, I/O PSI some/full <= 5%, D-state processes = 0, available memory >= 64 GiB, scratch >= 32 GiB, root-disk use <= 85%, telemetry age <= 15 seconds, two CPU slots, and one active job per worker.
+- The x48 coordinator is control-plane only: one CPU slot, at most one control job, at most 8 GiB job memory budget, and its own fresh resource/identity evidence must pass the coordinator envelope.
+- The dispatch cap is two concurrent jobs across the four workers. The coordinator is never counted as a compute worker.
+- Same-VPC private transport is the default. Cross-VPC sync remains disabled unless an operator explicitly enables it and the worker supplies verified private route evidence, same-AZ placement, no NAT/IGW data path, a private application handshake, no public route, and explicit transfer-cost approval.
+- The checked-in example policy intentionally has dispatch disabled and operator approval disabled. Placeholder identities and null telemetry values are not admissible.
+
+The current fleet has not produced a complete four-worker attested roster and the x48-to-x24 private data path has not been approved by the admission evidence. Therefore this change does not authorize dispatch. It hardens the planner so that incomplete registration, pressure, stale telemetry, or unverified VPC routing cannot silently become a job assignment.
+
+The planner coordinates deterministic compute-task manifests; it does not expose an LLM subagent-spawn API. No subagent or worker job is claimed to have been launched by this documentation or code change.

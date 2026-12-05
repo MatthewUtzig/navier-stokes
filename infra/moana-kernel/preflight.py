@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import ipaddress
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -20,7 +21,14 @@ def _nonempty(value: Any) -> bool:
 
 
 def _number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    """Accept only finite, nonnegative numeric telemetry and policy values."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value) and value >= 0
+    except OverflowError:
+        # Very large Python integers cannot be represented as finite floats.
+        return False
 
 
 def _private_ip(value: Any) -> bool:
@@ -34,13 +42,17 @@ def _private_ip(value: Any) -> bool:
 
 def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> list[str]:
     errors: list[str] = []
+    if not isinstance(manifest, dict):
+        return ["manifest must be an object"]
+    if not isinstance(metrics, dict):
+        return ["coordinator metrics must be an object"]
     coordinator = manifest.get("coordinator")
     network_policy = manifest.get("network_policy")
     policy = manifest.get("resource_policy")
     workers = manifest.get("workers")
 
-    if manifest.get("schema_version") != 1:
-        errors.append("schema_version must be 1")
+    if type(manifest.get("schema_version")) is not int or manifest.get("schema_version") != 1:
+        errors.append("schema_version must be integer 1")
     if not isinstance(coordinator, dict):
         errors.append("coordinator object is missing")
         coordinator = {}
@@ -48,10 +60,10 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         errors.append("coordinator.vpc_id is not configured")
     if not _private_ip(coordinator.get("private_ip")):
         errors.append("coordinator.private_ip must be a private address")
-    if coordinator.get("max_jobs") != 1:
-        errors.append("coordinator.max_jobs must remain 1")
-    if coordinator.get("cpu_slots") != 1:
-        errors.append("coordinator.cpu_slots must remain 1")
+    if type(coordinator.get("max_jobs")) is not int or coordinator.get("max_jobs") != 1:
+        errors.append("coordinator.max_jobs must remain integer 1")
+    if type(coordinator.get("cpu_slots")) is not int or coordinator.get("cpu_slots") != 1:
+        errors.append("coordinator.cpu_slots must remain integer 1")
 
     if not isinstance(network_policy, dict):
         errors.append("network_policy object is missing")
@@ -62,8 +74,8 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
     allowed_kinds = set(allowed_raw) if isinstance(allowed_raw, list) and all(
         isinstance(item, str) for item in allowed_raw
     ) else set()
-    if not {"same_vpc", "vpc_peering", "transit_gateway"}.issubset(allowed_kinds):
-        errors.append("network_policy must explicitly allow only supported private path kinds")
+    if allowed_kinds != {"same_vpc", "vpc_peering", "transit_gateway"}:
+        errors.append("network_policy must list exactly the supported private path kinds")
     if network_policy.get("require_private_route_verified") is not True:
         errors.append("private route verification must be required")
 
@@ -82,8 +94,8 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         "worker_min_cpu_cores": 24,
     }
     for key, expected in required_policy.items():
-        if policy.get(key) != expected:
-            errors.append(f"resource_policy.{key} must equal {expected}")
+        if type(policy.get(key)) is not int or policy.get(key) != expected:
+            errors.append(f"resource_policy.{key} must equal integer {expected}")
 
     ttl = policy.get("heartbeat_ttl_seconds")
     if not _number(ttl) or ttl <= 0:
@@ -197,8 +209,8 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         min_cpu = policy.get("worker_min_cpu_cores", 24)
         if not _number(min_cpu):
             min_cpu = 24
-        if not _number(worker.get("cpu_cores")) or worker["cpu_cores"] < min_cpu:
-            errors.append(f"{label}: worker must expose at least {min_cpu} CPU cores")
+        if type(worker.get("cpu_cores")) is not int or worker["cpu_cores"] < min_cpu:
+            errors.append(f"{label}: worker must expose at least {min_cpu} integer CPU cores")
         per_job_memory = policy.get("per_job_memory_gib", 8)
         if not _number(per_job_memory):
             per_job_memory = 8
