@@ -5,6 +5,7 @@ import unittest
 
 from research.check_dss_h1_tracking_to_bkm import (
     bkm_per_period_lower,
+    divfree_curl_error_period_upper,
     h83_supremum_power18_lower,
     profile_mass_lower_from_peak,
     volume_root_upper,
@@ -41,6 +42,53 @@ class DSSH1TrackingToBKMTests(unittest.TestCase):
                 Fraction(q * q),
                 Fraction(88 * radius ** 3, 21),
             )
+
+    def test_divfree_hodge_identity_sharpens_period_error_budget(self):
+        exact = divfree_curl_error_period_upper(
+            Fraction(2), Fraction(1, 3), Fraction(1, 100)
+        )
+        old_coarse = Fraction(3, 2) * exact
+        self.assertEqual(exact, Fraction(1, 150))
+        self.assertEqual(old_coarse, Fraction(1, 100))
+        self.assertEqual(exact / old_coarse, Fraction(2, 3))
+        self.assertEqual(
+            bkm_per_period_lower(Fraction(1, 10), 2, exact),
+            Fraction(1, 120),
+        )
+
+    def test_fourier_hodge_symbol_identity_exact(self):
+        def dot(x, y):
+            return sum(a * b for a, b in zip(x, y))
+
+        def cross(x, y):
+            return (
+                x[1] * y[2] - x[2] * y[1],
+                x[2] * y[0] - x[0] * y[2],
+                x[0] * y[1] - x[1] * y[0],
+            )
+
+        vectors = (
+            (Fraction(1), Fraction(0), Fraction(0)),
+            (Fraction(1), Fraction(2), Fraction(3)),
+            (Fraction(-2), Fraction(3), Fraction(1)),
+            (Fraction(0), Fraction(0), Fraction(0)),
+            (Fraction(2, 3), Fraction(-5, 7), Fraction(11, 13)),
+        )
+        for xi in vectors:
+            for a in vectors:
+                lhs = dot(xi, xi) * dot(a, a)
+                rhs = dot(cross(xi, a), cross(xi, a)) + dot(xi, a) ** 2
+                self.assertEqual(lhs, rhs)
+                if dot(xi, a) == 0:
+                    self.assertEqual(dot(cross(xi, a), cross(xi, a)), lhs)
+
+    def test_divfree_hodge_error_rejects_invalid_inputs(self):
+        with self.assertRaises(ValueError):
+            divfree_curl_error_period_upper(Fraction(-1), Fraction(1), Fraction(1))
+        with self.assertRaises(ValueError):
+            divfree_curl_error_period_upper(Fraction(1), Fraction(0), Fraction(1))
+        with self.assertRaises(ValueError):
+            divfree_curl_error_period_upper(Fraction(1), Fraction(1), Fraction(-1))
 
     def test_per_period_bkm_lower_and_error_gate(self):
         lower = bkm_per_period_lower(
