@@ -105,15 +105,35 @@ def check_constant_and_universal_product_bound():
     assert expression == nu
 
 
+def check_peak_strain_eigenvalue_bound():
+    checked = 0
+    for first, second in product(range(-5, 6), repeat=2):
+        eigenvalues = (F(first), F(second), F(-first - second))
+        peak = max(eigenvalues)
+        assert sum(value * value for value in eigenvalues) <= 6 * peak * peak
+        checked += 1
+    extremal = (F(1), F(1), F(-2))
+    peak = max(extremal)
+    assert sum(value * value for value in extremal) == 6 * peak * peak
+
+    for nu in (F(1, 2), F(2, 3), F(1)):
+        for ratio in (F(1, 16), F(1, 4), F(1), F(4)):
+            peak_lower_bound = F(3, 2) * (nu * ratio + F(1, 4))
+            assert peak_lower_bound > F(3, 8)
+    return checked
+
+
 def main():
     matrices = check_betchov_matrix_algebra()
     averages = check_time_average_bound()
+    strain_cases = check_peak_strain_eigenvalue_bound()
     check_sharp_time_distributions()
     check_constant_and_universal_product_bound()
     print(
         "PASS: "
         f"{matrices} exact-rational trace-free matrices; "
         f"{averages} exact-rational time-average pairs; "
+        f"{strain_cases} trace-free eigenvalue triples; "
         "sharp extremizers and universal product bound"
     )
 

@@ -24,8 +24,41 @@ B=\overline{\|\Omega\|_2^2}>0,
 X(s)=\|\nabla W(s)\|_2,\quad Y(s)=\|\Delta W(s)\|_2,\quad
 X_*=\sup_sX(s),\quad Y_*=\sup_sY(s).
 \]
-As in the preceding strain-moment closure, assume the averaged profile
-identity
+Use the backward similarity convention
+\[
+u(t,x)=(T-t)^{-1/2}W(s,y),\quad
+s=-\log(T-t),\quad y=x/\sqrt{T-t},
+\]
+so the velocity profile equation is
+\[
+\partial_sW+\tfrac12W+\tfrac12(y\cdot\nabla)W
++(W\cdot\nabla)W+\nabla P=\nu\Delta W.
+\]
+The curl identity
+\[
+\nabla\times((y\cdot\nabla)W)
+=(y\cdot\nabla)\Omega+\Omega
+\]
+is essential. In components,
+\[
+\varepsilon_{ijk}\partial_j(y_\ell\partial_\ell W_k)
+=\varepsilon_{i\ell k}\partial_\ell W_k
++y_\ell\partial_\ell(\varepsilon_{ijk}\partial_jW_k),
+\]
+which is exactly \(\Omega_i+(y\cdot\nabla)\Omega_i\). The vorticity equation is therefore
+\[
+\partial_s\Omega+\Omega+\tfrac12(y\cdot\nabla)\Omega
++(W\cdot\nabla)\Omega-(\Omega\cdot\nabla)W
+=\nu\Delta\Omega.
+\]
+Dot with \(\Omega\), integrate in space, and use incompressibility and
+decay to obtain, with \(B(s)=\|\Omega(s)\|_2^2\) and
+\(A(s)=\|\nabla\Omega(s)\|_2^2\),
+\[
+\int\Omega\cdot S\Omega\,dy
+=\nu A(s)+\tfrac14B(s)+\tfrac12\frac{d}{ds}B(s).
+\]
+Averaging over one DSS period eliminates the derivative and gives
 \[
 \overline{\int_{\mathbb R^3}\Omega\cdot S\Omega\,dy}
 =\nu A+\tfrac14B. \tag{1}
@@ -180,7 +213,46 @@ so there is also a ratio-free obstruction:
 \frac{81\sqrt3\,\pi^2}{32}\,\nu.\quad} \tag{9}
 \]
 
-## 6. Comparison, use and limitations
+## 6. Corollary: a lower bound on peak strain
+
+Define the peak largest-strain eigenvalue
+\[
+D_{\mathrm{str}}=\sup_{s,y}\lambda_{\max}(S(s,y)).
+\]
+For trace-free symmetric \(3\times3\) matrices,
+\[
+|S|_F^2\le6\lambda_{\max}(S)^2.
+\]
+Indeed, with \(\lambda_1=D\), \(\lambda_2=t\), and
+\(\lambda_3=-D-t\), the convex quadratic
+\(D^2+t^2+(D+t)^2\) is maximized on \([-2D,D]\) at an endpoint,
+where it equals \(6D^2\).
+
+Incompressibility and decay also give
+\[
+\int |S|_F^2\,dy
+=\tfrac12\int|\nabla W|_F^2\,dy
+=\tfrac12\int|\Omega|^2\,dy.
+\]
+Consequently
+\[
+\overline{\int |S|_F^3\,dy}
+\le \sqrt6D_{\mathrm{str}}\,
+\overline{\int |S|_F^2\,dy}
+=\frac{\sqrt6}{2}D_{\mathrm{str}}B.
+\]
+Combining this with (4) yields another necessary condition:
+\[
+\boxed{\quad
+D_{\mathrm{str}}\ge
+\frac32\left(\nu\frac AB+\frac14\right).
+\quad} \tag{10}
+\]
+This gives a direct lower bound on the peak strain that can be compared
+against a rigorous profile certificate. It is not a bound on an unspecified
+paper variable named \(D\); the definition above is the one used here.
+
+## 7. Comparison, use and limitations
 
 The earlier Sobolev-only closure gave
 \[
