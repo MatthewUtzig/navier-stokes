@@ -7,6 +7,7 @@ This directory contains independent reference checks and analytical audits suppo
 - [BETCHOV_L2_PERIOD_AVERAGED_RESIDUAL_FLOOR.md](BETCHOV_L2_PERIOD_AVERAGED_RESIDUAL_FLOOR.md) — explicit peak-strain lower bound from a period-averaged residual budget.
 
 - [DSS periodic-coefficient Fourier resolvent](DSS_PERIODIC_COEFFICIENT_FOURIER_RESOLVENT.md) — proves the full Fourier multiplier formula for periodic coefficient ODEs, including resonant mean compatibility and a sharp Sobolev multiplier bound; exact-rational regression included.
+- [Quantitative finite-group pressure-resonance selection rule](QUANTITATIVE_FINITE_GROUP_PRESSURE_RESONANCE_DEFECT_20261205.md) — proves that exact finite-group symmetry restricts the degree-\(2k+1\) pressure resonance to invariant spherical harmonics, and gives a quantitative bound for approximate equivariance defects; exact-rational algebra/parity checker included.
 
 ## Reference certificate checks
 
