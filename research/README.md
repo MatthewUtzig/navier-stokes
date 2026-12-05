@@ -334,3 +334,8 @@ Run the regression with:
 ## Exact periodic shear-flow obstruction to energy-only uniform integrability
 - [Exact periodic Navier–Stokes obstruction to energy-only cubic-H1 uniform integrability](DSS_L3_PERIODIC_SHEAR_ENERGY_UI_OBSTRUCTION.md) constructs smooth unforced shear solutions on `T^3` with vanishing `L^2_t L^2_x`, bounded energy-class `L^2_t H^1_x`, but diverging cubic `H^1` moments and tails. This blocks deriving the endpoint UI hypothesis from the energy inequality alone; it is not a blow-up example or a counterexample to stronger similarity-time stability.
 - Exact-rational bound checker: `check_dss_l3_periodic_shear_energy_ui_obstruction.py`.
+
+
+## Quantitative pressure resolvent bounds
+
+- [Quantitative Mellin resolvent bounds for nonresonant DSS pressure modes](DSS_PRESSURE_MELLIN_H2_ESTIMATES.md) — gives sharp uniform \(L^2\), logarithmic-derivative, angular-derivative and spectral-\(H^2\) constants for all pressure modes \(\ell\ge2\), with the degree-one core dipole treated separately.
