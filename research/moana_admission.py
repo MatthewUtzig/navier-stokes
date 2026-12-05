@@ -26,7 +26,10 @@ class AdmissionDecision:
 
 
 def _finite_number(value):
-    if isinstance(value, bool):
+    # Admission telemetry and policy limits must be typed JSON numbers.
+    # Numeric strings are rejected to avoid accepting malformed/untrusted
+    # receipts through implicit coercion; bool is an int subclass in Python.
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
     try:
         number = float(value)
@@ -63,11 +66,14 @@ def _check_metric(worker, policy, metric, limit_key, comparison, reasons):
     if limit is None:
         reasons.append("missing_or_invalid_policy_limit:" + limit_key)
         return
+    if limit < 0 or (metric.endswith("_pct") and limit > 100):
+        reasons.append("invalid_policy_limit:" + limit_key)
+        return
     if value < 0:
         reasons.append("negative_metric:" + metric)
         return
     if metric.endswith("_pct") and value > 100:
-        reasons.append("percentage_out_of_range:" + metric)
+        reasons.append("out_of_range:" + metric)
         return
     if comparison == "max" and value > limit:
         reasons.append("limit_exceeded:" + metric)
