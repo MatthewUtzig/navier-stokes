@@ -91,3 +91,7 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 - `research/BETCHOV_TALENTI_EXPLICIT_PEAK_ENSTROPHY_FLOOR.md` combines the integrated Betchov identity, the sharp trace-free strain cubic bound, and Talenti's scalar Sobolev constant to obtain the stronger conditional peak floor `max_s ||grad W||_2 >= 3 sqrt(6) pi nu^(3/4)`; `research/check_betchov_talenti_explicit_peak_floor.py` checks the exact coefficient algebra. This is a necessary profile constraint, not a blow-up theorem.
 - `research/VORTICITY_SOBOLEV_MOMENT_HIERARCHY.md` derives cap-free mixed-moment lower bounds from the period-averaged vorticity identity, Jensen, and sharp 3D Sobolev interpolation for `1 <= q <= 4`; `research/check_vorticity_sobolev_moment_hierarchy.py` checks cutoff powers, exponents, algebraic Sobolev constants, Jensen examples, and the temporal-spike obstruction using exact rational arithmetic. These are necessary profile constraints, not a profile construction or blow-up theorem.
+
+
+- research/STRAIN_TIME_SUPREMUM_PRODUCT_OBSTRUCTION.md derives the necessary condition \(\sqrt{A_*B_*}\ge 9\sqrt3\pi^2\nu/4\) by optimizing the Jensen/Sobolev/trace-free-strain combination (PR #98); its exact-rational companion checks the optimizing ratio and constants.
+- research/SESSION_HANDOFF_20261205_0840.md records the 08:40 UTC continuation, merged result, regression suite, and unresolved certificate/fleet blockers.
