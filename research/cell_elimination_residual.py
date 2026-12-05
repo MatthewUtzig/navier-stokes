@@ -130,7 +130,7 @@ def poly_diff(p,q,w):
     return {k:v for k,v in out.items() if v!=ZERO}
 
 
-def verify(data):
+def evaluate(data, *, declared_real_basis=None):
     require(type(data) is dict and set(data)=={
         "schema","local_gram","dimension","constraints","left_residual",
         "potential_kept","pairing_kept","top","row_map","band_fields"},
@@ -153,7 +153,16 @@ def verify(data):
     constraints=data["constraints"]
     require(type(constraints) is list and len(constraints)<=24,"constraint count cap")
     e=matrix(constraints,len(constraints),n)
-    basis,k=kernel(e,n)
+    real_coordinates=declared_real_basis is not None
+    if real_coordinates:
+        require(not e,"real range requires empty complex constraints")
+        basis=declared_real_basis
+        require(len(basis)==n and all(len(row)==len(basis[0]) for row in basis),
+                "invalid real range basis")
+        k=len(basis[0])
+        require(k<=2*n,"real basis dimension cap")
+    else:
+        basis,k=kernel(e,n)
     kept=tuple(hermitian(data[key],n) for key in
                ("potential_kept","pairing_kept","top","left_residual"))
     net=tuple(tuple(sub(plus(kept[0][i][j],kept[1][i][j]),
@@ -235,20 +244,26 @@ def verify(data):
     h=tuple(tuple(plus(delta[i][j],extra[i][j]) for j in range(k)) for i in range(k))
     require(h==adj(h),"Hermitian residual invariant")
     vals=tuple(h[i][j] for i in range(k) for j in range(i,k))
-    real=realification(k,vals,F(0))
+    real=(tuple(tuple(v[0] for v in row) for row in h) if real_coordinates
+          else realification(k,vals,F(0)))
     v=negative_witness(real)
-    out=dict(base,kernel_dimension=k,pair_products=operations,
+    out=dict(base,kernel_dimension=k,real_coordinates=real_coordinates,pair_products=operations,
         residual_margin_upper_triangle=[[i,j,str(h[i][j][0]),str(h[i][j][1])]
                                         for i in range(k) for j in range(i,k)])
     if v is None:
         return dict(out,status="CERTIFIED",normalized_gates=["local_gram","slack_zero","residual_value_le"])
-    val=complex_form(k,vals,F(0),v)
+    val=quadratic(real,v) if real_coordinates else complex_form(k,vals,F(0),v)
     require(val==quadratic(real,v) and val<0,"negative witness invariant")
-    z=tuple((v[i],v[k+i]) for i in range(k))
+    z=tuple((v[i],F(0) if real_coordinates else v[k+i]) for i in range(k))
     x=tuple(csum(mul(b,zj) for b,zj in zip(row,z)) for row in basis)
     require(all(csum(mul(b,z) for b,z in zip(row,x))==ZERO for row in e),"lifted witness outside kernel")
     return dict(out,status="FAILED",failed_gate="residual_value_le",
-                witness=[list(map(str,z)) for z in x],quadratic_value=str(val))
+                witness=[list(map(str,z)) for z in x],quadratic_value=str(val),
+                **({"real_basis_coefficients":list(map(str,v))} if real_coordinates else {}))
+
+
+def verify(data):
+    return evaluate(data)
 
 
 def main():
