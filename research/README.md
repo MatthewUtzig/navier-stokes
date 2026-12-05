@@ -710,3 +710,10 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [Cutoff energy–enstrophy scaling from the characteristic tail](DSS_CUTOFF_ENERGY_ENSTROPHY_FROM_LOG_PERIODIC_TAIL_20261205_GPT62.md) derives the \(\Theta(R)\) kinetic-energy, \(\Theta(1)\) enstrophy, and \(\Theta(\log R)\) critical-\(L^3\) costs from the actual log-periodic profile tail. It explicitly avoids assuming that time recurrence implies exact spatial DSS on the physical initial slice.
 - [Exact-rational shell-scaling checker](check_dss_cutoff_log_periodic_energy_enstrophy.py) checks the shell exponents, periodic-moment constants, and geometric cutoff bounds; it does not verify the profile or its certificate.
 - Run: `python3 -B -W error research/check_dss_cutoff_log_periodic_energy_enstrophy.py`.
+
+
+## D19 vector-type pressure coupling — 2026-12-05
+
+- [All vector-harmonic types can feed the first D19 pressure resonance](DSS_D19_VECTOR_TYPE_PRESSURE_COUPLINGS_20261205.md) derives the distinct inversion-parity filters for P-P/T-T versus P-T and gives exact divergence-free model pairs with nonzero projection in all three sectors at (L,M,N)=(39,38,0).
+- Exact Gaussian-rational companion: check_dss_d19_vector_type_pressure_couplings.py. It verifies divergence-free P/T modes, D19/Floquet and triangle constraints, half-turn compatibility, three nonzero couplings, and two parity-forbidden zero projections.
+- Scope: model-pair and selection-rule result only. The actual profile coefficients, complete order-19 sum, certified tail bounds, and numerical certificate remain outstanding.
