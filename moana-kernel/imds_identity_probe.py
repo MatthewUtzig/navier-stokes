@@ -18,7 +18,7 @@ import re
 import sys
 from typing import Any, Callable
 from urllib.error import HTTPError, URLError
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 
 class _NoRedirectHandler(HTTPRedirectHandler):
@@ -26,7 +26,13 @@ class _NoRedirectHandler(HTTPRedirectHandler):
         return None
 
 
-_DEFAULT_IMDS_OPENER = build_opener(_NoRedirectHandler())
+def _build_default_imds_opener():
+    # IMDSv2 tokens are bearer credentials: never route link-local metadata
+    # requests through HTTP_PROXY/HTTPS_PROXY or any other environment proxy.
+    return build_opener(ProxyHandler({}), _NoRedirectHandler())
+
+
+_DEFAULT_IMDS_OPENER = _build_default_imds_opener()
 
 
 def _open_no_redirect(request: Request, timeout: float):

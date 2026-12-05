@@ -3,11 +3,13 @@ import platform
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from urllib.error import URLError
 from urllib.parse import urlparse
+from urllib.request import ProxyHandler, build_opener
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from imds_identity_probe import collect_identity
+from imds_identity_probe import _build_default_imds_opener, collect_identity
 
 
 TOKEN_URL = "http://169.254.169.254/latest/api/token"
@@ -78,6 +80,31 @@ def valid_metadata() -> dict[str, str]:
 
 
 class IMDSIdentityProbeTests(unittest.TestCase):
+    def test_default_opener_bypasses_environment_configured_proxies(self):
+        proxy_environment = {
+            "http_proxy": "http://proxy.invalid:3128",
+            "https_proxy": "http://proxy.invalid:3128",
+            "HTTP_PROXY": "http://proxy.invalid:3128",
+            "HTTPS_PROXY": "http://proxy.invalid:3128",
+            "all_proxy": "http://proxy.invalid:3128",
+            "ALL_PROXY": "http://proxy.invalid:3128",
+        }
+        with patch.dict("os.environ", proxy_environment, clear=True):
+            default_opener = build_opener()
+            isolated_opener = _build_default_imds_opener()
+        default_proxy_handlers = [
+            handler for handler in default_opener.handlers if isinstance(handler, ProxyHandler)
+        ]
+        isolated_proxy_handlers = [
+            handler for handler in isolated_opener.handlers if isinstance(handler, ProxyHandler)
+        ]
+        self.assertEqual(len(default_proxy_handlers), 1)
+        self.assertEqual(
+            default_proxy_handlers[0].proxies.get("http"),
+            "http://proxy.invalid:3128",
+        )
+        self.assertEqual(isolated_proxy_handlers, [])
+
     def test_collects_untrusted_identity_with_imdsv2_only(self):
         opener = FakeIMDS(valid_metadata())
         result = collect_identity(
