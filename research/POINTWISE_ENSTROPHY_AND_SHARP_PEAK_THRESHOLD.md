@@ -137,7 +137,7 @@ This is a factor \(\sqrt6\) stronger than the peak bound obtained from the gener
 
 - The new step is the uniform-cutoff argument proving the **pointwise** enstrophy identity from the polynomial spatial tails without assuming \(\partial_s\nabla W=O(r^{-2})\).
 - The sharp cubic matrix estimate is independently documented and regression-checked in \texttt{WEIGHTED\_STRAIN\_THRESHOLD.md} and \texttt{check\_weighted\_strain\_threshold.py}.
-- The Gagliardo–Nirenberg constant is not numerically certified here. A numerical exclusion threshold requires a rigorous upper bound for \(C_{\mathrm{GN},3}\) in the stated matrix/full-Hessian norm convention.
+- This note leaves \(C_{\mathrm{GN},3}\) symbolic. The follow-up \texttt{EXPLICIT\_SOBOLEV\_PEAK\_ENSTROPHY\_FLOOR.md} supplies an explicit universal upper bound via Talenti's scalar Sobolev constant and Kato's inequality; the resulting threshold is rigorous but need not be optimal for the constrained matrix-gradient class.
 - This is a necessary condition for the strong smooth periodic profile class. It neither constructs a profile nor verifies a certificate, proves stability, establishes matching to smooth finite-energy initial data, or proves blow-up.
 - The argument does not use \(W\in L^2\); the critical velocity tail \(O(r^{-1})\) is compatible with the enstrophy pairing even though it need not give finite profile kinetic energy.
 - It does not apply directly to the weaker distributional profile class without the stated smoothness and pointwise tail bounds.
