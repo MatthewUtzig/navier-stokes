@@ -13,14 +13,11 @@ def square_bounds(z):
     return (F(0) if l <= 0 <= h else min(l*l, h*h), max(l*l, h*h))
 
 
-def certify(d, lo, hi, selected, tau=F(1), weights=None):
-    """Return (accepted, anchor_gram_lower, residual_gram_row_upper).
+def enclose_gram(d, lo, hi, selected):
+    """Return (g_lower, interval_M) using bounded exact minors.
 
-    Input H >= D-YY^T, positive exact diagonal d, exact rational Y box.
-    The selected columns are nuisance directions; success proves a
-    Y-dependent (n-len(selected))-dimensional strict D-metric margin.
-    None as anchor bound denotes the immediate rank case. Failure is
-    inconclusive; work is capped, and no floating-point values are used.
+    (None, []) denotes immediate rank; (0, None) is an inconclusive
+    anchor. Otherwise interval_M is a symmetric enclosure.
     """
     n = len(d)
     if not 1 <= n <= 24 or len(lo) != n or len(hi) != n:
@@ -35,19 +32,15 @@ def certify(d, lo, hi, selected, tau=F(1), weights=None):
     if len(set(j)) != b:
         raise ValueError("duplicate selected column")
     d = [rat(x) for x in d]
-    tau = rat(tau)
-    if min(d) <= 0 or not 0 < tau <= 1:
-        raise ValueError("invalid metric or threshold")
+    if min(d) <= 0:
+        raise ValueError("invalid metric")
     a = [[(rat(x), rat(y)) for x, y in zip(l, h)] for l, h in zip(lo, hi)]
     if any(l > h for row in a for l, h in row):
         raise ValueError("reversed interval")
     k = tuple(i for i in range(m) if i not in j)
     q = len(k)
-    w = [F(1)]*q if weights is None else [rat(x) for x in weights]
-    if len(w) != q or any(x <= 0 for x in w):
-        raise ValueError("invalid Gershgorin weights")
     if q == 0:
-        return True, None, F(0)
+        return None, []
     r = b+1
     if r > 6:
         raise ValueError("reference minor order cap exceeded")
@@ -63,7 +56,7 @@ def certify(d, lo, hi, selected, tau=F(1), weights=None):
     for rows in combinations(range(n), b):
         gl += square_bounds(minor(rows, j))[0] / prod(d[i] for i in rows)
     if gl <= 0:
-        return False, gl, None
+        return gl, None
 
     M = [[(F(0), F(0)) for _ in k] for _ in k]
     for rows in combinations(range(n), r):
@@ -74,6 +67,34 @@ def certify(d, lo, hi, selected, tau=F(1), weights=None):
                 z = square_bounds(v[i]) if i == l else mul(v[i], v[l])
                 M[i][l] = add(M[i][l], (z[0]/scale, z[1]/scale))
                 M[l][i] = M[i][l]
+    return gl, M
+
+
+def checked_weights(q, weights):
+    w = [F(1)]*q if weights is None else [rat(x) for x in weights]
+    if len(w) != q or any(x <= 0 for x in w):
+        raise ValueError("invalid Gershgorin weights")
+    return w
+
+
+def certify(d, lo, hi, selected, tau=F(1), weights=None):
+    """Return (certified, anchor_gram_lower, residual_gram_row_upper).
+
+    Given H >= D-YY^T, success certifies a Y-dependent positive
+    subspace of dimension n-len(selected) with D-margin 1-tau.
+    None as anchor bound denotes the rank case; failure is inconclusive.
+    """
+    selected = tuple(selected)
+    tau = rat(tau)
+    if not 0 < tau <= 1:
+        raise ValueError("invalid threshold")
+    gl, M = enclose_gram(d, lo, hi, selected)
+    q = len(lo[0]) - len(selected)
+    w = checked_weights(q, weights)
+    if gl is None:
+        return True, None, F(0)
+    if M is None:
+        return False, gl, None
     upper = max(M[i][i][1] + sum(
         max(abs(M[i][l][0]), abs(M[i][l][1]))*w[l]/w[i]
         for l in range(q) if l != i) for i in range(q))
