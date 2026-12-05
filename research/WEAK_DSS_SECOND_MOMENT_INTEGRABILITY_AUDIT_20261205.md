@@ -76,3 +76,14 @@ The companion original checker verifies finite-dimensional rational Cauchy--Schw
 ## 5. Follow-up obligation
 
 Audit the exact weak-profile predicate and the proof of the period-averaged enstrophy identity in the formalization. In particular, establish that the right-hand side is a legitimate integrable pairing under the declared spaces and that all cutoff/limit passages preserve the identity. Record any extra hypotheses explicitly rather than inferring them from (L^4_sL^3_y) alone.
+
+
+## 6. Formal-predicate gap found in the current repository statement
+
+The repository's `lean/Challenge.lean` defines `WeakPeriodicSimilarityProfileExists` using, among other conditions, uniform-in-`s` (L^6_y) control of (W), uniform-in-`s` (L^2_y) control of (G=\nabla W), and period-integrated (L^2_{s,y}) control of the weak second derivative (H). Its distributional equation is tested against compactly supported divergence-free space-time fields.
+
+That predicate does not explicitly include the enstrophy quantities (A,B), nor the period-averaged enstrophy identity used in the second-moment argument. Therefore the new estimate cannot presently be invoked as a theorem about every object satisfying `WeakPeriodicSimilarityProfileExists` merely by citing that predicate. A separate derivation is required.
+
+In particular, the formalization must justify the nonlinear pairing (\Omega\cdot S\Omega), the global-in-space integration, and the time-periodic/cutoff limits from the stated weak regularity. The formal weak equation alone is not a license to test against ( -\Delta W): that test is not compactly supported and its admissibility at the declared regularity must be proved by approximation and uniform error bounds.
+
+This is the decisive formal bridge for applying the strain-excess estimate to the certificate-derived weak profile. Until that bridge is established, the estimate remains a conditional auxiliary lemma, not a necessary constraint on all certificate profiles.
