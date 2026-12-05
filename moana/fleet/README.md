@@ -25,7 +25,7 @@ Default conservative limits:
 | Workspace state | clean |
 | Git base | pinned to X48 main SHA |
 
-These are admission limits, not a promise that four machines are currently online. Unknown telemetry is a denial, not a zero.
+These are admission limits, not a promise that four machines are currently online. Unknown telemetry is a denial, not a zero. If a device ID or private IPv4 address is claimed by multiple roster entries, every worker making that claim is denied preflight, regardless of roster order or the other claimant's health. A worker cannot reuse the hub's identity or address. The trusted control plane remains responsible for authenticating identities.
 
 ## Preflight
 
@@ -77,3 +77,30 @@ The example manifest is deliberately unconfigured. No private IP, VPC ID, device
 ## Strict policy schema
 
 The admission validator rejects booleans, strings, complex values, non-finite values, and fractional values where JSON integers are required. Resource percentages must be finite numeric values within the conservative configured caps; the worker concurrency limit remains exactly one, heartbeat TTL and task runtime are bounded, and private-VPC, same-VPC, clean-workspace, and pinned-Git-base requirements cannot be disabled by manifest flags. Public-IP fallback must be explicitly false. Missing or malformed policy fields raise a validation error before any worker can be admitted.
+
+## Git isolation preflight
+
+The hub base must be a full nonzero 40-character lowercase Git SHA-1 object ID.
+Workers must match that exact ID, not a matching abbreviated or fabricated-format
+placeholder. This is syntax/equality validation only; the trusted hub still
+verifies actual Git object identity. Output branches must be valid short branch
+names outside main/master/HEAD/refs. Exact duplicate branch claims and
+ancestor/descendant ref collisions (for example research/a and research/a/child)
+deny every claimant, including otherwise unhealthy or offline claimants.
+The entire roster is checked independently of input order. These checks prevent
+ambiguous task destinations at preflight; they do not establish task ownership,
+a fenced lease, a private route, or any authority to dispatch.
+
+## Route receipt contract
+
+Each worker's route_attestation object must contain:
+- receipt_sha256: exactly 64 hexadecimal characters;
+- exact true flags: same_vpc, same_region, same_az, direct_private_ip, bidirectional;
+- exact false flags: cross_vpc, cross_az, cross_region, nat_gateway, internet_gateway, public_ip_fallback;
+- estimated_egress_usd_per_gb: a finite numeric value equal to zero.
+
+All flags are exact Booleans; missing, string-valued, numeric, or unknown flags fail closed. The digest is only a content pin. It does not prove who signed the receipt or whether the receipt matches live AWS configuration.
+
+## Validation
+
+See [VALIDATION.md](VALIDATION.md) for the normal, `-O`, and `-OO` test results and the limits of the preflight checks.

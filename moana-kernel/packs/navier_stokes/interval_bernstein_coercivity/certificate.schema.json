@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "dimension",
+    "terms",
+    "threshold",
+    "max_depth",
+    "max_cells"
+  ],
+  "properties": {
+    "schema": {
+      "const": "navier_stokes.interval_bernstein_coercivity.v1"
+    },
+    "dimension": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "terms": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "array",
+        "minItems": 6,
+        "maxItems": 6,
+        "prefixItems": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          {
+            "$ref": "#/$defs/rational"
+          },
+          {
+            "$ref": "#/$defs/rational"
+          }
+        ],
+        "items": false
+      }
+    },
+    "threshold": {
+      "$ref": "#/$defs/rational"
+    },
+    "max_depth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "max_cells": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128
+    }
+  },
+  "$defs": {
+    "rational": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+    }
+  }
+}

@@ -8,9 +8,12 @@ verifies a private route, acquires a lease, or authorizes/launches jobs.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import ipaddress
 import json
 import math
+from decimal import Decimal, InvalidOperation
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -24,6 +27,43 @@ RFC1918 = (
 
 def _nonempty(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
+
+
+def _full_commit_sha(value: Any) -> bool:
+    # This repository uses SHA-1 Git object IDs. Reject null and abbreviated
+    # IDs, even if the same self-reported abbreviation appears on every node.
+    return (
+        isinstance(value, str)
+        and re.fullmatch(r"[0-9a-f]{40}", value) is not None
+        and value != "0" * 40
+    )
+
+
+def _task_branch(value: Any) -> bool:
+    """Conservative short Git branch syntax, excluding integration refs."""
+    if not _nonempty(value) or value == "@" or value.startswith("-"):
+        return False
+    if ".." in value or "@{" in value or value.endswith("."):
+        return False
+    if any(ord(c) < 33 or ord(c) == 127 or c in "~^:?*[\\" for c in value):
+        return False
+    parts = value.split("/")
+    if any(not part or part.startswith(".") or part.endswith(".lock") for part in parts):
+        return False
+    # Main, master, HEAD and fully qualified ref aliases are not worker refs.
+    return parts[0].casefold() not in {"main", "master", "head", "refs"}
+
+
+def _branch_conflicts(workers: list[dict[str, Any]]) -> set[str]:
+    # Include all valid claims, including offline/otherwise denied workers.
+    # Exact duplication and ancestor/descendant ref names cannot coexist.
+    branches = [w["branch"] for w in workers if _task_branch(w.get("branch"))]
+    conflicts: set[str] = set()
+    for i, left in enumerate(branches):
+        for right in branches[i + 1:]:
+            if left == right or left.startswith(right + "/") or right.startswith(left + "/"):
+                conflicts.update((left, right))
+    return conflicts
 
 
 def _percent(value: Any) -> bool:
@@ -56,6 +96,57 @@ def _age_ok(value: Any, ttl: int) -> bool:
     return math.isfinite(numeric) and 0 <= numeric <= ttl
 
 
+def _sha256_digest(value: Any) -> bool:
+    if not isinstance(value, str) or len(value) != 64:
+        return False
+    return all(character in "0123456789abcdefABCDEF" for character in value)
+
+
+def _zero_cost(value: Any) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        numeric = float(value)
+    except (OverflowError, TypeError, ValueError):
+        return False
+    return math.isfinite(numeric) and numeric == 0.0
+
+
+def _route_attestation_reasons(worker: dict[str, Any]) -> list[str]:
+    """Check only the self-reported receipt shape; never authenticate it here."""
+    reasons: list[str] = []
+    attestation = worker.get("route_attestation")
+    if not isinstance(attestation, dict):
+        return ["private_route_attestation_missing_or_invalid"]
+
+    if not _sha256_digest(attestation.get("receipt_sha256")):
+        reasons.append("private_route_receipt_hash_missing_or_invalid")
+    required_true = (
+        "same_vpc",
+        "same_region",
+        "same_az",
+        "direct_private_ip",
+        "bidirectional",
+    )
+    for field in required_true:
+        if attestation.get(field) is not True:
+            reasons.append(f"private_route_{field}_not_verified")
+    required_false = (
+        "nat_gateway",
+        "internet_gateway",
+        "cross_vpc",
+        "cross_az",
+        "cross_region",
+        "public_ip_fallback",
+    )
+    for field in required_false:
+        if attestation.get(field) is not False:
+            reasons.append(f"private_route_{field}_forbidden")
+    if not _zero_cost(attestation.get("estimated_egress_usd_per_gb")):
+        reasons.append("private_route_nonzero_or_unknown_egress_cost")
+    return reasons
+
+
 def _hub_reasons(hub: dict[str, Any], policy: dict[str, Any]) -> list[str]:
     reasons: list[str] = []
     if hub.get("status") != "online":
@@ -66,6 +157,11 @@ def _hub_reasons(hub: dict[str, Any], policy: dict[str, Any]) -> list[str]:
         reasons.append("hub_private_vpc_ip_missing_or_invalid")
     if not _nonempty(hub.get("vpc_id")):
         reasons.append("hub_vpc_id_missing")
+    if policy.get("require_same_az_private_path", True):
+        if not _nonempty(hub.get("region")):
+            reasons.append("hub_region_missing")
+        if not _nonempty(hub.get("availability_zone")):
+            reasons.append("hub_availability_zone_missing")
     cpu = hub.get("cpu_busy_pct")
     if not _percent(cpu) or float(cpu) > float(policy["hub_cpu_busy_pct_max"]):
         reasons.append("hub_cpu_budget_exceeded_or_unknown")
@@ -78,6 +174,8 @@ def _hub_reasons(hub: dict[str, Any], policy: dict[str, Any]) -> list[str]:
         reasons.append("hub_workspace_not_clean")
     if not _nonempty(hub.get("git_main_sha")):
         reasons.append("hub_git_main_sha_missing")
+    elif not _full_commit_sha(hub.get("git_main_sha")):
+        reasons.append("hub_git_main_sha_invalid")
     return reasons
 
 
@@ -93,6 +191,12 @@ def _worker_reasons(
         reasons.append("worker_private_vpc_ip_missing_or_invalid")
     if policy.get("require_same_vpc", True) and worker.get("vpc_id") != hub.get("vpc_id"):
         reasons.append("worker_vpc_mismatch")
+    if policy.get("require_same_az_private_path", True):
+        if not _nonempty(worker.get("region")) or worker.get("region") != hub.get("region"):
+            reasons.append("worker_region_mismatch")
+        if not _nonempty(worker.get("availability_zone")) or worker.get("availability_zone") != hub.get("availability_zone"):
+            reasons.append("worker_availability_zone_mismatch")
+        reasons.extend(_route_attestation_reasons(worker))
     if worker.get("route_verified") is not True:
         reasons.append("private_vpc_route_not_verified")
     if worker.get("network_path") != "vpc-private":
@@ -119,6 +223,8 @@ def _worker_reasons(
         reasons.append("worker_workspace_not_clean")
     if not _nonempty(worker.get("branch")):
         reasons.append("worker_branch_missing")
+    elif not _task_branch(worker.get("branch")):
+        reasons.append("worker_branch_invalid_or_reserved")
     if policy.get("require_git_base_match", True):
         if worker.get("git_base_sha") != hub.get("git_main_sha"):
             reasons.append("worker_git_base_mismatch")
@@ -163,6 +269,7 @@ def _validate_policy(policy: dict[str, Any], minimum_workers: int) -> int:
         "require_same_vpc": True,
         "require_clean_workspace": True,
         "require_git_base_match": True,
+        "require_same_az_private_path": True,
         "allow_public_ip_fallback": False,
     }
     for key, expected in required_flags.items():
@@ -194,25 +301,25 @@ def evaluate_manifest(manifest: dict[str, Any], minimum_workers: int = 1) -> dic
     hub_reasons = _hub_reasons(hub, policy)
     preflight_eligible: list[str] = []
     denied: dict[str, list[str]] = {}
-    seen_device_ids = {hub["device_id"]} if _nonempty(hub.get("device_id")) else set()
-    seen_private_ips = {hub["private_ip"]} if _private_vpc_ipv4(hub.get("private_ip")) else set()
+    # Count the entire roster before judging any slot. A first claimant is
+    # no more trustworthy than a later claimant in self-reported telemetry.
+    nodes = [hub, *workers]
+    device_counts = Counter(node["device_id"] for node in nodes if _nonempty(node.get("device_id")))
+    private_ip_counts = Counter(node["private_ip"] for node in nodes if _private_vpc_ipv4(node.get("private_ip")))
+    conflicting_branches = _branch_conflicts(workers)
     for worker in workers:
         slot = str(worker["slot"])
         reasons = list(hub_reasons)
         if not hub_reasons:
             reasons.extend(_worker_reasons(worker, hub, policy))
             device_id = worker.get("device_id")
-            if _nonempty(device_id):
-                if device_id in seen_device_ids:
-                    reasons.append("worker_device_identity_duplicate")
-                else:
-                    seen_device_ids.add(device_id)
+            if _nonempty(device_id) and device_counts[device_id] > 1:
+                reasons.append("worker_device_identity_duplicate")
             private_ip = worker.get("private_ip")
-            if _private_vpc_ipv4(private_ip):
-                if private_ip in seen_private_ips:
-                    reasons.append("worker_private_ip_duplicate")
-                else:
-                    seen_private_ips.add(private_ip)
+            if _private_vpc_ipv4(private_ip) and private_ip_counts[private_ip] > 1:
+                reasons.append("worker_private_ip_duplicate")
+            if _task_branch(worker.get("branch")) and worker["branch"] in conflicting_branches:
+                reasons.append("worker_branch_conflict")
         else:
             reasons.append("hub_not_admitted")
         if reasons:
@@ -251,9 +358,35 @@ def evaluate_manifest(manifest: dict[str, Any], minimum_workers: int = 1) -> dic
     }
 
 
+def _strict_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject ambiguous JSON objects, including nested and escaped duplicate keys."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def _strict_constant(token: str) -> Any:
+    raise ValueError("non-finite JSON numeric constant")
+
+
+def _strict_float(token: str) -> float:
+    """Do not let distinct decimal claims alias through float rounding."""
+    try:
+        value = float(token)
+        if math.isfinite(value) and Decimal(token) == Decimal(str(value)):
+            return value
+    except (ValueError, OverflowError, InvalidOperation):
+        pass
+    raise ValueError("JSON decimal must round-trip through a finite float")
+
+
 def load_manifest(path: str | Path) -> dict[str, Any]:
     with open(path, "r", encoding="utf-8") as handle:
-        return json.load(handle)
+        return json.load(handle, object_pairs_hook=_strict_object,
+                         parse_constant=_strict_constant, parse_float=_strict_float)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -269,7 +402,7 @@ def main(argv: list[str] | None = None) -> int:
         manifest = load_manifest(args.manifest)
         minimum = int(manifest["policy"]["max_workers"]) if args.require_all else args.minimum_workers
         report = evaluate_manifest(manifest, minimum_workers=minimum)
-    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, OverflowError, RecursionError) as exc:
         print(json.dumps({"error": str(exc), "dispatch_permitted": False}, indent=2))
         return 2
     print(json.dumps(report, indent=2, sort_keys=True))

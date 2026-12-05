@@ -93,16 +93,45 @@ class FleetAdmissionTests(unittest.TestCase):
         probe = probe or make_probe(roster)
         return ADMISSION.validate_fleet(roster, probe, now=NOW)
 
-    def test_valid_five_node_fleet_is_admitted_but_not_dispatched(self):
+    def test_valid_five_node_fleet_passes_preflight_only(self):
         report = self.validate()
-        self.assertTrue(report["admitted"])
-        self.assertTrue(report["dispatch_ready"])
+        self.assertTrue(report["preflight_passed"])
+        self.assertEqual(report["status"], "preflight-passed")
+        self.assertEqual(report["schema_version"], "moana-x24-fleet-preflight-result-v2")
+        self.assertFalse(report["admitted"])
+        self.assertFalse(report["dispatch_ready"])
         self.assertFalse(report["dispatch_started"])
+        self.assertFalse(report["roster_authenticated"])
+        self.assertFalse(report["private_route_authenticated"])
+        self.assertFalse(report["fenced_lease_verified"])
         self.assertEqual(report["worker_count"], 4)
-        self.assertEqual(len(report["eligible_worker_ids"]), 4)
+        self.assertEqual(report["eligible_worker_ids"], [])
+        self.assertEqual(len(report["preflight_eligible_worker_ids"]), 4)
         self.assertTrue(report["private_vpc_only"])
         self.assertTrue(report["same_vpc"])
         self.assertTrue(report["same_availability_zone"])
+
+    def test_cli_preflight_success_never_authorizes_dispatch(self):
+        from contextlib import redirect_stdout
+        from tempfile import TemporaryDirectory
+        from io import StringIO
+        roster=make_roster()
+        probe=make_probe(roster)
+        probe["timestamp_utc"]=datetime.now(timezone.utc).isoformat()
+        with TemporaryDirectory() as directory:
+            r,p=Path(directory)/"roster.json",Path(directory)/"probe.json"
+            r.write_text(json.dumps(roster))
+            p.write_text(json.dumps(probe))
+            out=StringIO()
+            with redirect_stdout(out):
+                code=ADMISSION.main([str(r),str(p)])
+        self.assertEqual(code,0)
+        report=json.loads(out.getvalue())
+        self.assertTrue(report["preflight_passed"])
+        self.assertFalse(report["admitted"])
+        self.assertFalse(report["dispatch_ready"])
+        self.assertEqual(report["eligible_worker_ids"],[])
+        self.assertEqual(len(report["preflight_eligible_worker_ids"]),4)
 
     def test_unapproved_canonical_roster_is_rejected(self):
         roster = make_roster()
@@ -211,6 +240,56 @@ class FleetAdmissionTests(unittest.TestCase):
         roster["policy"]["max_cpu_psi_avg10"] = 6.0
         report = self.validate(roster)
         self.assertIn("policy_too_permissive:max_cpu_psi_avg10", report["reason_codes"])
+
+    def assert_global_rejection(self, report):
+        self.assertFalse(report["preflight_passed"])
+        self.assertFalse(report["admitted"])
+        self.assertFalse(report["dispatch_ready"])
+        self.assertFalse(report["dispatch_started"])
+        self.assertEqual(report["eligible_worker_ids"], [])
+        self.assertEqual(report["preflight_eligible_worker_ids"], [])
+
+    def test_no_eligible_workers_when_roster_unapproved(self):
+        roster = make_roster()
+        roster["canonical_roster_approved"] = False
+        report = self.validate(roster)
+        self.assert_global_rejection(report)
+        self.assertEqual(len(report["node_reports"]), 5)
+        self.assertTrue(all(not n["reasons"] for n in report["node_reports"]))
+
+    def test_non_boolean_approval_is_malformed(self):
+        for invalid in (0, 1, "false", None):
+            roster = make_roster()
+            roster["canonical_roster_approved"] = invalid
+            with self.assertRaises(ADMISSION.FleetAdmissionError):
+                self.validate(roster)
+
+    def test_no_eligible_workers_when_hub_unhealthy(self):
+        probe = make_probe()
+        probe["nodes"][0]["cpu_psi_avg10"] = 6
+        report = self.validate(probe=probe)
+        self.assert_global_rejection(report)
+        self.assertIn("cpu_psi_exceeded", report["node_reports"][0]["reasons"])
+
+    def test_no_partial_dispatch_when_one_worker_unhealthy(self):
+        probe = make_probe()
+        probe["nodes"][1]["io_psi_avg10"] = 6
+        self.assert_global_rejection(self.validate(probe=probe))
+
+    def test_no_eligible_workers_when_probe_stale(self):
+        probe = make_probe()
+        probe["timestamp_utc"] = "2026-12-05T18:54:59Z"
+        self.assert_global_rejection(self.validate(probe=probe))
+
+    def test_no_eligible_workers_when_worker_missing(self):
+        probe = make_probe()
+        probe["nodes"].pop()
+        self.assert_global_rejection(self.validate(probe=probe))
+
+    def test_no_eligible_workers_on_cross_az_route(self):
+        roster = make_roster()
+        roster["workers"][0]["availability_zone"] = "us-east-2b"
+        self.assert_global_rejection(self.validate(roster=roster))
 
     def test_non_timezone_aware_now_is_rejected(self):
         with self.assertRaisesRegex(ADMISSION.FleetAdmissionError, "timezone-aware"):

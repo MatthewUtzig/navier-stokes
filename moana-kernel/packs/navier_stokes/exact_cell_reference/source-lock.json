@@ -1,0 +1,71 @@
+{
+  "files": [
+    {
+      "sha256": "b4f8238edba69d54c5ab0794a764ea7f7e15ba1eb14eb193a0cfebfb5f459737",
+      "snapshot": "bernstein_cell_bound.py",
+      "source_path": "research/bernstein_cell_bound.py"
+    },
+    {
+      "sha256": "61fc09a8eebe675f83e2cf03d092eb5ac35e69e1a639e32ee0eec0291e453c77",
+      "snapshot": "bernstein_matrix_bound.py",
+      "source_path": "research/bernstein_matrix_bound.py"
+    },
+    {
+      "sha256": "b606d78f9dd129e1eebf43385bde18df014b4424537f712c7f20b322408faf6a",
+      "snapshot": "cell_elimination_residual.py",
+      "source_path": "research/cell_elimination_residual.py"
+    },
+    {
+      "sha256": "891a0b308ceb83594c18c19eba39c8ef6d57b9559e9dc19f778d8e9a483bdecb",
+      "snapshot": "cell_gram_integrals.py",
+      "source_path": "research/cell_gram_integrals.py"
+    },
+    {
+      "sha256": "fcb3646ea21376aa73e435e205072a6b7ecee975484d0f303a63ba3ed24c8f7d",
+      "snapshot": "cell_head_top_link.py",
+      "source_path": "research/cell_head_top_link.py"
+    },
+    {
+      "sha256": "76129a514f1e92e8f28c3d22b5e90a098d9c252d9fd66dfe56cd32d0e8c35b09",
+      "snapshot": "cell_rational_component_energy.py",
+      "source_path": "research/cell_rational_component_energy.py"
+    },
+    {
+      "sha256": "d371292c7b08bc5a54f8988607689908b326d8fb4eff657dc2ce32c2f9962d16",
+      "snapshot": "cell_rational_low_slot.py",
+      "source_path": "research/cell_rational_low_slot.py"
+    },
+    {
+      "sha256": "0584328494eadb0da767bbc768c4ef4755a21b0a0cb78a662a195a54fad8015c",
+      "snapshot": "cell_rational_mode_block.py",
+      "source_path": "research/cell_rational_mode_block.py"
+    },
+    {
+      "sha256": "cae53472cbe823798d3a200291f3a1798be5371145f78ac73d419c9c46c4dc66",
+      "snapshot": "cell_row_range.py",
+      "source_path": "research/cell_row_range.py"
+    },
+    {
+      "sha256": "843f6eaa85053744c164ffc167dd685074f082a524c1484655a4ae90a9e26206",
+      "snapshot": "cell_tail_budget_link.py",
+      "source_path": "research/cell_tail_budget_link.py"
+    },
+    {
+      "sha256": "5618765fe727370ee5e318dd6301a80c84b95f3bdad7167c2faa5b1dc8b0acb3",
+      "snapshot": "hermitian_phase_interval_psd.py",
+      "source_path": "research/hermitian_phase_interval_psd.py"
+    },
+    {
+      "sha256": "28d9acd2b99487c891331e08018b68275707d9f375dcbebc027b52b9dd42c4c4",
+      "snapshot": "row_gram_interval_margin.py",
+      "source_path": "research/row_gram_interval_margin.py"
+    },
+    {
+      "sha256": "294492d9153018480979e4d5a658adc1e692e22a8317745865826867d6ca7405",
+      "snapshot": "row_gram_rank.py",
+      "source_path": "research/row_gram_rank.py"
+    }
+  ],
+  "schema": "navier_stokes.exact_cell_reference.source_lock.v1",
+  "source_commit": "84e3eb02dba46d261ed3919b4dea51f839f58bdb"
+}

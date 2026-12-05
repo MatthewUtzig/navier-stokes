@@ -655,3 +655,49 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - [Local period-error stability implies BKM divergence](DSS_LOCAL_PERIOD_ERROR_TO_BKM_TRANSFER.md) weakens global homogeneous-\dot H^1 tracking to an eventual per-period local curl-error budget on the finite ball carrying positive profile vorticity mass. The exact-rational checker and unit tests certify only the scalar bound propagation; the profile mass and local error receipt remain analytic inputs. This is a conditional transfer theorem, not a blow-up construction.
 - Run: `python3 -B research/test_dss_local_period_error_to_bkm_transfer.py`.
+## Swirl-dependent cancellation of the first axisymmetric pressure resonance
+
+- [Swirl-dependent first pressure resonance](AXISYMMETRIC_SWIRL_PRESSURE_RESONANCE_20261205.md) extends the no-swirl \(r^{-1}\) axisymmetric tail calculation by including an azimuthal swirl component. The first \(l=3\) pressure source becomes \(-93\alpha^3/10+18\alpha\sigma^2\), independent of viscosity and the harmonic \(l=1\) pressure dipole.
+- The forced \(r^{-4}\log r\,P_3\) pressure coefficient is \(L_3=3\alpha(60\sigma^2-31\alpha^2)/70\), so this first resonance cancels at \(\sigma^2/\alpha^2=31/60\). The result is conditional on the stated stationary, differentiated axisymmetric far-field expansion; it does not show that the actual DSS profile has this tail or ratio.
+- Exact-rational companion: check_axisymmetric_swirl_pressure_resonance.py checks 240 parameter tuples; test_axisymmetric_swirl_pressure_resonance.py contains 17 tests. Both use only the Python standard library.
+
+
+- [All higher forced axisymmetric pressure resonances excluded](DSS_ALL_HIGHER_PRESSURE_RESONANCES_SELECTION_RULE_20261205.md) proves by induction that, under the stated degree hierarchy including free harmonic modes, every pressure source at order n>=2 has angular degree at most 2n, while the resonant mode is l=2n+1. The first l=3 order remains exceptional.
+- Exact-rational companion: `check_dss_all_higher_pressure_resonances.py`; tests: `test_dss_all_higher_pressure_resonances.py`. These verify the degree algebra, not profile existence or blow-up.
+
+- [Global matching of the free r^-6 P5 pressure mode](DSS_FREE_HARMONIC_PRESSURE_GLOBAL_MATCHING_20261205.md) derives its exact rank-five STF stress-moment formula for compactly supported divergence-free data. A 1/r tail alone does not control the required third moment; cutoff dependence can be O(R^4) absent angular cancellation.
+- Exact-rational companion: `check_dss_free_harmonic_pressure_multipole.py`; tests: `test_dss_free_harmonic_pressure_multipole.py`. These verify normalization and scaling, not the unknown profile moment.
+
+- [Global stress-moment hierarchy for free harmonic pressure modes](DSS_FREE_HARMONIC_MODE_MULTIPOLE_HIERARCHY_20261205.md) identifies the free \(r^{-2n}P_{2n-1}\) coefficient with the rank-\(2n-1\) STF moment of \(u\otimes u\) at moment order \(2n-3\). For a \(1/r\) tail, its natural cutoff scale is \(R^{2n-2}\) absent angular cancellation.
+- Exact-rational companion: `check_dss_free_harmonic_mode_multipole_hierarchy.py`; tests: `test_dss_free_harmonic_mode_multipole_hierarchy.py`.
+
+- [SO(3) selection rule for the filtered 3D expansion](DSS_NONAXISYMMETRIC_HIGHER_RESONANCE_SELECTION_RULE_20261205.md) extends the angular-degree argument beyond axisymmetry: Clebsch-Gordan coupling bounds the generated source sectors by L<=2n, below the resonant L=2n+1. This is conditional on excluding extra high-angular-momentum homogeneous modes.
+- Exact integer companion: `check_dss_nonaxisymmetric_resonance_selection.py`; tests: `test_dss_nonaxisymmetric_resonance_selection.py`.
+
+## Next-order axisymmetric pressure selection rule
+
+- [No forced l=7 resonance at the next pressure order](DSS_NEXT_ORDER_NO_L7_RESONANCE_20261205.md) places the free r^-6 P5 pressure mode in the next velocity coefficient E (not D), then proves the combined a-E and C-D source at radial order r^-10 has angular degree at most six. Thus no r^-8 log(r) P7 term is forced under the stated axisymmetric polynomial-tail assumptions.
+- Exact-rational companion: `check_dss_next_order_no_l7_resonance.py`; tests: `test_dss_next_order_no_l7_resonance.py`. These verify degree bounds, not the actual DSS profile or blow-up.
+
+
+- [No forced l=5 resonance at the next pressure order](DSS_NEXT_ORDER_NO_L5_RESONANCE_20261205.md) shows that, under the same differentiated axisymmetric polynomial-tail assumptions, the next pressure source at radial order r^-8 has angular degree at most four. The only resonant mode for an r^-6 pressure coefficient is l=5, so no r^-6 log(r) P5 term is forced at this order.
+- The bound includes a free l=3 harmonic pressure mode at the preceding order and the logarithmic l=3 velocity coefficient. It does not exclude a free harmonic r^-6 P5 term or higher-order resonances.
+- Exact-rational companion: check_dss_next_order_no_l5_resonance.py checks 256 deterministic polynomial samples; test_dss_next_order_no_l5_resonance.py contains 17 tests.
+- Assumption clarification for the preceding swirl calculation: its harmonic pressure-dipole coefficient beta is constant in similarity time. A time-dependent beta would contribute a time derivative at order r^-3 and requires a separate coefficient equation.
+
+
+## Homogeneous DSS-tail angular correction and energy localization
+
+- [Explicit angular divergence correction for a homogeneous DSS tail](DSS_HOMOGENEOUS_TAIL_EXPLICIT_ANGULAR_CORRECTION_20261205.md) solves the leading annular divergence defect by a mean-zero spherical Poisson equation. It gives the exact general harmonic energy coefficient and shows that the correction preserves angular and discrete screw symmetries.
+- [Radial-cutoff correction in the published dot-H1 topology](DSS_RADIAL_CUTOFF_DOT_H1_COMPATIBILITY_20261205.md) gives a full-source annular Bogovskii correction under the paper's pointwise profile bounds, without requiring a homogeneous asymptotic expansion. The compactly supported divergence-free seed converges in dot-H1 at rate O(R^-1/2), followed by compactly supported mollification.
+- [Critical-L3 lower bound for a prescribed divergence defect](DSS_ZERO_TRACE_DIVERGENCE_CORRECTION_LOWER_BOUND_20261205.md) records the correct negative-Sobolev duality estimate for the explicit model tail. It is norm-specific and does not obstruct the paper's dot-H1 stability topology.
+- Exact-rational companions: `check_dss_homogeneous_tail_explicit_angular_correction.py`, `check_dss_radial_cutoff_dot_h1_compatibility.py`, and `check_zero_trace_divergence_lower_bound.py`.
+- These are localization and scaling lemmas only. They do not construct the DSS profile, supply the missing numerical certificate, or prove Navier-Stokes blow-up. The angular expansion is optional; the full-source dot-H1 cutoff uses only the published pointwise profile bounds and global smooth solenoidality.
+
+
+## Dihedral symmetry gap for the DSS radial tail
+
+- [Dihedral symmetry gap for the DSS radial tail](DSS_DIHEDRAL_SYMMETRY_RADIAL_HARMONIC_GAP_20261205.md) derives the spatial symmetry forced by the Lean certificate interface: a half-period axial screw plus a zero-time x-axis half-turn, with period-one time. For azimuth order m=1 the first radial harmonic may be degree one; for m>=2 the first permitted invariant is degree two, represented by x^2+y^2-2z^2.
+- The resulting exact leading-cutoff coefficients are 150/7 for m=1 and 170/21 for m>=2. The latter is 17/45 of the unrestricted coefficient. The actual numerical azimuth order and existence of a leading homogeneous tail remain unverified because the certificate data are absent.
+- Exact algebra/source companion: `check_dss_dihedral_symmetry_harmonic_gap.py`. It checks the polynomial invariances, rational constants, and the relevant Lean declaration text; it is not a Lean kernel proof.
+- This formal symmetry class is dihedral, not octahedral. Do not claim the degree-four octahedral gap for this profile without additional certificate-backed symmetries.

@@ -17,7 +17,7 @@ It refuses to load/retire across active calls, supports rollback to the prior kn
 - one concurrent job per worker;
 - wall-clock budget at or below one hour.
 
-It is a policy/state-machine core, not yet a dynamic-library loader or worker scheduler. The runtime must not enable arbitrary plugin loading until the repository pins a Zig compiler version, defines a stable C ABI, verifies module signatures/hashes, and adds an integration test for load/swap/rollback.
+It is a policy/state-machine core, not yet a dynamic-library loader or worker scheduler. A worker task must not reach this module lifecycle until the separate Moana admission layer has verified same-VPC/same-AZ private routing, zero-egress-cost receipt provenance, a fenced lease, and the resource budgets; the pure preflight report is never a dispatch token. The runtime must not enable arbitrary plugin loading until the repository pins a Zig compiler version, defines a stable C ABI, verifies module signatures/hashes, and adds an integration test for load/swap/rollback.
 
 ## Test
 

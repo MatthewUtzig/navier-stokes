@@ -1,0 +1,7 @@
+# B.41 dual-graph quantitative margin reference pack
+
+The symmetric projected-box parent lower bound is q(Kz) >= z^T G z - ||R |z|||^2 for entrywise nonnegative R. For positive rational eta and positive diagonal W, checking all H_S = G - eta W - S(R^T R)S strictly positive certifies q(Kz) > eta z^T W z for every nonzero z. Subtracting a diagonal matrix preserves the off-diagonal graphs; the dual graph switching theorem therefore gives exactly the same orbit reduction. If W >= K^T K, independently established, this is also a physical norm lower bound q(x)>eta||x||^2 on im K. An easy sufficient diagonal majorant is W_ii >= sum_j |(K^T K)_ij| with strictly positive entries, by weighted Young's inequality.
+
+Input uses G, nonnegative R, the diagonal of W, eta and an explicit block-test cap. G and R are assumed to be the correct projected data; the pack does not verify the basis, the original B.41 hypotheses, the upstream numerical certificate, or PDE blow-up. A cap failure or negative test is not proof that the true original form is nonpositive. Input is bounded to 12 coordinates, 24 uncertainty rows and 128 block tests, with exact bounded rational strings.
+
+Manual local reference only: python3 -B verify.py < example.json ; python3 -B test_verify.py. No network, native build, auto-loading, remote dispatch or production runtime activation. The unsigned pack must remain non-executable in the Moana registry. Zig/ARM64 remain disabled pending profiling and exact equivalence. The checker is a hash-pinned copy of research/check_b41_dual_graph_switching.py.

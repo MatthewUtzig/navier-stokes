@@ -1,0 +1,95 @@
+{
+  "abi_version": "moana.kernel.pack.v1",
+  "artifacts": [
+    {
+      "path": "verify.py",
+      "role": "entrypoint",
+      "sha256": "fe18fe79e7dd28c6b0985ee950d0dd03ad14d3c8d2842de3eaebed040f792b75"
+    },
+    {
+      "path": "test_verify.py",
+      "role": "supporting-data",
+      "sha256": "058e3be06540e62ebaab8426916bae55784836dc5c3628bef388e8d6487f2bee"
+    },
+    {
+      "path": "b41_adaptive_index_cover.py",
+      "role": "supporting-data",
+      "sha256": "80c2d552b67045fe7e571fce836edc600faf1e691d876d1c908ce6e202582f01"
+    },
+    {
+      "path": "b41_support_grouped_index.py",
+      "role": "supporting-data",
+      "sha256": "95525a9b65f49bf56ac56d0083e041236794dc794408548f27d810b301b92b01"
+    },
+    {
+      "path": "b41_grouped_terminal_metric.py",
+      "role": "supporting-data",
+      "sha256": "9965de290ecbc22e1f483bb0a8974c48794665423ac5581b9e21775302fbcb4a"
+    },
+    {
+      "path": "certificate.schema.json",
+      "role": "input-schema",
+      "sha256": "d67e24e9c04fc9d3e8df83445d309fd72d97268aff3a1e4c404c8c5e8eeb9b70"
+    },
+    {
+      "path": "result.schema.json",
+      "role": "output-schema",
+      "sha256": "5c784dad0b9f2537b99bc5df5df16a0e38153679795dc5002301e0ec7068b29f"
+    },
+    {
+      "path": "example.json",
+      "role": "supporting-data",
+      "sha256": "a8deefa1b9c922598a6268ed585985b3e42cb15ffcbb81a31c3d401fbdcf30b7"
+    },
+    {
+      "path": "README.md",
+      "role": "supporting-data",
+      "sha256": "e0b8322832ad09695fd502a397b7e4b8f0d060c662b4aa9a89931d5d80e37e9d"
+    }
+  ],
+  "backends": [
+    {
+      "abi_version": "moana.kernel.plugin.v1",
+      "artifact_path": "verify.py",
+      "artifact_sha256": "fe18fe79e7dd28c6b0985ee950d0dd03ad14d3c8d2842de3eaebed040f792b75",
+      "backend_id": "python-reference",
+      "language": "python",
+      "status": "enabled"
+    },
+    {
+      "backend_id": "zig",
+      "language": "zig",
+      "reason": "Requires measured bottleneck, exact equivalence and bounded ABI validation.",
+      "status": "disabled"
+    },
+    {
+      "backend_id": "arm64",
+      "language": "arm64-asm",
+      "reason": "Requires validated Zig reference and architecture-specific profiling.",
+      "status": "disabled"
+    }
+  ],
+  "capabilities": [
+    "read-artifact"
+  ],
+  "deterministic": true,
+  "domain_id": "pde.navier-stokes",
+  "entrypoint": "verify.py",
+  "input_schema": "certificate.schema.json",
+  "kind": "certificate-verifier",
+  "lifecycle": "experimental",
+  "output_schema": "result.schema.json",
+  "pack_id": "navier-stokes.b41-grouped-terminal",
+  "pack_version": "0.1.0",
+  "resource_profile": {
+    "max_cpu_threads": 1,
+    "max_memory_mib": 128,
+    "max_runtime_seconds": 30,
+    "native_build": false,
+    "network": false,
+    "priority": "low",
+    "remote_dispatch": false
+  },
+  "runtime_execution": false,
+  "trust_state": "unsigned-development"
+}
