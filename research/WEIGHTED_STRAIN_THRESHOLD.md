@@ -100,3 +100,35 @@ The hypotheses are stronger than the bare pointwise critical tail bound $|W(y)|=
 ## 4. Proof status
 
 The new step beyond the period-averaged enstrophy identity is the sharp trace-free matrix estimate $|C(A)|\leq\|A\|_F^3/\sqrt6$. The finite-dimensional proof is given above; the exact-rational checker exhausts all trace-free 3x3 matrices over {-1,0,1}, but does not replace that proof or establish the continuum integration-by-parts identity. No numerical profile certificate is claimed, and no unforced blow-up theorem follows from this necessary condition.
+
+
+## 5. Hardy-enhanced threshold (2026-12-05)
+
+The earlier estimate used only \(I\le A^2\), where
+\[
+I=\int_0^P\int_{\mathbb R^3}(1+|y|)^{-2}|\omega|^2.
+\]
+There is a second bound. Since \((1+|y|)^{-2}\le |y|^{-2}\), the three-dimensional Hardy inequality gives
+\[
+I\le\int_0^P\int_{\mathbb R^3}\frac{|\omega|^2}{|y|^2}
+\le4B^2.
+\]
+Combining both bounds with the profile enstrophy identity yields
+\[
+\Lambda\ge\frac14+\frac{B^2}{A^2},
+\qquad
+\Lambda\ge\frac14+\frac{A^2}{16B^2}.
+\]
+Therefore, with \(x=B^2/A^2\),
+\[
+\boxed{\Lambda\ge\frac14+\max\{x,(16x)^{-1}\}\ge\frac12.}
+\]
+The minimum occurs at \(x=1/4\). A nonzero strong profile must therefore have weighted strain norm at least \(1/2\), not merely \(1/4\).
+
+For a candidate with a certified upper bound \(\overline\Lambda\), the enstrophy ratio must also satisfy
+\[
+\frac{1}{16(\overline\Lambda-\frac14)}
+\le\frac{B^2}{A^2}
+\le\overline\Lambda-\frac14.
+\]
+If \(\overline\Lambda<1/2\), the candidate is impossible under the stated assumptions. This is a rejection test only; passing it does not establish a profile. Full derivation and the correction to the space-time \(L^4\) estimate are in HARDY_ENHANCED_WEIGHTED_STRAIN_BOUND.md.
