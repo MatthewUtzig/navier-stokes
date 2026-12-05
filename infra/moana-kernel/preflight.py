@@ -31,13 +31,22 @@ def _number(value: Any) -> bool:
         return False
 
 
+_RFC1918_NETWORKS = (
+    ipaddress.ip_network("10.0.0.0/8"),
+    ipaddress.ip_network("172.16.0.0/12"),
+    ipaddress.ip_network("192.168.0.0/16"),
+)
+
+
 def _private_ip(value: Any) -> bool:
+    """Accept only RFC1918 IPv4 addresses suitable for the configured VPC."""
     if not _nonempty(value):
         return False
     try:
-        return ipaddress.ip_address(value).is_private
+        address = ipaddress.ip_address(value)
     except ValueError:
         return False
+    return address.version == 4 and any(address in network for network in _RFC1918_NETWORKS)
 
 
 def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> list[str]:

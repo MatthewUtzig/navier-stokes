@@ -311,5 +311,24 @@ class MoanaPreflightTests(unittest.TestCase):
         self.assertTrue(any("heartbeat is missing, invalid, or stale" in e for e in errors))
 
 
+    def test_non_rfc1918_private_special_addresses_are_rejected(self):
+        for address in ("169.254.1.1", "198.18.0.1", "fc00::1"):
+            with self.subTest(address=address):
+                manifest = ready_manifest()
+                manifest["coordinator"]["private_ip"] = address
+                manifest["workers"][0]["private_ip"] = address
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(any("coordinator.private_ip" in error for error in errors))
+                self.assertTrue(any(": private_ip must be a private address" in error for error in errors))
+
+    def test_rfc1918_ranges_are_accepted(self):
+        for address in ("10.42.0.1", "172.16.0.1", "192.168.1.1"):
+            with self.subTest(address=address):
+                manifest = ready_manifest()
+                manifest["coordinator"]["private_ip"] = address
+                self.assertFalse(any("coordinator.private_ip" in error
+                                     for error in validate_manifest(manifest, GOOD_METRICS)))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
