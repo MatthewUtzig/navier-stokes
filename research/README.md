@@ -316,3 +316,8 @@ Run the regression with:
 ## Exponential physical-time measure floor for DSS L3 windows
 - [Exponential physical-time measure floor for DSS L3 blow-up windows](DSS_PHYSICAL_L3_WINDOW_MEASURE_FLOOR_20261205.md) converts the similarity phase-set measure into an exponential physical-time lower bound and an exact-rational enclosure. It corrects the reversed e^-x inequality; no polynomial 1/n duration claim is made.
 - Exact-rational checker: `check_dss_physical_l3_window_measure.py`.
+
+
+## Global pressure matching
+
+- [Global Riesz-pressure matching for log-periodic dipole tails](DSS_LOG_PERIODIC_GLOBAL_PRESSURE_DIPOLE_MATCHING.md) — computes the degree-one pressure kernel constant from a renormalized core stress moment and gives the Floquet multiplier and integrable-error extension.
