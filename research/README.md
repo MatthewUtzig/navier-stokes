@@ -356,3 +356,11 @@ Run the regression with:
 ## Riesz pressure trace: corrected outward dilation limit
 - **RESONANT_R3_RIESZ_PRESSURE_TRACE_OUTWARD_LIMIT_CORRECTION.md** corrects the direction of the discrete dilation iteration for lambda=e^L>1, proves uniform Cauchy convergence along r_n=lambda^n rho, and obtains the periodic trace with O(r^-1) error, conditional on the established uniform increment estimate.
 - Exact-rational regression: **check_resonant_r3_riesz_pressure_trace_outward_limit.py**; unit tests: **test_resonant_r3_riesz_pressure_trace_outward_limit.py**.
+
+
+## Moana result evidence promotion gate
+- [Moana result-evidence gate hardening](MOANA_RESULT_EVIDENCE_GATE_HARDENING_20261205.md) records fail-closed validation for nonzero exit codes, proof-grade test completion, malformed nested records, and mandatory explicit validation before claim classification.
+- Regression coverage: `research/test_moana_contracts.py`. Structural result integrity does not replace independent certificate, Lean, or theorem-correspondence verification.
+
+## Moana live fleet recheck
+- [Live X48/X24 recheck at 12:55 UTC](MOANA_LIVE_FLEET_RECHECK_20261205T1255Z.md) records current resource pressure, scratch observations, coordinator timeouts, and the continuing no-dispatch decision.
