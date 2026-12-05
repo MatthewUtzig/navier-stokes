@@ -62,11 +62,28 @@ def valid_manifest():
 
 
 class MoanaFleetAdmissionTests(unittest.TestCase):
-    def test_four_healthy_private_workers_are_admitted(self):
+    def test_four_healthy_private_workers_pass_preflight_but_cannot_dispatch(self):
         report = evaluate_manifest(valid_manifest(), minimum_workers=4)
-        self.assertTrue(report["dispatch_permitted"])
-        self.assertEqual(report["admitted_count"], 4)
+        self.assertTrue(report["preflight_passed"])
+        self.assertTrue(report["minimum_workers_met"])
+        self.assertFalse(report["dispatch_permitted"])
+        self.assertEqual(report["dispatch_authority"], "none")
+        self.assertIn("fenced_worker_lease_required", report["dispatch_blockers"])
+        self.assertEqual(report["preflight_eligible_count"], 4)
+        self.assertEqual(report["admitted_count"], 0)
+        self.assertEqual(report["admitted_workers"], [])
         self.assertEqual(report["denied_workers"], {})
+
+    def test_manifest_cannot_self_authorize_with_dispatch_or_lease_fields(self):
+        manifest = valid_manifest()
+        manifest["policy"]["dispatch_enabled"] = True
+        manifest["policy"]["operator_approval"] = True
+        manifest["lease"] = {"lease_id": "self-reported", "fenced": True}
+        report = evaluate_manifest(manifest, minimum_workers=4)
+        self.assertTrue(report["preflight_passed"])
+        self.assertFalse(report["dispatch_permitted"])
+        self.assertEqual(report["admitted_count"], 0)
+        self.assertEqual(report["dispatch_authority"], "none")
 
     def test_unverified_example_fails_closed(self):
         import json
@@ -90,15 +107,18 @@ class MoanaFleetAdmissionTests(unittest.TestCase):
         manifest = valid_manifest()
         manifest["workers"][1]["cpu_busy_pct"] = 99
         report = evaluate_manifest(manifest, minimum_workers=3)
-        self.assertTrue(report["dispatch_permitted"])
-        self.assertEqual(report["admitted_count"], 3)
+        self.assertTrue(report["preflight_passed"])
+        self.assertFalse(report["dispatch_permitted"])
+        self.assertEqual(report["preflight_eligible_count"], 3)
+        self.assertEqual(report["admitted_count"], 0)
         self.assertIn("x24-02", report["denied_workers"])
 
     def test_public_ip_is_rejected(self):
         manifest = valid_manifest()
         manifest["workers"][0]["private_ip"] = "54.10.1.2"
         report = evaluate_manifest(manifest, minimum_workers=3)
-        self.assertEqual(report["admitted_count"], 3)
+        self.assertEqual(report["preflight_eligible_count"], 3)
+        self.assertEqual(report["admitted_count"], 0)
         self.assertIn("worker_private_vpc_ip_missing_or_invalid", report["denied_workers"]["x24-01"])
 
     def test_vpc_mismatch_is_rejected(self):
@@ -149,6 +169,31 @@ class MoanaFleetAdmissionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate_manifest(manifest)
 
+    def test_duplicate_device_ids_are_rejected_from_preflight_candidates(self):
+        manifest = valid_manifest()
+        manifest["workers"][1]["device_id"] = manifest["workers"][0]["device_id"]
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        self.assertFalse(report["dispatch_permitted"])
+        self.assertEqual(report["preflight_eligible_count"], 3)
+        self.assertEqual(report["admitted_count"], 0)
+        self.assertIn("worker_device_identity_duplicate", report["denied_workers"]["x24-02"])
+
+    def test_duplicate_private_ips_are_rejected_from_preflight_candidates(self):
+        manifest = valid_manifest()
+        manifest["workers"][1]["private_ip"] = manifest["workers"][0]["private_ip"]
+        report = evaluate_manifest(manifest, minimum_workers=3)
+        self.assertFalse(report["dispatch_permitted"])
+        self.assertEqual(report["preflight_eligible_count"], 3)
+        self.assertEqual(report["admitted_count"], 0)
+        self.assertIn("worker_private_ip_duplicate", report["denied_workers"]["x24-02"])
+
+    def test_worker_cannot_reuse_hub_device_or_ip(self):
+        manifest = valid_manifest()
+        manifest["workers"][0]["device_id"] = manifest["hub"]["device_id"]
+        manifest["workers"][1]["private_ip"] = manifest["hub"]["private_ip"]
+        report = evaluate_manifest(manifest, minimum_workers=2)
+        self.assertIn("worker_device_identity_duplicate", report["denied_workers"]["x24-01"])
+        self.assertIn("worker_private_ip_duplicate", report["denied_workers"]["x24-02"])
 
     def test_minimum_workers_must_be_positive(self):
         with self.assertRaises(ValueError):
@@ -157,6 +202,60 @@ class MoanaFleetAdmissionTests(unittest.TestCase):
     def test_policy_cannot_expand_beyond_four_workers(self):
         manifest = valid_manifest()
         manifest["policy"]["max_workers"] = 5
+        with self.assertRaises(ValueError):
+            evaluate_manifest(manifest)
+
+    def test_policy_percentages_reject_nan_infinity_strings_and_booleans(self):
+        for value in (float("nan"), float("inf"), "75", True, -1, 101):
+            with self.subTest(value=value):
+                manifest = valid_manifest()
+                manifest["policy"]["hub_cpu_busy_pct_max"] = value
+                with self.assertRaises(ValueError):
+                    evaluate_manifest(manifest)
+
+    def test_policy_cannot_disable_private_route_or_workspace_gates(self):
+        for field, value in (
+            ("require_private_vpc", False),
+            ("require_same_vpc", False),
+            ("require_clean_workspace", False),
+            ("require_git_base_match", False),
+            ("allow_public_ip_fallback", True),
+        ):
+            with self.subTest(field=field):
+                manifest = valid_manifest()
+                manifest["policy"][field] = value
+                with self.assertRaises(ValueError):
+                    evaluate_manifest(manifest)
+
+    def test_policy_ttl_and_job_limits_require_positive_integers(self):
+        for field, value in (
+            ("heartbeat_ttl_sec", 60.0),
+            ("heartbeat_ttl_sec", True),
+            ("max_parallel_jobs_per_worker", 2),
+            ("max_parallel_jobs_per_worker", True),
+            ("max_task_runtime_sec", 0),
+        ):
+            with self.subTest(field=field, value=value):
+                manifest = valid_manifest()
+                manifest["policy"][field] = value
+                with self.assertRaises(ValueError):
+                    evaluate_manifest(manifest)
+
+    def test_max_workers_rejects_boolean_and_numeric_string(self):
+        for value in (True, "4"):
+            with self.subTest(value=value):
+                manifest = valid_manifest()
+                manifest["policy"]["max_workers"] = value
+                with self.assertRaises(ValueError):
+                    evaluate_manifest(manifest)
+
+    def test_minimum_workers_rejects_boolean(self):
+        with self.assertRaises(ValueError):
+            evaluate_manifest(valid_manifest(), minimum_workers=True)
+
+    def test_worker_slot_must_be_nonempty_string(self):
+        manifest = valid_manifest()
+        manifest["workers"][0]["slot"] = {"slot": "x24-01"}
         with self.assertRaises(ValueError):
             evaluate_manifest(manifest)
 

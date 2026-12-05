@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Fail-closed admission checks for the Moana X48 + four-X24 fleet.
+"""Fail-closed schema and telemetry preflight for the Moana fleet.
 
-This module validates an attested manifest. It does not probe the network,
-launch jobs, or silently fall back to public IPs.
+A manifest is self-reported input. This module never authenticates a worker,
+verifies a private route, acquires a lease, or authorizes/launches jobs.
 """
 
 from __future__ import annotations
@@ -186,34 +186,68 @@ def evaluate_manifest(manifest: dict[str, Any], minimum_workers: int = 1) -> dic
         raise ValueError("worker roster exceeds max_workers")
 
     slots = [worker.get("slot") for worker in workers if isinstance(worker, dict)]
-    if len(slots) != len(workers) or len(set(slots)) != len(slots):
-        raise ValueError("worker slots must be unique objects")
+    if len(slots) != len(workers) or any(not _nonempty(slot) for slot in slots):
+        raise ValueError("worker slots must be nonempty strings")
+    if len(set(slots)) != len(slots):
+        raise ValueError("worker slots must be unique")
 
     hub_reasons = _hub_reasons(hub, policy)
-    admitted: list[str] = []
+    preflight_eligible: list[str] = []
     denied: dict[str, list[str]] = {}
+    seen_device_ids = {hub["device_id"]} if _nonempty(hub.get("device_id")) else set()
+    seen_private_ips = {hub["private_ip"]} if _private_vpc_ipv4(hub.get("private_ip")) else set()
     for worker in workers:
         slot = str(worker["slot"])
         reasons = list(hub_reasons)
         if not hub_reasons:
             reasons.extend(_worker_reasons(worker, hub, policy))
+            device_id = worker.get("device_id")
+            if _nonempty(device_id):
+                if device_id in seen_device_ids:
+                    reasons.append("worker_device_identity_duplicate")
+                else:
+                    seen_device_ids.add(device_id)
+            private_ip = worker.get("private_ip")
+            if _private_vpc_ipv4(private_ip):
+                if private_ip in seen_private_ips:
+                    reasons.append("worker_private_ip_duplicate")
+                else:
+                    seen_private_ips.add(private_ip)
         else:
             reasons.append("hub_not_admitted")
         if reasons:
             denied[slot] = sorted(set(reasons))
         else:
-            admitted.append(slot)
+            preflight_eligible.append(slot)
 
+    preflight_passed = len(preflight_eligible) >= minimum_workers and not hub_reasons
     return {
         "ready": not hub_reasons,
+        "preflight_passed": preflight_passed,
         "hub_denied_reasons": hub_reasons,
-        "admitted_workers": admitted,
+        "preflight_eligible_workers": preflight_eligible,
+        "preflight_eligible_count": len(preflight_eligible),
         "denied_workers": denied,
-        "admitted_count": len(admitted),
+        # Compatibility fields deliberately describe actual admission, which
+        # this preflight-only module never performs.
+        "admitted_workers": [],
+        "admitted_count": 0,
         "minimum_workers": minimum_workers,
-        "minimum_workers_met": len(admitted) >= minimum_workers,
-        "dispatch_permitted": len(admitted) >= minimum_workers and not hub_reasons,
-        "dispatch_note": "preflight only; a separate scheduler must acquire a lease before launching work",
+        "minimum_workers_met": preflight_passed,
+        # A manifest is self-reported input. This module has no authenticated
+        # control-plane context, signed lease, or operator-approval token, so
+        # it is categorically incapable of authorizing execution.
+        "dispatch_permitted": False,
+        "dispatch_authority": "none",
+        "dispatch_blockers": [
+            "trusted_control_plane_authentication_required",
+            "private_route_and_transfer_cost_attestation_required",
+            "fenced_worker_lease_required",
+            "operator_approval_required",
+            "scheduler_dispatch_not_implemented",
+        ],
+        "dispatch_note": "schema and telemetry preflight only; this result never authorizes dispatch",
+        "status": "preflight_ready_dispatch_blocked" if preflight_passed else "preflight_blocked_dispatch_blocked",
     }
 
 
@@ -239,7 +273,9 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"error": str(exc), "dispatch_permitted": False}, indent=2))
         return 2
     print(json.dumps(report, indent=2, sort_keys=True))
-    return 0 if report["minimum_workers_met"] else 2
+    # Exit zero means only that the requested preflight threshold passed.
+    # dispatch_permitted remains false for every manifest.
+    return 0 if report["preflight_passed"] else 2
 
 
 if __name__ == "__main__":
