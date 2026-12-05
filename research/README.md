@@ -504,3 +504,8 @@ Run the regression with:
 - [Algebraic far-field expansion](RADIAL_PROFILE_ALGEBRAIC_FAR_FIELD.md) derives `F(X) ~ C X^-p (1+b/X+...)` for the reduced symmetry-plane ODE and gives an exact-rational coefficient checker. It is a conditional tail expansion, not global profile existence.
 - [Far-field WKB modes and shooting codimension](RADIAL_PROFILE_FAR_FIELD_STABLE_MANIFOLD_WKB_20261205.md) derives the algebraic mode, a stretched-exponential pair, and a fast exponential mode. Formal mode counting suggests two decaying directions and two growing directions, so a one-parameter axis shoot with fixed `F(0)` is generically under-parameterized. The exact-rational verifier checks six coefficient balances; it does not prove an exponential dichotomy or nonlinear stable manifold.
 - Verifiers: `verify_radial_profile_algebraic_tail.py` and `verify_radial_profile_wkb_mode_balance.py`; tests: `test_radial_profile_algebraic_tail.py` and `test_radial_profile_wkb_mode_balance.py`. Run from this directory with `python3 -B -W error -m unittest discover -s . -p 'test_radial_profile*.py'`.
+
+## Quantitative DSS tail-to-L3 endpoint
+
+- [Quantitative 1/r DSS tail implies logarithmic L3 mass](DSS_TAIL_QUANTITATIVE_L3_ENDPOINT.md) turns a nonzero leading coefficient on a positive phase-angle patch and a uniform O(r^-2) remainder into an explicit logarithmic lower bound for local L3 mass. It gives the radius R_M needed by the local-L2/H1 ESS endpoint argument and makes the exponential-in-M^3 radius cost explicit.
+- Exact-rational checker: `check_dss_tail_quantitative_l3_endpoint.py` verifies the remainder threshold, logarithmic-radius constants, and beta=1 radial-integrability threshold only; it does not verify the profile expansion or PDE hypotheses.
