@@ -1,23 +1,63 @@
-# Navier–Stokes research notes
+# Navier–Stokes proof-engineering research
 
-- [Master research prompt](MASTER_PROMPT.md) — governing scope, proof standards, workstreams, and execution rules.
-- [State of research (2026-12-05)](STATE_OF_RESEARCH_2026-12-05.md) — dated literature and claim-status survey.
-- [Formal join requirements](FORMAL_JOIN_REQUIREMENTS.md) — Lean interface predicates and remaining reconciliation.
-- [Interface jump audit](INTERFACE_JUMP_AUDIT.md) — distributional interface calculation and exact witness.
-- [Interface audit status](INTERFACE_JUMP_AUDIT_STATUS.md) — corrected conditional conclusion.
-- [Independent verifier audit](INDEPENDENT_VERIFIER_AUDIT.md) — static audit of the proposed external certificate verifier.
+This directory contains independent reference checks and analytical audits supporting a careful examination of the 2026 unforced blow-up claim. It does **not** contain the authors' unpublished numerical certificate and does not establish the blow-up theorem.
 
-- [Trace-free strain half-identity audit](TRACEFREE_STRAIN_HALF_IDENTITIES_AUDIT.md) — derives the sharp trace-free spectral factor and the exact half-norm Plancherel identities used in the weighted strain estimate, with exact-rational regression checks.
-- [Periodic trace-free half-identity extension](PERIODIC_TRACEFREE_HALF_IDENTITIES.md) — extends the strain/vorticity half-norm identities to the three-torus, explicitly handles the zero Fourier mode and records the torus-dependent Poincare/Sobolev constants; includes an exact-rational mode regression.
-- [Fixed-torus self-similar domain audit](FIXED_TORUS_SELF_SIMILAR_DOMAIN_AUDIT.md) — records that backward similarity rescales a fixed physical torus to an expanding lattice, so fixed-T3 Fourier identities cannot automatically be substituted into the Euclidean profile equation.
+## Reference certificate checks
 
-Research notes are evidence-led. They do not replace the source paper, formal code, numerical certificate, or an independent mathematical review.
-- [Strain superlevel moment sharpness](STRAIN_SUPERLEVEL_MOMENT_SHARPNESS.md) — exact first-moment enstrophy-tail bound and proof that the lower q-moment hierarchy does not improve it; includes an exact-rational regression checker.
-- [Weak-Lorentz pressure flux](PRESSURE_FLUX_WEAK_LORENTZ.md) — replaces a pointwise pressure-tail assumption in the DSS cutoff identity with a conditional canonical Riesz-pressure estimate and exact-rational scaling checks.
-- [Betchov strain-weighted peak/superlevel bound](BETCHOV_STRAIN_WEIGHTED_PEAK_SUPERLEVEL.md) — sharp trace-free spectral inequality yields a stronger necessary peak-strain floor and a strain-energy-weighted superlevel constraint; includes exact-rational checks.
-- [DSS zero-slice rigidity](DSS_ZERO_SLICE_RIGIDITY.md) — derives a conditional energy/Gronwall uniqueness lemma showing that a zero-gradient phase forces an entire periodic (or fixed-rotation recurrent) decaying profile to vanish; includes an exact-rational coefficient regression. It closes a nonvanishing sub-obligation only under explicit regularity, decay, pressure, and recurrence hypotheses.
-- [Periodic DSS homogeneous-tail selection](PERIODIC_HOMOGENEOUS_TAIL_SELECTION.md) — weak annular rescaling classifies uniform homogeneous tails, global zero flux removes the r^-2 monopole, the r^-3/2 tail is excluded, and an exact rescaled-residual condition covers approximate profiles.
-- [Moana Kernel design](MOANA_KERNEL_DESIGN.md) — modular scientific-runtime architecture and fail-closed X48/X24 fleet restoration plan.
+| Area | Implementation | Tests | Scope |
+|---|---|---:|---|
+| Appendix B.39 | b39_tree_diagonal_dominance.py | 17 | Sufficient weighted diagonal-dominance witnesses and rooted-tree consistency |
+| Appendix B.40 | b40_tree_matrix_reference.py | 20 | Exact-rational weighted row bounds and pivot gaps |
+| Appendix B.41 | b41_orthogonal_complement_spd.py | 14 | Rank/orthogonality witnesses and interval LDL positivity on \(\ker(Y^T)\) |
+| Cross-consistency | b39_b40_b41_bundle.py | 13 | Ensures shared \(m,w,U,H,K,H',K'\) and ordered global \(Y\) concatenation |
 
-- `WEAK_ANNULAR_SUBLEADING_TAIL_GAP.md` — removes differentiated asymptotic and pointwise pressure-gradient assumptions from the (1<\beta<3) DSS subleading-tail exclusion by weak annular rescaling; includes the global-flux elimination of the β=2 monopole.
-- `check_weak_annular_subleading_tail_gap.py` — exact-rational audit of the normalized annular powers, harmonic exception, and monopole flux coefficient.
+The B.39 diagonal-dominance condition is sufficient, not necessary. A failed sufficient witness is inconclusive. The bundle deliberately does not assume the B.41 global \(N\) matrix equals a sum of node \(N_\xi\) matrices until the exact theorem/certificate mapping establishes that identity.
+
+## DSS analytical audits
+
+- ESS_DSS_L3_COMPATIBILITY.md — backward-DSS scaling and the conditional strong-\(L^3\) endpoint obstruction.
+- ess_dss_scaling.py — exact rational velocity norm scaling exponents; 9 tests.
+- DSS_VORTICITY_ENSTROPHY_BALANCE.md — rescaled vorticity equation and localized enstrophy identity, retaining all cutoff terms.
+- dss_vorticity_scaling.py — exact rational vorticity/enstrophy scaling; 8 tests.
+- DSS_CUTOFF_FLUX_CERTIFICATE.md — cutoff-error bounds under independent \(W,\Omega,\nabla\Omega\) envelopes.
+- dss_cutoff_flux_bounds.py — exact rational cutoff and boundary-flux bounds; 10 tests.
+- DSS_ENSTROPHY_BALANCE_CHECKER.md — interval compatibility with the period-averaged enstrophy identity.
+- dss_enstrophy_balance_check.py — exact interval residual checker; 11 tests.
+
+The global DSS plus uniform \(L^2\cap\dot H^1\) profile scenario would imply strong \(L^3\) control by interpolation and trigger the Escauriaza–Seregin–Šverák endpoint criterion. This is a conditional compatibility check, not a refutation: the exact spatial scope, profile norms, periodicity, and perturbation argument must be audited.
+
+## Run the full synthetic regression suite
+
+From the repository root:
+
+    python3 -B research/test_b40_tree_matrix_reference.py
+    python3 -B research/test_b39_tree_diagonal_dominance.py
+    python3 -B research/test_b41_orthogonal_complement_spd.py
+    python3 -B research/test_b39_b40_b41_bundle.py
+    python3 -B research/test_ess_dss_scaling.py
+    python3 -B research/test_dss_vorticity_scaling.py
+    python3 -B research/test_dss_cutoff_flux_bounds.py
+    python3 -B research/test_dss_enstrophy_balance_check.py
+
+Latest recorded result: 102/102 synthetic tests pass.
+
+## Evidence boundary
+
+All fixtures are synthetic. The checkers validate only the supplied reference schemas. They do not validate:
+- the authors' certificate bytes, hash algorithm, serialization, or complete file manifest;
+- the external Arb/FLINT verifier;
+- all earlier Appendix B hypotheses;
+- B.41 global pivot coverage and free-variable/column-count conditions;
+- the semantic correspondence between the full paper proof and its Lean formalization;
+- the actual backward-DSS profile or its tail bounds.
+
+## Highest-priority next steps
+
+1. Obtain the complete certificate and exact serialization.
+2. Map its actual fields into these reference schemas without assumptions.
+3. Complete the missing B.41 global pivot/column-count checks from the exact theorem statement.
+4. Audit the profile against the ESS compatibility conditions.
+5. Establish the vorticity and derivative tail bounds needed to remove the cutoff errors.
+6. Evaluate the period-averaged enstrophy balance on the actual profile.
+
+Never mark the Navier–Stokes problem proved based solely on a passing synthetic test, a numerical plot, or a Lean kernel check whose formal statement has not been matched to the paper.
