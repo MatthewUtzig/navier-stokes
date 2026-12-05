@@ -201,3 +201,49 @@ This extension shows that the H^{-1} far-field mechanism is compatible with any 
 The result assumes the H^{-1}/H^1/Lipschitz slab estimates (1.2)–(1.3) and the positive radial-trace limit (3.3). The zero-trace exclusion and the profile-existence/certificate arguments remain separate proof obligations. Combined with a valid global \(\dot H^1\) tracking theorem, (4.5) supplies the profile-side input for the conditional shrinking-ball concentration result.
 
 No numerical certificate is checked here, and no unforced blow-up theorem is claimed.
+
+
+## 6. Conditional all-time \(L^\infty\) blow-up lower bound
+
+Suppose the candidate finite-energy solution also satisfies the global rescaled tracking estimate
+\[
+\|\nabla_y(U(s)-W(s))\|_2\le C e^{-\kappa s},
+\qquad 0<\kappa<1/4,
+\]
+with \(s=\log(T/(T-t))\) and
+\[
+U(s,y)=\sqrt{T-t}\,u(t,x_0+\sqrt{T-t}\,y).
+\]
+Sobolev and Hölder imply
+\[
+\|U(s)-W(s)\|_{L^3(B_R)}
+\le C R^{1/2}e^{-\kappa s}.
+\]
+Choose \(R_s=e^{2\kappa s}s^{-\beta}\), \(\beta>0\). The tracking error is \(O(s^{-\beta/2})=o(1)\), while (4.5) gives profile cubic mass \(c_0\log R_s-O(1)\). Therefore
+\[
+\int_{B_{R_s}}|U(s,y)|^3\,dy
+\ge 2\kappa c_0s+o(s).
+\]
+Returning to physical variables, with
+\[
+\rho(t)=\sqrt{T-t}\,R_s
+=T^{2\kappa}(T-t)^{1/2-2\kappa}
+\left(\log\frac{T}{T-t}\right)^{-\beta},
+\]
+gives
+\[
+\int_{|x-x_0|<\rho(t)}|u(t,x)|^3\,dx
+\ge 2\kappa c_0\log\frac{T}{T-t}
++o\!\left(\log\frac{T}{T-t}\right).
+\]
+Since the volume of this ball is \(O(\rho(t)^3)\), the localized \(L^3\)-to-\(L^\infty\) inequality yields the pointwise lower bound
+\[
+\boxed{
+\|u(t)\|_{L^\infty(B_{\rho(t)}(x_0))}
+\ge c\,(T-t)^{-1/2+2\kappa}
+\left(\log\frac{T}{T-t}\right)^{\beta+1/3}
+}
+\]
+for all sufficiently late times, with a constant depending on the profile and tracking bounds.
+
+This is a conditional lower blow-up rate, not a construction. It requires the profile hypotheses, \(L>0\), and the global \(\dot H^1\) tracking estimate.
