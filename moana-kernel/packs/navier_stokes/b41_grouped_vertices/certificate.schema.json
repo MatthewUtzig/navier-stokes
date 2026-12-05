@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Conditional B.41 grouped vertex receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "diagonal",
+    "basis",
+    "columns",
+    "groups",
+    "eta",
+    "required_dimension",
+    "max_total_vertices"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "b41-grouped-vertex-v1"
+    },
+    "diagonal": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 50,
+        "pattern": "^(?:0|-?[1-9][0-9]{0,23})(?:/[1-9][0-9]{0,23})?$"
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "basis": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 50,
+          "pattern": "^(?:0|-?[1-9][0-9]{0,23})(?:/[1-9][0-9]{0,23})?$"
+        },
+        "minItems": 1,
+        "maxItems": 16
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 50,
+            "pattern": "^(?:0|-?[1-9][0-9]{0,23})(?:/[1-9][0-9]{0,23})?$"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "minItems": 1,
+        "maxItems": 16
+      },
+      "minItems": 0,
+      "maxItems": 32
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "indices",
+          "majorant"
+        ],
+        "properties": {
+          "indices": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 31
+            },
+            "minItems": 1,
+            "maxItems": 32,
+            "uniqueItems": true
+          },
+          "majorant": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 50,
+                "pattern": "^(?:0|-?[1-9][0-9]{0,23})(?:/[1-9][0-9]{0,23})?$"
+              },
+              "minItems": 1,
+              "maxItems": 16
+            },
+            "minItems": 1,
+            "maxItems": 16
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 32
+    },
+    "eta": {
+      "type": "string",
+      "maxLength": 50,
+      "pattern": "^(?:0|-?[1-9][0-9]{0,23})(?:/[1-9][0-9]{0,23})?$"
+    },
+    "required_dimension": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "max_total_vertices": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256
+    }
+  }
+}
