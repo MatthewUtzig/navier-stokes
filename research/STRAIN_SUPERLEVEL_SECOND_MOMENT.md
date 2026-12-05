@@ -78,3 +78,33 @@ Thus this lemma sharpens the *conditional inference* but does not itself create 
 ## 5. Reproduction
 
 Run `python3 -B research/check_strain_superlevel_second_moment.py`. The exact-rational regression checks both bounds, the improvement regime, infeasible moments, and the fact that the second-moment estimate can be weaker.
+
+## 6. Shifted-tail refinement using the threshold itself
+
+The unshifted Cauchy–Schwarz estimate discards the fact that (X>c) on the event whose probability is being bounded. Retain that information. Put (p=\mu(X>c)), (Y=X-c>0) on this event, and (delta=\kappa-c>0). Since (X\ge0),
+[
+\mathbb E X\le c+\mathbb E[Y\mathbf1_{X>c}],
+qquad
+\mathbb E[Y\mathbf1_{X>c}]\ge\delta.
+]
+Moreover,
+[
+Q\ge\mathbb E[X^2\mathbf1_{X>c}]
+=c^2p+2c\mathbb E[Y\mathbf1_{X>c}]
+ +\mathbb E[Y^2\mathbf1_{X>c}]
+\ge c^2p+2c\delta+\frac{\delta^2}{p},
+]
+where the last step is Cauchy–Schwarz on the event (X>c). Thus every admissible (p) must satisfy
+[
+c^2p^2+(2c\delta-Q)p+\delta^2\le0.
+]
+For (c>0), define (A=Q-2c\delta) and (Delta=A^2-4c^2\delta^2). Whenever the moment hypotheses are feasible, the lower root gives
+[
+p\ge\frac{A-\sqrt{\Delta}}{2c^2}
+=\frac{2\delta^2}{A+\sqrt{\Delta}}.
+]
+For (c=0), this reduces to the previous bound (p\ge\delta^2/Q). The refined combined estimate is the maximum of this shifted-moment bound and the support-cap bound (\delta/(M-c)).
+
+For the exact example (\kappa=3/4,c=1/4,Q=1), the old second-moment bound is (1/4), while the shifted quadratic is positive at (p=1/3) and negative at (p=3/8); hence its lower root lies strictly between those values. This is a genuine improvement of the abstract moment inference, not a PDE estimate: a useful Navier–Stokes conclusion still requires a valid upper bound on the same enstrophy-weighted (Q), including spatial tails and the full similarity period.
+
+Reproduce with `python3 -B research/check_strain_superlevel_second_moment.py`. The regression uses exact rational signs to bracket the algebraic lower root; it does not rely on floating-point root evaluation.
