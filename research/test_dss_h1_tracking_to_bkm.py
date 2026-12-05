@@ -5,8 +5,10 @@ import unittest
 
 from research.check_dss_h1_tracking_to_bkm import (
     bkm_per_period_lower,
+    complete_periods_lower_bound,
     divfree_curl_error_period_upper,
     h83_supremum_power18_lower,
+    log_lower_bound,
     profile_mass_lower_from_peak,
     volume_root_upper,
 )
@@ -125,6 +127,38 @@ class DSSH1TrackingToBKMTests(unittest.TestCase):
             two, Fraction(1, 100), Fraction(1), Fraction(1)
         )
         self.assertEqual(second / first, Fraction(2 ** 20))
+
+    def test_log_lower_bound_and_phase_safe_period_count(self):
+        log4_lower = log_lower_bound(Fraction(4), terms=8)
+        self.assertGreater(log4_lower, Fraction(138, 100))
+        self.assertLess(log4_lower, Fraction(139, 100))
+        # L/S >= L_lower/S_upper, and an arbitrary phase can lose one cell.
+        self.assertEqual(
+            complete_periods_lower_bound(log4_lower, Fraction(1, 2)),
+            1,
+        )
+        self.assertEqual(
+            complete_periods_lower_bound(log4_lower, Fraction(1, 3)),
+            3,
+        )
+        self.assertEqual(
+            complete_periods_lower_bound(Fraction(2), Fraction(1)),
+            1,
+        )
+        self.assertEqual(
+            complete_periods_lower_bound(Fraction(199, 100), Fraction(1)),
+            0,
+        )
+
+    def test_period_count_rejects_invalid_bounds(self):
+        with self.assertRaises(ValueError):
+            log_lower_bound(Fraction(1), terms=8)
+        with self.assertRaises(ValueError):
+            log_lower_bound(Fraction(4), terms=0)
+        with self.assertRaises(ValueError):
+            complete_periods_lower_bound(Fraction(-1), Fraction(1))
+        with self.assertRaises(ValueError):
+            complete_periods_lower_bound(Fraction(1), Fraction(0))
 
     def test_invalid_inputs_are_rejected(self):
         with self.assertRaises(ValueError):
