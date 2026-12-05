@@ -340,8 +340,9 @@ Run the regression with:
 - Dispatch requires explicit operator approval. The planner does not itself spawn LLM subagents or establish remote sessions; no such launch API is exposed by the connected tool surface.
 - `test_moana_admission_strict_numeric.py` adds fail-closed validation for malformed numeric telemetry, huge integer overflow, negative policy limits, and invalid PSI percentage thresholds.
 
-## Moana fleet roster conflict
-- [Moana X24 roster conflict — dispatch blocker](MOANA_ROLE_ROSTER_CONFLICT_20261205.md) records the conflicting logical rosters and the required canonical-board reconciliation. Dispatch remains disabled until the x24-coordinator board resolves roles and signed worker enrollment is complete.
+## Moana fleet roster and private-VPC admission
+- [Current four-X24 identity roster](MOANA_CANONICAL_X24_ALLOWLIST_20261205.md) records the four required logical slots, the two currently identified physical X24 candidates, and the outstanding enrollment/network gates.
+- [Moana X24 roster reconciliation](MOANA_ROLE_ROSTER_CONFLICT_20261205.md) supersedes the earlier conflicting role map. The policy supports same-VPC or attested private VPC-peering/Transit-Gateway paths, but dispatch remains disabled until all four worker identities, private routes, transfer-cost receipts, and operator approval are verified.
 
 ## DSS profile certificate-ready bound pipeline
 - dss_profile_bounds_pipeline.py combines exact-rational witness, enstrophy, local-radius, profile-rate, and stability-onset calculations.
