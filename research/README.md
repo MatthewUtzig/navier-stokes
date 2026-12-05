@@ -54,13 +54,19 @@ From the repository root:
     python3 -B research/test_dss_cutoff_flux_bounds.py
     python3 -B research/test_dss_enstrophy_balance_check.py
 
-Latest recorded result: 102/102 synthetic tests pass.
+Latest recorded result: 146/146 synthetic tests pass (2026-12-05, after rebase onto current main).
 
 ## Run the weak-L2 annular tail checker
 
     python3 -B research/check_weak_l2_annular_dss_tail_rigidity.py
 
-This standalone exact-rational checker is not included in the 102-test count. It checks scaling and spectral bookkeeping only; it does not verify the weak-PDE limit, scale-coherent convergence, distributional monodromy, or the harmonic-potential proof.
+This standalone exact-rational checker is not included in the 146-test count. It checks scaling and spectral bookkeeping only; it does not verify the weak-PDE limit, scale-coherent convergence, distributional monodromy, or the harmonic-potential proof.
+
+## Run the physical finite-Lorentz growth checker
+
+    python3 -B research/check_dss_profile_to_physical_finite_lorentz_growth.py
+
+This standalone exact-rational checker uses a synthetic fixture. It verifies the shell-count constants, a rational exponential enclosure for disjoint Lorentz level intervals, and a representative finite-volume L6-to-Lorentz error absorption. It does not verify the nonzero tangent, the uniform tail, the DSS profile, or the physical-solution stability estimate.
 
 ## Evidence boundary
 
@@ -98,6 +104,8 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 - [DSS period-averaged critical-L3 tail lower bound](DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md) — derives logarithmically divergent profile L3 mass from the positive spherical energy-trace limit.
 - [DSS profile-to-physical L3 growth](DSS_PROFILE_TO_PHYSICAL_L3_GROWTH_RATE.md) — transfers that profile lower bound to the localized whole-space solution using exponential similarity-variable L6 stability; conditionally gives an n^(1/3) L3 lower bound on a positive-measure subset of every sufficiently late similarity period.
 - [DSS profile-to-physical L3 checker](check_dss_profile_to_physical_l3_growth_rate.py) — exact-rational phase-measure, Hölder-scaling and stability-exponent bookkeeping, plus a numerical asymptotic smoke check.
+- [DSS profile-to-physical finite-Lorentz growth](DSS_PROFILE_TO_PHYSICAL_FINITE_LORENTZ_GROWTH.md) — combines the nonzero radial velocity-tangent shell obstruction with exponential similarity-time L6 tracking; conditionally proves unbounded physical L^{3,q} norms for every finite q>=1 on a common positive-measure phase set.
+- [DSS physical finite-Lorentz checker](check_dss_profile_to_physical_finite_lorentz_growth.py) — exact-rational phase, shell-count, exponential-enclosure, and finite-volume stability-error checks using a synthetic fixture; it does not verify the profile or PDE hypotheses.
 - [Nonzero tangent (L^3) obstruction](NONZERO_DSS_TANGENT_L3_OBSTRUCTION.md) — a nonzero weak-* velocity tangent forces essential unboundedness of the profile strong-(L^3) norm; the nonzero tangent and transfer estimates still require certification.
 - [DSS logarithmic critical-L3 tail threshold](DSS_CRITICAL_L3_TAIL_OBSTRUCTION_20261205.md) — exact (1/3) logarithmic decay threshold separating a sufficient strong-(L^3) endpoint obstruction from tails compatible with nonzero blow-down mass.
 
