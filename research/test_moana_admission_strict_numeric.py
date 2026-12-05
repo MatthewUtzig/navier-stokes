@@ -18,9 +18,10 @@ class StrictAdmissionNumericTests(unittest.TestCase):
         reasons = []
         _check_metric(
             {"load1_per_vcpu": 0.1},
-            "load1_per_vcpu",
             {"max_load1_per_vcpu": -1},
+            "load1_per_vcpu",
             "max_load1_per_vcpu",
+            "max",
             reasons,
         )
         self.assertIn("invalid_policy_limit:max_load1_per_vcpu", reasons)
@@ -28,26 +29,26 @@ class StrictAdmissionNumericTests(unittest.TestCase):
     def test_psi_limit_above_100_fails_closed(self):
         reasons = []
         _check_metric(
-            {"cpu_psi_some_avg10_percent": 1},
-            "cpu_psi_some_avg10_percent",
-            {"max_cpu_psi_some_avg10_percent": 101},
-            "max_cpu_psi_some_avg10_percent",
+            {"cpu_psi_some_avg10_pct": 1},
+            {"max_cpu_psi_some_avg10_pct": 101},
+            "cpu_psi_some_avg10_pct",
+            "max_cpu_psi_some_avg10_pct",
+            "max",
             reasons,
         )
-        self.assertIn(
-            "invalid_policy_limit:max_cpu_psi_some_avg10_percent", reasons
-        )
+        self.assertIn("invalid_policy_limit:max_cpu_psi_some_avg10_pct", reasons)
 
     def test_psi_metric_above_100_is_rejected(self):
         reasons = []
         _check_metric(
-            {"cpu_psi_some_avg10_percent": 101},
-            "cpu_psi_some_avg10_percent",
-            {"max_cpu_psi_some_avg10_percent": 100},
-            "max_cpu_psi_some_avg10_percent",
+            {"cpu_psi_some_avg10_pct": 101},
+            {"max_cpu_psi_some_avg10_pct": 100},
+            "cpu_psi_some_avg10_pct",
+            "max_cpu_psi_some_avg10_pct",
+            "max",
             reasons,
         )
-        self.assertIn("out_of_range:cpu_psi_some_avg10_percent", reasons)
+        self.assertIn("out_of_range:cpu_psi_some_avg10_pct", reasons)
 
 
 if __name__ == "__main__":
