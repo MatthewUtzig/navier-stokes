@@ -71,6 +71,9 @@ def _number(value: Any) -> float | None:
 
 
 def _integer(value: Any) -> int | None:
+    # Preserve exact integer job counters; a float round-trip can undercount.
+    if type(value) is int:
+        return value if value >= 0 else None
     number = _number(value)
     if number is None or number < 0 or not number.is_integer():
         return None
@@ -161,6 +164,11 @@ def recommend_budget(
     )
     if any(type(v) is not int or v < 0 for v in integer_policy):
         return _paused(["invalid_policy_integer"], prior_state)
+    # Throttling must not increase either configured task budget, including
+    # the case where a class has deliberately been disabled (normal cap 0).
+    if (policy.throttled_cpu_tasks > policy.max_cpu_tasks or
+            policy.throttled_io_tasks > policy.max_io_tasks):
+        return _paused(["inconsistent_throttled_task_caps"], prior_state)
     if policy.healthy_samples_to_resume < 1:
         return _paused(["invalid_resume_hysteresis"], prior_state)
     if not (
