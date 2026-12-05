@@ -125,3 +125,5 @@ Run:
 \`python3 research/check_sobolev_strain_moment_closure.py\`
 
 The companion checks the trace-free eigenvalue bound, the symmetric/skew decomposition, the product inequality, and the interpolation exponents on exact rational examples. It checks algebraic ingredients, not the analytic profile hypotheses or a numerical certificate.
+
+A sharper period-average closure is proved in `SOBOLEV_STRAIN_MOMENT_TIME_AVERAGE_SHARPENING.md`. It uses the exact identities `average(X^2)=B` and `average(Y^2)=A` to replace the coarser `X_* Y_*^3` bound by the sharp minimum `min(X_* Y_* A, Y_*^2 sqrt(A B))`, yielding a separate lower bound on the peak Laplacian norm.
