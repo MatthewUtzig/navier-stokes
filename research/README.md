@@ -297,3 +297,15 @@ Run the regression with:
 ## Pointwise logarithmic L3 blow-up sequence
 - [Pointwise sequence extraction from the DSS physical L3 phase-set bound](DSS_POINTWISE_L3_LOG_SEQUENCE_20261205.md) selects one physical time from each positive-measure geometric window and obtains an explicit logarithmic lower bound on the cube of the critical L3 norm.
 - Exact-rational sequence checker: `check_dss_pointwise_l3_log_sequence.py`.
+
+
+## Log-periodic far-field trace
+
+- `DSS_LOG_PERIODIC_FAR_FIELD_TRACE.md` derives the characteristic limit
+  \(W(s,r\theta)=r^{-1}B(s-2\log r,\theta)+O(r^{-3})\) directly from the
+  smooth DSS profile equation and its stated tail bounds. It identifies the
+  nonzero, divergence-free physical-space trace away from the blowup point,
+  its twisted discrete scaling, and the positive spherical trace constant.
+- `check_dss_log_periodic_far_field.py` checks the exact scaling exponents,
+  orthogonal norm invariance, periodic averaging, and logarithmic \(L^3\)
+  coefficient. It is a consistency checker, not a substitute for the proof.
