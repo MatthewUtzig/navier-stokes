@@ -349,3 +349,8 @@ DSS_CRITICAL_TAIL_MASS_LAW_FROM_POSITIVE_TRACE.md converts the positive shell-av
 ## Tangent transport limit
 
 DSS_TANGENT_TRANSPORT_LIMIT.md derives the distributional far-field equation \(\partial_s Z_\infty+\frac12\partial_\sigma Z_\infty=0\) for the explicit backward DSS convention, together with the log-spherical divergence constraint, zero mean radial flux, and \(P/2\)-periodic angular energy. It is a necessary asymptotic system, not a contradiction; next work must retain the \(e^{-2\rho}\) pressure/nonlinear/viscous corrections. Checker: check_dss_tangent_transport_limit.py.
+
+
+## Unique far-field tangent and rate
+
+DSS_UNIQUE_FAR_FIELD_TANGENT_RATE.md uses the exact characteristic equation to show the full characteristic family converges to a unique tangent, with an \(O(e^{-s})\) error in \(W^{-2}\), equivalently \(O(e^{-2\rho})\) on compact characteristic cylinders. Equicontinuity upgrades uniqueness to local uniform convergence. This is not a pointwise error estimate. Checker: check_dss_unique_far_field_tangent_rate.py.
