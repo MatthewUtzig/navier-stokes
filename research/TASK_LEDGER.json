@@ -179,6 +179,15 @@
       "base_sha": "0e6b7c524947913be751bd042be76e1d58c34ad5",
       "parent_task": "NS-12",
       "notes": "The live snapshot previously omitted root free/capacity and /dev/shm telemetry, although the brokered admission schema already required shared-memory percentage. This subtask adds exact byte samples, a 64 GiB root floor, a 10% shared-memory reserve, exact byte/percentage consistency checks, and verification that /dev/shm is a distinct tmpfs mount. It is advisory only and does not authorize worker dispatch or resolve identity, lease, route, or admission holds."
+    },
+    {
+      "id": "NS-24",
+      "priority": "P1",
+      "title": "Close DSS weighted far-stress tail from critical Lorentz norms",
+      "status": "in_progress",
+      "branch": "research/NS-24-lorentz-weighted-stress-tail-20261205",
+      "base_sha": "b2923a0e0384ba0c6c77d6f395a6dbe098dc1813",
+      "notes": "Uses w_R=|y|^-3 1_{|y|>4R} in L^{3,1}, E in L^{3,2}, U,W in L^{3,infinity}, and rearrangement product/duality to prove T_{n,R} <= (3/(4R^2)) integral ||E||_{3,2}(||U||_{3,infty}+||W||_{3,infty}). Gives far-pressure debt <=96 R e_n times that Lorentz time integral. Actual global Lorentz receipts remain open."
     }
   ],
   "evidence_levels": [
