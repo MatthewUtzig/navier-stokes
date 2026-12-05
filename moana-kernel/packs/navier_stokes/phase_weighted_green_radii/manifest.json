@@ -1,0 +1,80 @@
+{
+  "abi_version": "moana.kernel.pack.v1",
+  "pack_id": "navier-stokes.phase-weighted-green-radii",
+  "pack_version": "0.1.0",
+  "domain_id": "pde.navier-stokes",
+  "kind": "certificate-verifier",
+  "lifecycle": "experimental",
+  "trust_state": "unsigned-development",
+  "entrypoint": "verify.py",
+  "input_schema": "certificate.schema.json",
+  "output_schema": "result.schema.json",
+  "runtime_execution": false,
+  "deterministic": true,
+  "capabilities": [
+    "read-artifact"
+  ],
+  "resource_profile": {
+    "max_cpu_threads": 1,
+    "max_memory_mib": 128,
+    "max_runtime_seconds": 30,
+    "priority": "low",
+    "network": false,
+    "remote_dispatch": false,
+    "native_build": false
+  },
+  "backends": [
+    {
+      "backend_id": "python-reference",
+      "language": "python",
+      "status": "enabled",
+      "artifact_path": "verify.py",
+      "artifact_sha256": "2f6a7667c32c46d405fc589098c5887e98e95f9508dc3adf24f626565ec579d2",
+      "abi_version": "moana.kernel.plugin.v1"
+    },
+    {
+      "backend_id": "zig",
+      "language": "zig",
+      "status": "disabled",
+      "reason": "No profiled bottleneck or exact-rational equivalence proof"
+    },
+    {
+      "backend_id": "arm64",
+      "language": "arm64-asm",
+      "status": "disabled",
+      "reason": "Await validated Zig reference and ABI"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "verify.py",
+      "role": "entrypoint",
+      "sha256": "2f6a7667c32c46d405fc589098c5887e98e95f9508dc3adf24f626565ec579d2"
+    },
+    {
+      "path": "certificate.schema.json",
+      "role": "input-schema",
+      "sha256": "5e3a65cde755f02eb38a650a011cc90bf56e05ace82fbf2759964f9bdbce7fc1"
+    },
+    {
+      "path": "result.schema.json",
+      "role": "output-schema",
+      "sha256": "63b7b7e17afd366861307bcb2da5ce2b008af921d6ae0f4f340e6fe9e8350e36"
+    },
+    {
+      "path": "README.md",
+      "role": "supporting-data",
+      "sha256": "fd49e1a00ed7f7b83b99803af30c056d4a60346277d05c65dc9c19ff65f288aa"
+    },
+    {
+      "path": "example.json",
+      "role": "supporting-data",
+      "sha256": "1da69618e3b8eb90bf0da89aae4de3ab48855a6abc52ec5f08f93b35d0d1b0c9"
+    },
+    {
+      "path": "test_verify.py",
+      "role": "supporting-data",
+      "sha256": "35a8190f6a33ac5adf165cf6475ae8bcbfc70838e2e06c10b8567b83420c5cdd"
+    }
+  ]
+}
