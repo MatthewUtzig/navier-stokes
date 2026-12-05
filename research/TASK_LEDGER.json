@@ -159,6 +159,15 @@
       "base_sha": "3f3febf090f8818756560fc24b22b38c390fd3f0",
       "pr": 758,
       "notes": "PR 758 derives C_T <= 117/4 for the explicitly K-normalized L(3/2,2) and Frobenius tensor norm, from the exact directional Riesz Lp norms and real interpolation. This is an operator receipt only: the parent Lorentz pressure-product estimate must use the same norm convention or include norm-equivalence factors. PR 757 independently corrects the Caccioppoli absorption factor; the corrected pressure coefficient is bounded by 936 P C_phi M. No profile existence or blow-up theorem is proved."
+    },
+    {
+      "id": "NS-21",
+      "priority": "P1",
+      "title": "Replace DSS pointwise far-stress envelope with time-integrated weighted-tail pressure receipt",
+      "status": "in_progress",
+      "branch": "research/NS-21-dss-weighted-stress-tail-20261205",
+      "base_sha": "cf273131a00ac0e02a156d49e6b94a18b6915a01",
+      "notes": "Generalizes PR #735 to T_n,R = integral over the similarity period and far field of |y|^-3 |U tensor U-W tensor W|_F. Recovers the 352/7 far-pressure coefficient from the pointwise r^-2 envelope; derives C_P,3 <= 27 from the directional Riesz L3 norm; adds a Hardy weighted-H1 sufficient receipt. Actual tail and profile matching remain open."
     }
   ],
   "evidence_levels": [
