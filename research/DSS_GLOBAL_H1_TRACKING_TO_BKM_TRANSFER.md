@@ -109,12 +109,37 @@ It does **not** assert \(\|\omega(t)\|_\infty\gtrsim\tau^{-1}\) at every time. I
 
 ## 3. Conditional \(\dot H^{8/3}\) consequence
 
-Let \(J_\delta=[T-4\delta,T-\delta]\), whose physical duration is \(3\delta\) and whose similarity-time length is \(\log4\). Suppose a certified upper bound \(S\le S_{\max}\) and a certified lower bound \(L_4\le\log4\) imply that every sufficiently late such slab contains at least \(N\ge1\) complete similarity periods. Let
+Choose a rational window ratio \(\lambda>1\) and define
+\[
+J_{\lambda,\delta}=[T-\lambda\delta,T-\delta].
+\]
+Its physical duration is \((\lambda-1)\delta\), while its similarity-time length is \(\log\lambda\). Let \(\underline L_\lambda\) be a certified rational lower bound for \(\log\lambda\), and let \(S_{\max}>0\) be a certified rational upper bound for the DSS period \(S\).
+
+A phase-independent period count is
+\[
+N_\lambda:=
+\max\left\{0,\left\lfloor
+\frac{\underline L_\lambda}{S_{\max}}
+\right\rfloor-1\right\}.
+\]
+Indeed, an interval of length \(L\) contains at least
+\(\max\{0,\lfloor L/S\rfloor-1\}\) complete cells of any period-\(S\)
+lattice, regardless of its phase offset. Since \(L\ge\underline L_\lambda\)
+and \(S\le S_{\max}\), \(N_\lambda\) is a rigorous lower bound. No phase
+alignment is assumed. Choose \(\lambda\) and the number of series terms so
+that \(\underline L_\lambda\ge2S_{\max}\); this guarantees
+\(N_\lambda\ge1\).
+
+Let
 \[
 c_R=\frac{A_R}{2|B_R|^{1/2}},\qquad
-B(J_\delta):=\int_{J_\delta}\|\omega_u(t)\|_\infty dt.
+B(J_{\lambda,\delta}):=
+\int_{J_{\lambda,\delta}}\|\omega_u(t)\|_\infty\,dt.
 \]
-Then \(B(J_\delta)\ge N c_R\).
+Every complete similarity period contributes at least \(c_R\), so
+\[
+B(J_{\lambda,\delta})\ge N_\lambda c_R.
+\]
 
 For the Fourier interpolation inequality
 \[
@@ -122,38 +147,50 @@ For the Fourier interpolation inequality
 \le K_{8/3}\|\omega\|_2^{1/10}
 \|u\|_{\dot H^{8/3}}^{9/10},
 \]
-write \(D_0\) for an upper bound on \(\int_{J_\delta}\|\nabla u\|_2^2dt\) and \(M_{8/3}=\sup_{J_\delta}\|u(t)\|_{\dot H^{8/3}}\). Hölder in time gives
+write \(D_0\) for an upper bound on
+\(\int_{J_{\lambda,\delta}}\|\nabla u\|_2^2dt\), and
+\(M_{8/3}=\sup_{J_{\lambda,\delta}}\|u(t)\|_{\dot H^{8/3}}\).
+Hölder in time gives
 \[
-B(J_\delta)^{20}
-\le K_{8/3}^{20}D_0(3\delta)^{19}M_{8/3}^{18}.
+B(J_{\lambda,\delta})^{20}
+\le K_{8/3}^{20}D_0
+\big((\lambda-1)\delta\big)^{19}M_{8/3}^{18}.
 \]
 Thus, for any certified upper bound \(K_{\rm upper}\ge K_{8/3}\),
 \[
 M_{8/3}^{18}
-\ge \frac{(Nc_R)^{20}}
-{K_{\rm upper}^{20}D_0(3\delta)^{19}}.
+\ge
+\frac{(N_\lambda c_R)^{20}}
+{K_{\rm upper}^{20}D_0((\lambda-1)\delta)^{19}}.
 \]
-If \(N,c_R,D_0\) are fixed positive bounds, this forces
+For fixed positive \(N_\lambda,c_R,D_0\) and fixed \(\lambda\), this forces
 \[
-\sup_{J_\delta}\|u(t)\|_{\dot H^{8/3}}
-\gtrsim \delta^{-19/18}.
+\sup_{J_{\lambda,\delta}}\|u(t)\|_{\dot H^{8/3}}
+\gtrsim_\lambda \delta^{-19/18}.
 \]
 The energy inequality supplies a global candidate for \(D_0\), namely
 \(\|u_0\|_2^2/(2\nu)\).
 
-The period count is certified by the exact-arithmetic checker. It uses the positive atanh series
+A rational lower bound for \(\log\lambda\) is obtained from the positive
+atanh series
 \[
-\log x=2\sum_{j=0}^{\infty}
-\frac{z^{2j+1}}{2j+1},\qquad z=\frac{x-1}{x+1},
+\underline L_\lambda^{(m)}
+=
+2\sum_{j=0}^{m-1}
+\frac{z^{2j+1}}{2j+1},
+\qquad z=\frac{\lambda-1}{\lambda+1}.
 \]
-whose finite partial sums are rational lower bounds. For \(x=4\), \(\log4=2\log2\).
+Every finite partial sum is rational and lies below \(\log\lambda\).
+For example, the eight-term lower bound for \(\log4\) exceeds \(1.38\);
+together with \(S_{\max}=1/2\), it certifies one complete period for every
+phase. These example values are illustrative, not certificate data.
 
 ## 4. Exact-arithmetic checker and limitations
 
 `check_dss_h1_tracking_to_bkm.py` checks only rational consequences:
 - a rational lower bound for the volume factor \(|B_R|^{1/2}\), using \(\pi<22/7\);
 - the per-period BKM lower bound after a supplied tracking-error budget;
-- a lower bound on the number of complete periods in a log-time interval;
+- a rational atanh-series lower bound for log lambda and a phase-independent lower bound on complete periods;
 - the resulting exact \(M_{8/3}^{18}\) lower bound and its \(\delta^{-19}\) scaling.
 
 The checker does **not** certify \(A_R\), \(S_{\max}\), the profile, or the tracking theorem. Those must come from independently verified analytic or computer-assisted inputs. In particular, the currently unavailable Alpöge–Buckmaster profile certificate remains the main blocker to numerical instantiation.

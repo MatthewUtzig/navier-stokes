@@ -29,6 +29,36 @@ def ceil_sqrt_fraction(value: Fraction) -> int:
     return candidate
 
 
+def log_lower_bound(value: Fraction, terms: int) -> Fraction:
+    """Return a rational lower bound for log(value) via the positive atanh series."""
+    x = Fraction(value)
+    require(x > 1, "log_lower_bound requires value > 1")
+    require(isinstance(terms, int) and terms >= 1, "terms must be a positive integer")
+    z = (x - 1) / (x + 1)
+    return 2 * sum(
+        z ** (2 * j + 1) / (2 * j + 1)
+        for j in range(terms)
+    )
+
+
+def complete_periods_lower_bound(
+    log_window_lower: Fraction,
+    period_upper: Fraction,
+) -> int:
+    """Guaranteed complete periods in an interval, independent of phase.
+
+    For a period S and an interval of length L, every phase contains at least
+    max(0, floor(L/S) - 1) complete period cells. With L >= L_lower and
+    S <= S_upper, this returns max(0, floor(L_lower/S_upper) - 1).
+    """
+    window = Fraction(log_window_lower)
+    period = Fraction(period_upper)
+    require(window >= 0, "log-window lower bound must be nonnegative")
+    require(period > 0, "period upper bound must be positive")
+    ratio = window / period
+    return max(0, ratio.numerator // ratio.denominator - 1)
+
+
 def profile_mass_lower_from_peak(
     profile_vorticity_peak_lower: Fraction,
     time_derivative_upper: Fraction,
@@ -137,9 +167,10 @@ def h83_supremum_power18_lower(
     integral lower bound, D bounds integral_I ||grad u||_2^2, and K is
     a certified upper bound for the Fourier interpolation constant.
 
-    For N consecutive DSS periods starting at similarity time s_n, the
-    physical interval length is tau_n*(1-exp(-N*S)) <= tau_n. Therefore
-    time_scale_upper may be tau_n.
+    time_scale_upper bounds the physical duration of the interval used.
+    For J_{lambda,delta}=[T-lambda*delta,T-delta], use
+    (lambda-1)*delta. For N consecutive DSS periods starting at s_n, their
+    physical duration is tau_n*(1-exp(-N*S)) <= tau_n.
     """
     bkm = Fraction(bkm_integral_lower)
     duration_upper = Fraction(time_scale_upper)
@@ -165,16 +196,25 @@ def main() -> None:
     bkm_period_lower = bkm_per_period_lower(
         mass_lower, radius, error_period_upper
     )
-    period_count = 2
+    window_ratio = Fraction(4)
+    log_window_lower = log_lower_bound(window_ratio, terms=8)
+    period_upper = Fraction(1, 2)
+    period_count = complete_periods_lower_bound(
+        log_window_lower, period_upper
+    )
+    require(period_count >= 1, "illustrative window contains no guaranteed complete period")
     bkm_interval_lower = period_count * bkm_period_lower
-    tau_upper = Fraction(1, 10_000)
+    delta = Fraction(1, 10_000)
+    window_duration_upper = (window_ratio - 1) * delta
     m18_lower = h83_supremum_power18_lower(
-        bkm_interval_lower, tau_upper, Fraction(1), Fraction(1)
+        bkm_interval_lower, window_duration_upper, Fraction(1), Fraction(1)
     )
     print("illustrative radius:", radius)
     print("illustrative phase half-width:", half_width)
     print("illustrative profile mass lower:", mass_lower)
     print("illustrative BKM lower per period:", bkm_period_lower)
+    print("illustrative log-window lower:", log_window_lower)
+    print("illustrative complete-period lower bound:", period_count)
     print("illustrative H83 supremum^18 lower:", m18_lower)
 
 
