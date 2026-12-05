@@ -109,9 +109,42 @@ Summing over disjoint bands yields
 
 whenever the global norms are defined; if a global norm is already infinite, the corresponding conclusion is immediate. Both \((p,q)=(6,4)\) and \((\infty,2)\) are scaling-critical because \(2/q+3/p=1\). The finite-exponent pair \((6,4)\) is a classical Serrin pair. Record \((\infty,2)\) only as a scaling-critical endpoint quantity here; no endpoint regularity criterion is asserted.
 
+## Generalization to every finite Serrin exponent \(p>3\)
+
+For each fixed \(3<p\le6\), the nonzero local \(L^6\) profile also has a finite, nonzero local \(L^p(B_R)\) norm. Restriction from \(L^6(B_R)\) to \(L^p(B_R)\) is bounded on a finite-measure ball, so weak continuity of the orbit and weak lower semicontinuity of the \(L^p\) norm give a phase interval with a positive local \(L^p\) profile norm. The transfer error in \(L^6\) controls the local \(L^p\) error by Hölder. Applying the general dilation identity yields
+
+\[
+\|u(t)\|_{L^p(B_{R\sqrt{1-t}})}
+\ge c_p(1-t)^{-\alpha_p},
+\qquad
+\alpha_p=\frac12-\frac{3}{2p}>0.
+\]
+
+For \(6\le p<\infty\), the same bound follows from the local \(L^6\) lower bound and the finite-volume inequality
+
+\[
+\|f\|_{L^p(B)}\ge |B|^{1/p-1/6}\|f\|_{L^6(B)}
+\quad (|B|<\infty,\ p\ge6).
+\]
+
+The case \(p=\infty\) is the corresponding essential-supremum inequality. Thus, for every fixed finite \(p>3\), the corresponding critical time exponent
+
+\[
+q_p=\frac{2}{1-3/p}=\frac1{\alpha_p}
+\]
+
+satisfies \(q_p\alpha_p=1\). On each sufficiently late band,
+
+\[
+\int_{J_n}\|u(t)\|_{L^p(\mathbb R^3)}^{q_p}\,dt
+\ge 2\delta_p c_p^{q_p}>0.
+\]
+
+Summing over disjoint bands gives divergence of every finite critical Serrin integral \(L_t^{q_p}L_x^p\) with \(p>3\). The phase width and constant may depend on \(p\). The \(p=3,q=\infty\) endpoint is not settled by this argument. The \(p=\infty,q=2\) endpoint remains only a scaling-critical quantity here; no endpoint regularity criterion is asserted.
+
 ## Relationship to existing research
 
-The repository already records periodic critical-norm divergence by integrating over similarity time. This result adds an interval-wise physical-space lower bound on a shrinking ball and an explicit Type-I-scaled local \(L^\infty\) lower bound. It makes the recurring concentration phases visible in physical time.
+The repository already records periodic critical-norm divergence by integrating over similarity time. This result adds interval-wise physical-space lower bounds on shrinking balls, an explicit Type-I-scaled local \(L^\infty\) lower bound, a one-sided \(\dot H^1\) lower bound, and a route to all finite critical Serrin exponents \(p>3\). It makes the recurring concentration phases visible in physical time.
 
 ## Formalization gate
 

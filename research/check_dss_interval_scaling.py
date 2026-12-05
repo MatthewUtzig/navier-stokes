@@ -1,27 +1,45 @@
 #!/usr/bin/env python3
-"""Exact scaling checks for interval-wise DSS critical-norm lower bounds."""
+"""Exact rational checks for DSS local-norm and Serrin scaling exponents."""
 
 from fractions import Fraction
 
 
+def amplitude_exponent(p: int) -> Fraction:
+    """alpha_p in ||u(t)||_Lp >= c (T-t)^(-alpha_p)."""
+    if p <= 3:
+        raise ValueError("finite Serrin exponent requires p > 3")
+    return Fraction(1, 2) - Fraction(3, 2 * p)
+
+
+def critical_time_exponent(p: int) -> Fraction:
+    return 1 / amplitude_exponent(p)
+
+
 def main() -> None:
-    # Navier-Stokes criticality: 2/q + 3/p = 1.
-    serrin_6_4 = Fraction(2, 4) + Fraction(3, 6)
-    serrin_inf_2 = Fraction(2, 2)  # 3 / infinity = 0
-    assert serrin_6_4 == 1
-    assert serrin_inf_2 == 1
+    # p=3 is scale-critical with alpha=0 and q=infinity; no divergence
+    # follows from this argument at that endpoint.
+    assert Fraction(1, 2) - Fraction(3, 6) == 0
 
-    # Physical lower-bound exponents and time Jacobian dt = mu ds.
-    l6_amplitude = Fraction(-1, 4)
-    linfty_amplitude = Fraction(-1, 2)
-    time_jacobian = Fraction(1, 1)
-    assert 4 * l6_amplitude + time_jacobian == 0
-    assert 2 * linfty_amplitude + time_jacobian == 0
+    for p in (4, 5, 6, 8, 12, 24):
+        alpha = amplitude_exponent(p)
+        q = critical_time_exponent(p)
+        assert alpha > 0
+        assert q * alpha == 1
+        assert Fraction(2, 1) / q + Fraction(3, p) == 1
+        print(f"p={p}: alpha={alpha}, q={q}, criticality=1")
 
-    print("L6 critical pair (p=6,q=4):", serrin_6_4)
-    print("Linf critical pair (p=infinity,q=2):", serrin_inf_2)
-    print("L6 band-integrand exponent:", 4 * l6_amplitude + time_jacobian)
-    print("Linf band-integrand exponent:", 2 * linfty_amplitude + time_jacobian)
+    # The p=infinity, q=2 scaling endpoint is recorded separately.
+    alpha_inf = Fraction(1, 2)
+    q_inf = Fraction(2, 1)
+    assert q_inf * alpha_inf == 1
+    assert Fraction(2, 1) / q_inf == 1
+    print(f"p=infinity: alpha={alpha_inf}, q={q_inf}, criticality=1")
+
+    # The time Jacobian dt = mu ds makes every critical band contribution
+    # scale as mu^(-1) * dt = ds.
+    assert 4 * amplitude_exponent(6) == 1
+    assert 2 * alpha_inf == 1
+    print("critical band-integrand exponents: verified")
 
 
 if __name__ == "__main__":
