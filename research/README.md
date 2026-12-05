@@ -23,6 +23,10 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 - dss_cutoff_flux_bounds.py — exact rational cutoff and boundary-flux bounds; 10 tests.
 - DSS_ENSTROPHY_BALANCE_CHECKER.md — interval compatibility with the period-averaged enstrophy identity.
 - dss_enstrophy_balance_check.py — exact interval residual checker; 11 tests.
+- PERIODIC_HOMOGENEOUS_TAIL_SELECTION.md — weak-annular rescaling classifies uniform homogeneous tails, global zero flux removes the \(r^{-2}\) monopole, and the \(r^{-3/2}\) tail is excluded under the stated exact-profile hypotheses.
+- check_periodic_homogeneous_tail_selection.py — exact-rational regression for the homogeneous-tail and residual exponents.
+- REGULARLY_VARYING_DSS_TAIL_SELECTION.md — extends the tail classification to positive slowly varying amplitudes, including logarithmic powers; excludes nonzero \(r^{-3/2}L(r)\) tails under uniform asymptotic hypotheses.
+- check_regularly_varying_dss_tail_selection.py — exact-rational scaling regression for the slowly varying normalization and residual budget.
 
 The global DSS plus uniform \(L^2\cap\dot H^1\) profile scenario would imply strong \(L^3\) control by interpolation and trigger the Escauriaza–Seregin–Šverák endpoint criterion. This is a conditional compatibility check, not a refutation: the exact spatial scope, profile norms, periodicity, and perturbation argument must be audited.
 

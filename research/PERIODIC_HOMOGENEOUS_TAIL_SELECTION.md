@@ -143,7 +143,7 @@ under the stated hypotheses. This conclusion does not require the additional ass
 \(\nabla W=O(r^{-5/2})\) or \(q=O(r^{-3})\) used by the independent energy-cutoff argument in
 LOG_ENDPOINT_REMAINDER_OBSTRUCTION.md.
 
-This does not rule out a smaller \(o(r^{-3/2})\) tail, a logarithmically modulated tail whose rescaled limit is zero, a non-uniform asymptotic, or an asymptotic with no single homogeneous leading term.
+The pure-power normalization does not cover a slowly varying modulation \(r^{-3/2}L(r)\). The companion REGULARLY_VARYING_DSS_TAIL_SELECTION.md treats positive slowly varying \(L\), including every logarithmic power, when the normalized limit is nonzero. Tails with no regularly varying normalized limit, non-uniform asymptotics, and intermittent behavior remain outside both statements.
 
 ## 6. Why the proof is robust
 
@@ -166,7 +166,7 @@ LOG_ENDPOINT_REMAINDER_OBSTRUCTION.md excludes the \(\alpha=3/2\) tail using a l
 - Uniformity in \(s\) and angle is required; pointwise-in-\(s\) asymptotics do not suffice.
 - The limit amplitude must have enough angular regularity for the curl and harmonic-potential classification.
 - The profile must satisfy the exact unforced equation and close after one similarity period up to a fixed orthogonal map.
-- Logarithmic or oscillatory tails without a nonzero homogeneous rescaled limit are not covered.
+- Slowly varying modulation is treated in REGULARLY_VARYING_DSS_TAIL_SELECTION.md; arbitrary oscillatory or intermittent tails without a regularly varying normalized limit are not covered.
 - No profile is constructed, no numerical certificate is verified, and no smooth finite-energy initial datum or finite-time blow-up solution is produced.
 
 **Research value:** this is a certificate-ready far-field selection rule. A proposed exact DSS profile with a nonzero \(r^{-1}\) tail must have a similarity-time-independent leading coefficient; a proposed \(r^{-3/2}\) homogeneous tail is impossible under the stated assumptions.
