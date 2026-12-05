@@ -99,15 +99,11 @@ def upper_nonnegative_roots(coeffs):
     return max(v+trailing for (_, trailing), v in states.items())
 
 
-def certify(diagonal, box, b, tau):
-    """H >= D - Y Y^T, D positive diagonal, Y in rational interval box.
-
-    If pass, each realization has a subspace of dimension n-b on which
-    x^T H x > (1-tau) x^T D x. The subspace can depend on realization.
-    """
+def gram_shift_intervals(diagonal, box, tau):
+    """Enclose tau I - Y^T D^-1 Y with validated rational endpoints."""
     n = len(diagonal)
-    if not 1 <= n <= MAX_ROWS or len(box) != n or type(b) is not int or not 0 <= b < n:
-        raise ValueError("invalid row count or index")
+    if not 1 <= n <= MAX_ROWS or len(box) != n:
+        raise ValueError("invalid row count")
     m = len(box[0])
     if not 0 <= m <= MAX_COLS or any(len(row) != m for row in box):
         raise ValueError("invalid column count")
@@ -133,6 +129,18 @@ def certify(diagonal, box, b, tau):
             a = isum(scale(square(Y[i][j]) if j == k else mul(Y[i][j], Y[i][k]), 1/d[i])
                      for i in range(n))
             C[j][k] = C[k][j] = add((tau, tau) if j == k else ZERO, neg(a))
+    return C
+
+
+def certify(diagonal, box, b, tau):
+    """H >= D - Y Y^T, D positive diagonal, Y in rational interval box.
+
+    If pass, each realization has a subspace of dimension n-b on which
+    x^T H x > (1-tau) x^T D x. The subspace can depend on realization.
+    """
+    if type(b) is not int or not 0 <= b < len(diagonal):
+        raise ValueError("invalid index")
+    C = gram_shift_intervals(diagonal, box, tau)
     coeffs = coeff_intervals(C)
     bound = upper_nonnegative_roots(coeffs)
     return {"pass": bound <= b, "bad_index_upper": bound,
