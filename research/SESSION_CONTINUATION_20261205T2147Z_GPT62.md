@@ -36,3 +36,18 @@ No valid P=NP implication or shortcut to the PDE estimates was found. The bottle
 ## Publication and runtime status
 
 The existing live reconciliation explicitly requires resolving the peer-safety/publication hold before GitHub merge/push. This session did not override that hold. The checker and this note are local X48 worktree changes only unless a later authorized publication clears the hold. No worker dispatch, cross-VPC transfer, Moana deployment, or CPU-heavy simulation was performed.
+
+
+## Additional Moana local observations — 21:51 UTC
+
+The existing read-only Moana worker probe was run locally on X24 .24 and .152; X24 .123 was sampled with an equivalent read-only procfs/filesystem query because the probe script was not present in its checked workspace. All three records are untrusted observations, not admissions.
+
+| Endpoint | Load / vCPU | Available RAM | CPU PSI some | I/O PSI some/full | /home free | Root filesystem used |
+|---|---:|---:|---:|---:|---:|---:|
+| 10.74.16.24 | 0.185 | 312.0 GiB | 0.0% | 8.95% / 8.92% | 351.8 GiB | 86% |
+| 10.74.16.123 | 0.333 | 406.9 GiB | 0.0% | 0.1% / 0.1% | 261.5 GiB | 89% |
+| 10.74.16.152 | 0.122 | 328.5 GiB | 0.0% | 2.66% / 2.66% | 406.1 GiB | 95% |
+
+Under the current example policy (I/O PSI maximum 5%, root-disk-used maximum 85%), .24 fails the I/O pressure and root-disk limits; .123 and .152 fail the root-disk limit. .24 also had incomplete D-state telemetry in its worker-probe result. The reported free space is on /home, not an independently attested dedicated scratch mount. No candidate has an authenticated canonical worker identity, pinned role, signed heartbeat, scheduler lease, or verified X48 private application handshake. Thus all remain observation-only and no dispatch is authorized.
+
+These observations were collected with low-priority, single-CPU local commands. No numerical PDE sweep, full solver run, bulk transfer, cross-VPC route probe, or public fallback was used.

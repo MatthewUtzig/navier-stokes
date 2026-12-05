@@ -85,6 +85,36 @@ def check_kappa_supremum():
         assert expected > 0
 
 
+def check_optimized_combined_factor():
+    for period in (F(1, 5), F(1), F(3, 2), F(2), F(9, 2), F(11)):
+        q = (period / 2).__floor__()
+        expected = max(F(q, 2) / period, period / (8 * (q + 1)))
+        assert optimized_kappa_factor(period) == expected
+        for j in range(1, 2000):
+            kappa = F(j, 8000)
+            if kappa >= F(1, 4):
+                break
+            combined = 2 * period * kappa * kappa / window_spacing(kappa, period)
+            assert combined <= expected
+
+
+def check_invalid_inputs():
+    for args in ((F(0), F(1), F(1, 2)), (F(1, 2), F(1, 4), F(1, 8))):
+        try:
+            phase_density(*args)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"invalid phase-density inputs accepted: {args}")
+    for kappa, period in ((F(0), F(1)), (F(1, 4), F(1)), (F(1, 8), F(0))):
+        try:
+            window_spacing(kappa, period)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"invalid spacing inputs accepted: {(kappa, period)}")
+
+
 def check_alpha_optimizer():
     for b3, cu in ((F(1, 4), F(1)), (F(2, 3), F(1)), (F(1), F(1))):
         getcontext().prec = 70
@@ -124,6 +154,8 @@ def check_quadratic_asymptotic_coefficient():
 def main():
     check_disjoint_windows()
     check_kappa_supremum()
+    check_optimized_combined_factor()
+    check_invalid_inputs()
     check_alpha_optimizer()
     check_quadratic_asymptotic_coefficient()
     print("PASS: exact rational disjoint-window spacing")
