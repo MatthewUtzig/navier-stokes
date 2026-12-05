@@ -339,3 +339,18 @@ DSS_ZERO_TRACE_EXCLUSION_FROM_SHELL_AVERAGE_AND_TIME_REGULARITY.md combines the 
 ## Nonzero log-annular tangent
 
 DSS_NONZERO_LOG_ANNULAR_TANGENT_FROM_POSITIVE_TRACE.md extracts a locally uniform far-field tangent from the positive shell-average limit \(N(\rho)\to L>0\), using radial/angular Lipschitz bounds and the annular time modulus. Every log-annular slice of the tangent has squared \(L^2([0,P]\times S^2)\) norm \(PL\), so the tangent is nonzero. The theorem deliberately makes no limiting-PDE claim; pressure and profile scaling must be audited separately. Its rational constant checker is check_dss_nonzero_log_annular_tangent.py.
+
+
+## Critical tail mass law
+
+DSS_CRITICAL_TAIL_MASS_LAW_FROM_POSITIVE_TRACE.md converts the positive shell-average limit into quantitative space-time mass growth: \(L^2\) mass grows linearly with radius, while the critical \(L^3\) mass grows at least logarithmically. The \(L^2\) non-integrability is a statement about the period-averaged space-time norm \(L^2([0,P]\times\mathbb R^3)\), not every fixed-time slice; the \(L^3\) lower bound is likewise space-time over one similarity period. Neither conclusion transfers automatically to the original finite-energy solution. The rational coefficient checker is check_dss_critical_tail_mass_law.py.
+
+
+## Tangent transport limit
+
+DSS_TANGENT_TRANSPORT_LIMIT.md derives the distributional far-field equation \(\partial_s Z_\infty+\frac12\partial_\sigma Z_\infty=0\) for the explicit backward DSS convention, together with the log-spherical divergence constraint, zero mean radial flux, and \(P/2\)-periodic angular energy. It is a necessary asymptotic system, not a contradiction; next work must retain the \(e^{-2\rho}\) pressure/nonlinear/viscous corrections. Checker: check_dss_tangent_transport_limit.py.
+
+
+## Tangent-mode classification
+
+The leading far-field tangent system admits a full spherical-harmonic decomposition: the radial monopole vanishes, each higher radial mode is paired with a determined poloidal mode, and toroidal modes are unconstrained by divergence (subject to the relative-periodicity condition). The explicit nonzero witness \(F_T=e_3\times\theta\) has positive angular trace \(8\pi/3\) in the untwisted case. This demonstrates that the leading transport/divergence/trace system is not itself a contradiction; the next step must use the \(e^{-2\rho}\) pressure, nonlinear, and viscous corrections. The exact-rational regression checker now includes the mode relation and toroidal witness.
