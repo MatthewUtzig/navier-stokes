@@ -320,3 +320,7 @@ Run the regression with:
 ## Endpoint uniform-integrability criterion for DSS L3 tracking
 - [Endpoint uniform-integrability criterion for DSS critical-L3 phase overlap](DSS_L3_ENDPOINT_UNIFORM_INTEGRABILITY.md) weakens the bounded `L^q_t H^1_x`, `q>3`, tracking hypothesis to uniform integrability of the cubic local-H1 envelope. It supplies an explicit tail-modulus inequality, recovers the previous power-moment rate, and shows why a bounded cubic moment without uniform integrability is insufficient.
 - Exact-rational checker: `check_dss_l3_endpoint_uniform_integrability.py`. Scalar checks only; the PDE derivation of uniform integrability remains open.
+
+## Two-sided moving-torus DSS rigidity
+- `MOVING_TORUS_TWO_SIDED_DSS_RIGIDITY.md` proves that a continuous profile periodic on the full moving lattice `e^(s/2) Lambda` for every similarity time and satisfying exact two-sided relative-DSS closure must be spatially constant. Backward DSS iterates generate full-rank period lattices with covering radius tending to zero, without any arithmetic assumption on the one-step scale factor.
+- `check_moving_torus_two_sided_dss_rigidity.py` checks rational one-step examples, geometric mesh decay under backward iteration, and orthogonal rotation invariance. The checker validates scaling arithmetic only; the topological proof is in the note. The result is specific to full-line moving-torus profiles and does not apply to whole-space DSS profiles or one-sided extensions without the missing hypotheses.
