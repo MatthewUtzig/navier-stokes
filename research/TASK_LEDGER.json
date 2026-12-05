@@ -134,10 +134,11 @@
       "id": "NS-18",
       "priority": "P0",
       "title": "Independently audit and correct the Sobolev-absorbed DSS Caccioppoli energy coefficient",
-      "status": "in_progress",
+      "status": "merged_R1",
       "branch": "research/NS-18-dss-caccioppoli-factor-two-20261205",
       "base_sha": "6e1569bddadf68dfe700000ad8cd8ea1f0eb17c7",
-      "notes": "PR #750 uses a full G_n^2 after a cutoff estimate that leaves only one half. Derive and test the corrected periodwise and expanded receipts."
+      "notes": "PR 757 records the corrected one-half gradient coefficient and exact-rational absorption budget. The qualitative L(3,2) to BKM limit remains conditional; this is not a blow-up theorem.",
+      "pr": 757
     }
   ],
   "evidence_levels": [
