@@ -90,6 +90,12 @@ quad}
 For (c=1/4), at least (
 u A/[B(M-1/4)]) of the averaged enstrophy must lie in the region where the principal strain eigenvalue exceeds (1/4).
 
+A useful way to supply a global cap is through the full gradient. Since (S) is symmetric and trace-free in three dimensions, its eigenvalues satisfy (||S||_op <= sqrt(2/3)||S||_F); moreover, symmetrization is an orthogonal projection, so (||S||_F <= ||grad W||_F). If (Sigma = ess sup_{y,s} ||grad W(y,s)||_F), then (M <= sqrt(2/3) Sigma). Consequently, when (sqrt(2/3) Sigma > c) and the numerator is positive,
+[
+F(c)/B >= (nu A/B + 1/4 - c)/(sqrt(2/3) Sigma - c).
+]
+At (c=1/4), this gives a gradient-controlled lower bound on the enstrophy fraction above the principal-strain threshold. If (sqrt(2/3) Sigma <= c), the positive threshold-excess identity is impossible under the stated hypotheses. The cap (Sigma) must be a rigorous global essential-supremum enclosure, including spatial tails and all similarity times.
+
 If this lower bound exceeds one, the proposed (M) is incompatible with the assumed profile identity and hypotheses. A finite-grid estimate of (M) is not enough: (M) must be an essential-supremum enclosure over the full space-time domain, including tails.
 
 ## 4. Equality and strictness
