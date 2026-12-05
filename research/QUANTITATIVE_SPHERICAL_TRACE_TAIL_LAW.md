@@ -79,7 +79,7 @@ The two final integrals are bounded respectively by
 Rearrange the exact finite-radius identity:
 \[
 S(R)-L=
-\frac{E(R)-LR+4\nu(G(R)-G_\infty)-\mathcal R(R)}{R}.
+\frac{E(R)-LR+4\nu G_\infty+4\nu(G(R)-G_\infty)-\mathcal R(R)}{R}.
 \]
 Using the finite-part estimate, the gradient-tail estimate, and the boundary-remainder estimate proves
 \[
