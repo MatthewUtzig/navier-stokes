@@ -328,3 +328,7 @@ Run the regression with:
 - [Critical DSS pressure-dipole resonance cancellation](PRESSURE_DIPOLE_RESONANCE_FOR_CRITICAL_DSS_TAIL.md) — the degree-one projection of the leading quadratic pressure source vanishes for divergence-free homogeneous (r^{-1}) velocity tails.
 - [Pressure-dipole Hodge-defect bound](PRESSURE_DIPOLE_HODGE_DEFECT_BOUND.md) — bounds the global pressure dipole by the tail's distance from the Stokeslet equality family; defines the first moment as a spherical principal value and includes an exact nonzero-dipole example.
 - [Spherical Hodge gap for critical DSS tails](SPHERICAL_HODGE_GAP_FOR_CRITICAL_DSS_TAIL.md) — corrected poloidal/toroidal modal curl energies and the (2/3) residual spectral gap, with exact-rational regression checks.
+
+## Exact periodic shear-flow obstruction to energy-only uniform integrability
+- [Exact periodic Navier–Stokes obstruction to energy-only cubic-H1 uniform integrability](DSS_L3_PERIODIC_SHEAR_ENERGY_UI_OBSTRUCTION.md) constructs smooth unforced shear solutions on `T^3` with vanishing `L^2_t L^2_x`, bounded energy-class `L^2_t H^1_x`, but diverging cubic `H^1` moments and tails. This blocks deriving the endpoint UI hypothesis from the energy inequality alone; it is not a blow-up example or a counterexample to stronger similarity-time stability.
+- Exact-rational bound checker: `check_dss_l3_periodic_shear_energy_ui_obstruction.py`.
