@@ -129,3 +129,7 @@ A direct argument now bypasses the equicontinuity/Arzelà–Ascoli step entirely
 ### Closing the mean-annulus dependency
 
 A separate bridge lemma now shows that if the existing phase-averaged radial L2 trace satisfies \(L(r)\ge L_0-Kr^{-2}\), then Hölder on phase × sphere gives a sphere-time L3 lower bound, and logarithmic radial averaging yields \(\liminf_n P^{-1}\int_0^P g_n\ge L_0^{3/2}/\sqrt{4\pi}>0\). This supplies the exact hypothesis needed by the simpler mean-annulus-to-time-set theorem. The remaining check is whether the published DSS flux identity really supplies this uniform-in-r trace estimate with O(r^-2) error. See `DSS_RADIAL_L2_TRACE_TO_MEAN_ANNULAR_L3.md`.
+
+### Radial flux identity derived
+
+The period-averaged profile energy identity is now written explicitly. With \(S(R)=\langle\int_{S^2}|RW(s,R\omega)|^2d\omega\rangle\), it reads \(\frac14(RS(R)-\int_0^R S(r)dr)+\mathcal E(R)+\mathcal F(R)=0\). Uniform \(r^{-1},r^{-2},r^{-3}\) decay of \(W,\nabla W,\nabla^2W\) and decaying pressure bounds give \(\mathcal E'(R),\mathcal F'(R)=O(R^{-2})\), hence \(S'(R)=O(R^{-3})\) and \(S(R)=L_0+O(R^{-2})\). The remaining issue is proving \(L_0>0\) for the nonzero recurrent profile, then matching the profile's exact pressure normalization and tail bounds to the published theorem. See `DSS_RADIAL_TRACE_FLUX_IDENTITY_AND_O_R2_LIMIT.md`.

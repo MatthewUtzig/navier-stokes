@@ -154,3 +154,5 @@ Run the regression with:
 
 - [Radial L2 trace to mean annular L3 bridge](DSS_RADIAL_L2_TRACE_TO_MEAN_ANNULAR_L3.md) — Hölder on phase × sphere converts a nonzero averaged radial L2 trace with O(r^-2) error into a positive mean-annular L3 lower bound, which feeds the direct time-set transfer.
 - [Radial-trace bridge checker](check_dss_radial_l2_trace_to_mean_annular_l3.py) — exact-rational checks of the logarithmic radial averaging error and convergence rate; it does not verify the PDE radial-flux identity.
+
+- [DSS radial trace flux identity and O(r^-2) limit](DSS_RADIAL_TRACE_FLUX_IDENTITY_AND_O_R2_LIMIT.md) — period-averaged local energy identity gives S'(R)=O(R^-3), hence a finite radial L2 trace L0 with S(R)=L0+O(R^-2), conditional on uniform profile and decaying pressure bounds. Nonvanishing L0 remains a separate step.
