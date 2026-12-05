@@ -39,7 +39,10 @@
       "id": "NS-05",
       "priority": "P1",
       "title": "Prove D19 nonlinear convergence and solvability",
-      "status": "unclaimed"
+      "status": "in_progress",
+      "branch": "research/NS-05-d19-hessian-constant-20261205",
+      "base_sha": "b2923a0e0384ba0c6c77d6f395a6dbe098dc1813",
+      "notes": "Master-chat subtask: sharpen the uniform Hessian constant in the D19 order-19 stress-multipole truncation bound. Exact maximization gives C_H^sharp=76*sqrt(37)*(37/38)^18<287, more than 9.8 times smaller than the prior 76*sqrt(1370) bound; exact-rational checker and six tests pass. This improves only the conditional spectral-tail error. Exact profile coefficient Sobolev norms, the Appendix B certificate, full resonance noncancellation, and nonlinear profile convergence remain open."
     },
     {
       "id": "NS-06",
