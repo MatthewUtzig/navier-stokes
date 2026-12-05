@@ -58,6 +58,8 @@ The resource probe intentionally does not assert:
 
 Those three booleans must come from separately authenticated providers. The resource snapshot adapter leaves them false unless the caller explicitly supplies evidence.
 
+Freshness is evaluated when the coordinator constructs admission evidence, not when the probe first runs. The CPU timestamp marks the beginning of the /proc/stat delta window; the resource timestamp marks the beginning of the resource-metric batch (a conservative oldest-sample bound). Call ResourceSnapshot.to_admission_evidence(now_unix=...) at dispatch time using the coordinator's trusted, synchronized clock. It recomputes both ages from these timestamps and rejects future-dated or invalid timestamps. Do not cache or replay an AdmissionEvidence object. The timestamps are freshness inputs, not authentication: the coordinator must still authenticate the worker identity and the snapshot's origin before trusting them.
+
 ## Capabilities
 
 - OBSERVE: read-only inspection. It still requires exact runtime identity.

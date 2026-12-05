@@ -22,7 +22,9 @@ GIB = 1024**3
 @dataclass(frozen=True)
 class ResourceSnapshot:
     hostname: str
+    # Earliest timestamp for the resource metrics collected after the CPU sample.
     sampled_at_unix: float
+    cpu_sampled_at_unix: float
     cpu_percent: float
     cpu_sample_age_seconds: float
     memory_available_gib: float
@@ -38,25 +40,50 @@ class ResourceSnapshot:
     def to_admission_evidence(
         self,
         *,
+        now_unix: float | None = None,
         kukulu_worker_admitted: bool = False,
         private_route_verified: bool = False,
         serial_build_coordinator_ready: bool = False,
     ):
-        """Create evidence while keeping external authorization false by default."""
+        """Create fresh evidence at admission time; external authorization stays false."""
         from .fleet_identity_guard import AdmissionEvidence
+
+        now = time.time() if now_unix is None else now_unix
+        if isinstance(now, bool) or not isinstance(now, (int, float)) or not math.isfinite(now):
+            raise ValueError("evidence clock must be a finite Unix timestamp")
+        for label, sampled_at in (
+            ("CPU", self.cpu_sampled_at_unix),
+            ("resource", self.sampled_at_unix),
+        ):
+            if (
+                isinstance(sampled_at, bool)
+                or not isinstance(sampled_at, (int, float))
+                or not math.isfinite(sampled_at)
+            ):
+                raise ValueError(f"{label} sample timestamp is missing or invalid")
+
+        cpu_age = now - self.cpu_sampled_at_unix
+        resource_age = now - self.sampled_at_unix
+        if (
+            not math.isfinite(cpu_age)
+            or not math.isfinite(resource_age)
+            or cpu_age < 0.0
+            or resource_age < 0.0
+        ):
+            raise ValueError("sample timestamp is future-dated or invalid; refusing admission")
 
         return AdmissionEvidence(
             kukulu_worker_admitted=kukulu_worker_admitted,
             private_route_verified=private_route_verified,
             serial_build_coordinator_ready=serial_build_coordinator_ready,
             cpu_percent=self.cpu_percent,
-            cpu_sample_age_seconds=self.cpu_sample_age_seconds,
+            cpu_sample_age_seconds=cpu_age,
             memory_available_gib=self.memory_available_gib,
             scratch_free_gib=self.scratch_free_gib,
             io_psi_some_avg10=self.io_psi_some_avg10,
             io_psi_full_avg10=self.io_psi_full_avg10,
             d_state_processes=self.d_state_processes,
-            resource_sample_age_seconds=self.resource_sample_age_seconds,
+            resource_sample_age_seconds=resource_age,
         )
 
 
@@ -183,24 +210,31 @@ def collect_resource_snapshot(
     ):
         raise ValueError("CPU sample interval must be a finite number between 0.05 and 2.0 seconds")
     root = Path(proc_root)
-    started = time.monotonic()
+    # Use the beginning of the CPU delta window as its conservative timestamp.
+    cpu_sampled_at_unix = time.time()
     first_cpu = parse_cpu_stat((root / "stat").read_text(encoding="ascii"))
     time.sleep(cpu_sample_interval)
     second_cpu = parse_cpu_stat((root / "stat").read_text(encoding="ascii"))
     cpu_percent = cpu_busy_percent(first_cpu, second_cpu)
-    cpu_age = max(0.0, time.monotonic() - started - cpu_sample_interval)
 
+    # Timestamp the beginning of the resource batch so its age is conservative.
+    resource_sampled_at_unix = time.time()
     memory = parse_memory_available_gib((root / "meminfo").read_text(encoding="ascii"))
     io_some, io_full = parse_io_psi_avg10(
         (root / "pressure" / "io").read_text(encoding="ascii")
     )
     d_state = _read_d_state_count(root)
     scratch = scratch_free_gib(scratch_path)
-    sampled = time.time()
+    completed_at_unix = time.time()
+    cpu_age = completed_at_unix - cpu_sampled_at_unix
+    resource_age = completed_at_unix - resource_sampled_at_unix
+    if cpu_age < 0.0 or resource_age < 0.0:
+        raise ValueError("wall clock moved backwards during resource sampling")
 
     return ResourceSnapshot(
         hostname=socket.gethostname(),
-        sampled_at_unix=sampled,
+        sampled_at_unix=resource_sampled_at_unix,
+        cpu_sampled_at_unix=cpu_sampled_at_unix,
         cpu_percent=cpu_percent,
         cpu_sample_age_seconds=cpu_age,
         memory_available_gib=memory,
@@ -208,7 +242,7 @@ def collect_resource_snapshot(
         io_psi_some_avg10=io_some,
         io_psi_full_avg10=io_full,
         d_state_processes=d_state,
-        resource_sample_age_seconds=max(0.0, time.monotonic() - started),
+        resource_sample_age_seconds=resource_age,
     )
 
 
