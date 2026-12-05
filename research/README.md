@@ -156,3 +156,5 @@ Run the regression with:
 - [Radial-trace bridge checker](check_dss_radial_l2_trace_to_mean_annular_l3.py) — exact-rational checks of the logarithmic radial averaging error and convergence rate; it does not verify the PDE radial-flux identity.
 
 - [DSS radial trace flux identity and O(r^-2) limit](DSS_RADIAL_TRACE_FLUX_IDENTITY_AND_O_R2_LIMIT.md) — period-averaged local energy identity gives S'(R)=O(R^-3), hence a finite radial L2 trace L0 with S(R)=L0+O(R^-2), conditional on uniform profile and decaying pressure bounds. Nonvanishing L0 remains a separate step.
+
+- [Nonzero radial trace via endpoint Liouville argument](DSS_NONZERO_RADIAL_TRACE_VIA_ESS_LIOUVILLE.md) — combines the radial flux limit, a phasewise transport recurrence from the profile PDE, and the L3 endpoint regularity theorem to rule out zero trace for a nonzero recurrent profile, subject to suitable-solution verification.

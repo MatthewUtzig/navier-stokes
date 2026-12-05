@@ -133,3 +133,15 @@ A separate bridge lemma now shows that if the existing phase-averaged radial L2 
 ### Radial flux identity derived
 
 The period-averaged profile energy identity is now written explicitly. With \(S(R)=\langle\int_{S^2}|RW(s,R\omega)|^2d\omega\rangle\), it reads \(\frac14(RS(R)-\int_0^R S(r)dr)+\mathcal E(R)+\mathcal F(R)=0\). Uniform \(r^{-1},r^{-2},r^{-3}\) decay of \(W,\nabla W,\nabla^2W\) and decaying pressure bounds give \(\mathcal E'(R),\mathcal F'(R)=O(R^{-2})\), hence \(S'(R)=O(R^{-3})\) and \(S(R)=L_0+O(R^{-2})\). The remaining issue is proving \(L_0>0\) for the nonzero recurrent profile, then matching the profile's exact pressure normalization and tail bounds to the published theorem. See `DSS_RADIAL_TRACE_FLUX_IDENTITY_AND_O_R2_LIMIT.md`.
+
+### Nonzero radial trace: endpoint Liouville route
+
+A phasewise upgrade now addresses the uniformity needed for the endpoint argument. The profile PDE gives \(\partial_sS+\frac12R\partial_RS=O(R^{-2})\) for \(S(s,R)=R^2\int_{S^2}|W(s,R\omega)|^2d\omega\). Integrating over one DSS period and using the rotation-invariant recurrence yields \(S(s,e^{P/2}R)=S(s,R)+O(R^{-2})\). Iteration gives a phasewise asymptotic trace; if its phase average \(L_0\) were zero, nonnegativity forces the full phasewise trace to vanish at rate O(R^-2). The Type-I bound then gives uniform-in-phase W∈L2∩L3. The profile-induced physical solution is finite-energy with uniform L3, so the Escauriaza–Seregin–Šverák endpoint criterion rules out a singularity; DSS periodicity then forces W=0. Thus a nonzero profile must have L0>0, provided the suitable/Leray extension and pressure-normalization details are verified. See `DSS_NONZERO_RADIAL_TRACE_VIA_ESS_LIOUVILLE.md`.
+
+### Phasewise trace upgrade and ESS closure details
+
+The phasewise trace upgrade is now explicit: \(S(s,R)=R^2\int_{S^2}|W(s,R\omega)|^2d\omega\) satisfies \(\partial_sS+\frac12R\partial_RS=\mathcal R\), with \(|\mathcal R|\lesssim R^{-2}\). Integrating over one DSS period along the drift characteristic gives \(S(s,e^{P/2}R)=S(s,R)+O(R^{-2})\). The geometric-radius limit is continuous and nonnegative; its phase average is the flux trace \(L_0\). If \(L_0=0\), the limit vanishes phasewise, giving uniform \(S(s,R)=O(R^{-2})\), hence uniform L2 and L3 integrability. The endpoint Liouville argument then forces the profile to vanish, subject to suitable-Leray extension checks. This closes the nonzero-trace step conditionally on the stated profile/pressure bounds.
+
+### Current conditional proof dependency chain
+
+`uniform DSS tail bounds + decaying Leray pressure` → `|∇q|=O(r^-3), |q|=O(r^-2)` → `period-averaged radial energy flux identity` → `S(R)=L0+O(R^-2)` → `phasewise transport recurrence` → `L0>0 for nonzero profiles via ESS endpoint Liouville` → `Hölder on phase × sphere` → `positive mean-annular L3 mass` → `annulus-dependent positive phase sets` → `positive-measure physical-time sets with uniform logarithmic-shell density` → conditional L3 blowup rate coefficient approaching `L0^(3/2)/(2√(4π))` (subject to the normalization of the radial trace and profile stability constants).
