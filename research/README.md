@@ -109,6 +109,7 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 - [Velocity tangent Liouville lemma](DSS_VELOCITY_TANGENT_LIOUVILLE.md) — harmonic Liouville upgrade from vorticity transport to velocity transport.
 - [DSS period-averaged critical-L3 tail lower bound](DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md) — derives logarithmically divergent profile L3 mass from the positive spherical energy-trace limit.
 - [DSS profile-to-physical L3 growth](DSS_PROFILE_TO_PHYSICAL_L3_GROWTH_RATE.md) — transfers that profile lower bound to the localized whole-space solution using exponential similarity-variable L6 stability; conditionally gives an n^(1/3) L3 lower bound on a positive-measure subset of every sufficiently late similarity period.
+- [DSS critical-norm nonextendibility gate](DSS_L3_NONEXTENDIBILITY_FINAL_GATE_20261205.md) — records the precise suitable-weak-solution and finite-energy hypotheses under which terminal essential-unboundedness of the physical L3 norm rules out smooth continuation by the Escauriaza–Seregin–Šverák endpoint criterion; conditional, not a profile construction.
 - [Quantitative L3 transfer with vanishing tracking error on shrinking annuli](DSS_L3_QUANTITATIVE_VANISHING_ERROR_SHRINKING_ANNULI.md) — removes the prescribed exponential rate, selects each period's annulus from its actual L6 error envelope, and obtains a diverging positive-measure L3 lower bound while the physical annuli shrink to the singular point.
 - [Exact-rational checker](check_dss_l3_quantitative_vanishing_error_shrinking_annuli.py) — checks the phase-measure constant, Hölder exponent, envelope/radius algebra, critical scaling, positive time measure, and shrinking-annulus estimates.
 - [DSS profile-to-physical L3 checker](check_dss_profile_to_physical_l3_growth_rate.py) — exact-rational phase-measure, Hölder-scaling and stability-exponent bookkeeping, plus a numerical asymptotic smoke check.
@@ -297,3 +298,10 @@ Run the regression with:
 ## Pointwise logarithmic L3 blow-up sequence
 - [Pointwise sequence extraction from the DSS physical L3 phase-set bound](DSS_POINTWISE_L3_LOG_SEQUENCE_20261205.md) selects one physical time from each positive-measure geometric window and obtains an explicit logarithmic lower bound on the cube of the critical L3 norm.
 - Exact-rational sequence checker: `check_dss_pointwise_l3_log_sequence.py`.
+
+
+## Time-integrated canonical pressure variation
+
+- [Time-integrated canonical pressure control for DSS phase tracking](DSS_L3_TIME_INTEGRATED_PRESSURE_VARIATION.md) replaces period-uniform-in-time pressure factors by mixed norms \(L^2_tL^\infty_x\) and \(L^2_tL^3_x\), yielding an \(L^1_tL^3_x\) pressure contribution and a profile-dependent total-variation modulus. Uniform phase windows still require a uniform-integrability hypothesis; this is conditional and does not construct a profile or prove blow-up.
+- The estimate extends to every conjugate pair `1/p + 1/q = 1`; the two factors have compensating Navier–Stokes scaling powers, so their product is critical. One similarity-period bound does not imply finite physical-time Serrin norm across infinitely many periods.
+- Exact-rational regression: `check_dss_time_integrated_pressure_variation.py` verifies finite-sequence Cauchy–Schwarz, mixed-norm control without time-uniform envelopes, and scaling cancellation for conjugate exponents; analytic hypotheses remain external.
