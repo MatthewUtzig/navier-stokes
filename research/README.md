@@ -173,3 +173,7 @@ Run the regression with:
 - [Explicit onset index for DSS-to-physical critical-L3 growth](EXPLICIT_DSS_PHYSICAL_L3_ONSET_INDEX_20261205.md)
 - Exact-rational checker: `check_explicit_dss_physical_l3_onset_index.py`
 - Example input: `examples/explicit_dss_physical_l3_onset_index.example.json`
+
+## Explicit local-enstrophy radius
+- [Explicit DSS local-enstrophy radius](DSS_EXPLICIT_LOCAL_ENSTROPHY_RADIUS.md) turns a certified positive period-minimum enstrophy and uniform `|curl W| <= C r^-2` tail into an explicit integer ball radius and gradient lower bound.
+- `check_dss_explicit_local_enstrophy_radius.py` checks the rational radius, tail budget, and outward dyadic square-root bound. It does not validate the input profile bounds.
