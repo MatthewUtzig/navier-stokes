@@ -1,8 +1,0 @@
-{
-  "schema": "dss-enstrophy-balance-real-v1",
-  "nu": "1",
-  "enstrophy": "[8, 8.1]",
-  "dissipation": "[1, 1.1]",
-  "stretching": "[3, 3.1]",
-  "cutoff_error_upper": "1/4"
-}
