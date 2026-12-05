@@ -123,3 +123,8 @@ Run the regression with:
 
 - [Fractional homogeneous-Sobolev dilation coercivity](FRACTIONAL_HOMOGENEOUS_DSS_DILATION_COERCIVITY.md) extends the integer-order DSS temporal-dilation identity to homogeneous Sobolev order \(\sigma\in\mathbb R\) and spatial dimension \(d\), with exact shift \((\sigma-(d/2-1))/2\). It identifies the Navier–Stokes critical Sobolev index as the unique zero-gap order and gives a fractional low-frequency scale-family obstruction.
 - `check_fractional_homogeneous_dss_dilation_coercivity.py` checks the rational coefficients and scaling exponents; it does not prove the continuum operator identity or a blow-up theorem.
+
+## Fixed-physical-radius cutoff localization
+
+- [Fixed-physical-radius cutoff cancellation](MOVING_CUTOFF_DILATION_CANCELLATION.md) proves the exact identity \(\partial_s\chi_R+\frac12y\cdot\nabla\chi_R=0\) for a cutoff radius growing as \(e^{s/2}\), and derives the scale-covariant Bogovskii-correction residual. Under a stationary \(1/r\) leading tail and a differentiated \(O(r^{-1-\sigma})\) remainder, the correction residual decays for \(\sigma>1/2\).
+- `check_moving_cutoff_scaling.py` checks the cutoff commutator, fixed-physical-radius scaling, annular corrector exponents, and the \(\sigma>1/2\) threshold with exact rational arithmetic. The analytic pressure decay, profile tail, Bogovskii estimates, and full localization theorem remain explicit obligations.
