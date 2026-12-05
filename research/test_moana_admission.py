@@ -326,7 +326,7 @@ class MoanaAdmissionTests(unittest.TestCase):
         missing_flag = evaluate_worker(make_worker("x24-01", persistent_scratch_verified=False), make_policy())
         missing_mount = evaluate_worker(make_worker("x24-01", scratch_filesystem_uuid=""), make_policy())
         self.assertFalse(missing_flag.admitted)
-        self.assertIn("persistent_scratch_verified_missing", missing_flag.reasons)
+        self.assertIn("persistent_scratch_not_verified", missing_flag.reasons)
         self.assertFalse(missing_mount.admitted)
         self.assertIn("missing_scratch_filesystem_uuid", missing_mount.reasons)
 
@@ -352,7 +352,7 @@ class MoanaAdmissionTests(unittest.TestCase):
             make_policy(),
         )
         self.assertFalse(decision.admitted)
-        self.assertIn("missing_or_invalid_registration_attestation_sha256", decision.reasons)
+        self.assertIn("registration_attestation_hash_missing", decision.reasons)
 
     def test_cross_vpc_is_blocked_by_default(self):
         decision = evaluate_worker(
