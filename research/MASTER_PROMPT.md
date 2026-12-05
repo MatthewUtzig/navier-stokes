@@ -430,11 +430,16 @@ The current mathematical branch is being developed on the r8gd.16xlarge host as 
 
 A follow-on exact model calculation now tests the vector pressure-source contraction, not only scalar Gaunt selection. The lowest symmetry-compatible divergence-free poloidal pair has radial orders \(a=9,b=10\), radial powers \(\lambda=19,21\), angular modes \((\ell,m)=(19,19),(20,19)\), and logarithmic frequencies \(n=1,-1\). Its cross pressure-source term has radial power \(r^{-42}\) and a nonzero exact projection onto the resonant pressure mode \((\ell,m,n)=(39,38,0)\), with pressure radial power \(r^{-40}\).
 
-The exact angular source for unnormalized harmonics is
+The corrected exact angular source for the unnormalized model harmonics is
 \[
--\frac{37}{210}c(1-c^2)^{18}
-(2310c^4-1953c^2+266)e^{i38\phi}.
+\frac{6403}{210}c(1-c^2)^2\sin^{34}\theta\,e^{i38\phi}
+=\frac{6403}{210}c\sin^{38}\theta\,e^{i38\phi}.
 \]
-Its projection is the nonzero rational beta-function integral documented in DSS_D19_FIRST_ALLOWED_VECTOR_PRESSURE_COUPLING_20261205.md. The standard-library checker reconstructs the spherical-gradient matrices over Gaussian rationals and verifies the divergence-free constraints, D19 phases, screw parity, exact source polynomial, and nonzero projection.
+The unnormalized polar projection is
+\[
+J=\frac{6403}{210}\int_{-1}^{1}c^2(1-c^2)^{38}dc
+=\frac{60474625179628676606590976}{550302524703764553262917375}>0.
+\]
+The full spherical inner product is \(2\pi J\). The standard-library checker reconstructs the spherical-gradient matrices over Gaussian rationals, verifies both divergence constraints, D19 phases, screw parity, the exact source polynomial, and the positive beta integral. This replaces an earlier stale polynomial transcription; the corrected source is also recorded in DSS_D19_FIRST_ALLOWED_VECTOR_PRESSURE_COUPLING_20261205.md.
 
 This proves that D19 symmetry and incompressibility alone do not eliminate the first possible resonant source for this model pair. It does not show that the exact profile has nonzero amplitudes in these modes, nor that the complete order-19 source sum is nonzero after all other pairs and corrections are included. The next decisive task is to extract the actual \(a=9,10\) coefficients from the profile certificate and compute the complete order-19 projection.

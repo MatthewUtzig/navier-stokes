@@ -188,6 +188,13 @@ def poloidal_gradient_matrix(ell, m, radial_power, scalar_harmonic_shape):
     ]
 
 
+def matrix_trace(a):
+    total = {}
+    for i in range(3):
+        total = e_add(total, a[i][i])
+    return total
+
+
 def trace_product(a, b):
     total = {}
     for i in range(3):
@@ -246,36 +253,43 @@ def main():
     y2 = {19: {1: ONE}}
     g1 = poloidal_gradient_matrix(ell1, m1, lam1, y1)
     g2 = poloidal_gradient_matrix(ell2, m2, lam2, y2)
+    assert not e_canonical(matrix_trace(g1))[1]
+    assert not e_canonical(matrix_trace(g2))[1]
 
     # Cross source is tr(G1 G2 + G2 G1)=2 tr(G1 G2).
     cross = e_scale(trace_product(g1, g2), 2)
     q_power, polynomial = e_canonical(cross)
+    coefficient = Fraction(6403, 210)
     expected = {
-        1: g(Fraction(-4921, 105)),
-        3: g(Fraction(24087, 70)),
-        5: g(Fraction(-407)),
+        1: g(coefficient),
+        3: g(-2 * coefficient),
+        5: g(coefficient),
     }
-    assert q_power == 36
+    assert q_power == 34
     assert polynomial == expected
 
-    # Project the m=38 source onto the unnormalized L=39,m=38
-    # angular factor cos(theta) sin(theta)^38.  The remaining integral is
-    # an exact beta-function combination and is nonzero.
+    # The canonical polynomial is coefficient*c*(1-c^2)^2.  Therefore
+    # the complete angular source is coefficient*c*sin(theta)^38, exactly
+    # the unnormalized L=39,m=38 harmonic (up to its scalar normalization).
     projected_poly = p_mul_x(polynomial)
     assert projected_poly == {
-        2: g(Fraction(-4921, 105)),
-        4: g(Fraction(24087, 70)),
-        6: g(Fraction(-407)),
+        2: g(coefficient),
+        4: g(-2 * coefficient),
+        6: g(coefficient),
     }
-    # q_power+38 = 74 = 2*37, so the weight is (1-c^2)^37.
-    # The c^2,c^4,c^6 moments correspond to p=1,2,3.
+    # q_power+38 = 72 = 2*36; the polynomial contributes another
+    # (1-c^2)^2, so the integral reduces to coefficient*B(3/2,39).
     J = (
-        projected_poly[2][0] * beta_even_moment(1, 37)
-        + projected_poly[4][0] * beta_even_moment(2, 37)
-        + projected_poly[6][0] * beta_even_moment(3, 37)
+        projected_poly[2][0] * beta_even_moment(1, 36)
+        + projected_poly[4][0] * beta_even_moment(2, 36)
+        + projected_poly[6][0] * beta_even_moment(3, 36)
     )
-    assert J != 0
-    assert J < 0
+    assert J == coefficient * beta_even_moment(1, 38)
+    assert J == Fraction(
+        60474625179628676606590976,
+        550302524703764553262917375,
+    )
+    assert J > 0
 
     # The invariant real input combinations are
     # U_19,19 + U_19,-19 and U_20,19 - U_20,-19.
@@ -287,8 +301,9 @@ def main():
     assert (n1 + n2 - ((m1 + m2) // 19)) % 2 == 0
 
     print("PASS: exact divergence-free D19 poloidal pair")
-    print("PASS: exact vector pressure-source polynomial at radial order 19")
-    print(f"PASS: first allowed L=39, m=38, n=0 projection is nonzero; J={J}")
+    print("PASS: exact vector pressure source is (6403/210) cos(theta) sin(theta)^38")
+    print("PASS: first allowed L=39, m=38, n=0 projection is nonzero")
+    print(f"PASS: exact unnormalized polar projection J={J}")
 
 
 if __name__ == "__main__":
