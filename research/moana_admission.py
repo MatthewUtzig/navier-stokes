@@ -29,6 +29,16 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> dic
     if not transport.get("allow_public_worker_hub_traffic", False) and worker.get("public_route_used") is not False:
         blockers.append("public_route_not_excluded")
 
+    if transport.get("require_same_vpc_id", False):
+        hub_vpc_id = transport.get("hub_vpc_id")
+        worker_vpc_id = worker.get("vpc_id")
+        if not isinstance(hub_vpc_id, str) or not hub_vpc_id.strip():
+            blockers.append("hub_vpc_identity_missing")
+        if not isinstance(worker_vpc_id, str) or not worker_vpc_id.strip():
+            blockers.append("worker_vpc_identity_missing")
+        elif isinstance(hub_vpc_id, str) and hub_vpc_id.strip() and worker_vpc_id != hub_vpc_id:
+            blockers.append("vpc_id_mismatch")
+
     load = worker.get("load1_per_vcpu")
     max_load = admission.get("max_load1_per_vcpu")
     if not isinstance(load, (int, float)) or isinstance(load, bool):
@@ -67,8 +77,44 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> dic
 
     if worker.get("plugin_abi_compatible") is not True:
         blockers.append("plugin_abi_not_verified")
+    if admission.get("require_io_pressure_telemetry", True):
+        io_psi = worker.get("io_psi_some_avg10_percent")
+        if not isinstance(io_psi, (int, float)) or isinstance(io_psi, bool):
+            blockers.append("io_pressure_telemetry_missing")
+        elif io_psi > float(admission.get("max_io_psi_some_avg10_percent", 10)):
+            blockers.append("io_pressure_over_limit")
+
     if worker.get("kernel_sha256_verified") is not True:
         blockers.append("kernel_digest_not_verified")
+
+    if admission.get("require_scratch_mount", True) and worker.get("scratch_mount_ready") is not True:
+        blockers.append("scratch_mount_not_verified")
+    if admission.get("require_worker_service_active", True) and worker.get("worker_service_active") is not True:
+        blockers.append("worker_service_not_active")
+
+    expected_suffix = pool.get("required_instance_type_suffix")
+    if expected_suffix:
+        instance_type = worker.get("instance_type")
+        if not isinstance(instance_type, str) or not instance_type:
+            blockers.append("instance_type_telemetry_missing")
+        elif not instance_type.endswith(str(expected_suffix)):
+            blockers.append("instance_type_mismatch")
+
+    required_vcpus = pool.get("required_vcpu_count")
+    if required_vcpus is not None:
+        vcpu_count = worker.get("vcpu_count")
+        if not isinstance(vcpu_count, int) or isinstance(vcpu_count, bool):
+            blockers.append("vcpu_count_telemetry_missing")
+        elif vcpu_count != required_vcpus:
+            blockers.append("vcpu_count_mismatch")
+
+    required_architecture = pool.get("required_architecture")
+    if required_architecture:
+        architecture = worker.get("architecture")
+        if not isinstance(architecture, str) or not architecture:
+            blockers.append("architecture_telemetry_missing")
+        elif architecture.lower() != str(required_architecture).lower():
+            blockers.append("architecture_mismatch")
 
     return {
         "worker_id": str(worker.get("worker_id", "unidentified")),
