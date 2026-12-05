@@ -1,9 +1,9 @@
 from fractions import Fraction as F
 
-def power_defect_bound(a, K, C, delta, s0):
+def power_defect_prefactor(a, K, C, delta):
     if a < 1 or K < 0 or C < 0 or delta <= 0:
         raise ValueError("require a>=1, K,C>=0, delta>0")
-    return a * (K ** (a - 1)) * C * F(1, delta) * F(1, 1)  # exp factor tested separately
+    return a * (K ** (a - 1)) * C / delta
 
 def check_rational_prefactor():
     cases = [
@@ -13,7 +13,7 @@ def check_rational_prefactor():
         (F(4), F(7, 3), F(1, 2), F(3, 7)),
     ]
     for a, K, C, delta in cases:
-        bound = power_defect_bound(a, K, C, delta, F(0))
+        bound = power_defect_prefactor(a, K, C, delta)
         assert bound == a * K ** (a - 1) * C / delta
         assert bound >= 0
 
