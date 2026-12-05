@@ -103,3 +103,6 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 - research/RESONANT_R3_PRESSURE_PERIODIC_CLOSURE_AUDIT.md identifies the l=1 kernel in the leading pressure Poisson operator and derives the unique periodic r^-3 correction for time-dependent forcing. It records the additional pressure-normalization obligation needed before asserting a time-independent pressure coefficient; check_resonant_r3_pressure_periodic_closure.py checks the angular kernel and periodic ODE response. These are conditional asymptotic audits, not a profile existence or blow-up theorem.
 
 - research/APPENDIX_B_CERTIFICATE_AND_JOIN_AUDIT_20261205.md records the open Appendix B.1 interface-join objection, missing certificate/manifest, and proof-to-formalization gaps, with a concrete verification checklist. It treats upstream issues #3, #8 and #9 as unresolved audit leads, not as a disproof.
+
+
+- research/APPENDIX_B_INTERFACE_SURFACE_TERM.md gives an explicit C5 bump and exact positive order-epsilon coefficient for the Appendix B.1 plane-jump term; its checker verifies the surface contribution only, not the complete (B.20) inequality.
