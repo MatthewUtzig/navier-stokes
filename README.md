@@ -56,3 +56,4 @@ The `research/` directory contains supplementary audit notes that do not alter t
 - `research/FORMAL_JOIN_REQUIREMENTS.md` records the join predicates found in the Lean cell-layer input schema and lists the remaining paper/certificate/verifier reconciliation steps.
 
 These notes are diagnostics, not claims that the announced theorem is false or independently verified.
+- `research/INDEPENDENT_VERIFIER_AUDIT.md` statically audits a separately published Arb/FLINT certificate verifier. It records coverage limitations and interval-arithmetic concerns; it does not evaluate the unavailable proof certificate.
