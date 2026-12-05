@@ -69,6 +69,12 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         errors.append("coordinator.vpc_id is not configured")
     if not _private_ip(coordinator.get("private_ip")):
         errors.append("coordinator.private_ip must be a private address")
+    if coordinator.get("compute_role") != "x48":
+        errors.append("coordinator.compute_role must be x48")
+    if coordinator.get("architecture") != "aarch64":
+        errors.append("coordinator.architecture must be aarch64")
+    if not _nonempty(coordinator.get("region")):
+        errors.append("coordinator.region is not configured")
     if type(coordinator.get("max_jobs")) is not int or coordinator.get("max_jobs") != 1:
         errors.append("coordinator.max_jobs must remain integer 1")
     if type(coordinator.get("cpu_slots")) is not int or coordinator.get("cpu_slots") != 1:
@@ -87,6 +93,12 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         errors.append("network_policy must list exactly the supported private path kinds")
     if network_policy.get("require_private_route_verified") is not True:
         errors.append("private route verification must be required")
+    if network_policy.get("require_same_region") is not True:
+        errors.append("network_policy.require_same_region must be true")
+    if network_policy.get("require_transfer_cost_attestation") is not True:
+        errors.append("network_policy.require_transfer_cost_attestation must be true")
+    if network_policy.get("required_architecture") != "aarch64":
+        errors.append("network_policy.required_architecture must be aarch64")
 
     if not isinstance(policy, dict):
         errors.append("resource_policy object is missing")
@@ -187,6 +199,13 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         else:
             names.add(name)
 
+        if worker.get("compute_role") != "x24":
+            errors.append(f"{label}: compute_role must be x24")
+        if worker.get("architecture") != network_policy.get("required_architecture"):
+            errors.append(f"{label}: architecture must match the required aarch64 worker architecture")
+        if not _nonempty(worker.get("region")) or worker.get("region") != coordinator.get("region"):
+            errors.append(f"{label}: region must be configured and match the coordinator region")
+
         worker_id = worker.get("worker_id")
         if not _nonempty(worker_id) or worker_id in worker_ids:
             errors.append(f"{label}: worker_id must be registered and unique")
@@ -219,11 +238,51 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
             errors.append(f"{label}: private route has not been verified")
         if path.get("public_egress") is not False:
             errors.append(f"{label}: public egress must be false")
+        if path.get("source_vpc_id") != coordinator_vpc:
+            errors.append(f"{label}: route source_vpc_id must match the coordinator VPC")
+        if path.get("destination_vpc_id") != worker_vpc:
+            errors.append(f"{label}: route destination_vpc_id must match the worker VPC")
+        if (
+            path.get("region") != coordinator.get("region")
+            or path.get("region") != worker.get("region")
+        ):
+            errors.append(f"{label}: route region must match both endpoints")
         if kind == "same_vpc" and _nonempty(worker_vpc) and _nonempty(coordinator_vpc):
             if worker_vpc != coordinator_vpc:
                 errors.append(f"{label}: same_vpc worker VPC differs from coordinator VPC")
-        if isinstance(kind, str) and kind in {"vpc_peering", "transit_gateway"} and not _nonempty(path.get("route_id")):
-            errors.append(f"{label}: private peering/transit route_id is required")
+        if isinstance(kind, str) and kind in {"vpc_peering", "transit_gateway"}:
+            if worker_vpc == coordinator_vpc:
+                errors.append(f"{label}: cross-VPC path requires distinct endpoint VPCs")
+            if not _nonempty(path.get("route_id")):
+                errors.append(f"{label}: private peering/transit route_id is required")
+
+        expected_billing_class = (
+            {
+                "same_vpc": "same_vpc_reviewed",
+                "vpc_peering": "vpc_peering_metered",
+                "transit_gateway": "transit_gateway_metered",
+            }.get(kind)
+            if isinstance(kind, str)
+            else None
+        )
+        transfer = path.get("transfer_cost_attestation")
+        if not isinstance(transfer, dict):
+            errors.append(f"{label}: transfer_cost_attestation object is required")
+        else:
+            if not _nonempty(transfer.get("attestation_id")):
+                errors.append(f"{label}: transfer-cost attestation_id is required")
+            if expected_billing_class is not None and transfer.get("billing_class") != expected_billing_class:
+                errors.append(f"{label}: transfer-cost billing_class does not match the private route kind")
+            for field in ("estimated_gib", "estimated_cost_usd", "approved_budget_usd", "verified_age_seconds"):
+                if not _number(transfer.get(field)):
+                    errors.append(f"{label}: transfer-cost {field} is missing or invalid")
+            estimated_cost = transfer.get("estimated_cost_usd")
+            approved_budget = transfer.get("approved_budget_usd")
+            if _number(estimated_cost) and _number(approved_budget) and estimated_cost > approved_budget:
+                errors.append(f"{label}: estimated transfer cost exceeds the approved budget")
+            verified_age = transfer.get("verified_age_seconds")
+            if _number(verified_age) and verified_age > ttl:
+                errors.append(f"{label}: transfer-cost attestation is stale")
 
         auth_ref = worker.get("auth_ref")
         if not _nonempty(auth_ref) or not auth_ref.startswith(("secrets://", "vault://")):
