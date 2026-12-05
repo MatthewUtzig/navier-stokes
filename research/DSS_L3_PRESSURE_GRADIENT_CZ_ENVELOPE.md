@@ -83,7 +83,28 @@ This replaces the separately certified local pressure-gradient term by two globa
 
 Under explicit global \(L^\infty\cap W^{1,3}\) profile bounds and the canonical pressure gauge, Calderón–Zygmund theory controls the pressure-gradient contribution to the local similarity-time derivative envelope. This sharpens the list of independent profile quantities needed for the quantitative DSS L3 transfer. It is a conditional estimate only; it constructs neither the DSS profile nor an unforced blow-up solution.
 
-## 4a. Alternative Sobolev-friendly sufficient hypothesis
+## 7. Divergence-free reduction of the operator count
+
+A sharper prefactor follows by using incompressibility before applying the singular-integral estimate. Since
+\[
+\partial_j(W_iW_j)=W_j\partial_jW_i
+\]
+when \(\nabla\cdot W=0\), the pressure source is \(\partial_iJ_i\), where \(J_i=W_j\partial_jW_i\). Thus
+\[
+\partial_kq=\sum_{i=1}^3R_kR_iJ_i
+\]
+up to the fixed sign convention. Only three Riesz-transform compositions occur, rather than the nine terms in the direct product-rule estimate. If \(C_{R,3}\) bounds each \(R_kR_i\) on \(L^3\), then
+\[
+\|J_i\|_3\le \|W\|_\infty\|\nabla W_i\|_3
+\le \|W\|_\infty\|\nabla W\|_3,
+\]
+so
+\[
+\boxed{\|\nabla q\|_3
+\le 3\sqrt3 C_{R,3}\|W\|_\infty\|\nabla W\|_3.}
+\]
+This improves the sufficient prefactor 6 in the preceding product-rule estimate to \(3\sqrt3\), with the same operator-norm convention. It does not weaken the global \(L^\infty\cap W^{1,3}\) hypotheses or remove the pressure-gauge obligation. The identity applies on \(\mathbb R^3\) and on the torus with the corresponding canonical mean-zero pressure, provided the approximation/decay or periodic assumptions justify the integrations.
+## 8. Alternative Sobolev-friendly sufficient hypothesis
 
 There is a second route that makes the pressure itself an ordinary \(L^3\) Riesz-transform expression. Suppose instead that, uniformly for almost every similarity time in one period,
 \[
