@@ -188,6 +188,10 @@ The result is conditional on:
 
 It does not establish the missing numerical certificate, reproduce the interval-arithmetic computation, prove the profile exists, or independently verify the paper's nonlinear stability argument. It is a strengthened consequence of those claimed inputs, not a standalone solution of the Millennium problem.
 
+## Follow-up: near-optimal moving radius
+
+`DSS_OPTIMAL_PHYSICAL_L3_RATE_MOVING_RADIUS_20261205.md` replaces the fixed exponential radius by `R(s)=R_0 e^{2\lambda s}/(1+s)^2`. Under the same two claimed inputs, this improves the conditional asymptotic coefficient to `liminf ||u(t)||_3^3 / log(1/(1-t)) >= 2 c_0 lambda`. Its exact-rational onset checker is `check_dss_optimal_physical_l3_rate.py`. This sharpens the transfer consequence only; the profile and stability hypotheses remain external.
+
 ## References
 
 - L. Alpöge and T. Buckmaster, *Finite-time blow-up for the Navier–Stokes equations*, Theorem 1.1 and the discussion following it; repository paper: paper/finite-time-blow-up-navier-stokes.pdf.

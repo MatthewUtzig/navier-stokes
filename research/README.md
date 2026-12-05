@@ -421,3 +421,9 @@ Run the regression with:
 
 - [DSS_PHYSICAL_MIXED_NORM_PERIOD_SUM_20261205.md](DSS_PHYSICAL_MIXED_NORM_PERIOD_SUM_20261205.md) — exact period decomposition of physical mixed norms under backward similarity variables; classifies terminal-time integrability by the scaling exponent and includes relative periodicity under orthogonal spatial monodromy.
 - [check_dss_physical_mixed_norm_period_sum.py](check_dss_physical_mixed_norm_period_sum.py) — exact-rational regression for critical velocity/gradient exponents, geometric period sums, and orthogonal invariance. It does not verify a PDE profile or construct blow-up.
+
+
+## Near-optimal physical critical-L3 growth
+
+- `DSS_OPTIMAL_PHYSICAL_L3_RATE_MOVING_RADIUS_20261205.md` uses `R(s)=R_0 e^{2 lambda s}/(1+s)^2` to approach the maximal radius growth allowed by the exponential H1 tracking rate. It improves the conditional all-late-time bound to `liminf ||u(t)||_3^3 / log(1/(T-t)) >= 2 c_0 lambda`, with an explicit finite-onset bound for rational one-sided enclosures. This is a sharper consequence of the paper's claimed profile-tail and stability inputs, not an independent blow-up proof.
+- Exact-rational onset checker: `check_dss_optimal_physical_l3_rate.py`.
