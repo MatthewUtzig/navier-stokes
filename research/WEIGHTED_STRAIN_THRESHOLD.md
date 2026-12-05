@@ -32,11 +32,19 @@ Period averaging removes $G'$ and gives
 
 ## 2. Pointwise cubic bound
 
-For a matrix $A=\nabla W(y)$, the integrand of $N$ is a cubic contraction of three entries of $A$. Frobenius Cauchy--Schwarz (or the matrix product bound) gives
+For a matrix $A=\nabla W(y)$, write the cubic contraction as
 \[
-|A_{jk}A_{ik}A_{ij}|\leq |A|_F^3.
+C(A)=\sum_{i,j,k} A_{jk}A_{ik}A_{ji}
+=\langle AA^{\mathsf T},A\rangle_F.
 \]
-Consequently,
+The equality follows by summing first over $k$:
+$\sum_k A_{jk}A_{ik}=(AA^{\mathsf T})_{ji}$.
+Frobenius Cauchy--Schwarz and Schatten-norm submultiplicativity then give
+\[
+|C(A)|\leq\|AA^{\mathsf T}\|_F\|A\|_F
+\leq\|A\|_F^2\|A\|_F=\|A\|_F^3.
+\]
+This matrix argument is dimension-independent and does not require $A$ to be symmetric or trace-free. Consequently,
 \[
 |N(s)|\leq\int |\nabla W|^3dy
 \leq\|\nabla W(s)\|_\infty
