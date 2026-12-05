@@ -5,8 +5,7 @@ Use this repository for supplementary proof audits assigned to
 separate from changes to the upstream paper and Lean formalization. Preserve
 upstream attribution and peer worktrees.
 
-Reservation 242 concerns the AvenueMaxx `account-coordinated-module-intake`
-work item. Apply any current hold to the project, resource, and operation
+Apply any current hold to the project, resource, and operation
 identified by its authoritative record. Continue independent Git work on this
 fork when a fleet service or tracker is unavailable. Fleet jobs require
 current authenticated worker admission, bounded resources, and a fenced lease.
