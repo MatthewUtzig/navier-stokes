@@ -59,6 +59,7 @@ def make_policy(**overrides):
         "required_worker_count": 4,
         "min_ready_workers": 4,
         "required_worker_ids": ["x24-01", "x24-02", "x24-03", "x24-04"],
+        "worker_pool_vpc_id": "vpc-a",
         "worker_roster_revision": TEST_ROSTER_REVISION,
         "worker_roster_attested": True,
         "worker_roster_sha256": TEST_ROSTER_SHA256,
@@ -96,6 +97,15 @@ def make_policy(**overrides):
         "coordinator": make_coordinator(),
     }
     policy.update(overrides)
+    return policy
+
+
+def move_worker_pool_to_vpc(policy, vpc_id):
+    policy["worker_pool_vpc_id"] = vpc_id
+    for entry in policy["worker_roster"].values():
+        entry["vpc_id"] = vpc_id
+    policy["worker_roster_sha256"] = canonical_worker_roster_sha256(policy["worker_roster"])
+    policy["worker_roster_attestation_sha256"] = HASH_B
     return policy
 
 
@@ -217,10 +227,13 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertIn("missing_or_invalid_evidence_hash:route_evidence_sha256", missing.reasons)
 
     def test_cross_vpc_without_no_nat_evidence_is_rejected(self):
-        policy = make_policy(require_same_vpc=False, allow_cross_vpc_private_sync=True)
+        policy = move_worker_pool_to_vpc(
+            make_policy(require_same_vpc=False, allow_cross_vpc_private_sync=True), "vpc-b"
+        )
         worker = make_worker(
             "x24-01",
             vpc_id="vpc-b",
+            worker_roster_sha256=policy["worker_roster_sha256"],
             network_path_kind="vpc_peering",
             cross_vpc_transfer_cost_approved=True,
             no_nat_or_igw_data_path=False,
@@ -355,17 +368,23 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertIn("missing_or_invalid_registration_attestation_sha256", decision.reasons)
 
     def test_cross_vpc_is_blocked_by_default(self):
-        decision = evaluate_worker(
-            make_worker("x24-01", vpc_id="vpc-b", network_path_kind="vpc_peering"),
-            make_policy(),
+        policy = move_worker_pool_to_vpc(
+            make_policy(require_same_vpc=False, allow_cross_vpc_private_sync=False), "vpc-b"
         )
+        worker = make_worker(
+            "x24-01",
+            vpc_id="vpc-b",
+            worker_roster_sha256=policy["worker_roster_sha256"],
+            network_path_kind="vpc_peering",
+        )
+        decision = evaluate_worker(worker, policy)
         self.assertFalse(decision.admitted)
-        self.assertIn("cross_vpc_sync_disabled_or_vpc_identity_missing", decision.reasons)
+        self.assertIn("cross_vpc_private_sync_not_approved", decision.reasons)
 
     def test_cross_vpc_requires_explicit_private_route_and_cost_approval(self):
-        policy = make_policy(require_same_vpc=False, allow_cross_vpc_private_sync=True)
-        policy["worker_roster"]["x24-01"]["vpc_id"] = "vpc-b"
-        policy["worker_roster_sha256"] = canonical_worker_roster_sha256(policy["worker_roster"])
+        policy = move_worker_pool_to_vpc(
+            make_policy(require_same_vpc=False, allow_cross_vpc_private_sync=True), "vpc-b"
+        )
         worker = make_worker(
             "x24-01",
             vpc_id="vpc-b",
@@ -378,6 +397,41 @@ class MoanaAdmissionTests(unittest.TestCase):
         decision = evaluate_worker(worker, policy)
         self.assertFalse(decision.admitted)
         self.assertIn("cross_vpc_transfer_cost_not_approved", decision.reasons)
+
+    def test_worker_pool_vpc_id_must_be_explicit(self):
+        policy = make_policy()
+        policy.pop("worker_pool_vpc_id")
+        decision = evaluate_worker(make_worker("x24-01"), policy)
+        self.assertFalse(decision.admitted)
+        self.assertIn("worker_pool_vpc_id_missing", decision.reasons)
+
+    def test_all_four_worker_roster_entries_must_share_the_pinned_vpc(self):
+        policy = make_policy()
+        policy["worker_roster"]["x24-04"]["vpc_id"] = "vpc-b"
+        policy["worker_roster_sha256"] = canonical_worker_roster_sha256(policy["worker_roster"])
+        worker = make_worker("x24-01", worker_roster_sha256=policy["worker_roster_sha256"])
+        decision = evaluate_worker(worker, policy)
+        self.assertFalse(decision.admitted)
+        self.assertIn("worker_pool_vpc_mismatch", decision.reasons)
+
+    def test_four_x24_workers_can_use_approved_vpc_peering_to_separate_x48_vpc(self):
+        policy = move_worker_pool_to_vpc(
+            make_policy(require_same_vpc=False, allow_cross_vpc_private_sync=True), "vpc-b"
+        )
+        workers = [
+            make_worker(
+                worker_id,
+                vpc_id="vpc-b",
+                worker_roster_sha256=policy["worker_roster_sha256"],
+                network_path_kind="vpc_peering",
+                cross_vpc_transfer_cost_approved=True,
+            )
+            for worker_id in policy["required_worker_ids"]
+        ]
+        result = plan_dispatch(workers, [{"task_id": "task-1", "cpu_slots": 2}], policy)
+        self.assertTrue(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "admitted")
+        self.assertEqual(len(result["assignments"]), 1)
 
     def test_cross_availability_zone_is_rejected(self):
         decision = evaluate_worker(
@@ -457,9 +511,16 @@ class MoanaAdmissionTests(unittest.TestCase):
         policy_path = Path(__file__).with_name("moana-kernel-policy.example.json")
         with policy_path.open("r", encoding="utf-8") as handle:
             policy = json.load(handle)
+        self.assertEqual(policy["schema_version"], "moana-admission-policy-v5")
         self.assertFalse(policy["dispatch_enabled"])
         self.assertFalse(policy["operator_approval"])
         self.assertEqual(policy["required_worker_count"], 4)
+        self.assertEqual(
+            policy["worker_pool_vpc_id"],
+            "REPLACE_WITH_VERIFIED_X24_WORKER_POOL_VPC_ID",
+        )
+        self.assertFalse(policy["require_same_vpc"])
+        self.assertFalse(policy["allow_cross_vpc_private_sync"])
         self.assertFalse(policy["worker_roster_attested"])
         self.assertEqual(policy["worker_roster"], {})
         self.assertEqual(policy["worker_roster_sha256"], "")

@@ -119,6 +119,15 @@ def _validate_worker_roster(policy: Mapping[str, Any]):
     computed = canonical_worker_roster_sha256(roster)
     if computed is None:
         return None, None, "worker_roster_malformed"
+    worker_pool_vpc_id = policy.get("worker_pool_vpc_id")
+    if (
+        not isinstance(worker_pool_vpc_id, str)
+        or not worker_pool_vpc_id.strip()
+        or worker_pool_vpc_id != worker_pool_vpc_id.strip()
+    ):
+        return None, None, "worker_pool_vpc_id_missing"
+    if any(entry.get("vpc_id") != worker_pool_vpc_id for entry in roster.values()):
+        return None, None, "worker_pool_vpc_mismatch"
     declared = policy.get("worker_roster_sha256")
     if not _valid_sha256(declared) or declared.lower() != computed:
         return None, None, "worker_roster_hash_mismatch"

@@ -398,7 +398,11 @@ Run the regression with:
 - The note includes a rational onset inequality and the coefficient/onset tradeoff as the radius-growth rate approaches twice the stability rate.
 - Exact-rational checker: `check_dss_uniform_physical_l3_log_rate.py`; unit tests: `test_dss_uniform_physical_l3_log_rate.py`. The checker validates scaling, Hölder loss, and rational onset only; profile and stability constants remain externally certified inputs.
 
-
 ## Exact divergence-free Hodge sharpening for DSS-to-BKM transfer
 - The global tracking-to-BKM estimate uses the homogeneous Hodge identity to obtain `||curl E||_2 = ||grad E||_2` for divergence-free tracking error, replacing the previous coarse `sqrt(2)`/`3/2` constant by `1`.
 - The exact-rational checker bounds the per-period curl-error integral from the tracking constant, period and exponential-decay envelope; regression tests verify the improved `2/3` error-budget factor.
+
+## Moana four-X24 private VPC topology
+- [Four-X24 worker pool with separate X48 hub VPC](MOANA_FOUR_X24_PRIVATE_VPC_TOPOLOGY_20261205.md) documents the intended shared worker VPC, separate X48 hub VPC, private-route and transfer-cost admission requirements, and unresolved physical-roster mapping.
+- Admission policy v5 pins `worker_pool_vpc_id` and rejects a four-worker roster that spans multiple worker VPCs. Cross-VPC coordinator links remain disabled by default and require explicit private-path and cost evidence.
+- Regression coverage: `test_moana_admission.py` (49 tests), `test_moana_admission_strict_numeric.py` (5 tests), and `test_moana_contracts.py` (17 tests), 71 total. The four-worker private-VPC test is synthetic planner validation, not live network proof.
