@@ -92,6 +92,8 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 - [Nonzero tangent (L^3) obstruction](NONZERO_DSS_TANGENT_L3_OBSTRUCTION.md) — a nonzero weak-* velocity tangent forces essential unboundedness of the profile strong-(L^3) norm; the nonzero tangent and transfer estimates still require certification.
 - [DSS logarithmic critical-L3 tail threshold](DSS_CRITICAL_L3_TAIL_OBSTRUCTION_20261205.md) — exact (1/3) logarithmic decay threshold separating a sufficient strong-(L^3) endpoint obstruction from tails compatible with nonzero blow-down mass.
 
+- research/MOMENT_BASED_WEIGHTED_KORN_BETCHOV_CLOSURE.md replaces pointwise derivative-tail constants with direct weighted Korn correction moments and retains the exact weighted drift-diffusion and Betchov defects, yielding a certificate-ready scalar profile constraint; research/check_moment_based_weighted_korn_closure.py checks the rational dissipation optimizer.
+
 ## CKN exterior derivative decay
 
 - CKN_EXTERIOR_DERIVATIVE_DECAY_FROM_PROFILE_BOUND.md gives an explicit local/far pressure split and Caffarelli–Kohn–Nirenberg argument deriving exterior derivative decay from the single uniform \(O((1+|y|)^{-1})\) DSS velocity envelope, under the canonical pressure and suitable-solution hypotheses. It handles relative periodicity up to an orthogonal map and records the resulting \(B,A,C,D,E\) spatial-tail rates.
