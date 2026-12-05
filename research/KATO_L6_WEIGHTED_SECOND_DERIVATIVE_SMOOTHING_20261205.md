@@ -107,8 +107,8 @@ the strong \(L^6\) trace at \(t=0\). The bilinear estimates below extend
 \(B\) continuously to this Banach space. Use the norm
 \[
 N_T(u)=\max\left\{
-\sup_{0<t\leq T}\|u(t)\|_6,\ 
-\sup_{0<t\leq T}(\nu t)^{1/2}\|\nabla u(t)\|_6,\ 
+\sup_{0<t\leq T}\|u(t)\|_6,\
+\sup_{0<t\leq T}(\nu t)^{1/2}\|\nabla u(t)\|_6,\
 \sup_{0<t\leq T}\nu t\|D^2u(t)\|_6
 \right\}.
 \tag{9}
@@ -250,7 +250,8 @@ For local elapsed time (sigma=t-t_n) and
 [
 |
 abla_xu(t)|_6
-le rac{8M	au_n^{-1/4}}{sqrt{
+le
+rac{8M	au_n^{-1/4}}{sqrt{
 usigma}}.
 ]
 On the interior similarity window (s=s_n+h), where
@@ -258,9 +259,11 @@ On the interior similarity window (s=s_n+h), where
 [
 |
 abla_yU(s_n+h)|_6
-le rac{8M}{sqrt{
+le
+rac{8M}{sqrt{
 u}},
-rac{e^{-3h/4}}{sqrt{1-e^{-h}}}.
+
+rac{e^{-3h/4}}{sqrt{1-e^{-h}}}.
 ]
 Since (|operatorname{curl}U|lesqrt2|
 abla U|), Hölder on
@@ -270,11 +273,14 @@ abla U|), Hölder on
 sup_{hin[delta/2,delta]}
 |operatorname{curl}U(s_n+h)|_{L^2(B_{2R})}
 le
-rac{8sqrt2,M}{sqrt{
+
+rac{8sqrt2,M}{sqrt{
 u}}
-left(rac{32pi}{3}
+left(
+rac{32pi}{3}
 ight)^{1/3}R,
-rac{e^{-3delta/8}}{sqrt{1-e^{-delta/2}}}.
+
+rac{e^{-3delta/8}}{sqrt{1-e^{-delta/2}}}.
 }
 ]
 The right-hand side is independent of (n). The scalar factor
