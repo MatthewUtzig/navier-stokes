@@ -27,12 +27,13 @@ def _nonempty(value: Any) -> bool:
 
 
 def _percent(value: Any) -> bool:
-    return (
-        isinstance(value, (int, float))
-        and not isinstance(value, bool)
-        and math.isfinite(float(value))
-        and 0 <= float(value) <= 100
-    )
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        numeric = float(value)
+    except (OverflowError, TypeError, ValueError):
+        return False
+    return math.isfinite(numeric) and 0 <= numeric <= 100
 
 
 def _private_vpc_ipv4(value: Any) -> bool:
@@ -46,12 +47,13 @@ def _private_vpc_ipv4(value: Any) -> bool:
 
 
 def _age_ok(value: Any, ttl: int) -> bool:
-    return (
-        isinstance(value, (int, float))
-        and not isinstance(value, bool)
-        and math.isfinite(float(value))
-        and 0 <= float(value) <= ttl
-    )
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        numeric = float(value)
+    except (OverflowError, TypeError, ValueError):
+        return False
+    return math.isfinite(numeric) and 0 <= numeric <= ttl
 
 
 def _hub_reasons(hub: dict[str, Any], policy: dict[str, Any]) -> list[str]:
@@ -123,21 +125,65 @@ def _worker_reasons(
     return reasons
 
 
+def _validate_policy(policy: dict[str, Any], minimum_workers: int) -> int:
+    """Validate exact JSON types and conservative resource/security bounds."""
+    if type(minimum_workers) is not int:
+        raise ValueError("minimum_workers must be an integer, not a boolean or coercible value")
+
+    max_workers = policy.get("max_workers")
+    if type(max_workers) is not int or not 1 <= max_workers <= 4:
+        raise ValueError("max_workers must be an integer between 1 and 4")
+    if not 1 <= minimum_workers <= max_workers:
+        raise ValueError("minimum_workers must be between 1 and max_workers")
+
+    integer_bounds = {
+        "max_parallel_jobs_per_worker": (1, 1),
+        "heartbeat_ttl_sec": (1, 60),
+        "max_task_runtime_sec": (1, 3600),
+    }
+    for key, (minimum, maximum) in integer_bounds.items():
+        value = policy.get(key)
+        if type(value) is not int or not minimum <= value <= maximum:
+            raise ValueError(f"{key} must be an integer between {minimum} and {maximum}")
+
+    percent_bounds = {
+        "hub_cpu_busy_pct_max": (0, 75),
+        "worker_cpu_busy_pct_max": (0, 70),
+        "memory_available_pct_min": (20, 100),
+        "cpu_quota_pct": (1, 60),
+        "memory_limit_pct": (1, 70),
+    }
+    for key, (minimum, maximum) in percent_bounds.items():
+        value = policy.get(key)
+        if not _percent(value) or not minimum <= float(value) <= maximum:
+            raise ValueError(f"{key} must be a finite percentage in [{minimum}, {maximum}]")
+
+    required_flags = {
+        "require_private_vpc": True,
+        "require_same_vpc": True,
+        "require_clean_workspace": True,
+        "require_git_base_match": True,
+        "allow_public_ip_fallback": False,
+    }
+    for key, expected in required_flags.items():
+        value = policy.get(key)
+        if type(value) is not bool or value is not expected:
+            raise ValueError(f"{key} must be exactly {expected}")
+
+    return max_workers
+
+
 def evaluate_manifest(manifest: dict[str, Any], minimum_workers: int = 1) -> dict[str, Any]:
-    if manifest.get("schema_version") != 1:
-        raise ValueError("unsupported schema_version")
+    if not isinstance(manifest, dict) or type(manifest.get("schema_version")) is not int or manifest.get("schema_version") != 1:
+        raise ValueError("schema_version must be integer 1")
     hub = manifest.get("hub")
     policy = manifest.get("policy")
     workers = manifest.get("workers")
     if not isinstance(hub, dict) or not isinstance(policy, dict) or not isinstance(workers, list):
         raise ValueError("manifest must contain hub, policy, and workers objects")
-    max_workers = int(policy.get("max_workers", 0))
-    if max_workers < 1 or max_workers > 4:
-        raise ValueError("max_workers must be between 1 and 4")
+    max_workers = _validate_policy(policy, minimum_workers)
     if len(workers) > max_workers:
         raise ValueError("worker roster exceeds max_workers")
-    if minimum_workers < 1 or minimum_workers > max_workers:
-        raise ValueError("minimum_workers must be between 1 and max_workers")
 
     slots = [worker.get("slot") for worker in workers if isinstance(worker, dict)]
     if len(slots) != len(workers) or len(set(slots)) != len(slots):

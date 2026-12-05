@@ -72,3 +72,8 @@ Do not assign the same proof obligation twice unless the second worker is explic
 ## Current configuration status
 
 The example manifest is deliberately unconfigured. No private IP, VPC ID, device ID or worker health is fabricated. Four-worker admission remains blocked until all required fields and private-route probes are supplied.
+
+
+## Strict policy schema
+
+The admission validator rejects booleans, strings, complex values, non-finite values, and fractional values where JSON integers are required. Resource percentages must be finite numeric values within the conservative configured caps; the worker concurrency limit remains exactly one, heartbeat TTL and task runtime are bounded, and private-VPC, same-VPC, clean-workspace, and pinned-Git-base requirements cannot be disabled by manifest flags. Public-IP fallback must be explicitly false. Missing or malformed policy fields raise a validation error before any worker can be admitted.

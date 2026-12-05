@@ -161,5 +161,69 @@ class MoanaFleetAdmissionTests(unittest.TestCase):
             evaluate_manifest(manifest)
 
 
+    def test_schema_version_and_minimum_workers_reject_boolean_integers(self):
+        manifest = valid_manifest()
+        manifest["schema_version"] = True
+        with self.assertRaises(ValueError):
+            evaluate_manifest(manifest)
+        with self.assertRaises(ValueError):
+            evaluate_manifest(valid_manifest(), minimum_workers=True)
+
+    def test_policy_rejects_boolean_and_coercible_numeric_values(self):
+        cases = (
+            ("max_workers", 4.9),
+            ("max_workers", True),
+            ("max_parallel_jobs_per_worker", 1.0),
+            ("heartbeat_ttl_sec", True),
+            ("max_task_runtime_sec", "3600"),
+            ("hub_cpu_busy_pct_max", "75"),
+            ("worker_cpu_busy_pct_max", 70.0 + 1j),
+            ("memory_available_pct_min", False),
+            ("cpu_quota_pct", True),
+            ("memory_limit_pct", "70"),
+        )
+        for field, value in cases:
+            with self.subTest(field=field, value=value):
+                manifest = valid_manifest()
+                manifest["policy"][field] = value
+                with self.assertRaises(ValueError):
+                    evaluate_manifest(manifest)
+
+    def test_policy_security_flags_must_be_exact_booleans_and_safe(self):
+        for field, value in (
+            ("require_private_vpc", "false"),
+            ("require_same_vpc", 1),
+            ("require_clean_workspace", False),
+            ("require_git_base_match", None),
+            ("allow_public_ip_fallback", True),
+        ):
+            with self.subTest(field=field, value=value):
+                manifest = valid_manifest()
+                manifest["policy"][field] = value
+                with self.assertRaises(ValueError):
+                    evaluate_manifest(manifest)
+
+    def test_unrepresentably_large_policy_percentage_fails_closed(self):
+        manifest = valid_manifest()
+        manifest["policy"]["hub_cpu_busy_pct_max"] = 10 ** 10000
+        with self.assertRaises(ValueError):
+            evaluate_manifest(manifest)
+
+    def test_unrepresentably_large_runtime_telemetry_is_denied_not_raised(self):
+        manifest = valid_manifest()
+        manifest["hub"]["cpu_busy_pct"] = 10 ** 10000
+        manifest["hub"]["heartbeat_age_sec"] = 10 ** 10000
+        report = evaluate_manifest(manifest)
+        self.assertFalse(report["dispatch_permitted"])
+        self.assertIn("hub_cpu_budget_exceeded_or_unknown", report["hub_denied_reasons"])
+        self.assertIn("hub_heartbeat_stale_or_unknown", report["hub_denied_reasons"])
+
+    def test_missing_required_policy_field_fails_closed(self):
+        manifest = valid_manifest()
+        del manifest["policy"]["heartbeat_ttl_sec"]
+        with self.assertRaises(ValueError):
+            evaluate_manifest(manifest)
+
+
 if __name__ == "__main__":
     unittest.main()
