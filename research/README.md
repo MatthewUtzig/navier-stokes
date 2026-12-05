@@ -599,3 +599,16 @@ These are coefficient-level ODE and finite-dimensional evolution lemmas. Their a
 ## Weighted Neumann interval-matrix certificate
 
 - [Weighted Neumann certificate](WEIGHTED_NEUMANN_INTERVAL_MATRIX_CERTIFICATE_20261205.md) proves a weighted induced-infinity contraction criterion and converts it to an ordinary inverse-norm bound. Its exact 2x2 example has unweighted residual 11/10 but weighted residual 11/100 using rational weights (10, 1), so weighting certifies a case the unweighted test cannot.
+
+
+## Moana X48 hub / four-X24 admission
+
+- Design and current admission status: `MOANA_X48_HUB_FOUR_X24_DESIGN.md`.
+- Development-overlay integrity findings: `MOANA_OVERLAY_INTEGRITY_AUDIT_20261205.md`.
+- Runtime patch status and deployment blockers: `moana_x48_hub_four_x24_validator_patch.md`.
+- Disabled four-worker policy template: `moana_x48_hub_four_x24_policy.template.json`.
+- Kernel runtime and worker-enrollment contracts: `../moana/MOANA_KERNEL_RUNTIME_CONTRACT_V1.md` and `../moana/fleet/WORKER_ENROLLMENT_V93.md`.
+- Tools: `../tools/moana_x24_fleet/validate_x48_hub_four_x24_policy.py`, `../tools/moana_x24_fleet/validate_enrollment_receipt_v93.py`, and `../tools/moana_x24_fleet/verify_release_manifest.py`.
+- Tests cover strict policy bounds, v93 signed enrollment receipts, template shape, and release-manifest integrity.
+
+All four X24 slots remain disabled until the X48 coordinator, provider identities, private VPC/mTLS route, clean signed release manifest, signed enrollment receipts, and fenced leases are independently verified. A passing template test is not live fleet admission.

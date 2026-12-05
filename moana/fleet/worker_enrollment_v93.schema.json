@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moana.invalid/schemas/worker-enrollment-v93.json",
+  "title": "Moana Worker Enrollment Receipt v0.93",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "worker",
+    "role_binding",
+    "provider_identity",
+    "network",
+    "health",
+    "lease",
+    "signature"
+  ],
+  "properties": {
+    "schema_version": { "const": "moana.worker-enrollment.v93" },
+    "worker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["worker_id", "role", "architecture", "hostname"],
+      "properties": {
+        "worker_id": { "type": "string", "minLength": 1 },
+        "role": {
+          "enum": ["x48-coordinator", "x24-compute", "x24-observer", "control-plane"]
+        },
+        "architecture": { "enum": ["aarch64", "x86_64"] },
+        "hostname": { "type": "string", "minLength": 1 }
+      }
+    },
+    "role_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["roster_sha256", "role_certificate_sha256", "not_before", "not_after"],
+      "properties": {
+        "roster_sha256": { "$ref": "#/$defs/sha256" },
+        "role_certificate_sha256": { "$ref": "#/$defs/sha256" },
+        "not_before": { "type": "string", "format": "date-time" },
+        "not_after": { "type": "string", "format": "date-time" }
+      }
+    },
+    "provider_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "instance_id",
+        "region",
+        "availability_zone_id",
+        "vpc_id",
+        "subnet_id",
+        "private_ip",
+        "metadata_document_sha256"
+      ],
+      "properties": {
+        "provider": { "const": "aws" },
+        "instance_id": { "type": "string", "pattern": "^i-[0-9a-f]+$" },
+        "region": { "type": "string", "minLength": 1 },
+        "availability_zone_id": { "type": "string", "minLength": 1 },
+        "vpc_id": { "type": "string", "pattern": "^vpc-[0-9a-f]+$" },
+        "subnet_id": { "type": "string", "pattern": "^subnet-[0-9a-f]+$" },
+        "private_ip": { "type": "string", "minLength": 7 },
+        "metadata_document_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "route_mode",
+        "route_table_id",
+        "route_target_id",
+        "route_receipt_sha256",
+        "private_route_verified",
+        "same_az_as_coordinator",
+        "cross_az_data_transfer_approved"
+      ],
+      "properties": {
+        "route_mode": { "enum": ["same-vpc", "vpc-peering", "transit-gateway"] },
+        "route_table_id": { "type": "string", "minLength": 1 },
+        "route_target_id": { "type": "string", "minLength": 1 },
+        "route_receipt_sha256": { "$ref": "#/$defs/sha256" },
+        "private_route_verified": { "const": true },
+        "same_az_as_coordinator": { "type": "boolean" },
+        "cross_az_data_transfer_approved": { "type": "boolean" }
+      }
+    },
+    "health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scratch_free_bytes",
+        "memory_total_bytes",
+        "memory_available_bytes",
+        "root_used_percent",
+        "cpu_psi_some_avg10",
+        "io_psi_some_avg10",
+        "io_psi_full_avg10",
+        "cpu_busy_pct_5m",
+        "d_state_processes",
+        "load_1m",
+        "cpu_count",
+        "telemetry_captured_at"
+      ],
+      "properties": {
+        "scratch_free_bytes": { "type": "integer", "minimum": 0 },
+        "memory_total_bytes": { "type": "integer", "minimum": 1 },
+        "memory_available_bytes": { "type": "integer", "minimum": 0 },
+        "root_used_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "cpu_psi_some_avg10": { "type": "number", "minimum": 0, "maximum": 100 },
+        "io_psi_some_avg10": { "type": "number", "minimum": 0, "maximum": 100 },
+        "io_psi_full_avg10": { "type": "number", "minimum": 0, "maximum": 100 },
+        "cpu_busy_pct_5m": { "type": "number", "minimum": 0, "maximum": 100 },
+        "d_state_processes": { "type": "integer", "minimum": 0 },
+        "load_1m": { "type": "number", "minimum": 0 },
+        "cpu_count": { "type": "integer", "minimum": 1 },
+        "telemetry_captured_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "lease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tracker_endpoint",
+        "tracker_reachable",
+        "lease_id",
+        "lease_expires_at",
+        "lease_signature_sha256"
+      ],
+      "properties": {
+        "tracker_endpoint": { "type": "string", "format": "uri" },
+        "tracker_reachable": { "const": true },
+        "lease_id": { "type": "string", "minLength": 1 },
+        "lease_expires_at": { "type": "string", "format": "date-time" },
+        "lease_signature_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "key_id", "signature_base64", "signed_payload_sha256"],
+      "properties": {
+        "algorithm": { "const": "ed25519" },
+        "key_id": { "type": "string", "minLength": 1 },
+        "signature_base64": { "type": "string", "minLength": 80 },
+        "signed_payload_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
