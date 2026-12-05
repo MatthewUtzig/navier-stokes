@@ -45,3 +45,11 @@ On the clean publication worktree:
 
 ## Status
 One new proof-correspondence audit note is committed and pushed. The exact-rational barrier checks pass. No new blow-up construction, numerical certificate reproduction, independent theorem verification, or global regularity proof has been established. The requested one-hour window has not elapsed.
+
+
+## Fleet live recheck — 2026-12-05 09:17 UTC
+- x24 `ip-10-74-16-152` was directly inspected: ARM64, 96 vCPUs, load average 33.63/96, 370 GiB RAM total with 339 GiB available, /home filesystem 79% used. Moana release files are installed, but `/home/ubuntu/.config/kukulu-fleet/worker.json` is absent and both `moana-fleet-worker.service` and `moana-coordinator-compute.service` are inactive. No dispatch.
+- x24 `ip-10-74-16-24` was directly inspected: ARM64, 96 vCPUs, load average 1.35/96. The worker JSON is absent and both Moana services are inactive. No dispatch.
+- x24 `ip-10-74-16-123` is listed online but Remote Desktop Commander returned a device-not-found error for its ID in this session; no commands were run there.
+- The above observations do not establish the canonical Moana logical role mapping, signed identity, queue/reservation, scratch, or private-VPC route. Low CPU load on x24-24 is not sufficient for admission.
+- The worker configuration was not fabricated, no installed release was edited, no job/lease/build was launched, and no cross-host data was moved.
