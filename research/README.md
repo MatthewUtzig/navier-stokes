@@ -199,3 +199,6 @@ Run the regression with:
 ## Log-annular similarity-time regularity
 - [Uniform local H^-1 bound for DSS similarity-time derivatives](DSS_LOG_ANNULAR_HMINUS1_TIME_DERIVATIVE_20261205.md) writes the full log-radial profile equation, identifies the quadratic transport term, and bounds diffusion/nonlinearity by `O(R^-2)`, pressure by `O(R^-3/2)`, and drift uniformly.
 - `check_dss_log_annular_hminus1_time_derivative.py` checks the annular powers and the resulting `1/2` and `1/5` time-modulus exponents. The weak-form estimates remain analytical obligations under the stated profile envelope.
+
+## DSS enstrophy time-regularity bridge
+- [Time regularity bridge for the DSS enstrophy identity](DSS_ENSTROPHY_TIME_REGULARITY_HMINUS1_BRIDGE.md) derives Ω_s in L2_loc(H^-1) from the profile's first- and second-derivative decay, while Ω is in L2_loc(H^1). The Hilbert-triple chain rule then justifies absolute continuity and differentiation of enstrophy. This closes a time-differentiation proof obligation conditionally; it does not construct a profile or establish blow-up.
