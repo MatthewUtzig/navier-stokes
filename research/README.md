@@ -220,3 +220,8 @@ Run the regression with:
 ## Explicit DSS enstrophy H^-1 bound
 - [Explicit H^-1 time-derivative bound for DSS vorticity](DSS_ENSTROPHY_EXPLICIT_HMINUS1_BOUND_20261205.md) gives a quantitative dual-norm bound and an explicit Lipschitz modulus for enstrophy from the assumed velocity/vorticity spatial envelopes. It remains conditional on those envelopes and profile existence.
 - Exact-rational radial-integral regression: check_dss_enstrophy_hminus1_constants.py.
+
+
+## Explicit profile enstrophy floor
+- [Explicit enstrophy floor from a nontrivial DSS profile witness](DSS_PROFILE_EXPLICIT_ENSTROPHY_FLOOR_20261205.md) converts one quantitative pointwise nontriviality witness, a uniform gradient bound, Sobolev, and relative-periodic enstrophy evolution into a period-wide positive enstrophy lower bound.
+- Exact-rational algebra checker: `check_dss_profile_explicit_enstrophy_floor.py`. It verifies the scalar lower-bound expression only; it does not validate profile inputs.
