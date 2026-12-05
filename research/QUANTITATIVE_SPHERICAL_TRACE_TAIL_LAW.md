@@ -28,7 +28,7 @@ and write \(G_\infty=\lim_{R\to\infty}G(R)\).
 
 The exact finite-radius identity from the companion note is
 \[
-E(R)+4\nu G(R)=R S(R)+\mathcal R(R).
+E(R)-4\nu G(R)=R S(R)+\mathcal R(R).
 \]
 The pressure normalization there gives
 \[
@@ -57,19 +57,19 @@ The exterior gradient energy obeys
 Put \(F(R)=E(R)/R\). The exact identity yields
 \[
 F'(R)=\frac{R E'(R)-E(R)}{R^2}
-=\frac{4\nu G(R)-\mathcal R(R)}{R^2}.
+=-\frac{4\nu G(R)+\mathcal R(R)}{R^2}.
 \]
 In particular, \(F'\) is integrable at infinity, so \(F(R)\to L\ge0\). Integrating from \(R\) to infinity and separating \(G_\infty\) gives
 \[
-F(R)=L-\frac{4\nu G_\infty}{R}
-+4\nu\int_R^\infty\frac{G_\infty-G(\rho)}{\rho^2}\,d\rho
+F(R)=L+\frac{4\nu G_\infty}{R}
+-4\nu\int_R^\infty\frac{G_\infty-G(\rho)}{\rho^2}\,d\rho
 +\int_R^\infty\frac{\mathcal R(\rho)}{\rho^2}\,d\rho.
 \]
 The two final integrals are bounded respectively by
 \(C_G/(2R^2)\) and \(C_{\mathcal R}/(2R^2)\). Hence
 \[
 \boxed{
-|E(R)-LR+4\nu G_\infty|
+|E(R)-LR-4\nu G_\infty|
 \le \frac{2\nu C_G+C_{\mathcal R}/2}{R}.
 }
 \]
@@ -79,7 +79,7 @@ The two final integrals are bounded respectively by
 Rearrange the exact finite-radius identity:
 \[
 S(R)-L=
-\frac{E(R)-LR+4\nu G_\infty+4\nu(G(R)-G_\infty)-\mathcal R(R)}{R}.
+\frac{E(R)-LR-4\nu G_\infty+4\nu(G_\infty-G(R))-\mathcal R(R)}{R}.
 \]
 Using the finite-part estimate, the gradient-tail estimate, and the boundary-remainder estimate proves
 \[
@@ -92,9 +92,17 @@ Using the finite-part estimate, the gradient-tail estimate, and the boundary-rem
 
 ## 4. Consequences and proof-audit use
 
-The companion finite-part argument shows that \(L=0\) forces
-\(G_\infty=0\), hence \(W\equiv0\) by spatial decay. Thus every nonzero
-profile in this class has \(L>0\). The estimate above then gives
+The corrected finite-part identity gives
+\[
+E(R)-LR\longrightarrow 4\nu G_\infty.
+\]
+If \(L=0\), then \(E(R)\to4\nu G_\infty\), so \(W\) belongs to
+\(L^2([0,P]\times\mathbb R^3)\). The identity alone does not rule out
+\(G_\infty>0\); therefore it does not establish \(L>0\) for every
+nonzero profile. A separate exclusion of nonzero space-time \(L^2\)
+DSS profiles would be needed.
+
+When \(L>0\), the estimate above gives
 \[
 S(R)\ge L/2
 \quad\text{whenever}\quad
@@ -102,7 +110,8 @@ R\ge \max\left(1,
 \sqrt{\frac{2(6\nu C_G+\tfrac32 C_{\mathcal R})}{L}}\right).
 \]
 This is a lower bound on every sufficiently large sphere, not merely
-on one radius selected from each dyadic shell.
+on one radius selected from each dyadic shell. When \(L=0\), the same
+estimate instead gives \(S(R)=O(R^{-2})\).
 
 If, in addition, a uniform angular asymptotic
 \[

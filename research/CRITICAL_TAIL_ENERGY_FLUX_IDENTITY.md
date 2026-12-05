@@ -58,7 +58,7 @@ By the coarea formula, \(E'(R)=S(R)\).
 
 **Claim.** For every \(R>0\),
 \[
-\boxed{E(R)+4\nu G(R)=R E'(R)+\mathcal R(R),}
+\boxed{E(R)-4\nu G(R)=R E'(R)+\mathcal R(R),}
 \]
 where
 \[
@@ -112,11 +112,11 @@ Combining these terms, integrating over one period, and multiplying by four give
 The bounds imply \(E(R)=O(R)\) and \(G(R)\uparrow G_\infty<\infty\). Put \(F(R)=E(R)/R\). The exact identity gives
 \[
 F'(R)=\frac{R E'(R)-E(R)}{R^2}
-=\frac{4\nu G(R)}{R^2}+O(R^{-3}).
+=-\frac{4\nu G(R)}{R^2}+O(R^{-3}).
 \]
 The right side is absolutely integrable on \([1,\infty)\), so \(F(R)\) has a finite limit \(L\ge0\). Integrating from \(R\) to infinity,
 \[
-F(R)=L-4\nu\int_R^\infty\frac{G(\rho)}{\rho^2}\,d\rho
+F(R)=L+4\nu\int_R^\infty\frac{G(\rho)}{\rho^2}\,d\rho
 +O(R^{-2}).
 \]
 Since \(G(\rho)\to G_\infty\), dominated convergence after the change of variables \(\rho=Rt\) gives
@@ -127,19 +127,20 @@ R\int_R^\infty\frac{G(\rho)}{\rho^2}\,d\rho
 \]
 Therefore
 \[
-\boxed{E(R)=LR-4\nu G_\infty+o(1).}
+\boxed{E(R)=LR+4\nu G_\infty+o(1).}
 \]
 This is a finite-part identity, not merely an \(O(R)\) estimate.
 
-If \(L=0\), then \(E(R)\to-4\nu G_\infty\). Since \(E(R)\ge0\) and \(G_\infty\ge0\), this forces \(G_\infty=0\). Hence \(\nabla W=0\) everywhere; spatial decay then gives \(W\equiv0\). Consequently every nonzero profile in this class satisfies
+If \(L=0\), then \(E(R)\to4\nu G_\infty\). Since \(E(R)\) is monotone nondecreasing, this means
 \[
-\boxed{L=\lim_{R\to\infty}\frac{E(R)}R>0.}
+W\in L^2([0,P]\times\mathbb R^3),\qquad
+\int_0^P\int_{\mathbb R^3}|W|^2\,dy\,ds=4\nu G_\infty.
 \]
-In particular, such a profile is not in \(L^2([0,P]\times\mathbb R^3)\).
+If \(G_\infty=0\), spatial decay gives \(W\equiv0\); however the identity alone does not rule out \(G_\infty>0\). Thus it does not establish \(L>0\) for every nonzero profile. A separate nonexistence result for nonzero space-time \(L^2\) DSS profiles would be needed to make that conclusion.
 
 ## 5. A shell-wise tail consequence
 
-Since \(E(R)=LR-4\nu G_\infty+o(1)\),
+Since \(E(R)=LR+4\nu G_\infty+o(1)\),
 \[
 \frac1R\int_R^{2R}S(\rho)\,d\rho
 =\frac{E(2R)-E(R)}R\longrightarrow L.
@@ -175,7 +176,7 @@ to \(E(R)-L_AR\), up to terms from \(|B|^2\), the remainder, and the finite-radi
 The finite-part law in Section 4 requires \(E(R)-LR\) to converge to a finite limit. Therefore, whenever this cross term is the first uncancelled nonintegrable correction, its coefficient must vanish:
 - \(0<\delta<1\): the \(R^{1-\delta}\) coefficient forces \(C_{AB}=0\);
 - \(\delta=1\): the \(\log R\) coefficient forces \(C_{AB}=0\);
-- \(\delta>1\): the cross term is integrable and contributes to the finite part, which must be consistent with \(-4\nu G_\infty\).
+- \(\delta>1\): the cross term is integrable and contributes to the finite part, which must be consistent with \(+4\nu G_\infty\).
 
 For \(0<\delta\le1/2\), the \(|B|^2\) term can itself be nonintegrable. A full asymptotic expansion is then needed to identify all cancellations; vanishing of \(C_{AB}\) alone is not sufficient. These are compatibility conditions on an assumed expansion, not a claim that such an expansion exists.
 
@@ -200,7 +201,7 @@ where \(C_\chi=\int_0^\infty\chi^2\,d\rho\) and
 - This identity applies to the **strong smooth profile** with the stated pointwise decay and pressure-gradient bound. It does not apply directly to a weak profile unless the paper's regularity/decay upgrade has first been established.
 - It does not verify the Alpöge–Buckmaster numerical certificate, its external Arb/FLINT checks, or the weak-to-strong profile upgrade.
 - It does not construct a profile and does not prove finite-time blow-up by itself.
-- Its immediate use is as a certificate-ready necessary diagnostic: enclose \(E(R)\), \(G(R)\), \(R E'(R)\), and the three boundary fluxes with outward-rounded intervals at increasing radii; check convergence of \(E(R)/R\) and the finite part \(E(R)-LR\).
+- Its immediate use is as a certificate-ready necessary diagnostic: enclose \(E(R)\), \(G(R)\), \(R E'(R)\), and the three boundary fluxes with outward-rounded intervals at increasing radii; check convergence of \(E(R)/R\) and the finite part \(E(R)-LR\to+4\nu G_\infty\).
 - The result is a derived conditional identity. Literature novelty has not been established.
 
 [executed on device: ip-10-75-48-125 (2c3917ff-0198-41ec-b4a7-65212d34f2ff)]
