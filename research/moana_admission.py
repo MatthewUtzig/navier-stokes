@@ -113,16 +113,28 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> dic
     else:
         worker_id = worker_id.strip()
 
-    allowed_worker_ids = pool.get("allowed_worker_ids")
+    worker_roster = pool.get("worker_roster")
+    valid_roles = {"compute", "observer", "repository-observer", "control-plane-witness"}
     if (
-        not isinstance(allowed_worker_ids, list)
-        or not allowed_worker_ids
-        or any(not isinstance(item, str) or not item.strip() for item in allowed_worker_ids)
-        or len(set(allowed_worker_ids)) != len(allowed_worker_ids)
+        not isinstance(worker_roster, Mapping)
+        or not worker_roster
+        or any(
+            not isinstance(key, str) or not key.strip()
+            or not isinstance(value, str) or value not in valid_roles
+            for key, value in worker_roster.items()
+        )
     ):
-        blockers.append("invalid_policy:allowed_worker_ids")
-    elif worker_id not in allowed_worker_ids:
-        blockers.append("worker_identity_not_allowlisted")
+        blockers.append("invalid_policy:worker_roster")
+    else:
+        expected_role = worker_roster.get(worker_id)
+        if expected_role is None:
+            blockers.append("worker_identity_not_allowlisted")
+        else:
+            supplied_role = worker.get("role")
+            if supplied_role != expected_role:
+                blockers.append("worker_role_mismatch")
+            if expected_role != "compute":
+                blockers.append("worker_role_not_compute")
 
     dispatch_enabled = _policy_bool(deployment, "dispatch_enabled", False, blockers)
     if not dispatch_enabled:

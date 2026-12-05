@@ -10,9 +10,10 @@ POLICY_PATH = Path(__file__).with_name("moana-kernel-policy.example.json")
 POLICY = json.loads(POLICY_PATH.read_text())
 
 
-def ready_worker(worker_id="x24-01", load=0.25):
+def ready_worker(worker_id="x24-01", load=0.25, role="compute"):
     return {
         "worker_id": worker_id,
+        "role": role,
         "registered": True,
         "identity_attestation_verified": True,
         "signed_heartbeat_verified": True,
@@ -45,10 +46,10 @@ class MoanaAdmissionTests(unittest.TestCase):
         policy["deployment_state"]["operator_approval"] = True
         return policy
 
-    def test_example_policy_has_exact_canonical_four_worker_roster(self):
+    def test_example_policy_has_exact_user_confirmed_four_worker_roster(self):
         self.assertEqual(
-            POLICY["worker_pool"]["allowed_worker_ids"],
-            ["x24-01", "x24-02", "x24-i8g", "lanai2"],
+            POLICY["worker_pool"]["worker_roster"],
+            {"x24-01": "compute", "x24-02": "compute", "x24-i8g": "compute", "lanai2": "compute"},
         )
 
     def test_ready_worker_is_admitted(self):
@@ -199,21 +200,38 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(decision["admitted"])
         self.assertIn("worker_identity_not_allowlisted", decision["blockers"])
 
-    def test_lanai2_is_the_fourth_canonical_logical_worker(self):
-        decision = evaluate_worker(ready_worker("lanai2"), self.policy_enabled())
-        self.assertTrue(decision["admitted"], decision["blockers"])
+    def test_malformed_worker_roster_fails_closed(self):
+        for roster in ("x24-01", {"x24-01": ["compute"]}, {"x24-01": "kernel"}, {}):
+            with self.subTest(roster=roster):
+                policy = self.policy_enabled()
+                policy["worker_pool"]["worker_roster"] = roster
+                decision = evaluate_worker(ready_worker(), policy)
+                self.assertFalse(decision["admitted"])
+                self.assertIn("invalid_policy:worker_roster", decision["blockers"])
 
-    def test_superseded_coordinator_compute_alias_is_rejected(self):
-        decision = evaluate_worker(ready_worker("x24-coordinator-compute"), self.policy_enabled())
+    def test_role_mismatch_fails_closed(self):
+        worker = ready_worker("x24-01", role="observer")
+        decision = evaluate_worker(worker, self.policy_enabled())
         self.assertFalse(decision["admitted"])
-        self.assertIn("worker_identity_not_allowlisted", decision["blockers"])
+        self.assertIn("worker_role_mismatch", decision["blockers"])
 
-    def test_malformed_worker_allowlist_fails_closed(self):
-        policy = self.policy_enabled()
-        policy["worker_pool"]["allowed_worker_ids"] = "x24-01"
-        decision = evaluate_worker(ready_worker(), policy)
-        self.assertFalse(decision["admitted"])
-        self.assertIn("invalid_policy:allowed_worker_ids", decision["blockers"])
+    def test_noncompute_signed_role_is_rejected_for_canonical_workers(self):
+        for worker_id, role in (
+            ("x24-02", "observer"),
+            ("x24-i8g", "repository-observer"),
+            ("lanai2", "observer"),
+        ):
+            with self.subTest(worker_id=worker_id):
+                decision = evaluate_worker(ready_worker(worker_id, role=role), self.policy_enabled())
+                self.assertFalse(decision["admitted"])
+                self.assertIn("worker_role_mismatch", decision["blockers"])
+
+    def test_superseded_or_control_plane_aliases_are_not_compute_workers(self):
+        for worker_id in ("x24-coordinator-compute", "x24-original", "sparking-x24-spares"):
+            with self.subTest(worker_id=worker_id):
+                decision = evaluate_worker(ready_worker(worker_id), self.policy_enabled())
+                self.assertFalse(decision["admitted"])
+                self.assertIn("worker_identity_not_allowlisted", decision["blockers"])
 
     def test_negative_active_jobs_are_rejected(self):
         worker = ready_worker()
@@ -230,21 +248,38 @@ class MoanaAdmissionTests(unittest.TestCase):
 
     def test_initial_parallel_cap_is_respected(self):
         policy = self.policy_enabled()
-        workers = [ready_worker(worker_id, load=i / 10) for i, worker_id in enumerate(("x24-01", "x24-02", "x24-i8g", "lanai2"), start=1)]
+        workers = [
+            ready_worker("x24-01", load=0.1),
+            ready_worker("x24-02", load=0.2),
+            ready_worker("x24-i8g", load=0.3),
+            ready_worker("lanai2", load=0.4),
+        ]
         plan = plan_dispatch(workers, policy)
         self.assertEqual(plan["assignments"], ["x24-01", "x24-02"])
+        self.assertEqual(plan["eligible"], ["x24-01", "x24-02", "x24-i8g", "lanai2"])
         self.assertEqual(plan["parallel_cap"], 2)
 
     def test_running_jobs_reduce_available_slots(self):
         policy = self.policy_enabled()
-        workers = [ready_worker(worker_id, load=i / 10) for i, worker_id in enumerate(("x24-01", "x24-02", "x24-i8g", "lanai2"), start=1)]
+        workers = [
+            ready_worker("x24-01", load=0.1),
+            ready_worker("x24-02", load=0.2),
+            ready_worker("x24-i8g", load=0.3),
+            ready_worker("lanai2", load=0.4),
+        ]
+        workers[0]["active_jobs"] = 1
         plan = plan_dispatch(workers, policy, current_running_jobs=1)
-        self.assertEqual(plan["assignments"], ["x24-01"])
+        self.assertEqual(plan["assignments"], ["x24-02"])
 
-    def test_four_worker_scale_up_requires_explicit_policy_change(self):
+    def test_parallel_cap_never_overrides_pinned_worker_roles(self):
         policy = self.policy_enabled()
         policy["control_plane"]["max_parallel_workers_active"] = 4
-        workers = [ready_worker(worker_id, load=i / 10) for i, worker_id in enumerate(("x24-01", "x24-02", "x24-i8g", "lanai2"), start=1)]
+        workers = [
+            ready_worker("x24-01", load=0.1),
+            ready_worker("x24-02", load=0.2),
+            ready_worker("x24-i8g", load=0.3),
+            ready_worker("lanai2", load=0.4),
+        ]
         plan = plan_dispatch(workers, policy)
         self.assertEqual(plan["assignments"], ["x24-01", "x24-02", "x24-i8g", "lanai2"])
         self.assertEqual(plan["parallel_cap"], 4)

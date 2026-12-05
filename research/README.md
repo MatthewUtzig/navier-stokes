@@ -257,3 +257,8 @@ Run the regression with:
 ## Divergence-free curl/gradient identity
 - [Cutoff proof of the divergence-free curl/gradient L2 identity](DIVERGENCE_FREE_CURL_GRADIENT_L2_IDENTITY_20261205.md) proves ||grad W||₂ = ||curl W||₂ for divergence-free W in L6 with grad W in L2, without assuming W itself is L2. The critical DSS tail also yields an explicit O(R^-1/2) homogeneous-H1 cutoff rate.
 - Exact-rational cutoff exponent checker: `check_divfree_curl_gradient_cutoff.py`.
+
+
+## DSS stability transfer to physical gradient blow-up
+- [Transfer the DSS gradient blow-up rate through exponential stability](DSS_STABILITY_TO_PHYSICAL_GRADIENT_RATE_20261205.md) gives an explicit similarity-time onset after which the exponentially small profile error is less than half the certified profile gradient lower bound, yielding a two-sided physical `(T-t)^(-1/4)` rate for the perturbed solution.
+- Exact-rational/dyadic onset checker: `check_dss_stability_physical_gradient_rate.py`.
