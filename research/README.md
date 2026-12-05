@@ -328,3 +328,8 @@ Run the regression with:
 - [Critical DSS pressure-dipole resonance cancellation](PRESSURE_DIPOLE_RESONANCE_FOR_CRITICAL_DSS_TAIL.md) — the degree-one projection of the leading quadratic pressure source vanishes for divergence-free homogeneous (r^{-1}) velocity tails.
 - [Pressure-dipole Hodge-defect bound](PRESSURE_DIPOLE_HODGE_DEFECT_BOUND.md) — bounds the global pressure dipole by the tail's distance from the Stokeslet equality family; defines the first moment as a spherical principal value and includes an exact nonzero-dipole example.
 - [Spherical Hodge gap for critical DSS tails](SPHERICAL_HODGE_GAP_FOR_CRITICAL_DSS_TAIL.md) — corrected poloidal/toroidal modal curl energies and the (2/3) residual spectral gap, with exact-rational regression checks.
+
+
+## Pressure Mellin resonance classification
+
+- [Mellin resonance classification for DSS pressure multipoles](DSS_PRESSURE_MELLIN_RESONANCE_CLASSIFICATION.md) — proves that the degree-one zero-frequency pressure channel is the unique persistent \(r^{-2}\) harmonic resonance; higher spherical modes have unique periodic Mellin responses plus decaying core multipoles.
