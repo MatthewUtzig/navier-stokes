@@ -26,6 +26,8 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 
 ## DSS analytical audits
 
+- [BETCHOV_TIME_HOLDER_OBSTRUCTION.md](BETCHOV_TIME_HOLDER_OBSTRUCTION.md) — exact smooth synchronized-spike counterexample showing that the unweighted time-Hölder step in PR #77 is invalid; records the valid peak-factor repair and the already-merged residual-budget result in PR #230. The checker verifies scaling only, not a Navier–Stokes counterexample.
+
 - [Finite-radius critical-tail coefficient enclosure](FINITE_RADIUS_CRITICAL_TAIL_COEFFICIENT_ENCLOSURE_20261205.md) — corrected sign; lower/upper L bounds use E-4 nu G and explicitly retain the zero-trace branch when the certified lower endpoint is zero.
 
 - [Radial energy and spherical-trace sign correction](CRITICAL_TAIL_ENERGY_FLUX_IDENTITY.md) and [quantitative corrected trace law](QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md) correct the viscous term to E-4 nu G=R S+remainder. The radial identity proves L>=0, not L>0; downstream critical-L3 tail claims require an independent positive-trace argument. The zero-trace interpolation/Kato route is conditional on its six explicit gates.
