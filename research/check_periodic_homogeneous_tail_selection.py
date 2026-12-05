@@ -70,33 +70,44 @@ def main() -> None:
     assert spherical_harmonic_eigenvalue(k) == F(-1, 4)
     assert spherical_harmonic_eigenvalue(k) < 0
 
-    # For 0<alpha<1, k(k+1) lies strictly between 0 and the first
-    # positive spherical eigenvalue 2; for 1<alpha<2 it is negative.
-    for alpha in (F(1, 4), F(1, 2), F(3, 4), F(5, 4), F(3, 2), F(7, 4)):
+    # For 0<alpha<1 and 2<alpha<3, the eigenvalue lies strictly
+    # between 0 and the first positive spherical eigenvalue 2; for
+    # 1<alpha<2 it is negative.
+    for alpha in (
+        F(1, 4), F(1, 2), F(3, 4),
+        F(5, 4), F(3, 2), F(7, 4),
+        F(9, 4), F(5, 2), F(11, 4),
+    ):
         k = potential_degree(alpha)
         eigenvalue = spherical_harmonic_eigenvalue(k)
-        if alpha < 1:
+        if alpha < 1 or 2 < alpha < 3:
             assert 0 < eigenvalue < 2, (alpha, eigenvalue)
         else:
             assert eigenvalue < 0, (alpha, eigenvalue)
 
     # The only decaying harmonic-gradient exponents are alpha=ell+2.
-    for ell in range(12):
+    # The global zero-flux identity removes the ell=0 monopole.
+    assert potential_degree(F(2)) == -1
+    assert spherical_harmonic_eigenvalue(F(-1)) == 0
+    for ell in range(1, 12):
         alpha = F(ell + 2)
         k = potential_degree(alpha)
         assert k == -ell - 1
         assert spherical_harmonic_eigenvalue(k) == ell * (ell + 1)
 
     # The alpha=1 potential branch is degree zero and yields only a
-    # constant scalar potential, hence zero velocity; alpha=2 is the
-    # first nontrivial harmonic-gradient exception.
+    # constant scalar potential, hence zero velocity.  The alpha=2
+    # monopole has nonzero normalized flux coefficient -1; alpha=3 is
+    # the first non-monopole harmonic-gradient exception.
     assert potential_degree(F(1)) == 0
     assert spherical_harmonic_eigenvalue(F(0)) == 0
     assert potential_degree(F(2)) == -1
-    assert spherical_harmonic_eigenvalue(F(-1)) == 0
+    assert potential_degree(F(3)) == -2
+    assert spherical_harmonic_eigenvalue(F(-2)) == 2
 
     print("PASS: weak annular rescaling powers")
     print("PASS: approximate-profile residual scaling")
+    print("PASS: global zero-flux monopole exclusion")
     print("PASS: exact DSS tail-selection coefficients and harmonic exceptions")
 
 

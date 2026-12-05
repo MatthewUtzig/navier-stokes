@@ -106,11 +106,18 @@ The spherical-harmonic eigenvalues are \(\ell(\ell+1)\), \(\ell=0,1,2,\ldots\). 
 \]
 The \(k=0\), \(\alpha=1\) branch gives only a constant potential and therefore zero velocity.
 
+The \(\ell=0\), \(\alpha=2\) harmonic-gradient exception is removed by the global divergence-free condition. For every \(R>0\), smoothness and incompressibility of \(W\) on all of \(\mathbb R^3\) give
+\[
+\int_{|z|=1}W_R(s,z)\cdot n\,dS_z
+=R^{\alpha-2}\int_{|y|=R}W(s,y)\cdot n\,dS_y=0.
+\]
+Uniform convergence on the unit sphere therefore gives zero flux for \(V\). At \(\alpha=2\), the only spherical mode is \(\ell=0\), so \(h=c|z|^{-1}\) and \(V=-c|z|^{-2}n\). Its unit-sphere flux is \(-4\pi c\), forcing \(c=0\). Thus the monopole mode cannot occur for a globally smooth divergence-free profile.
+
 It follows that a nonzero uniform homogeneous leading tail can occur only in these cases:
 - \(\alpha=1\): a vortical tail, with angular amplitude independent of \(s\);
-- \(\alpha=2,3,4,\ldots\): a curl-free harmonic-gradient tail, which the vorticity equation alone does not exclude.
+- \(\alpha=3,4,5,\ldots\): a curl-free harmonic-gradient tail of multipole order \(\ell=1,2,3,\ldots\).
 
-In particular, for \(0<\alpha<2\), \(\alpha\ne1\), the limit \(V\) must vanish. This conclusion is stronger than the curl-free statement alone because no nonzero harmonic-gradient mode exists in that exponent range.
+In particular, for \(0<\alpha<3\), \(\alpha\ne1\), the limit \(V\) must vanish. This uses global smoothness and incompressibility to eliminate the otherwise admissible radial monopole at \(\alpha=2\).
 ## 5. The three-dimensional logarithmic energy endpoint
 
 The kinetic-energy cutoff endpoint in three dimensions corresponds to \(\alpha=3/2\). Here

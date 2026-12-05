@@ -182,3 +182,12 @@ A pointwise tail Rcal=O(r^-beta) with beta>alpha gives margin R^(alpha-beta); be
 - Commit `1c52061e36ee6dbc8844cef71897d902e5fcecd0` pushed to `research/periodic-homogeneous-tail-selection-20261205`; it updates the existing PR #110. PR review still pending; no merge claimed yet.
 - Moana remains fail-closed: no authenticated eligible X24 worker, no worker dispatch, no VPC artifact transfer, and no subagent-spawn endpoint exposed. Existing peer processes were preserved. The Moana Kernel document is a design proposal, not a deployed runtime. Python-to-Zig/ARM64 conversion is not justified by the tiny exact-rational workload or current I/O pressure.
 - This work block has not yet reached the requested one-hour duration. Continue logging actual elapsed time; do not claim completion prematurely.
+
+
+## Continuation update — 2026-12-05 (global zero-flux refinement)
+
+- Strengthened the harmonic-gradient tail classification using the global divergence-free condition. For every R, the flux of W_R through the unit sphere is exactly zero; uniform annular convergence passes this to V. The alpha=2, ell=0 mode is the radial monopole grad(c/r), whose flux is -4 pi c, so its coefficient vanishes. The nonzero uniform homogeneous tail exceptions are now alpha=1 or alpha=3,4,5,... . Hence every 0<alpha<3, alpha!=1 leading homogeneous tail is excluded under the stated global smoothness and divergence-free assumptions.
+- Extended the exact-rational checker to cover the 2<alpha<3 spectral gap and the alpha=2 monopole flux coefficient. The checker passed normal Python, -O and -OO; bytecode compilation and git diff --check passed.
+- Latest SHA-256: PERIODIC_HOMOGENEOUS_TAIL_SELECTION.md cfa5b0fff844a0ae4898779c8915f06c9b3c5fc455b78aac7e45620d447f31e7; checker cad13e4c87bd023dc01de3497284b9b302c883763261fc3ff927c44c06e47396; README 8ac74337848257dc60081a6efd47010ea287146ce0eca30ef2f26e44a4d683b3.
+- The theorem remains conditional on an exact smooth unforced DSS profile, exact orthogonal period closure, and a uniform homogeneous leading tail. It neither constructs such a profile nor verifies the Alpöge–Buckmaster certificate or proves blow-up.
+- This refinement is staged as a follow-up update to the existing MatthewUtzig/navier-stokes PR #110; merge is not yet claimed.
