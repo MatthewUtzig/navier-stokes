@@ -108,18 +108,33 @@ def check_endpoints() -> None:
     assert F(2) * F(-1, 2) + 1 == 0
 
 
+
+def check_invalid_interpolation_counterexample() -> int:
+    # For f_eps(x)=eps^(-1/2) phi(x/eps), L6 is fixed,
+    # Linfinity grows, and Lp vanishes when 3<p<6.
+    cases = (F(7, 2), F(4), F(9, 2), F(5), F(11, 2))
+    for p in cases:
+        lp_power = F(3, 1) / p - F(1, 2)
+        assert lp_power > 0
+    assert F(3, 6) - F(1, 2) == 0
+    assert F(-1, 2) < 0
+    return len(cases)
+
+
 def main() -> None:
     low = check_local_profile_range()
     high = check_finite_volume_range()
     finite = check_admissible_finite_q_region()
     infinite = check_infinite_p_region()
     check_endpoints()
+    spike = check_invalid_interpolation_counterexample()
     print(f"PASS: {low} local-profile cases (3 < p <= 6)")
     print(f"PASS: {high} finite-volume cases (p >= 6)")
     print(f"PASS: {finite} finite-p Serrin-admissible q cases (q >= q_c)")
     print(f"PASS: {infinite} p=infinity Serrin-admissible q cases (q >= 2)")
     print("PASS: q=infinity pointwise divergence for p>3")
     print("PASS: p=3,q=infinity endpoint correctly excluded")
+    print(f"PASS: {spike} concentrating-spike cases refute the false L6/Linfinity lower-bound shortcut")
 
 
 if __name__ == "__main__":

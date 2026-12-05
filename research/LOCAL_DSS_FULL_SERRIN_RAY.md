@@ -48,7 +48,7 @@ For the concrete frequency realization, the formal source contains the relevant 
 - The global field-reading map is Freq.velocity : X →L[ℝ] L6R in lean/Breakdown/FreqTr/Basic.lean.
 - Rotation and dilation covariance are proved in lean/Breakdown/FreqTr/Realization.lean as velocityCov_holds.1 and velocityCov_holds.2.
 - embeddedProfileOrbit_holds is assembled in lean/Breakdown/Profile/Orbit.lean; embeddedOrbitOfParts_holds in lean/Breakdown/Profile/OrbitParts.lean uses the nonzero profile hypothesis hne and Rlz.embed_ne_zero.
-- Freq.velocityDecay_holds identifies the velocity of an embedded decay profile with the profile itself. This transfers nonzeroness to the global velocity field; exhaustion by finite balls then gives the required local L6 mass.
+- Freq.velocityDecay_holds identifies the velocity of an embedded decay profile with the profile itself. It is a left-inverse on this embedded decay-profile class, hence gives the required injectivity there. This transfers nonzeroness to the global velocity field; exhaustion by finite balls then gives the required local L6 mass.
 
 The formal interfaces must be instantiated in the actual certificate-to-profile chain. Merely defining these structures is not sufficient.
 
@@ -125,7 +125,18 @@ J_{n,p}=
 \]
 The constants and phase widths may depend on \(p\); uniformity in \(p\) is not needed.
 
-This is stronger than trying to obtain a lower \(L^p\) bound from the \(L^6\) bound alone. For \(p<6\), finite-volume Hölder gives an upper bound on \(L^p\) from \(L^6\), not the needed lower bound. The lower bound instead comes from nonzero local \(L^p\) mass at one profile phase, continuity, rotation covariance, and transfer-error control.
+This is stronger than trying to obtain a lower \(L^p\) bound from the \(L^6\) bound alone. For \(p<6\), finite-volume Hölder gives an upper bound on \(L^p\) from \(L^6\), not the needed lower bound. The invalid shortcut can be exposed by a concentrating family: for nonzero \(\phi\in C_c^\infty(\mathbb R^3)\), let
+\[
+f_\varepsilon(x)=\varepsilon^{-1/2}\phi(x/\varepsilon).
+\]
+Then
+\[
+\|f_\varepsilon\|_6=\|\phi\|_6,\qquad
+\|f_\varepsilon\|_\infty=\varepsilon^{-1/2}\|\phi\|_\infty,
+\qquad
+\|f_\varepsilon\|_p=\varepsilon^{3/p-1/2}\|\phi\|_p\longrightarrow0
+\]
+for \(3<p<6\). Thus fixed \(L^6\) mass and growing \(L^\infty\) do not force a positive \(L^p\) lower bound. The present proof instead uses nonzero local \(L^p\) mass at one profile phase, continuity, rotation covariance, and transfer-error control.
 
 ## 3. The range \(6\le p<\infty\): finite-volume monotonicity
 
