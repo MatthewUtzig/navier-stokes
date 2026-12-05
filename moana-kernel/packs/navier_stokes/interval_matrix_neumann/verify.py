@@ -202,6 +202,24 @@ def interval_matrix_product(
     return product
 
 
+def rational_interval_matrix_product(
+    left: list[list[Fraction]],
+    right: list[list[Interval]],
+) -> list[list[Interval]]:
+    """Multiply a rational matrix on the left of an interval matrix."""
+    n = len(left)
+    product: list[list[Interval]] = []
+    for i in range(n):
+        row: list[Interval] = []
+        for j in range(n):
+            total = Interval(Fraction(0))
+            for k in range(n):
+                total = total + right[k][j].scale(left[i][k])
+            row.append(total)
+        product.append(row)
+    return product
+
+
 def identity_minus(matrix: list[list[Interval]]) -> list[list[Interval]]:
     n = len(matrix)
     return [
@@ -285,25 +303,50 @@ def verify_certificate(data: Any) -> dict[str, Any]:
     parsed = validate_certificate(data)
     matrix = parsed["matrix"]
     approximate_inverse = parsed["approx_inverse"]
-    residual = identity_minus(interval_matrix_product(matrix, approximate_inverse))
-    q = interval_norm_inf_upper(residual)
-    inverse_approx_norm = rational_norm_inf(approximate_inverse)
-    certified = q < 1
-    example_only = parsed["example_only"]
 
-    if certified:
-        status = "example-only-invertible" if example_only else "conditional-invertibility-certified"
-        inverse_bound: str | None = str(inverse_approx_norm / (1 - q))
-        proof_statement = (
-            "Every real matrix in the supplied interval box is invertible; "
-            "the induced infinity norm of its inverse is at most the reported bound."
+    # A square approximate inverse can be checked from either side. The two
+    # induced infinity-norm residual bounds need not be equal for nonnormal
+    # matrices, so checking both can certify cases where one side is weak.
+    right_residual = identity_minus(
+        interval_matrix_product(matrix, approximate_inverse)
+    )
+    left_residual = identity_minus(
+        rational_interval_matrix_product(approximate_inverse, matrix)
+    )
+    right_q = interval_norm_inf_upper(right_residual)
+    left_q = interval_norm_inf_upper(left_residual)
+    inverse_approx_norm = rational_norm_inf(approximate_inverse)
+
+    right_bound = inverse_approx_norm / (1 - right_q) if right_q < 1 else None
+    left_bound = inverse_approx_norm / (1 - left_q) if left_q < 1 else None
+    candidates: list[tuple[Fraction, str, Fraction]] = []
+    if right_bound is not None:
+        candidates.append((right_bound, "right", right_q))
+    if left_bound is not None:
+        candidates.append((left_bound, "left", left_q))
+
+    example_only = parsed["example_only"]
+    if candidates:
+        selected_bound, selected_orientation, selected_q = min(
+            candidates, key=lambda candidate: candidate[0]
         )
+        status = "example-only-invertible" if example_only else "conditional-invertibility-certified"
+        inverse_bound: str | None = str(selected_bound)
+        proof_statement = (
+            "Every real matrix in the supplied interval box is invertible. "
+            f"The {selected_orientation}-preconditioned Neumann residual has norm "
+            f"at most {selected_q}, giving the reported inverse-norm bound."
+        )
+        contraction_margin: str | None = str(1 - selected_q)
     else:
+        selected_q = min(right_q, left_q)
+        selected_orientation = "none"
         status = "inconclusive"
         inverse_bound = None
+        contraction_margin = None
         proof_statement = (
-            "The Neumann criterion did not certify invertibility. This is inconclusive "
-            "and does not imply that any matrix in the interval box is singular."
+            "Neither I - V B nor I - B V has a certified infinity-norm bound below one. "
+            "This is inconclusive and does not imply that any matrix in the interval box is singular."
         )
 
     return {
@@ -312,8 +355,13 @@ def verify_certificate(data: Any) -> dict[str, Any]:
         "matrix_id": parsed["matrix_id"],
         "dimension": parsed["dimension"],
         "status": status,
-        "neumann_residual_norm_inf_upper": str(q),
-        "contraction_margin_lower": str(1 - q) if certified else None,
+        "neumann_residual_norm_inf_upper": str(selected_q),
+        "right_residual_norm_inf_upper": str(right_q),
+        "left_residual_norm_inf_upper": str(left_q),
+        "right_inverse_norm_inf_upper": str(right_bound) if right_bound is not None else None,
+        "left_inverse_norm_inf_upper": str(left_bound) if left_bound is not None else None,
+        "selected_orientation": selected_orientation,
+        "contraction_margin_lower": contraction_margin,
         "approx_inverse_norm_inf": str(inverse_approx_norm),
         "inverse_norm_inf_upper": inverse_bound,
         "example_only": example_only,
@@ -323,9 +371,10 @@ def verify_certificate(data: Any) -> dict[str, Any]:
         "evidence_hashes_rehashed": False,
         "notes": [
             "The result is conditional on matrix_interval enclosing the intended real matrix.",
+            "Both I - V B (right) and I - B V (left) are checked; the tightest certified inverse bound is selected.",
             "The source of the enclosure and its mapping to any paper/Lean field are not verified.",
             "Evidence hashes are syntax-checked only and are not rehashed.",
-            "A Neumann bound at least one is inconclusive, not a singularity certificate.",
+            "If both residual bounds are at least one, the result is inconclusive, not a singularity certificate.",
         ],
     }
 

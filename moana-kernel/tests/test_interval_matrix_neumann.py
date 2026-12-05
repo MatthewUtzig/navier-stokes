@@ -20,7 +20,10 @@ class IntervalMatrixNeumannTests(unittest.TestCase):
     def test_synthetic_box_has_exact_neumann_and_inverse_bounds(self):
         report = VERIFIER.verify_certificate(VERIFIER.example_certificate())
         self.assertEqual(report["status"], "example-only-invertible")
+        self.assertEqual(report["right_residual_norm_inf_upper"], "1/200")
+        self.assertEqual(report["left_residual_norm_inf_upper"], "3/500")
         self.assertEqual(report["neumann_residual_norm_inf_upper"], "1/200")
+        self.assertEqual(report["selected_orientation"], "right")
         self.assertEqual(report["contraction_margin_lower"], "199/200")
         self.assertEqual(report["approx_inverse_norm_inf"], "3")
         self.assertEqual(report["inverse_norm_inf_upper"], "600/199")
@@ -44,6 +47,9 @@ class IntervalMatrixNeumannTests(unittest.TestCase):
         report = VERIFIER.verify_certificate(cert)
         self.assertEqual(report["status"], "conditional-invertibility-certified")
         self.assertEqual(report["neumann_residual_norm_inf_upper"], "0")
+        self.assertEqual(report["right_residual_norm_inf_upper"], "0")
+        self.assertEqual(report["left_residual_norm_inf_upper"], "0")
+        self.assertEqual(report["selected_orientation"], "right")
         self.assertEqual(report["inverse_norm_inf_upper"], "3")
 
     def test_zero_approximate_inverse_is_inconclusive(self):
@@ -52,6 +58,9 @@ class IntervalMatrixNeumannTests(unittest.TestCase):
         report = VERIFIER.verify_certificate(cert)
         self.assertEqual(report["status"], "inconclusive")
         self.assertEqual(report["neumann_residual_norm_inf_upper"], "1")
+        self.assertEqual(report["right_residual_norm_inf_upper"], "1")
+        self.assertEqual(report["left_residual_norm_inf_upper"], "1")
+        self.assertEqual(report["selected_orientation"], "none")
         self.assertIsNone(report["inverse_norm_inf_upper"])
 
     def test_boundary_q_equal_one_is_not_a_certificate(self):
