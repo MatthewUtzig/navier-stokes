@@ -10,6 +10,7 @@ from check_b41_exterior_moment import rat, add, mul
 from check_b41_selected_column_gram import square_bounds
 from check_b41_selected_column_signed_ldl import bounded
 from check_b41_automatic_terminal_slack import automatic_slack
+from check_b41_full_metric import full_metric_slack
 
 MAX_N=24
 MAX_NODES=32
@@ -147,7 +148,7 @@ def psd(a):
     return True
 
 
-def root_psd(a,w):
+def interval_lower_form(a,w):
     n=len(a)
     c=[[(l+h)/2 for l,h in row] for row in a]
     r=[[(h-l)/2 for l,h in row] for row in a]
@@ -156,19 +157,27 @@ def root_psd(a,w):
     for i in range(n):
         c[i][i]=bounded(c[i][i]-sum(r[i][j]*weights[j]/weights[i]
                                    for j in range(n)))
-    return psd(c)
+    return c
 
 
-def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps=12):
+def root_psd(a,w):
+    return psd(interval_lower_form(a,w))
+
+
+def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps=12,
+                retain_gains=False):
     """Verify local B.39/B.40, aggregate D/Y, then a B.41 dimension test.
 
     Expected IDs must be supplied by a separate complete source mapping;
     equality here checks only the normalized reference inventory.
+    retain_gains=True additionally retains certified PSD root/positive Gram
+    lower forms in a full SPD metric. The reported margin then uses G.
     H, K, front and leaf forms are assumed actual symmetric real forms
     in their interval boxes. Complex columns mean Re/Im parts of zz*.
     """
     keys(data,"n bad_dimension nodes leaves negative_columns")
     n,b=data["n"],data["bad_dimension"]
+    need(type(retain_gains) is bool,"invalid gain mode")
     need(type(n) is int and 1<=n<=MAX_N and type(b) is int and 0<=b<n,
          "invalid dimensions")
     nodes={}
@@ -245,7 +254,10 @@ def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps
     need(negatives==expected_ids(expected_negative_ids,MAX_REAL_COLS),
          "negative-column inventory mismatch")
 
-    need(root_psd(nodes[root]["front"],nodes[root]["weight"]),"root PSD not certified")
+    root_lower=interval_lower_form(nodes[root]["front"],nodes[root]["weight"])
+    need(psd(root_lower),"root PSD not certified")
+    gain=[row[:] for row in root_lower] if retain_gains else [[F(0)]*n for _ in range(n)]
+    retained_gram_nodes=[]
     d=[F(0)]*n
     local={}
     for name,v in nodes.items():
@@ -272,8 +284,15 @@ def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps
             rows.append(cost)
             if i in p:
                 d[i]=bounded(d[i]+v["slack"][i][0])
+        if retain_gains and v["positive"]:
+            g=interval_lower_form(gp,w)
+            if psd(g):
+                gain=[[bounded(gain[i][j]+g[i][j]) for j in range(n)] for i in range(n)]
+                retained_gram_nodes.append(name)
         local[name]={"b39_input_margins":c1,"b39_front_margins":c2,"b40_costs":rows}
     need(min(d)>0,"missing pivot coverage")
+    G=[[bounded(gain[i][j]+(d[i] if i==j else F(0)))
+        for j in range(n)] for i in range(n)]
     lo=[[col[i][0] for col in all_cols] for i in range(n)]
     hi=[[col[i][1] for col in all_cols] for i in range(n)]
     # Input endpoints of the composed bounded checker must meet its limits.
@@ -284,13 +303,19 @@ def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps
     else:
         j=tuple(selected)
         need(len(j)==b,"selected-column budget mismatch")
-        ok,mu,upper=automatic_slack(d,lo,hi,j,steps=steps)
+        if retain_gains:
+            ok,mu,upper=full_metric_slack(G,lo,hi,j,steps=steps)
+            method="selected_column_full_metric_slack"
+        else:
+            ok,mu,upper=automatic_slack(d,lo,hi,j,steps=steps)
+            method="selected_column_signed_slack"
         dim=n-b if ok else None
-        method="selected_column_signed_slack"
     return {"status":"normalized_reference_only",
             "upstream_mapping_verified":False,"pde_leaf_correspondence_verified":False,
             "local_bounds_verified":True,"positive_index_certified":ok,
             "positive_dimension_lower":dim,"metric_margin_lower":mu,
             "fixed_majorant_margin_upper":upper,"method":method,
-            "D":d,"Y_lo":lo,"Y_hi":hi,"real_negative_columns":count,
+            "D":d,"G":G,"retained_gram_nodes":retained_gram_nodes,
+            "metric_kind":"full_spd" if retain_gains else "diagonal",
+            "Y_lo":lo,"Y_hi":hi,"real_negative_columns":count,
             "root_id":root,"local":local}
