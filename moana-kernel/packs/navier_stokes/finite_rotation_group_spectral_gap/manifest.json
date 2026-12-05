@@ -1,0 +1,88 @@
+{
+  "abi_version": "moana.kernel.pack.v1",
+  "artifacts": [
+    {
+      "path": "verify.py",
+      "role": "entrypoint",
+      "sha256": "4c02e0419d4ac538bc0645aedc6324ade1e6737913a277c94e6e173cdc4aa77f"
+    },
+    {
+      "path": "exact_orthogonal_group.py",
+      "role": "supporting-data",
+      "sha256": "4a08b725c2c9625a14b56a47bd572d78ac616529051a79edacf8c1c887d551a5"
+    },
+    {
+      "path": "finite_rotation_class_formulas.py",
+      "role": "supporting-data",
+      "sha256": "29eaf77057605be0777e55bc9acb5c49805c0b77427d4e3add1e1f7c480fc6ca"
+    },
+    {
+      "path": "input.schema.json",
+      "role": "input-schema",
+      "sha256": "0e6769a61a68dea750ac3cc8e7af4256ef4dba88b3dc32ca3c4089ca8bd4697f"
+    },
+    {
+      "path": "output.schema.json",
+      "role": "output-schema",
+      "sha256": "98be7201eef0557334d047615edaba7dcc40b07f2d26fe0fb8e4f1fe0387012e"
+    },
+    {
+      "path": "README.md",
+      "role": "supporting-data",
+      "sha256": "51c7d5eb61584ed6e9640c88e735cf2e98e900ccda07f26ff5f9795d18bccbdb"
+    },
+    {
+      "path": "examples/c2-matrix-input.json",
+      "role": "supporting-data",
+      "sha256": "9d7fe40a5f868e5f18379ef0921c3807745935d553685397109d09f5b93feeb5"
+    },
+    {
+      "path": "examples/icosahedral-abstract-input.json",
+      "role": "supporting-data",
+      "sha256": "049133b7ff994d150a7ebf35b9720e6eeb13d9ad0e4c7bb4e1ec8b97086b673f"
+    }
+  ],
+  "backends": [
+    {
+      "abi_version": "moana.kernel.plugin.v1",
+      "artifact_path": "verify.py",
+      "artifact_sha256": "4c02e0419d4ac538bc0645aedc6324ade1e6737913a277c94e6e173cdc4aa77f",
+      "backend_id": "python-reference",
+      "language": "python",
+      "status": "enabled"
+    },
+    {
+      "backend_id": "zig-accelerator",
+      "language": "zig",
+      "reason": "Exact Fraction workload is small and has no measured CPU saturation; enable only after profiling and Kūkülü/MauiMake admission.",
+      "status": "disabled"
+    },
+    {
+      "backend_id": "arm64-assembly",
+      "language": "arm64-asm",
+      "reason": "No measured hotspot justifies custom assembly; require profiling and Kūkülü/MauiMake admission.",
+      "status": "disabled"
+    }
+  ],
+  "capabilities": ["read-artifact"],
+  "deterministic": true,
+  "domain_id": "pde.navier-stokes",
+  "entrypoint": "verify.py",
+  "input_schema": "input.schema.json",
+  "kind": "analysis",
+  "lifecycle": "experimental",
+  "output_schema": "output.schema.json",
+  "pack_id": "navier-stokes.finite-rotation-group-spectral-gap",
+  "pack_version": "1.0.0",
+  "resource_profile": {
+    "max_cpu_threads": 1,
+    "max_memory_mib": 256,
+    "max_runtime_seconds": 60,
+    "native_build": false,
+    "network": false,
+    "priority": "low",
+    "remote_dispatch": false
+  },
+  "runtime_execution": false,
+  "trust_state": "unsigned-development"
+}

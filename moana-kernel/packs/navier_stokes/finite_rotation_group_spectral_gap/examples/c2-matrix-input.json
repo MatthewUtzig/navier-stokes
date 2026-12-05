@@ -1,0 +1,9 @@
+{
+  "schema_version": "moana.kernel.symmetry-input.v1",
+  "group_id": "c2-z-half-turn",
+  "max_degree": 8,
+  "matrices": [
+    [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+    [[-1, 0, 0], [0, -1, 0], [0, 0, 1]]
+  ]
+}

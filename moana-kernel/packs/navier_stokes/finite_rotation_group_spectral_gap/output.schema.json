@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "moana.kernel.symmetry-result.nav-stokes.finite-rotation.v1",
+  "title": "Finite O(3) symmetry harmonic-gap result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "group_id",
+    "group_order",
+    "max_degree",
+    "invariant_dimensions",
+    "first_invariant_degree",
+    "quintic_cutoff_coefficient",
+    "matrix_group_exactly_validated",
+    "profile_symmetry_verified",
+    "calculation_exact",
+    "representation_source",
+    "scope",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": { "const": "moana.kernel.symmetry-result.v1" },
+    "group_id": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
+    "group_order": { "type": "integer", "minimum": 1 },
+    "max_degree": { "type": "integer", "minimum": 1, "maximum": 256 },
+    "invariant_dimensions": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 257,
+      "items": { "type": "integer", "minimum": 0 }
+    },
+    "first_invariant_degree": { "type": "integer", "minimum": 1 },
+    "quintic_cutoff_coefficient": {
+      "type": "string",
+      "pattern": "^(?:[1-9][0-9]*)(?:/[1-9][0-9]*)?$"
+    },
+    "matrix_group_exactly_validated": { "type": "boolean" },
+    "profile_symmetry_verified": { "const": false },
+    "calculation_exact": { "const": true },
+    "representation_source": { "type": "string", "minLength": 1 },
+    "scope": {
+      "const": "finite-group harmonic representation only; no PDE profile claim"
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}
