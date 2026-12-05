@@ -454,3 +454,9 @@ Run the regression with:
 
 - [Fractional DSS Sobolev tracking criterion](FRACTIONAL_DSS_SOBOLEV_TRACKING_CRITERION.md) extends the global dot-H1 tracking implication to any homogeneous Sobolev order sigma>1/2, provided the actual profile is nonzero in that norm and the perturbation converges globally in the same norm. The critical sigma=1/2 is scale invariant and gives no divergence by this argument.
 - [Exact-rational scaling checker](check_fractional_dss_sobolev_tracking.py) verifies the scaling exponent and critical threshold; it does not validate profile existence or the required global tracking estimate.
+
+
+## Inverse-radius profile membership in fractional Sobolev spaces
+
+- [DSS inverse-radius fractional Sobolev membership](DSS_PROFILE_INVERSE_RADIUS_FRACTIONAL_SOBOLEV.md) proves by dyadic Littlewood–Paley estimates that smooth profiles with `W=O(r^-1)` and `grad W=O(r^-2)` belong to global homogeneous `dot H^sigma` for `1/2 < sigma < 1`, with `dot H^1` membership from the gradient tail. This supplies the profile-side norm hypothesis for the fractional tracking bridge, but not global perturbation tracking.
+- [Exact-rational dyadic exponent checker](check_dss_profile_inverse_radius_fractional_sobolev.py) verifies the low/high frequency convergence window and endpoint exponents; it does not verify the profile's pointwise tail constants.
