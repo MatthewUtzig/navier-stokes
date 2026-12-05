@@ -1,184 +1,22 @@
-# Navier–Stokes proof-engineering research
+# Research notes
 
-This directory contains independent reference checks and analytical audits supporting a careful examination of the 2026 unforced blow-up claim. It does **not** contain the authors' unpublished numerical certificate and does not establish the blow-up theorem.
+## Critical DSS profile and transfer audits
 
-- [SESSION_CONTINUATION_20261205T0957Z_GPT62.md](SESSION_CONTINUATION_20261205T0957Z_GPT62.md) — moving-lattice rigidity, period-averaged residual Betchov floor, Moana preflight fix, and current fleet admission status.
-- [MOVING_LATTICE_PROFILE_RIGIDITY.md](MOVING_LATTICE_PROFILE_RIGIDITY.md) — a continuous-period group argument ruling out nonconstant stationary spatial profiles on an expanding lattice.
-- [BETCHOV_L2_PERIOD_AVERAGED_RESIDUAL_FLOOR.md](BETCHOV_L2_PERIOD_AVERAGED_RESIDUAL_FLOOR.md) — explicit peak-strain lower bound from a period-averaged residual budget.
+- [Critical-tail energy-flux identity](CRITICAL_TAIL_ENERGY_FLUX_IDENTITY.md) — corrected finite-part identity and the distinction between nonnegative and strictly positive tail coefficient.
+- [Quantitative spherical trace tail law](QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md) — finite-part and every-sphere trace estimates.
+- [Critical logarithmic L3 lower bound](DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md) — period-averaged logarithmic L3 growth conditional on the strong-profile hypotheses.
+- [Profile-to-physical L3 growth transfer](DSS_PROFILE_TO_PHYSICAL_L3_GROWTH_RATE.md) — transfer of profile-side growth through the localized solution's similarity-variable tracking estimate.
+- [Positive-measure L3 phase divergence](DSS_POSITIVE_MEASURE_L3_PHASE_DIVERGENCE.md) — phase-set lower bounds and their physical-time interpretation.
+- [Anisotropic phase interpolation and local ESS closure](ANISOTROPIC_PHASE_INTERPOLATION_ZERO_TRACE.md) — excludes zero tail coefficient using local suitable-solution estimates, endpoint regularity, and discrete self-similarity.
+- [Weak radial energy-flux closure](WEAK_RADIAL_ENERGY_FLUX_CLOSURE.md) — period-averaged radial trace converges with an O(R^-2) error using first-order velocity tails.
+- [Canonical pressure value decay](DSS_PRESSURE_VALUE_DECAY_FROM_C1_PROFILE.md) — explicit q-c(s)=O(R^-2) estimate from W=O(R^-1), grad W=O(R^-2).
+- [Finite-radius tail-coefficient enclosure](FINITE_RADIUS_CRITICAL_TAIL_COEFFICIENT_ENCLOSURE_20261205.md) — exact-rational interval bounds for L, the logarithmic L3 coefficient, and absolute phase measure.
 
-## Reference certificate checks
+## Other research notes
 
-| Area | Implementation | Tests | Scope |
-|---|---|---:|---|
-| Appendix B.39 | b39_tree_diagonal_dominance.py | 17 | Sufficient weighted diagonal-dominance witnesses and rooted-tree consistency |
-| Appendix B.40 | b40_tree_matrix_reference.py | 20 | Exact-rational weighted row bounds and pivot gaps |
-| Appendix B.41 | b41_orthogonal_complement_spd.py | 14 | Rank/orthogonality witnesses and interval LDL positivity on \(\ker(Y^T)\) |
-| Cross-consistency | b39_b40_b41_bundle.py | 13 | Ensures shared \(m,w,U,H,K,H',K'\) and ordered global \(Y\) concatenation |
+- [Formal join requirements](FORMAL_JOIN_REQUIREMENTS.md) — Lean interface predicates and remaining reconciliation.
+- [Interface jump audit](INTERFACE_JUMP_AUDIT.md) — distributional interface calculation and exact witness.
+- [Interface audit status](INTERFACE_JUMP_AUDIT_STATUS.md) — corrected conditional conclusion.
+- [Independent verifier audit](INDEPENDENT_VERIFIER_AUDIT.md) — static audit of the proposed external certificate verifier.
 
-The B.39 diagonal-dominance condition is sufficient, not necessary. A failed sufficient witness is inconclusive. The bundle deliberately does not assume the B.41 global \(N\) matrix equals a sum of node \(N_\xi\) matrices until the exact theorem/certificate mapping establishes that identity.
-
-## DSS analytical audits
-
-- ESS_DSS_L3_COMPATIBILITY.md — backward-DSS scaling and the conditional strong-\(L^3\) endpoint obstruction.
-- ess_dss_scaling.py — exact rational velocity norm scaling exponents; 9 tests.
-- DSS_VORTICITY_ENSTROPHY_BALANCE.md — rescaled vorticity equation and localized enstrophy identity, retaining all cutoff terms.
-- dss_vorticity_scaling.py — exact rational vorticity/enstrophy scaling; 8 tests.
-- DSS_CUTOFF_FLUX_CERTIFICATE.md — cutoff-error bounds under independent \(W,\Omega,\nabla\Omega\) envelopes.
-- dss_cutoff_flux_bounds.py — exact rational cutoff and boundary-flux bounds; 10 tests.
-- DSS_ENSTROPHY_BALANCE_CHECKER.md — interval compatibility with the period-averaged enstrophy identity.
-- dss_enstrophy_balance_check.py — exact interval residual checker; 11 tests.
-- PERIODIC_HOMOGENEOUS_TAIL_SELECTION.md — weak-annular rescaling classifies uniform homogeneous tails, global zero flux removes the \(r^{-2}\) monopole, and the \(r^{-3/2}\) tail is excluded under the stated exact-profile hypotheses.
-- check_periodic_homogeneous_tail_selection.py — exact-rational regression for the homogeneous-tail and residual exponents.
-- REGULARLY_VARYING_DSS_TAIL_SELECTION.md — extends the tail classification to positive slowly varying amplitudes, including logarithmic powers; excludes nonzero \(r^{-3/2}L(r)\) tails under uniform asymptotic hypotheses.
-- check_regularly_varying_dss_tail_selection.py — exact-rational scaling regression for the slowly varying normalization and residual budget.
-- DSS_VORTICITY_QUADRATIC_PEAK_CAP.md — retains the positive H1 vorticity dissipation term to derive a second, period-independent upper bound for peak enstrophy dissipation; check_dss_vorticity_quadratic_peak_cap.py verifies the quadratic root and the combined minimum with exact rational arithmetic.
-- WEAK_L2_ANNULAR_DSS_TAIL_RIGIDITY.md — replaces uniform pointwise angular asymptotics by a full-scale weak space-time \(L^2_{\mathrm{loc}}\) annular limit, proves homogeneity by scale coherence, and retains the DSS vorticity/monodromy and zero-flux classification.
-- check_weak_l2_annular_dss_tail_rigidity.py — exact-rational regression for Potter decay, weak-limit residual scaling, monodromy exponents, and harmonic-mode exceptions; it does not verify the analytic weak-limit argument.
-- WEAK_L2_SUBLEADING_DSS_TAIL_GAP.md — extends the \(1<\beta<3\) subleading-tail exclusion after subtracting the stationary \(r^{-1}\) vortical background, replacing the uniform two-term expansion by a full-scale weak space-time \(L^2_{\mathrm{loc}}\) annular limit.
-- check_weak_l2_subleading_dss_tail_gap.py — exact-rational regression for the slowly varying background, cross-interaction and self-interaction powers, residual scaling, DSS monodromy, and the \(\beta=2\) monopole exception.
-- DSS_SUBLEADING_TAIL_TO_LAPLACIAN_L2.md — combines leading weak-annular stationarity with a differentiated subleading tail to derive \(\Delta W\in L^2\) without a pointwise second-derivative hypothesis; explicitly avoids the invalid inference that an \(L^2\) combination separates into two \(L^2\) summands.
-- check_dss_subleading_tail_laplacian_l2.py — exact-rational regression for the radial integrability threshold \(\delta>1/2\), the leading \(r^{-1}\) nonintegrable tail, and the derivative/cutoff terms.
-
-The global DSS plus uniform \(L^2\cap\dot H^1\) profile scenario would imply strong \(L^3\) control by interpolation and trigger the Escauriaza–Seregin–Šverák endpoint criterion. This is a conditional compatibility check, not a refutation: the exact spatial scope, profile norms, periodicity, and perturbation argument must be audited.
-
-## Run the full synthetic regression suite
-
-From the repository root:
-
-    python3 -B research/test_b40_tree_matrix_reference.py
-    python3 -B research/test_b39_tree_diagonal_dominance.py
-    python3 -B research/test_b41_orthogonal_complement_spd.py
-    python3 -B research/test_b39_b40_b41_bundle.py
-    python3 -B research/test_ess_dss_scaling.py
-    python3 -B research/test_dss_vorticity_scaling.py
-    python3 -B research/test_dss_cutoff_flux_bounds.py
-    python3 -B research/test_dss_enstrophy_balance_check.py
-
-Latest recorded result: 102/102 synthetic tests pass.
-
-## Run the weak-L2 annular tail checker
-
-    python3 -B research/check_weak_l2_annular_dss_tail_rigidity.py
-
-This standalone exact-rational checker is not included in the 102-test count. It checks scaling and spectral bookkeeping only; it does not verify the weak-PDE limit, scale-coherent convergence, distributional monodromy, or the harmonic-potential proof.
-
-## Evidence boundary
-
-All fixtures are synthetic. The checkers validate only the supplied reference schemas. They do not validate:
-- the authors' certificate bytes, hash algorithm, serialization, or complete file manifest;
-- the external Arb/FLINT verifier;
-- all earlier Appendix B hypotheses;
-- B.41 global pivot coverage and free-variable/column-count conditions;
-- the semantic correspondence between the full paper proof and its Lean formalization;
-- the actual backward-DSS profile or its tail bounds.
-
-## Highest-priority next steps
-
-1. Obtain the complete certificate and exact serialization.
-2. Map its actual fields into these reference schemas without assumptions.
-3. Complete the missing B.41 global pivot/column-count checks from the exact theorem statement.
-4. Audit the profile against the ESS compatibility conditions.
-5. Establish the vorticity and derivative tail bounds needed to remove the cutoff errors.
-6. Evaluate the period-averaged enstrophy balance on the actual profile.
-
-Never mark the Navier–Stokes problem proved based solely on a passing synthetic test, a numerical plot, or a Lean kernel check whose formal statement has not been matched to the paper.
-
-- research/RESIDUAL_AWARE_BETCHOV_TALENTI_PEAK_FLOOR.md derives a residual-aware Betchov–Talenti peak-enstrophy floor for smooth approximate DSS profiles under a uniform scalar residual-pairing margin; research/check_residual_aware_betchov_peak_floor.py checks the exact-rational minimization and constants. This is a conditional necessary bound, not a profile construction or blow-up theorem.
-
-- research/RESIDUAL_PAIRING_TIME_INTERPOLATION_PEAK_FLOOR.md replaces the uniform pointwise residual-pairing hypothesis in the residual-aware peak enstrophy floor with a global H1-in-similarity-time bound on the scalar residual pairing; research/check_residual_pairing_time_interpolation.py checks the exact-rational threshold algebra and representative periodic Sobolev examples. This remains a conditional necessary criterion.
-
-## Research orchestration
-
-- [Moana Kernel design and fleet restoration plan](MOANA_KERNEL_DESIGN.md) — fail-closed X24 admission, verified private-VPC transport, cross-VPC cost controls, Zig/Python promotion gates, and the current fleet/runtime blockers. This is a design specification; it does not authorize worker dispatch.
-
-## Weak DSS blow-down and endpoint bridge
-
-- [Weak DSS vorticity blow-down](DSS_VORTICITY_WEAK_BLOWDOWN_LIMIT.md) — distributional transport of far-field vorticity tangents under first-derivative decay.
-- [Velocity tangent Liouville lemma](DSS_VELOCITY_TANGENT_LIOUVILLE.md) — harmonic Liouville upgrade from vorticity transport to velocity transport.
-- [DSS period-averaged critical-L3 tail lower bound](DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md) — derives logarithmically divergent profile L3 mass from the positive spherical energy-trace limit.
-- [DSS profile-to-physical L3 growth](DSS_PROFILE_TO_PHYSICAL_L3_GROWTH_RATE.md) — transfers that profile lower bound to the localized whole-space solution using exponential similarity-variable L6 stability; conditionally gives an n^(1/3) L3 lower bound on a positive-measure subset of every sufficiently late similarity period.
-- [DSS profile-to-physical L3 checker](check_dss_profile_to_physical_l3_growth_rate.py) — exact-rational phase-measure, Hölder-scaling and stability-exponent bookkeeping, plus a numerical asymptotic smoke check.
-- [Nonzero tangent (L^3) obstruction](NONZERO_DSS_TANGENT_L3_OBSTRUCTION.md) — a nonzero weak-* velocity tangent forces essential unboundedness of the profile strong-(L^3) norm; the nonzero tangent and transfer estimates still require certification.
-- [DSS logarithmic critical-L3 tail threshold](DSS_CRITICAL_L3_TAIL_OBSTRUCTION_20261205.md) — exact (1/3) logarithmic decay threshold separating a sufficient strong-(L^3) endpoint obstruction from tails compatible with nonzero blow-down mass.
-
-- research/MOMENT_BASED_WEIGHTED_KORN_BETCHOV_CLOSURE.md replaces pointwise derivative-tail constants with direct weighted Korn correction moments and retains the exact weighted drift-diffusion and Betchov defects, yielding a certificate-ready scalar profile constraint; research/check_moment_based_weighted_korn_closure.py checks the rational dissipation optimizer.
-
-## CKN exterior derivative decay
-
-- CKN_EXTERIOR_DERIVATIVE_DECAY_FROM_PROFILE_BOUND.md gives an explicit local/far pressure split and Caffarelli–Kohn–Nirenberg argument deriving exterior derivative decay from the single uniform \(O((1+|y|)^{-1})\) DSS velocity envelope, under the canonical pressure and suitable-solution hypotheses. It handles relative periodicity up to an orthogonal map and records the resulting \(B,A,C,D,E\) spatial-tail rates.
-- check_ckn_exterior_profile_scaling.py provides exact-rational geometry, pressure-scaling, derivative-rescaling, and tail-integral regressions (13 tests). These checks do not prove the PDE regularity theorem or the existence of a profile.
-
-Run the regression with:
-
-    python3 -B research/check_ckn_exterior_profile_scaling.py
-
-## Betchov–fractional Sobolev refinement
-
-- [Betchov–fractional Sobolev enstrophy bound](BETCHOV_FRACTIONAL_SOBOLEV_ENSTROPHY_FLOOR_20261205.md) replaces the order-one Talenti/interpolation cubic-strain coefficient by the explicit \(d=3,s=1/2\) fractional-Sobolev route. It gives \(|N_{\rm adv}|\le (3\sqrt6\pi)^{-1}\|\nabla W\|_2^{3/2}\|\Delta W\|_2^{3/2}\), a 19.4% lower coefficient and a stronger conditional exact-profile peak-enstrophy floor.
-- The companion exact-rational checker validates the fractional extremizer normalization, Fourier interpolation, Kato matrix inequality, trace-free cubic bound, Betchov algebra, divergence-free Fourier symbols, and residual-aware AM–GM constants. It passes normal, optimized, and double-optimized Python.
-- Evidence boundary: the sharp fractional Sobolev theorem and Betchov/profile identities are analytical inputs. The checker validates algebra and coefficient propagation only; this remains a conditional necessary estimate, not a DSS profile construction or blow-up theorem.
-
-## Fractional Betchov time-supremum closure
-
-- [Fractional Betchov time-supremum closure](BETCHOV_FRACTIONAL_TIME_SUPREMUM_CLOSURE.md) combines the fractional-Sobolev nonlinear estimate with the period-averaged vorticity-enstrophy identity. It derives separate necessary essential-supremum lower bounds for \(\|\nabla W\|_2\) and \(\|\Delta W\|_2\), plus their product bound.
-- The exact-rational checker validates the scalar optimizer locations, coefficient ratios, and AM–GM product floor. These are conditional profile obstructions, not profile existence or blow-up results.
-
-## Fractional-Betchov to physical \dot H^1 transfer
-
-- [Fractional-Betchov profile floor to physical blow-up](BETCHOV_FRACTIONAL_DOT_H1_BLOWUP_TRANSFER.md) combines the new periodic-profile amplitude floor with the exact similarity scaling and global \dot H^1 tracking lemma. It gives an explicit \((T-t)^{-1/4}\) physical gradient lower bound along a recurrent sequence, conditional on existence and global tracking.
-- The companion checker validates the exact coefficient powers and similarity exponent. This is a conditional corollary, not a profile construction or unconditional blow-up theorem.
-
-## Fractional homogeneous-Sobolev dilation coercivity
-
-- [Fractional homogeneous-Sobolev dilation coercivity](FRACTIONAL_HOMOGENEOUS_DSS_DILATION_COERCIVITY.md) extends the integer-order DSS temporal-dilation identity to homogeneous Sobolev order \(\sigma\in\mathbb R\) and spatial dimension \(d\), with exact shift \((\sigma-(d/2-1))/2\). It identifies the Navier–Stokes critical Sobolev index as the unique zero-gap order and gives a fractional low-frequency scale-family obstruction.
-- `check_fractional_homogeneous_dss_dilation_coercivity.py` checks the rational coefficients and scaling exponents; it does not prove the continuum operator identity or a blow-up theorem.
-
-## Fixed-physical-radius cutoff localization
-
-- [Fixed-physical-radius cutoff cancellation](MOVING_CUTOFF_DILATION_CANCELLATION.md) proves the exact identity \(\partial_s\chi_R+\frac12y\cdot\nabla\chi_R=0\) for a cutoff radius growing as \(e^{s/2}\), and derives the scale-covariant Bogovskii-correction residual. Under a stationary \(1/r\) leading tail and a differentiated \(O(r^{-1-\sigma})\) remainder, the correction residual decays for \(\sigma>1/2\).
-- `check_moving_cutoff_scaling.py` checks the cutoff commutator, fixed-physical-radius scaling, annular corrector exponents, and the \(\sigma>1/2\) threshold with exact rational arithmetic. The analytic pressure decay, profile tail, Bogovskii estimates, and full localization theorem remain explicit obligations.
-
-## Lp fractional DSS dilation-duality coercivity
-
-- [Lp fractional DSS dilation-duality coercivity](LP_FRACTIONAL_DSS_DILATION_DUALITY_COERCIVITY.md) extends the fractional temporal-dilation identity to \(L^p\)-based homogeneous Sobolev spaces. It gives the exact shift \((\sigma-(d/p-1))/2\), identifying both critical \(L^3\) and \(\dot H^{1/2}\) in three dimensions as zero-gap endpoints.
-- `check_lp_dss_dilation_coercivity.py` checks rational critical indices, duality shifts, endpoint examples, and the \(L^{-2}\) large-scale residual/profile scaling. It does not prove the continuum duality identity or a blow-up theorem.
-
-## Finite-window peak-Laplacian barrier
-
-- [Residual-aware peak-Laplacian window barrier](RESIDUAL_AWARE_PEAK_LAPLACIAN_WINDOW_BARRIER.md) — combines the residual-aware spectral-alignment inequality with sharp trace-free Sobolev interpolation to bound the finite-window peak of the Laplacian while retaining residual and endpoint defects. This is a necessary profile constraint, not a blow-up theorem.
-- [Exact-rational checker](check_residual_aware_peak_laplacian_window_barrier.py) — checks the trace-free pointwise factor, time/weighted Cauchy inequalities, endpoint bookkeeping, and the optimized scalar constant.
-
-## C1-only canonical pressure-value decay
-
-- [C1 tail control of the canonical DSS pressure](DSS_PRESSURE_VALUE_DECAY_FROM_C1_PROFILE.md) proves the canonical pressure-value tail `q-c(s)=O(r^-2)` and vanishing spherical pressure flux using only `W=O(r^-1)` and `grad W=O(r^-2)`; no Hessian tail is required.
-- `check_dss_pressure_value_decay_from_c1_profile.py` checks the exact radial exponents and local/far-field integrability. It does not prove the singular-integral estimate or profile existence.
-
-## DSS pressure-gradient decay from C2 profile tails
-
-- [DSS pressure decay from profile bounds](DSS_PRESSURE_DECAY_FROM_PROFILE_BOUNDS.md) derives the canonical pressure-gradient O(r^-3) and normalized pressure O(r^-2) bounds from divergence-free structure and uniform O(r^-1), O(r^-2), O(r^-3) velocity, gradient and Hessian decay.
-- `check_dss_pressure_decay_from_profile_bounds.py` checks the kernel, moment-cancellation and radial-decay exponent ledger; it does not prove the singular-integral estimate.
-
-## Nontrivial DSS profile local enstrophy
-
-- [Uniform local enstrophy for nontrivial DSS profiles](NONTRIVIAL_DSS_PROFILE_UNIFORM_LOCAL_ENSTROPHY.md) proves conditional forward non-extinction of vorticity enstrophy, then uses period compactness to obtain a fixed-ball gradient lower bound and the physical `(T-t)^(-1/4)` scaling.
-- `check_dss_nontrivial_local_enstrophy.py` checks the drift coefficient, local vorticity-to-gradient factor, similarity scaling and perturbation margin; the PDE identity and compactness hypotheses remain analytic assumptions.
-
-## Finite-radius DSS tail coefficient
-- [Finite-radius enclosure for the DSS critical-tail coefficient](FINITE_RADIUS_CRITICAL_TAIL_COEFFICIENT_ENCLOSURE_20261205.md)
-- Exact-rational checker: `check_finite_radius_critical_tail_coefficient_enclosure.py` (validates interval arithmetic only; it does not certify profile data or quadrature)
-- Example input: `examples/finite_radius_critical_tail_coefficient.example.json`
-
-
-## Explicit DSS-to-physical L3 onset index
-- [Explicit onset index for DSS-to-physical critical-L3 growth](EXPLICIT_DSS_PHYSICAL_L3_ONSET_INDEX_20261205.md)
-- Exact-rational checker: `check_explicit_dss_physical_l3_onset_index.py`
-- Example input: `examples/explicit_dss_physical_l3_onset_index.example.json`
-
-## Explicit local-enstrophy radius
-- [Explicit DSS local-enstrophy radius](DSS_EXPLICIT_LOCAL_ENSTROPHY_RADIUS.md) turns a certified positive period-minimum enstrophy and uniform `|curl W| <= C r^-2` tail into an explicit integer ball radius and gradient lower bound.
-- `check_dss_explicit_local_enstrophy_radius.py` checks the rational radius, tail budget, and outward dyadic square-root bound. It does not validate the input profile bounds.
-
-## Weak radial energy-flux closure
-
-- [Weak radial energy-flux closure for relative-periodic profiles](WEAK_RADIAL_ENERGY_FLUX_CLOSURE.md) derives an O(r^-2) convergence rate for the period-averaged angular mass and a cutoff-independent renormalized-energy limit using the scalar local-energy flux.
-- `check_radial_energy_flux_closure.py` checks the exact drift coefficient and radial decay exponents only; the analytic PDE argument and profile hypotheses are stated in the note.
+Research notes are evidence-led. They do not replace the source paper, formal code, numerical certificate, or an independent mathematical review.

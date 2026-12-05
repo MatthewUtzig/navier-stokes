@@ -134,8 +134,8 @@ The sign is **minus** in the expression \(E-LR-4\nu G_\infty\), equivalently the
 
 ## 5. Positivity and blow-up implications
 
-The identity proves \(L\ge0\), not \(L>0\). Nonnegativity of \(E(R)\) does not establish strict positivity with the corrected sign. A positive finite-radius lower bound or a separate mathematical argument is required before using a critical \(L^3\) lower bound.
+The corrected finite-part identity proves \(L\ge0\), not \(L>0\). Nonnegativity of \(E(R)\) does not establish strict positivity with the corrected sign. Strict positivity is instead supplied, under the same uniform velocity tails and canonical pressure gauge, by the anisotropic phase-interpolation and local ESS argument in ANISOTROPIC_PHASE_INTERPOLATION_ZERO_TRACE.md.
 
-If an independent certificate establishes \(L>0\), then the period-integrated spherical \(L^2\) trace has a positive \(R^{-2}\) scale, and Hölder on \([0,P]\times\mathbb S^2\) yields the corresponding logarithmic lower bound for the spacetime \(L^3\) integral. This note alone does not prove that \(L>0\).
+Once that separate lemma is verified against the profile hypotheses, the period-integrated spherical \(L^2\) trace has a positive \(R^{-2}\) scale, and Hölder on \([0,P]\times\mathbb S^2\) yields the logarithmic lower bound for the spacetime \(L^3\) integral. This energy-flux identity by itself still does not prove \(L>0\).
 
 The result is conditional on a smooth relative-periodic profile, (3), and canonical Leray pressure normalization. It does not construct the profile, verify a numerical certificate, or prove finite-time blow-up.

@@ -9,9 +9,9 @@ The cutoff profile-energy identity gives a nonnegative trace constant
 \[
 L=\lim_{R\to\infty}R^{-1}\int_0^P\int_{B_R}|W|^2\,dy\,ds\geq0,
 \qquad
-S(R)=\int_0^P\int_{\partial B_R}|W|^2\,dS\,ds=L+O(R^{-1}).
+S(R)=\int_0^P\int_{\partial B_R}|W|^2\,dS\,ds=L+O(R^{-2}).
 \]
-The unresolved case is \(L=0\), which yields \(S(R)=O(R^{-1})\). Space-time \(L^3\) integrability alone does not imply the endpoint \(L^\infty_sL^3_y\) bound needed for Kato/ESS continuation. This note supplies a quantitative route from the profile equation to uniform phase continuity and then to that endpoint bound.
+The unresolved case is \(L=0\), which now yields \(S(R)=O(R^{-2})\). Space-time \(L^3\) integrability alone does not imply the endpoint \(L^\infty_sL^3_y\) bound. This note supplies a quantitative route from the profile equation to uniform phase continuity, then verifies the local energy hypotheses needed for the local Escauriaza–Seregin–Šverák endpoint theorem.
 
 ## 2. Log-radial profile and pressure
 
@@ -93,25 +93,73 @@ For \(\alpha=1/5\), this is \(A\le C N^{2/9}\). The exponent is dimensionally sh
 
 If \(L=0\), then
 \[
-N_R^2=\int_0^P\int_{\mathbb S^2}|RW(s,R\theta)|^2\,d\theta\,ds=S(R)=O(R^{-1}).
+N_R^2=\int_0^P\int_{\mathbb S^2}|RW(s,R\theta)|^2\,d\theta\,ds=S(R)=O(R^{-2}).
 \]
-Apply the anisotropic interpolation estimate with \(\alpha=1/5\):
+Thus \(N_R=O(R^{-1})\). Apply the anisotropic interpolation estimate with \(\alpha=1/5\):
 \[
-\sup_{s,\theta}|RW(s,R\theta)|\lesssim R^{-1/9},
+\sup_{s,\theta}|RW(s,R\theta)|\lesssim R^{-2/9},
 \qquad
-|W(s,R\theta)|\lesssim R^{-10/9}.
+|W(s,R\theta)|\lesssim R^{-11/9}.
 \]
 Therefore, uniformly in phase,
 \[
 \int_{|y|\ge R_0}|W(s,y)|^3\,dy
-\lesssim\int_{R_0}^\infty r^2r^{-10/3}\,dr
-=\int_{R_0}^\infty r^{-4/3}\,dr<\infty.
+\lesssim\int_{R_0}^\infty r^2r^{-11/3}\,dr
+=\int_{R_0}^\infty r^{-5/3}\,dr<\infty.
 \]
 Smoothness and relative periodicity control the compact core, hence
 \[
 \sup_{s\in[0,P]}\|W(s)\|_{L^3(\mathbb R^3)}<\infty.
 \]
-The reconstructed discretely self-similar physical solution has the same \(L^3\) norm by critical scaling. If it belongs to the standard mild \(L^3\) solution class and has a nonzero \(\dot H^1\) blow-up along its repeated phase, Kato continuation contradicts the singularity. Under these hypotheses \(L=0\) is impossible, so \(L>0\).
+
+We now use the local endpoint theorem, avoiding an unproved global mild-solution assumption. Let \(\tau=T-t=e^{-s}\), and reconstruct
+\[
+u(t,x)=\tau^{-1/2}W\!\left(-\log\tau,\frac{x-x_0}{\sqrt{\tau}}\right),
+\qquad
+p(t,x)=\tau^{-1}q\!\left(-\log\tau,\frac{x-x_0}{\sqrt{\tau}}\right),
+\]
+using the canonical pressure gauge. The \(L^3\) norm is invariant under this scaling, so \(u\in L^\infty_tL^3_x\) up to \(T\).
+
+The tail \(W=O(r^{-11/9})\) gives
+\[
+\int_{B_Y}|W(s,y)|^2\,dy\lesssim 1+Y^{5/9}.
+\]
+Consequently, for each fixed \(R\),
+\[
+\|u(t)\|_{L^2(B_R(x_0))}^2
+=\tau^{1/2}\|W(s)\|_{L^2(B_{R/\sqrt{\tau}})}^2
+\lesssim \tau^{1/2}+R^{5/9}\tau^{2/9},
+\]
+which is uniformly bounded as \(t\uparrow T\). Also, the uniform \(\nabla W=O(r^{-2})\) tail gives \(\|\nabla W(s)\|_2\le C\), hence
+\[
+\|\nabla u(t)\|_{L^2(B_R(x_0))}^2
+\lesssim \tau^{-1/2},
+\]
+integrable in time. Finally, the canonical pressure bound \(q=O(r^{-2})\) gives
+\[
+\int_{B_Y}|q(s,y)|^{3/2}\,dy\lesssim 1+\log(1+Y),
+\]
+so
+\[
+\int_{B_R(x_0)}|p(t,x)|^{3/2}\,dx
+\lesssim 1+\log(1+R/\sqrt{\tau}),
+\]
+also integrable in time. The local energy identity holds classically for \(t<T\). The displayed \(L^2(B_R)\) bound tends to zero as \(t\uparrow T\), while the dissipation and pressure-flux terms are integrable; setting \(u(T,\cdot)=0\) in \(L^2_{\rm loc}\) and passing to the limit therefore gives a suitable weak solution on the cylinder. Thus the reconstructed pair has \(u\in L_{2,\infty}\), \(\nabla u\in L_2\), \(p\in L_{3/2}\), and \(u\in L_{3,\infty}\), the hypotheses of the local Escauriaza–Seregin–Šverák regularity theorem (Theorem 1.4 of *L3,∞-solutions of Navier–Stokes equations and backward uniqueness*).
+
+That theorem makes \(u\) Hölder continuous near \((T,x_0)\). But relative periodicity gives, for every integer \(n\ge0\),
+\[
+t_n=T-e^{-nP}(T-t),\qquad
+x_n=x_0+e^{-nP/2}Q^n(x-x_0),
+\]
+and
+\[
+u(t_n,x_n)=e^{nP/2}Q^n u(t,x).
+\]
+As \(n\to\infty\), \((t_n,x_n)\to(T,x_0)\), so local boundedness forces \(u(t,x)=0\) for every \(t<T\) and \(x\). This contradicts a nonzero profile. Therefore \(L=0\) is impossible and
+\[
+\boxed{L>0.}
+\]
+
 
 ## 6. Exact scope and unresolved gates
 
@@ -121,7 +169,6 @@ This is a conditional gap-closure lemma, not a construction of the profile and n
 2. The pressure is exactly the canonical double-Riesz pressure in a decaying gauge, with no uncontrolled harmonic component.
 3. The transformed profile equation and pressure estimates hold in the stated weak spaces on nested log-radial slabs.
 4. The relative-periodic endpoint identification preserves the magnitude and the Hölder modulus.
-5. The reconstructed solution is in the Kato mild \(L^3\) class on every pre-blow-up time slice.
-6. The profile is nontrivial in a way that forces a repeated-phase \(\dot H^1\) divergence.
+5. The local energy and pressure estimates in Section 5 place the reconstructed solution in the hypotheses of the local Escauriaza–Seregin–Šverák theorem.
 
-No numerical profile or certificate has been supplied by this lemma. Do not label \(L>0\) unconditional until all six gates are discharged.
+The local regularity step is conditional only on the profile bounds and canonical pressure reconstruction listed above; it does not require a separate global Kato mild-solution assumption or a prior \(\dot H^1\) blow-up statement. No numerical profile or certificate has been supplied by this lemma. Do not label the profile construction or the Navier–Stokes blow-up claim verified until the profile hypotheses and certificate are independently checked.

@@ -38,9 +38,13 @@ def require(condition: bool, message: str) -> None:
 
 
 def rational(value: Any, name: str) -> F:
-    require(not isinstance(value, bool), f"{name} must be rational, not bool")
+    # JSON floating-point numbers are rejected: their binary-to-decimal
+    # conversion is not an outward interval enclosure. Use integer or
+    # explicit rational/decimal strings for proof-critical inputs.
+    if isinstance(value, bool) or not isinstance(value, (int, str)):
+        raise ValueError(f"{name} must be an integer or exact rational string")
     try:
-        return F(str(value))
+        return F(value)
     except (ValueError, ZeroDivisionError) as exc:
         raise ValueError(f"{name} must be an exact rational value") from exc
 
@@ -146,9 +150,12 @@ def finite_radius_bounds(data: dict[str, Any]) -> dict[str, F]:
         denominator_sqrt_upper = sqrt_upper(F(44, 7) * p_hi)
         k_lower = l_lo * sqrt_lower(l_lo) / (4 * denominator_sqrt_upper)
         # 3/(16*pi) > 21/352 because pi < 22/7.
+        # This is an absolute measure in similarity time, not a
+        # normalized fraction of the period. A lower bound larger than
+        # P_upper would make the supplied certificate intervals inconsistent.
         phase_measure_lower = F(21, 352) * k_lower / cw_hi**3
-        require(phase_measure_lower <= 1,
-                "phase-measure lower bound exceeds the normalized period measure")
+        require(phase_measure_lower <= p_hi,
+                "phase-measure lower bound exceeds the certified period upper bound")
 
     return {
         "C_q_star_upper": c_q_star,
@@ -163,6 +170,16 @@ def finite_radius_bounds(data: dict[str, Any]) -> dict[str, F]:
 
 
 def self_test() -> None:
+    # Proof-critical JSON inputs must not silently accept binary floats.
+    require(rational("0.1", "decimal-string") == F(1, 10),
+            "exact decimal-string parsing failed")
+    try:
+        rational(0.1, "binary-float")
+    except ValueError:
+        pass
+    else:
+        raise ValueError("binary floating-point input must be rejected")
+
     # Exact regression: E = L*R + 4*nu*G_inf with zero tail error.
     # The corrected formula returns L=2 exactly; the old plus-sign formula
     # would return 2.008 and therefore fails this test.
@@ -201,6 +218,27 @@ def self_test() -> None:
             "C_R upper-bound propagation mismatch")
     require(result["K_lower"] > 0 and result["phase_measure_lower"] > 0,
             "positive L must give positive downstream lower bounds")
+
+    # The phase-measure bound is absolute, not normalized to [0,1].
+    # A period longer than one may legitimately have a measure lower bound > 1.
+    long_period = {
+        "E_lower": "10000",
+        "E_upper": "10000",
+        "G_lower": "0",
+        "G_upper": "0",
+        "nu_lower": "1",
+        "nu_upper": "1",
+        "R_lower": "100",
+        "R_upper": "100",
+        "P_upper": "10",
+        "C_W_upper": "1",
+        "C_grad_upper": "0",
+    }
+    long_period_result = finite_radius_bounds(long_period)
+    require(long_period_result["phase_measure_lower"] > 1,
+            "absolute phase measure should be allowed to exceed one")
+    require(long_period_result["phase_measure_lower"] <= 10,
+            "absolute phase measure must not exceed P_upper")
 
     # Outward square-root checks on exact rational values.
     for value in (F(0), F(1, 4), F(2), F(1001, 37)):

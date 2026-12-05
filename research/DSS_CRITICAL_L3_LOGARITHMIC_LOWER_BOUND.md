@@ -1,9 +1,9 @@
 # Quantitative critical-\(L^3\) tail lower bound from the DSS spherical trace
 
 **Date:** 2026-12-05
-**Status:** conditional theorem derived from the smooth periodic-profile energy and trace laws; not a profile-existence or blow-up theorem.
+**Status:** conditional profile theorem. Strict positivity of the trace is supplied by the local ESS argument in ANISOTROPIC_PHASE_INTERPOLATION_ZERO_TRACE.md; this is not a profile-existence or blow-up theorem.
 
-**Depends on:** \`CRITICAL_TAIL_ENERGY_FLUX_IDENTITY.md\` and \`QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md\`.
+**Depends on:** CRITICAL_TAIL_ENERGY_FLUX_IDENTITY.md, QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md, DSS_PRESSURE_VALUE_DECAY_FROM_C1_PROFILE.md, and ANISOTROPIC_PHASE_INTERPOLATION_ZERO_TRACE.md.
 
 ## 1. Hypotheses and previously established trace estimate
 
@@ -22,11 +22,11 @@ and
 \[
 S(R)=\int_0^P\int_{\partial B_R}|W|^2\,dS\,ds.
 \]
-The period-averaged radial energy identity gives a finite limit
+The corrected period-averaged radial energy identity gives a finite nonnegative limit
 \[
-L=\lim_{R\to\infty}\frac{E(R)}R.
+L=\lim_{R\to\infty}\frac{E(R)}R\ge0.
 \]
-For every nonzero profile in this class, the finite-part identity proves \(L>0\).
+The corrected finite-part identity alone does not prove strict positivity. Under the stated uniform velocity tails and canonical pressure reconstruction, the anisotropic phase-interpolation argument in ANISOTROPIC_PHASE_INTERPOLATION_ZERO_TRACE.md shows that \(L=0\) would produce a locally suitable physical solution with a uniform critical \(L^3\) bound. The local Escauriaza–Seregin–Šverák theorem and relative-periodic scaling then force the profile to vanish. Hence every nonzero profile satisfying those hypotheses has \(L>0\).
 
 The quantitative spherical-trace estimate gives
 \[
@@ -36,7 +36,7 @@ where one admissible constant is
 \[
 \begin{aligned}
 C_G&=4\pi P C_\nabla^2,\\
-C_{q,*}&=(\pi+\tfrac12)C_q,\\
+C_{q,*}&=C_W^2+\tfrac{41}{2}C_WC_\nabla,\\
 C_{\mathcal R}
 &=8\pi P C_W^3+16\pi P C_W C_{q,*}
   +16\pi\nu P C_W C_\nabla,\\

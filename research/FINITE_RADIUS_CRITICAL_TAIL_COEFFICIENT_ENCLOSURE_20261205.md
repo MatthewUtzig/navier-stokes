@@ -34,7 +34,7 @@ C_G=4\pi P C_\nabla^2,
 \]
 and
 \[
-\left|E(R)-LR+4\nu G_\infty\right|
+\left|E(R)-LR-4\nu G_\infty\right|
 \le \frac{C_{\rm FP}}{R},
 \qquad
 C_{\rm FP}=2\nu C_G+\frac{C_R}{2}.
@@ -47,7 +47,7 @@ C_R=
 +16\pi P C_W C_{q,*}
 +16\pi\nu P C_W C_\nabla,
 \qquad
-C_{q,*}=\left(\pi+\frac12\right)C_q.
+C_{q,*}=C_W^2+\frac{41}{2}C_WC_\nabla.
 \]
 Here the profile and pressure tail constants are uniform over one DSS period. Any sharper certified upper bound for \(C_G\) or \(C_R\) may be substituted.
 
@@ -58,7 +58,7 @@ Here the profile and pressure tail constants are uniform over one DSS period. An
 \boxed{
 L_-(R):=
 \max\left\{0,
-\frac{E(R)+4\nu G(R)-C_{\rm FP}/R}{R}
+\frac{E(R)-4\nu G(R)-(4\nu C_G+C_{\rm FP})/R}{R}
 \right\}
 \le L
 }
@@ -68,34 +68,30 @@ and
 \boxed{
 L\le
 L_+(R):=
-\frac{E(R)+4\nu G(R)+(4\nu C_G+C_{\rm FP})/R}{R}.
+\frac{E(R)-4\nu G(R)+C_{\rm FP}/R}{R}.
 }
 \]
 
 **Proof.** Write
 \[
-E(R)-LR+4\nu G_\infty=\varepsilon_R,
+E(R)-LR-4\nu G_\infty=\varepsilon_R,
 \qquad
 |\varepsilon_R|\le C_{\rm FP}/R.
 \]
 Rearranging gives
 \[
-LR=E(R)+4\nu G_\infty-\varepsilon_R.
+LR=E(R)-4\nu G_\infty-\varepsilon_R.
 \]
-For the lower bound, use \(\varepsilon_R\le C_{\rm FP}/R\) and \(G_\infty\ge G(R)\):
+For the lower bound, use \(-\varepsilon_R\ge-C_{\rm FP}/R\) and \(G_\infty\le G(R)+C_G/R\):
 \[
-LR\ge E(R)+4\nu G(R)-C_{\rm FP}/R.
+LR\ge E(R)-4\nu G(R)
+-\frac{4\nu C_G+C_{\rm FP}}{R}.
 \]
 Also \(L\ge0\), since it is the limit of the nonnegative quantities \(E(R)/R\). Divide by \(R\) and take the maximum with zero.
 
-For the upper bound, use \(-\varepsilon_R\le C_{\rm FP}/R\) and
+For the upper bound, use \(-\varepsilon_R\le C_{\rm FP}/R\) and \(G_\infty\ge G(R)\):
 \[
-G_\infty\le G(R)+C_G/R.
-\]
-This yields
-\[
-LR\le E(R)+4\nu G(R)
-+\frac{4\nu C_G+C_{\rm FP}}{R}.
+LR\le E(R)-4\nu G(R)+C_{\rm FP}/R.
 \]
 Divide by \(R\). \(\square\)
 
@@ -127,9 +123,8 @@ Then a fully rational lower and upper enclosure is
 L_-^{\rm cert}
 =
 \max\left\{0,
-\frac{E_-+4\nu_-G_- - C_{\rm FP}^+/R_-}{R_+}
+\frac{E_- -4\nu_+\left(G_+ + C_G^+/R_-\right) - C_{\rm FP}^+/R_-}{R_+}
 \right\}
-}
 \]
 and
 \[
@@ -137,8 +132,7 @@ and
 L_+^{\rm cert}
 =
 \frac{
-E_+ +4\nu_+G_+
-+(4\nu_+C_G^+ + C_{\rm FP}^+)/R_-
+E_+ -4\nu_-G_- + C_{\rm FP}^+/R_-
 }{R_-}.
 }
 \]
@@ -171,15 +165,15 @@ Take
 R=2,\quad \nu=1,\quad C_G=\frac1{10},
 \quad C_R=\frac15,\quad
 G(R)=\frac34,\quad G_\infty=\frac45,
-\quad L=2,\quad E(R)=\frac45.
+\quad L=2,\quad E(R)=\frac{36}{5}.
 \]
-Then \(C_{\rm FP}=3/10\), the finite-part residual is zero, and
+Then \(C_{\rm FP}=3/10\), the corrected finite-part residual is zero, and
 \[
-L_-(2)=\frac{73}{40}=1.825,
+L_-(2)=\frac{77}{40}=1.925,
 \qquad
-L_+(2)=\frac{83}{40}=2.075.
+L_+(2)=\frac{87}{40}=2.175.
 \]
-Thus \(73/40\le2\le83/40\). These values are a synthetic algebra test, not data from a Navier–Stokes profile.
+Thus \(77/40\le2\le87/40\). These values are a synthetic algebra test, not data from a Navier–Stokes profile.
 
 ## 7. What this does and does not establish
 

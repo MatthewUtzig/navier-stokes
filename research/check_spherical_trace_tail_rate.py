@@ -19,20 +19,20 @@ def check_case(nu, g_inf, c_g, c_r, limit):
                 rho = remainder_sign * c_r
                 for radius in radii:
                     r = Q(radius)
-                    energy = limit * r - 4 * nu * g_inf + eta / r
+                    energy = limit * r + 4 * nu * g_inf + eta / r
                     gradient_energy = g_inf - gamma / r
                     remainder = rho / r
                     trace = (
-                        energy + 4 * nu * gradient_energy - remainder
+                        energy - 4 * nu * gradient_energy - remainder
                     ) / r
 
-                    exact_error = (eta - 4 * nu * gamma - rho) / r**2
+                    exact_error = (eta + 4 * nu * gamma - rho) / r**2
                     assert trace - limit == exact_error
                     assert abs(trace - limit) <= (
                         trace_bound_coefficient / r**2
                     )
                     assert abs(
-                        energy - limit * r + 4 * nu * g_inf
+                        energy - limit * r - 4 * nu * g_inf
                     ) <= eta_bound / r
                     assert gradient_energy <= g_inf
                     assert gradient_energy >= 0
