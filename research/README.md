@@ -324,3 +324,10 @@ Run the regression with:
 ## Two-sided moving-torus DSS rigidity
 - `MOVING_TORUS_TWO_SIDED_DSS_RIGIDITY.md` proves that a continuous profile periodic on the full moving lattice `e^(s/2) Lambda` for every similarity time and satisfying exact two-sided relative-DSS closure must be spatially constant. Backward DSS iterates generate full-rank period lattices with covering radius tending to zero, without any arithmetic assumption on the one-step scale factor.
 - `check_moving_torus_two_sided_dss_rigidity.py` checks rational one-step examples, geometric mesh decay under backward iteration, and orthogonal rotation invariance. The checker validates scaling arithmetic only; the topological proof is in the note. The result is specific to full-line moving-torus profiles and does not apply to whole-space DSS profiles or one-sided extensions without the missing hypotheses.
+
+## DSS tangent compactness and quadratic drift closure
+
+- [Aubin–Lions extraction of a nonzero DSS velocity tangent](DSS_AUBIN_LIONS_NONZERO_VELOCITY_TANGENT_20261205.md) combines the every-sphere positive trace with the log-annular \(H^{-1}\) time-derivative bound to obtain strong local \(L^2\) and \(L^3\) convergence to a nonzero velocity tangent.
+- The same strong compactness passes \(Z_n\cdot\partial_\sigma Z_n\) in distributions and, using the quantitative trace limit, proves that its period- and sphere-averaged tangent defect is zero. This closes only that specific quadratic drift defect, not the full energy-flux or blow-up proof.
+- [Exact-rational bookkeeping checker](check_dss_aubin_lions_tangent_bookkeeping.py) checks the positive annular mass, Hölder lower bound, \(L^2\)-to-\(L^3\) error estimate, and disjoint logarithmic annuli. It does not prove the PDE estimates or Aubin–Lions theorem.
+- Run: python3 -B research/check_dss_aubin_lions_tangent_bookkeeping.py.
