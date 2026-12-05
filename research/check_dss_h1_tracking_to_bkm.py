@@ -77,6 +77,29 @@ def volume_root_upper(radius: int) -> int:
     return ceil_sqrt_fraction(Fraction(88 * radius ** 3, 21))
 
 
+def divfree_curl_error_period_upper(
+    tracking_constant: Fraction,
+    period: Fraction,
+    exponential_decay_upper: Fraction,
+) -> Fraction:
+    """Bound one-period integral of ||curl E||_2 from global dot-H1 tracking.
+
+    If ||grad E(s)||_2 <= C_E exp(-kappa*s) for s >= s_n, then
+    exp(-kappa*s_n) <= exponential_decay_upper and the Hodge identity gives
+        integral_[s_n,s_n+S] ||curl E(s)||_2 ds
+        <= C_E * S * exponential_decay_upper.
+    The exact constant 1 uses div E = 0; the general Hodge inequality also
+    gives ||curl E||_2 <= ||grad E||_2 without that assumption.
+    """
+    constant = Fraction(tracking_constant)
+    length = Fraction(period)
+    decay = Fraction(exponential_decay_upper)
+    require(constant >= 0, "tracking constant must be nonnegative")
+    require(length > 0, "period must be positive")
+    require(decay >= 0, "exponential-decay upper bound must be nonnegative")
+    return constant * length * decay
+
+
 def bkm_per_period_lower(
     profile_vorticity_mass_lower: Fraction,
     radius: int,
@@ -136,7 +159,9 @@ def main() -> None:
     radius, half_width, mass_lower = profile_mass_lower_from_peak(
         Fraction(23), Fraction(100), Fraction(1, 3), Fraction(10)
     )
-    error_period_upper = mass_lower / 100
+    error_period_upper = divfree_curl_error_period_upper(
+        Fraction(1), Fraction(1, 3), Fraction(1, 100)
+    )
     bkm_period_lower = bkm_per_period_lower(
         mass_lower, radius, error_period_upper
     )

@@ -52,8 +52,17 @@ Consequently,
 \]
 More quantitatively, the tail integral grows at least linearly in the number of completed profile periods, hence at least logarithmically in \(1/(T-t)\).
 
-**Proof.** Put \(\Xi=\nabla_y\times E\). Pointwise,
-\(\|\Xi(s)\|_2\le\sqrt2\|\nabla E(s)\|_2\le\tfrac32 C_Ee^{-\kappa s}\).
+**Proof.** Put \(\Xi=\nabla_y\times E\). Since the rescaled solution and the profile are both divergence-free, \(E\) is divergence-free. The homogeneous Hodge identity on \(\mathbb R^3\),
+\[
+\|\nabla E(s)\|_2^2
+=\|\nabla\times E(s)\|_2^2+\|\nabla\cdot E(s)\|_2^2,
+\]
+follows from Plancherel and
+\(|\xi|^2|a|^2=|\xi\times a|^2+|\xi\cdot a|^2\). Hence
+\[
+\|\Xi(s)\|_2=\|\nabla E(s)\|_2\le C_Ee^{-\kappa s}.
+\]
+This replaces the previous coarse \(\sqrt2\) (then \(3/2\)) estimate by the exact divergence-free constant \(1\).
 For the rescaled vorticity,
 \[
 \omega_u(t,x)=\tau^{-1}(\Omega+\Xi)(s,y).
@@ -78,10 +87,15 @@ Since \(dt=\tau\,ds\), integration over one similarity period yields
 \]
 \[
 \ge |B_R|^{-1/2}
-\left(A_R-\tfrac32 C_E S e^{-\kappa s_n}\right),
+\left(A_R-C_E S e^{-\kappa s_n}\right),
 \qquad s_n=s_0+nS.
 \]
-For all sufficiently large \(n\), the error term is at most \(A_R/2\). Each such period contributes at least \(A_R/(2|B_R|^{1/2})\). Summing infinitely many disjoint periods proves BKM divergence. \(\square\)
+For all sufficiently large \(n\), the error term is at most \(A_R/2\). More explicitly, once the tracking estimate is active, it is sufficient that
+\[
+s_n\ge \kappa^{-1}\log_+\!\left(\frac{2C_E S}{A_R}\right),
+\qquad \log_+(z):=\max\{0,\log z\}.
+\]
+Each such period contributes at least \(A_R/(2|B_R|^{1/2})\). Summing infinitely many disjoint periods proves BKM divergence. \(\square\)
 
 ### What this adds
 
