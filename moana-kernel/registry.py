@@ -123,6 +123,19 @@ def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return result
 
 
+def strict_json_loads(source: str) -> Any:
+    # object_pairs_hook is applied recursively, so duplicate keys at every
+    # nesting depth are rejected instead of silently taking the last value.
+    def unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"duplicate JSON object key: {key}")
+            result[key] = value
+        return result
+    return json.loads(source, object_pairs_hook=unique_object)
+
+
 def validate_pack(pack_root: str | Path) -> dict[str, Any]:
     root = Path(pack_root).resolve()
     errors: list[str] = []
@@ -245,9 +258,10 @@ def validate_pack(pack_root: str | Path) -> dict[str, Any]:
         if role in {"input-schema", "output-schema"}:
             try:
                 with open_regular_file_beneath(root, path_value) as stream:
-                    json.loads(stream.read().decode("utf-8"))
+                    strict_json_loads(stream.read().decode("utf-8"))
             except (OSError, ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
                 errors.append(f"invalid JSON schema artifact {path_value}: {exc}")
+                hashes_valid = False
         artifact_map[path_value] = {"sha256": expected_hash, "role": role}
 
     for field, role in (
