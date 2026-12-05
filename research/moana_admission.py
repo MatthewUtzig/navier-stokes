@@ -113,6 +113,17 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> dic
     else:
         worker_id = worker_id.strip()
 
+    allowed_worker_ids = pool.get("allowed_worker_ids")
+    if (
+        not isinstance(allowed_worker_ids, list)
+        or not allowed_worker_ids
+        or any(not isinstance(item, str) or not item.strip() for item in allowed_worker_ids)
+        or len(set(allowed_worker_ids)) != len(allowed_worker_ids)
+    ):
+        blockers.append("invalid_policy:allowed_worker_ids")
+    elif worker_id not in allowed_worker_ids:
+        blockers.append("worker_identity_not_allowlisted")
+
     dispatch_enabled = _policy_bool(deployment, "dispatch_enabled", False, blockers)
     if not dispatch_enabled:
         blockers.append("dispatch_disabled")
