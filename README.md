@@ -68,3 +68,9 @@ These notes are diagnostics, not claims that the announced theorem is false or i
 - `research/RESIDUAL_AWARE_PROFILE_ENSTROPHY_IDENTITY.md` extends the periodic profile enstrophy identity to approximate profiles with an explicit PDE residual and a space-time residual error budget. `research/check_residual_profile_identity.py` checks the residual sign, zero-residual limit, and exact drift coefficient. This is a conditional identity, not a blow-up theorem.
 - `research/FINITE_WINDOW_PROFILE_ENSTROPHY_ERROR_BUDGET.md` removes the exact-periodicity assumption from the approximate-profile enstrophy estimate and retains the endpoint enstrophy defect alongside the PDE residual. `research/check_finite_window_enstrophy_budget.py` checks endpoint signs and the periodic limit with exact rational arithmetic. This is a finite-window necessary condition, not a blow-up theorem.
 - `research/RESIDUAL_AWARE_DSS_VORTICITY_ENSTROPHY.md` gives the independent curl/vorticity formulation of the residual-aware enstrophy identity, including borderline-tail cutoff fluxes and a quantitative curl-residual margin. `research/check_residual_aware_dss_vorticity_enstrophy.py` checks the exact drift coefficient, cutoff powers, and residual margin. This remains a conditional candidate-profile diagnostic.
+
+
+## Additional research note
+
+- `research/DSS_LOG_PERIODIC_VORTICITY_TAIL_TRANSPORT.md` derives a conditional transport law for the far-field vorticity of a backward DSS profile, including the rotation-twisted log-periodic tail and its leading averaged similarity-drift cancellation.
+- `research/check_dss_log_periodic_vorticity_tail.py` checks the manufactured characteristic solution, twisted period relation, and zero mean leading drift. It is a sanity check, not a proof of the profile PDE.
