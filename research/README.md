@@ -104,3 +104,8 @@ Run the regression with:
 - [Betchov–fractional Sobolev enstrophy bound](BETCHOV_FRACTIONAL_SOBOLEV_ENSTROPHY_FLOOR_20261205.md) replaces the order-one Talenti/interpolation cubic-strain coefficient by the explicit \(d=3,s=1/2\) fractional-Sobolev route. It gives \(|N_{\rm adv}|\le (3\sqrt6\pi)^{-1}\|\nabla W\|_2^{3/2}\|\Delta W\|_2^{3/2}\), a 19.4% lower coefficient and a stronger conditional exact-profile peak-enstrophy floor.
 - The companion exact-rational checker validates the fractional extremizer normalization, Fourier interpolation, Kato matrix inequality, trace-free cubic bound, Betchov algebra, divergence-free Fourier symbols, and residual-aware AM–GM constants. It passes normal, optimized, and double-optimized Python.
 - Evidence boundary: the sharp fractional Sobolev theorem and Betchov/profile identities are analytical inputs. The checker validates algebra and coefficient propagation only; this remains a conditional necessary estimate, not a DSS profile construction or blow-up theorem.
+
+## Fractional Betchov time-supremum closure
+
+- [Fractional Betchov time-supremum closure](BETCHOV_FRACTIONAL_TIME_SUPREMUM_CLOSURE.md) combines the fractional-Sobolev nonlinear estimate with the period-averaged vorticity-enstrophy identity. It derives separate necessary essential-supremum lower bounds for \(\|\nabla W\|_2\) and \(\|\Delta W\|_2\), plus their product bound.
+- The exact-rational checker validates the scalar optimizer locations, coefficient ratios, and AM–GM product floor. These are conditional profile obstructions, not profile existence or blow-up results.
