@@ -643,3 +643,10 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - [DSS vector-potential cutoff with explicit constants](DSS_VECTOR_POTENTIAL_CUTOFF_EXPLICIT_CONSTANTS_20261205_GPT62.md) gives a closed-form homogeneous-`H^1` cutoff constant, a rational sufficient cutoff radius in terms of the Proposition 2.1 stability threshold, and an explicit `O(epsilon_0^-2)` finite-energy budget. It is conditional on the recurrent profile bounds and does not verify the certificate or the stability threshold.
 - [Exact-rational cutoff-constant checker](check_dss_vector_potential_cutoff_constants.py) checks the coefficient algebra, rational `pi < 22/7` bounds, and radius/energy scaling; it is a regression check, not the analytic proof.
+
+## Weak-profile BKM transfer (2026-12-05)
+
+- `DSS_WEAK_PROFILE_TO_BKM_TRANSFER.md` derives positive finite-ball vorticity mass from the weak relatively periodic profile hypotheses, corrects the operator-norm-to-Hilbert--Schmidt factor in dimension three, and proves BKM divergence under merely vanishing global `dot H^1` tracking.
+- `check_dss_weak_profile_to_bkm_transfer.py` and `test_dss_weak_profile_to_bkm_transfer.py` check the supplied scalar bounds and outward rational square-root rounding. They do not certify a profile or a PDE tracking estimate.
+- Reproduce with `python3 -B research/check_dss_weak_profile_to_bkm_transfer.py` and `python3 -B research/test_dss_weak_profile_to_bkm_transfer.py`.
+- Scope: conditional transfer lemma only; profile existence, numerical certificate verification, localization, and global `dot H^1` tracking remain separate proof gates.
