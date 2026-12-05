@@ -69,7 +69,7 @@
       "nodes": [
         {
           "id": "similarity_time_convention_consistency",
-          "status": "corrected_merged_PR646_PR491"
+          "status": "verified_for_s=-log(T-t)"
         },
         {
           "id": "a.e.-to-every-phase_Fatou_bound",
@@ -77,11 +77,13 @@
         },
         {
           "id": "uniform_phase_modulus_for_actual_energy",
-          "status": "not_required_by_Fatou_argument"
+          "status": "not_required_for_PR491_upper_bound",
+          "resolution": "Finite-radius continuity plus monotone convergence proves the almost-everywhere-to-every-phase upper bound."
         },
         {
           "id": "zero_trace_ESS_exclusion",
-          "status": "conditional_merged_PR491"
+          "status": "merged_conditional_PR_491",
+          "pr": 491
         },
         {
           "id": "nonzero_trace_necessary_condition",
@@ -384,5 +386,38 @@
       ]
     }
   ],
-  "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."
+  "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced.",
+  "updated_utc": "2026-12-05T23:21:51Z",
+  "master_audit_update": {
+    "updated_utc": "2026-12-05T23:21:51Z",
+    "source": "research/DSS_MASTER_DEPENDENCY_AUDIT_20261205T2155Z.md",
+    "merged_prs": [
+      491,
+      515,
+      733,
+      507,
+      718,
+      725,
+      748,
+      673,
+      732
+    ],
+    "similarity_clock": "s=-log(T-t); for T=1, s=-log(1-t)",
+    "zero_trace_status": "merged_conditional_PR_491",
+    "phase_upper_bound_upgrade": {
+      "method": "For each finite R, E_R(s)=integral over B_R of |W|^2 is continuous; an almost-everywhere uniform upper bound on E_infinity bounds every E_R at every phase by sequence continuity, then monotone convergence as R tends to infinity.",
+      "common_equicontinuity_modulus_required": false,
+      "distinction": "PR #748's common-modulus criterion concerns general lower-liminf upgrades, not PR #491's finite-radius upper-bound argument."
+    },
+    "necessary_consequence_order": [
+      "exact_nonzero_smooth_DSS_profile_existence (open)",
+      "profile regularity, pressure/decay and physical reconstruction hypotheses (open/conditional)",
+      "zero_trace_ESS_exclusion_and_positive_averaged_shell_trace (conditional, PR #491)",
+      "log_periodic_far_field_F_and_critical_L3_shell_bounds (conditional, PR #515)",
+      "Floquet_spectrum_and_stable_manifold (open)",
+      "smooth_finite_energy_initial_data_reconstruction (open)",
+      "actual_unforced_solution_and_finite_time_breakdown (open)"
+    ],
+    "warning": "Positive trace and far-field bounds are consequences of an existing profile; they do not construct the exact profile."
+  }
 }

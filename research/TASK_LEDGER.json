@@ -57,14 +57,15 @@
       "id": "NS-08",
       "priority": "P0",
       "title": "Close DSS zero-trace ESS exclusion for smooth and weak profile classes",
-      "status": "conditional_merged",
-      "pr": 717,
-      "notes": "PR 491 merged after the physical clock correction s=-log(T-t) from PR 646. PR 717 extends strict positive radial trace to the literal WeakPeriodicSimilarityProfileExists class, derives a suitable weak physical reconstruction, local L3 essential-sup divergence, and q=6 time concentration |E_R| >= c log(R)/R^(7/2). This is conditional on a nontrivial weak profile; it does not construct one or replay Appendix B. The every-phase bound uses the periodic energy ODE/Fatou argument; a separate uniform phase modulus is not required.",
+      "status": "in_progress_review",
+      "pr": 491,
+      "notes": "PR #491 merged: physical clock s=-log(T-t); the all-phase upper energy bound follows from continuity of each finite-radius E_R(s) plus monotone convergence. Zero-trace/ESS exclusion is conditional on the stated smooth DSS profile, pressure/decay, local-energy, physical reconstruction and gradient-blow-up hypotheses. Positive averaged shell trace is a necessary property of an existing candidate, not profile existence.",
       "related_prs": [
         491,
         646,
         717
-      ]
+      ],
+      "updated_utc": "2026-12-05T23:21:51Z"
     },
     {
       "id": "NS-09",
@@ -89,8 +90,10 @@
       "id": "NS-12",
       "priority": "P0",
       "title": "Reconcile Moana roles, route, leases, resource gates, and task manifests",
-      "status": "blocked_admission",
-      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, Kūkülü lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
+      "status": "in_progress_review",
+      "notes": "PR #725 merged: M1 versioned Zig C ABI and Python ctypes loader prototype. Python tests pass in normal, -O and -OO modes. Native Zig compilation, ARM64/Graviton validation, signed manifests and production retirement policy remain pending. Not deployed; no worker dispatch authorized.",
+      "pr": 725,
+      "updated_utc": "2026-12-05T23:21:51Z"
     },
     {
       "id": "NS-13",
@@ -102,53 +105,77 @@
       "id": "NS-14",
       "priority": "P0",
       "title": "Publish canonical master instructions, task ledger, and proof dependency graph",
-      "status": "merged",
+      "status": "in_progress_review",
       "pr": 732,
-      "notes": "Merged into main on 2026-12-05. Canonical master instructions, task ledger, and proof dependency graph are published; this refresh reconciles subsequent merges."
+      "notes": "PR #732 merged: canonical master prompt, task ledger and proof dependency graph published. This refresh records PRs #515, #507, #718, #733 and #725.",
+      "updated_utc": "2026-12-05T23:21:51Z"
     },
     {
       "id": "NS-15",
       "priority": "P0",
       "title": "Audit DSS logarithmic-time normalization and phase-uniformity step",
       "status": "in_progress_review",
-      "pr": 733,
-      "notes": "Open audit PR requires revision. PR 491 final merged state uses s=-log(T-t); PR 717 supplies the weak-profile periodic energy ODE/Fatou route and does not require a uniform phase modulus. Master integration comments are posted on PR 733."
+      "pr": 748,
+      "notes": "PR #748 merged: generic lower-liminf phase-uniformity criterion and counterexample audited. PR #491's upper-bound upgrade needs only finite-radius continuity and monotone convergence, not a common equicontinuity modulus.",
+      "updated_utc": "2026-12-05T23:21:51Z"
     },
     {
       "id": "NS-16",
       "priority": "P1",
-      "title": "Audit weak DSS enstrophy and Betchov matrix signs",
-      "status": "merged_R2",
-      "pr": 738,
-      "notes": "PR 738 merged. The matrix decomposition and sign/factor identities passed 9,375 exact-rational matrix cases in an independent local check. This is an algebra/sign audit, not a proof of profile existence or the full weak PDE identity."
+      "title": "DSS log-periodic far-field and half-period critical-L3 shell consequences",
+      "status": "in_progress_review",
+      "pr": 515,
+      "notes": "Merged conditional result: fixed-phase and orthogonal relative-return log-shell estimates, nonzero far-field coefficient and half-period rotational shell-density enhancement. Exact DSS profile existence remains open.",
+      "owner": "master-chat",
+      "branch": "research/dss-log-periodic-tail-profile-20261205-gpt62",
+      "depends_on": [
+        "NS-08"
+      ],
+      "updated_utc": "2026-12-05T23:21:51Z"
     },
     {
       "id": "NS-17",
       "priority": "P0",
-      "title": "Implement weighted exact interval Neumann verifier primitive",
-      "status": "merged_partial",
-      "pr": 751,
-      "notes": "PR 751 merged the positive-rational weighted infinity norm, exact interval example, and regression tests. The explicit q_infinity=10 and q_weighted=1/10 result was independently recomputed. The PR description still records a clean-environment unittest rerun as outstanding; actual Appendix B certificate verification remains blocked by missing data."
+      "title": "DSS divergence-free cutoff using annular Bogovskii correction",
+      "status": "in_progress_review",
+      "pr": 507,
+      "notes": "Merged conditional construction: annular mean-zero divergence source, scale-invariant Bogovskii correction, final smoothing, O(R^-1/2) homogeneous-H1 approximation and log-R critical-L3 cost. Profile and stable-manifold hypotheses remain open.",
+      "owner": "master-chat",
+      "branch": "research/dss-cutoff-critical-l3-budget-20261205-gpt62",
+      "depends_on": [
+        "NS-16"
+      ],
+      "updated_utc": "2026-12-05T23:21:51Z"
     },
     {
       "id": "NS-18",
       "priority": "P0",
-      "title": "Independently audit and correct the Sobolev-absorbed DSS Caccioppoli energy coefficient",
-      "status": "merged_R1",
-      "branch": "research/NS-18-dss-caccioppoli-factor-two-20261205",
+      "title": "DSS shrinking-ball critical-L3 concentration from actual-solution tracking",
+      "status": "in_progress_review",
+      "branch": "research/dss-shrinking-ball-l3-concentration-20261205-gpt62",
       "base_sha": "6e1569bddadf68dfe700000ad8cd8ea1f0eb17c7",
-      "notes": "PR 757 records the corrected one-half gradient coefficient and exact-rational absorption budget. The qualitative L(3,2) to BKM limit remains conditional; this is not a blow-up theorem.",
-      "pr": 757
+      "notes": "Merged conditional theorem: actual-solution tracking on expanding similarity balls yields shrinking physical balls with logarithmic L3 concentration and a singular L-infinity lower bound. Tracking/stable-manifold hypothesis remains unproved.",
+      "pr": 718,
+      "owner": "master-chat",
+      "depends_on": [
+        "NS-16"
+      ],
+      "updated_utc": "2026-12-05T23:21:51Z"
     },
     {
       "id": "NS-19",
       "priority": "P1",
-      "title": "Bounded-rate approximation of the Q5 two-endpoint Riccati extremizer",
+      "title": "Moana Kernel M1 versioned Zig ABI and Python hot-swap prototype",
       "status": "in_progress_review",
-      "pr": 759,
-      "branch": "research/NS-19-q5-two-endpoint-bounded-rate-20261205",
+      "pr": 725,
+      "branch": "research/moana-kernel-zig-abi-20261205-gpt62",
       "base_sha": "2a8dcf3e3bf361819d534b6035e6efe39e10289a",
-      "notes": "PR 759 adds the bounded-rate two-endpoint approximation; scalar-control regularization only, no PDE feedback closure."
+      "notes": "Merged M1 prototype only. Python loader tests pass; native Zig and Graviton builds, signed artifact verification, production lifecycle and worker deployment remain pending.",
+      "owner": "master-chat",
+      "depends_on": [
+        "NS-12"
+      ],
+      "updated_utc": "2026-12-05T23:21:51Z"
     },
     {
       "id": "NS-20",
@@ -179,5 +206,6 @@
     "R4",
     "R5"
   ],
-  "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit"
+  "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
+  "updated_utc": "2026-12-05T23:21:51Z"
 }

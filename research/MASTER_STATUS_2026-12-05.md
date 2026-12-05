@@ -83,3 +83,33 @@ PR status is time-sensitive; inspect live GitHub state before relying on this li
 - Proved an a.e.-to-every-phase liminf lemma under a common equicontinuity modulus, and supplied a continuous counterexample showing Fatou/a.e. convergence alone is insufficient.
 - This directly addresses the open review issues in PR #491, but the actual branch's time variable and the required uniform energy modulus must still be mapped and verified.
 - New files: DSS_SIMILARITY_TIME_PHASE_UNIFORMITY_LEMMA_20261205.md and check_dss_similarity_time_phase_lemma.py. Scratch publication only; GitHub status unconfirmed.
+
+
+## Post-integration master checkpoint — 2026-12-05T23:21:51Z
+
+**Latest integrated main observed during this refresh:** cf273131a00ac0e02a156d49e6b94a18b6915a01.
+
+### Newly merged research and infrastructure
+
+| PR | Merge | Integrated result | Remaining boundary |
+|---|---|---|---|
+| #491 | merged earlier | Conditional DSS zero-trace/ESS exclusion and positive averaged shell trace | Exact profile and physical hypotheses remain open |
+| #515 | 4c711c96 | Log-periodic far-field coefficient, fixed-phase/relative-return shell bounds, half-period critical-L3 consequence | Conditional on an existing profile and positive trace |
+| #733 | 71efcd6 | Corrected DSS proof-dependency audit and ordering | Profile existence, stability and finite-energy construction open |
+| #507 | 53e6e6c | Divergence-free annular Bogovskii cutoff, smoothing, H1/L3 budget | Conditional profile/tail input; no stable-manifold result |
+| #718 | 3aa45c0 | Conditional shrinking-ball L3 concentration and L-infinity lower bound | Actual-solution tracking remains unproved |
+| #725 | 4d7a9e1 | Moana Kernel M1 Zig ABI and Python hot-swap prototype | Native Zig/ARM64 build and production deployment pending |
+
+### Proof status
+
+The DSS route now contains a conditional positive-trace result, a conditional log-shell far-field result, a divergence-free finite-radius cutoff estimate, and a conditional shrinking-ball concentration theorem. None establishes exact nonzero DSS profile existence. Floquet stability, stable-manifold construction, smooth finite-energy data on that manifold, and the actual unforced PDE breakdown chain remain open.
+
+The corrected phase argument is recorded in the DSS dependency audit: PR #491's upper-bound upgrade uses continuity of each finite-radius energy integral and monotone convergence. The common equicontinuity modulus in PR #748 applies to a different lower-liminf problem.
+
+### Moana and fleet operations
+
+PR #725 provides an M1 ABI/loader prototype only. Python loader tests passed in normal, optimized and fully optimized modes. X48 is x86_64 and native Zig compilation was not available during this checkpoint; no Graviton validation or X24 worker deployment is claimed.
+
+Latest X48 resource sample: root filesystem / is 100% full (30 GiB), /home is 100% full (about 997 GiB), while /srv/x24-4-scratch has about 1.6 TiB free. CPU PSI avg10 was about 0.18% and I/O PSI avg10 about 0.01%. Low pressure does not clear the storage gate. No Moana worker dispatch was performed in this session; X24 admission remains fail-closed pending fresh authenticated per-node checks.
+
+**Completion boundary:** no finite-time blow-up theorem for smooth finite-energy 3D Navier–Stokes data has been established.
