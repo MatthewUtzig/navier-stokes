@@ -153,3 +153,32 @@ so the pressure source has only degrees zero and two, with no degree-one compone
 **Established:** the degree-one pressure-source cancellation (4), the pressure Poisson compatibility, the degree-\(-3\) divergence closure, and the conditional coefficient identities follow from exact spherical calculus and incompressibility.
 
 **Not established:** that an actual Alpöge–Buckmaster profile has the assumed differentiated expansion; that its global pressure has a particular dipole coefficient; that the expansion can be differentiated termwise; or that the profile exists. The certificate and its interval-arithmetic verification remain separate obligations. These identities do not prove finite-time blow-up or global regularity.
+## 7. General bounded twisted-periodic coefficient forcing
+
+The local angular pressure equation determines \(Q_\ell\) for \(\ell\ne1\), but leaves the degree-one harmonic
+\[
+Q_1(s,\theta)=c(s)\cdot\theta
+\]
+undetermined. This term is not an additive pressure constant; it is fixed by global pressure matching. Even when the leading velocity coefficient \(A\) is independent of \(s\), the full profile hypotheses do not by themselves make \(c(s)\), and hence \(F_A(s)\), constant in \(s\).
+
+The coefficient equation should therefore be solved for general bounded periodic forcing. If
+\[
+(\partial_s-1)C(s)=F(s)
+\]
+and \(F\) is bounded and \(P\)-periodic, define
+\[
+C(s)=-\int_0^\infty e^{-\tau}F(s+\tau)\,d\tau. \tag{8}
+\]
+Differentiating under the integral and integrating by parts in \(\tau\) gives
+\[
+C'(s)=F(s)+C(s),
+\]
+so (8) solves the coefficient equation. If the forcing is twisted-periodic,
+\[
+F(s+P,\theta)=R\,F(s,R^{-1}\theta),
+\]
+where \(R\) acts isometrically on \(S^2\), the integral in (8) inherits the same twisted periodicity.
+
+This solution is unique among bounded twisted-periodic solutions: the difference of two solutions is \(e^sD(\theta)\), and twisted periodicity implies \(e^P\|D\|_{L^2(S^2)}=\|D\|_{L^2(S^2)}\), hence \(D=0\). For constant forcing, (8) reduces to \(C=-F\). Thus the constant-forcing formula in Section 4 is a special case, not a consequence of \(A_s=0\) alone.
+
+The same bounded-periodicity argument excludes a homogeneous logarithmic velocity coefficient \(D(s,\theta)\) satisfying \((\partial_s-1)D=0\). The pressure dipole may still require a separate global matching calculation; (8) only propagates its contribution through the \(r^{-3}\) velocity coefficient.
