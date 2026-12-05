@@ -108,23 +108,24 @@ This is a necessary lower bound, not a construction.
 
 ## 5. Compatibility with the Gagliardo–Nirenberg upper bound
 
-The weighted-strain estimate gives
+The weighted-strain estimate, using interpolation and the sharp three-dimensional Sobolev constant \(C_S=2^{2/3}/(\sqrt3\pi^{2/3})\), gives
 \[
-M_2\le C_{\rm GN}\int_{s_0}^{s_0+P}
-B_s^{1/2}D_s^{3/2}\,ds.
+M_2\le C_S^3\int_{s_0}^{s_0+P}
+B_s^{1/2}D_s^{3/2}\,ds,\qquad
+C_S^3=\frac{4}{3\sqrt3\,\pi^2}.
 \tag{6}
 \]
 If the smooth-profile derivative tails imply uniform bounds \(B_s\le B_*\) and \(D_s\le D_*\), then
 \[
-M_2\le C_{\rm GN}P B_*^{1/2}D_*^{3/2}.
+M_2\le \frac{4P}{3\sqrt3\,\pi^2} B_*^{1/2}D_*^{3/2}.
 \tag{7}
 \]
-Combining (5) and (7) produces the certificate-audit constraint
+Combining (5) and (7) produces the explicit certificate-audit constraint
 \[
 \boxed{
 \frac{\left(\nu D_{\rm per}+\frac14B_{\rm per}\right)^2}
 {B_{\rm per}}
-\le C_{\rm GN}P B_*^{1/2}D_*^{3/2}.
+\le \frac{4P}{3\sqrt3\,\pi^2} B_*^{1/2}D_*^{3/2}.
 }
 \tag{8}
 \]

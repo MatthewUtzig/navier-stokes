@@ -5,6 +5,7 @@ Checks only the decay integrals and dimension constants; the GN inequality
 and the smooth-profile hypotheses remain analytic proof obligations.
 """
 from fractions import Fraction as F
+import math
 
 
 def radial_integral(p: F) -> F:
@@ -27,6 +28,17 @@ def main() -> None:
     # Plancherel gives ||Delta W||_2^2 = ||Hessian W||_2^2 globally.
     palinstrophy_pi_coefficient = hessian_pi_coefficient
     assert palinstrophy_pi_coefficient == F(2, 15)
+
+    # L4 interpolation exponents: 1/4 = (1/4)(1/2) + (3/4)(1/6).
+    assert F(1, 4) == F(1, 4) * F(1, 2) + F(3, 4) * F(1, 6)
+
+    # Sharp Sobolev constant from the Aubin-Talenti extremizer
+    # U=(1+|x|^2)^(-1/2): ||U||_6^6=pi^2/4, ||grad U||_2^2=3*pi^2/4.
+    pi = math.pi
+    cs_ratio = (pi * pi / 4.0) ** (1.0 / 6.0) / math.sqrt(3.0 * pi * pi / 4.0)
+    cs_formula = 2.0 ** (2.0 / 3.0) / (math.sqrt(3.0) * pi ** (2.0 / 3.0))
+    assert math.isclose(cs_ratio, cs_formula, rel_tol=1e-14)
+    assert math.isclose(cs_formula ** 3, 4.0 / (3.0 * math.sqrt(3.0) * pi * pi), rel_tol=1e-14)
 
     # The one-period estimate is P times a uniform bound; it is not an
     # all-time finite integral for a nonzero periodic integrand.

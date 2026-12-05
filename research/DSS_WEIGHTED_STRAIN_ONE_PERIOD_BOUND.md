@@ -72,24 +72,29 @@ For a symmetric matrix, \(|\lambda_{\max}(S)|\le |S|_F\). Hölder therefore give
 \int_{\mathbb R^3}|\Omega|^2\lambda_{\max}(S)^2\,dy
 \le \|\Omega\|_4^2\|S\|_4^2.
 \]
-The three-dimensional Gagliardo–Nirenberg inequality is
+Let
 \[
-\|F\|_4^2\le C_{\rm GN}
+C_S=\frac{2^{2/3}}{\sqrt3\,\pi^{2/3}}
+\]
+be the sharp Sobolev constant in \(\|F\|_6\le C_S\|\nabla F\|_2\) on \(\mathbb R^3\). Interpolation between \(L^2\) and \(L^6\), followed by the vector/tensor Kato inequality, gives
+\[
+\|F\|_4^2\le C_S^{3/2}
 \|F\|_2^{1/2}\|\nabla F\|_2^{3/2}.
 \]
-Applying it to \(\Omega\) and \(S\), and using
+Applying this to \(\Omega\) and \(S\), and using
 \[
 \|\Omega\|_2^2\le B_s,\quad
 \|S\|_2^2\le B_s,\quad
 \|\nabla\Omega\|_2^2=D_s,\quad
 \|\nabla S\|_2^2\le D_s,
 \]
-yields
+yields the explicit constant
 \[
 \boxed{
 \int_{\mathbb R^3}|\Omega(s,y)|^2
 \lambda_{\max}(S(s,y))^2\,dy
-\le C\,B_s^{1/2}D_s^{3/2}.
+\le C_S^3 B_s^{1/2}D_s^{3/2}
+=\frac{4}{3\sqrt3\,\pi^2}B_s^{1/2}D_s^{3/2}.
 }
 \tag{4}
 \]
@@ -125,4 +130,4 @@ This closes the temporal-integrability sub-obligation for a one-period weighted-
 
 It does not prove those derivative bounds for the weak certificate profile, construct the DSS profile, verify the missing numerical certificate, or establish the stability theorem. The weak-to-smooth upgrade remains upstream and must be independently proved.
 
-**Conclusion:** once the smooth DSS profile predicate is available, the weighted strain second moment is uniformly bounded in similarity time and integrable over one DSS period with an explicit bound depending only on \(C_1,C_2,P\) and the Gagliardo–Nirenberg constant.
+**Conclusion:** once the smooth DSS profile predicate is available, the weighted strain second moment is uniformly bounded in similarity time and integrable over one DSS period with an explicit bound depending only on \(C_1,C_2,P\) and the explicit sharp Sobolev constant.
