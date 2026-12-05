@@ -279,3 +279,8 @@ Run the regression with:
 - dss_profile_bounds_pipeline.py combines exact-rational witness, enstrophy, local-radius, profile-rate, and stability-onset calculations.
 - Input contract: dss_profile_bounds_input.schema.json; synthetic example: dss_profile_bounds_example.json.
 - All caller-supplied profile/stability inputs are explicitly labelled not independently verified; the tool does not validate PDE residuals, numerical certificates, or profile existence.
+
+
+## Explicit onset for the DSS physical L3 lower bound
+- [Explicit onset index for the DSS-to-physical L3 lower bound](DSS_EXPLICIT_L3_ONSET_INDEX_20261205.md) replaces the qualitative “sufficiently large n” stability comparison with a monotone exact-rational cubic inequality and a minimal integer onset search.
+- Exact-rational onset checker: `check_dss_explicit_l3_onset_index.py`.
