@@ -251,3 +251,13 @@ C_*e^{-(\kappa-a/2)nP}
 \le \frac12\left(\frac{Kan}{4}\right)^{1/3}
 \]
 for all n≥n_0. The present repository does not contain the numerical profile certificate, so no numerical value of n_0 is claimed.
+
+A certificate-independent algebraic reduction is now implemented in `dss_l3_transfer_n0.py`. Set \(\beta=\kappa-a/2>0\). Cubing the desired inequality gives
+\[
+32C_*^3\le Ka n\,e^{3\beta nP}.
+\]
+Using \(e^x\ge 1+x\) for \(x\ge0\), it is sufficient that
+\[
+32C_*^3\le Ka n(1+3\beta nP).
+\]
+The right-hand side is increasing for positive inputs, so an exact-rational search returns the least integer satisfying this sufficient condition, and the inequality then holds for every larger integer. Run `python3 -B research/test_dss_l3_transfer_n0.py`; these tests validate the rational cutoff logic only. A numerical \(n_0\) still requires actual certified values of \(C_*,K,a,\beta,P\), which are not currently available.
