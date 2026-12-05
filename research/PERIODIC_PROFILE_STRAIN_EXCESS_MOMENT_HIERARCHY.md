@@ -1,52 +1,88 @@
-# Higher-moment hierarchy for periodic-profile strain excess
+# Higher strain-excess moments forced by the averaged enstrophy identity
 
 **Date:** 2026-12-05
-**Status:** exact necessary inequalities obtained by integrating the threshold-excess estimate.
-**Scope:** the same smooth, decaying, similarity-periodic profile class and averaged vorticity-enstrophy identity used in the preceding strain notes.
+**Status:** exact necessary inequalities conditional on a smooth, decaying, similarity-periodic profile and a certified global upper bound for principal strain.
+**Scope:** this is a profile obstruction/diagnostic, not a profile construction or a Navier–Stokes blow-up theorem.
 
-## 1. Threshold inequality
+## 1. Setup
 
-Set \(\lambda=\lambda_{\max}(S)\), \(A=\overline{\|\nabla\Omega\|_2^2}\), and \(B=\overline{\|\Omega\|_2^2}\), with \(A,B>0\). The Rayleigh quotient and averaged identity give, for every real \(c\),
+Let
 \[
-F(c):=\overline{\int(\lambda-c)_+|\Omega|^2}
-\ge \nu A+(\tfrac14-c)B.
+S=\tfrac12(\nabla W+\nabla W^{\mathsf T}),\qquad
+\Omega=\nabla\times W,\qquad
+\lambda=\lambda_{\max}(S).
 \]
+Let the overbar denote averaging over one similarity period together with spatial integration, and define
+\[
+A=\overline{\|\nabla\Omega\|_2^2},\qquad
+B=\overline{\|\Omega\|_2^2}.
+\]
+Assume \(A,B>0\), all quantities below are finite, the averaged identity holds,
+\[
+\overline{\int \Omega\cdot S\Omega}
+=\nu A+\tfrac14B,
+\]
+and the global essential upper bound \(\lambda\le M\) holds, where \(M>1/4\). Put \(\delta=M-1/4\).
 
-Assume \(\lambda\le M\) almost everywhere and put \(\delta=M-1/4>0\).
+For every threshold \(c\), the Rayleigh bound and
+\((\lambda-c)|\Omega|^2\le(\lambda-c)_+|\Omega|^2\)
+give
+\[
+\overline{\int(\lambda-c)_+|\Omega|^2}
+\ge \nu A+(\tfrac14-c)B. \tag{1}
+\]
 
 ## 2. Moment hierarchy
 
-For any integer \(k\ge1\), multiply the threshold inequality by \((c-1/4)^{k-1}\) and integrate over \(c\in[1/4,M]\). Tonelli applies to the nonnegative left side. For each \(\lambda\le M\),
+Fix any real \(q\ge2\). Multiply (1), for \(c\in[1/4,M]\), by the nonnegative weight \((c-1/4)^{q-2}\) and integrate in \(c\). Tonelli's theorem applies to the nonnegative left-hand side. Since \(\lambda\le M\), for each space-time point,
 \[
-\int_{1/4}^{M}(c-\tfrac14)^{k-1}(\lambda-c)_+\,dc
-=\frac{(\lambda-\tfrac14)_+^{k+1}}{k(k+1)}.
+\begin{aligned}
+\int_{1/4}^{M}(c-\tfrac14)^{q-2}(\lambda-c)_+\,dc
+&=\int_0^{(\lambda-1/4)_+}s^{q-2}((\lambda-\tfrac14)-s)\,ds\\
+&=\frac{(\lambda-\tfrac14)_+^q}{q(q-1)}.
+\end{aligned}
 \]
-The right side integrates exactly:
+The right-hand side of the integrated (1) is
 \[
-\int_0^\delta x^{k-1}(\nu A-Bx)\,dx
-=\frac{\nu A\delta^k}{k}-\frac{B\delta^{k+1}}{k+1}.
+\nu A\frac{\delta^{q-1}}{q-1}
+-B\frac{\delta^q}{q}.
 \]
 Therefore
 \[
 \boxed{
-\overline{\int(\lambda-\tfrac14)_+^{k+1}|\Omega|^2}
-\ge (k+1)\nu A\delta^k-kB\delta^{k+1}.
-}
+\overline{\int(\lambda-\tfrac14)_+^q|\Omega|^2}
+\ge q\nu A\delta^{q-1}-(q-1)B\delta^q.
+} \tag{2}
 \]
-For \(k=1\), this recovers the second-moment estimate. For \(k=2\), it gives the cubic-moment bound
+Equivalently,
+\[
+\frac{\overline{\int(\lambda-\tfrac14)_+^q|\Omega|^2}}{B}
+\ge q\nu\frac AB\delta^{q-1}-(q-1)\delta^q.
+\]
+
+For \(q=2\), (2) is exactly the second-moment estimate. For \(q=3\),
 \[
 \overline{\int(\lambda-\tfrac14)_+^3|\Omega|^2}
 \ge 3\nu A\delta^2-2B\delta^3.
 \]
 
-The lower bound is strictly positive when
+The lower bound is strictly positive whenever
 \[
-0<\delta<\frac{k+1}{k}\nu\frac AB.
+0<\delta<\frac{q}{q-1}\nu\frac AB.
 \]
-A negative right-hand side is merely vacuous, not a contradiction.
+Thus a certified upper bound \(M\) constrains a whole hierarchy of enstrophy-weighted strain-excess moments, not only the first and second moments.
 
-## 3. Use and limitations
+## 3. Interpretation and limitations
 
-This hierarchy supplies a family of necessary weighted moment constraints for any candidate profile with a certified global upper bound on principal strain. It can reject a candidate when a rigorously computed upper bound for a moment lies below the required lower bound.
+- These are necessary conditions on a profile satisfying the stated hypotheses; they do not construct a profile or prove finite-time blow-up.
+- The essential-supremum bound \(M\) must cover all similarity times and all space. A finite-grid maximum is not enough without validated interpolation and tail estimates.
+- The averaged vorticity identity, integrations by parts, and finiteness assumptions must be independently justified for the candidate profile.
+- A negative right-hand side is a vacuous lower bound, not evidence for or against existence.
+- Higher moments emphasize large strain excess but do not independently establish stability, matching to admissible initial data, or dynamical accessibility.
 
-Every moment certificate must cover all space and one similarity period, including tails. A sampled grid maximum or moment is not a proof without validated interpolation and tail estimates. These inequalities do not construct a profile, prove dynamical accessibility, or establish blow-up.
+## 4. Reproducibility
+
+Run:
+python3 research/check_periodic_profile_strain_excess_moments.py
+
+The companion test uses exact rational arithmetic for the algebraic hierarchy and its positivity threshold. It does not numerically construct a Navier–Stokes profile or validate the analytic hypotheses.
