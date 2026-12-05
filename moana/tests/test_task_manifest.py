@@ -66,6 +66,25 @@ class TaskManifestTests(unittest.TestCase):
         value = self.mutated(lambda m: m.update(blowup_established=True))
         self.assertIn("manifest must not claim blow-up", validate_task_manifest(value))
 
+    def test_float_source_coefficient_is_rejected(self):
+        value = self.mutated(lambda m: m.update(source_coefficient=float(1397689981)))
+        self.assertTrue(any("source_coefficient" in e for e in validate_task_manifest(value)))
+
+    def test_boolean_and_float_compute_budgets_are_rejected(self):
+        value = self.mutated(lambda m: m["tasks"][0]["budget"].update(cpu_slots=True))
+        self.assertTrue(any("integer one-slot" in e for e in validate_task_manifest(value)))
+        value = self.mutated(lambda m: m["tasks"][0]["budget"].update(cpu_slots=1.0))
+        self.assertTrue(any("integer one-slot" in e for e in validate_task_manifest(value)))
+
+    def test_float_resource_policy_is_rejected(self):
+        value = self.mutated(lambda m: m["resource_policy"].update(max_cpu_utilization_percent=70.0))
+        self.assertTrue(any("max_cpu_utilization_percent" in e for e in validate_task_manifest(value)))
+
+    def test_unhashable_dependency_is_rejected_without_exception(self):
+        value = self.mutated(lambda m: m["tasks"][0].update(depends_on=[["Q5-04"]]))
+        errors = validate_task_manifest(value)
+        self.assertTrue(any("dependency names must be strings" in e for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()
