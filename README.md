@@ -167,3 +167,6 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 - research/COMPACT_SOLENOIDAL_DENSITY_IMP_USES_SURJECTIVITY.md proves that a continuous surjective map from a Banach space to finite-dimensional R^N maps any dense linear subspace onto R^N. Thus compact-support transversality is automatic when the chosen stability space is defined as the closure of compactly supported solenoidal fields.
 - research/LOCAL_DSS_FULL_SERRIN_RAY.md states a conditional obstruction: a nonzero DSS profile orbit with strong continuity, rotation/dilation covariance, and a transfer estimate forces divergence of every Serrin-admissible norm for 3 < p <= infinity, with the p=3 endpoint explicitly excluded. The exact-rational checker covers critical and above-critical q, p=infinity, and the false interpolation counterexample.
+
+
+- `research/ALPOGE_BUCKMASTER_REPRODUCIBILITY_AUDIT.md` records a dated upstream repository inventory for the claimed Alpöge–Buckmaster unforced blowup construction, including certificate filename candidates, formalization grep matches, and Lean toolchain availability. It explicitly distinguishes repository inventory from mathematical verification.
