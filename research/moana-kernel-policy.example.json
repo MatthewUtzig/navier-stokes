@@ -18,7 +18,10 @@
     "require_io_pressure_telemetry": true,
     "max_io_psi_some_avg10_percent": 10,
     "max_telemetry_age_seconds": 30,
-    "max_heartbeat_age_seconds": 30
+    "max_heartbeat_age_seconds": 30,
+    "require_io_full_pressure_telemetry": true,
+    "max_io_full_psi_avg10_percent": 5,
+    "max_d_state_processes": 2
   },
   "transport": {
     "allow_public_worker_hub_traffic": false

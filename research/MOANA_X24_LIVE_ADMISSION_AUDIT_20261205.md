@@ -61,7 +61,7 @@ The updated policy now requires:
 - private route, private application handshake, and verified transfer-cost path;
 - telemetry and heartbeat age at most 30 seconds;
 - load per vCPU at most 0.75, memory at least 16 GiB;
-- CPU and I/O PSI some avg10 at most 10%;
+- CPU and I/O PSI some avg10 at most 10%, full I/O PSI avg10 at most 5%, and at most two D-state processes;
 - a verified persistent scratch mount with at least 32 GiB free;
 - unique worker IDs, nonnegative counters, finite telemetry, and exact Boolean policy flags.
 

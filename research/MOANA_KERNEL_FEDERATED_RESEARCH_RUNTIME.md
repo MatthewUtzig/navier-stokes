@@ -53,7 +53,7 @@ Default example policy:
 - private route, private application handshake, and verified transfer-cost path required; public routes forbidden;
 - fresh telemetry and heartbeat no older than 30 seconds;
 - load per vCPU at most 0.75; at least 16 GiB available memory;
-- CPU and I/O PSI some-avg10 each at most 10%;
+- CPU and I/O PSI some-avg10 each at most 10%, full I/O PSI avg10 at most 5%, and at most two D-state processes;
 - a verified persistent scratch mount with at least 32 GiB free;
 - maximum one job and one CPU slot per worker;
 - initial parallel cap two, absolute cap four;

@@ -27,6 +27,8 @@ def ready_worker(worker_id="w1", load=0.25):
         "scratch_free_gib": 128,
         "cpu_psi_some_avg10_percent": 1.0,
         "io_psi_some_avg10_percent": 1.0,
+        "io_psi_full_avg10_percent": 0.1,
+        "d_state_processes": 0,
         "telemetry_age_seconds": 2.0,
         "heartbeat_age_seconds": 1.0,
         "active_jobs": 0,
@@ -77,6 +79,8 @@ class MoanaAdmissionTests(unittest.TestCase):
             "available_memory_gib",
             "cpu_psi_some_avg10_percent",
             "io_psi_some_avg10_percent",
+            "io_psi_full_avg10_percent",
+            "d_state_processes",
             "scratch_free_gib",
             "telemetry_age_seconds",
             "heartbeat_age_seconds",
@@ -100,6 +104,22 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(decision["admitted"])
         self.assertIn("io_pressure_over_limit", decision["blockers"])
         self.assertIn("scratch_capacity_below_minimum", decision["blockers"])
+
+    def test_full_io_pressure_and_d_state_limits_are_enforced(self):
+        worker = ready_worker()
+        worker["io_psi_full_avg10_percent"] = 6
+        worker["d_state_processes"] = 3
+        decision = evaluate_worker(worker, self.policy_enabled())
+        self.assertFalse(decision["admitted"])
+        self.assertIn("io_full_pressure_over_limit", decision["blockers"])
+        self.assertIn("d_state_processes_over_limit", decision["blockers"])
+
+    def test_large_integer_telemetry_fails_closed_without_overflow(self):
+        worker = ready_worker()
+        worker["load1_per_vcpu"] = 10 ** 10000
+        decision = evaluate_worker(worker, self.policy_enabled())
+        self.assertFalse(decision["admitted"])
+        self.assertIn("load_average_per_vcpu_over_limit", decision["blockers"])
 
     def test_persistent_scratch_mount_is_required(self):
         worker = ready_worker()
