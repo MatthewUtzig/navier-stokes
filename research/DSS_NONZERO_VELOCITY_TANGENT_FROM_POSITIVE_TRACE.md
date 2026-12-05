@@ -59,10 +59,10 @@ so
 
 The companion note
 DSS_ZERO_TRACE_ESS_STRICT_POSITIVITY.md proves qualitatively that
-\(L>0\) for every nontrivial smooth profile satisfying the full derivative
-and pressure bounds stated above. This is a PDE regularity argument, not
-a consequence of the finite-part identity. It does not provide a
-numerical lower bound \(L_0\). For any independently certified
+\(L>0\) for every nontrivial smooth profile satisfying the first-order
+tail, canonical-pressure, and log-annular time-modulus assumptions stated
+above. This is a PDE regularity argument, not a consequence of the
+finite-part identity. It does not provide a numerical lower bound \(L_0\). For any independently certified
 \(0<L_0\le L\),
 \[
 R_* = \max\left\{1,\left\lceil\sqrt{2C_S/L_0}\right\rceil\right\}
@@ -89,12 +89,16 @@ argument in DSS_ZERO_TRACE_ESS_STRICT_POSITIVITY.md:
 
 1. If \(L=0\), the trace law gives
    \(\|R W(s,R\theta)\|_{L^2_{s,\theta}}^2=O(R^{-2})\).
-2. The profile equation supplies a uniform Lipschitz bound on the
-   phase-sphere cylinder. Three-dimensional Lipschitz-to-sup
-   interpolation yields \(W=O(R^{-7/5})\), uniformly in phase, hence
+2. The first-order tail gives angular Lipschitz control, while the
+   existing log-annular \(H^{-1}\)-to-\(L^\infty\) time-modulus lemma
+   gives \(1/5\)-Hölder control in phase. A time window of width
+   \(A_R^5\) and an angular disk of area \(A_R^2\) around a maximum
+   have combined measure \(O(A_R^7)\); the \(L^2\) trace bound then
+   gives \(A_R=O(R^{-2/9})\), hence \(W=O(R^{-11/9})\) and
    \(W\in L^\infty_sL^3_y\).
-3. The canonical pressure has the corresponding \(O(R^{-12/5})\)
-   tail. The reconstructed physical solution has local finite energy,
+3. The canonical pressure has the corresponding \(O(R^{-20/9})\)
+   tail, which lies in \(L^{3/2}\). The reconstructed physical
+   solution has local finite energy,
    \(u\in L^\infty_tL^3_x\), and \(p\in L^{3/2}_{\rm loc}\).
    Extending it by zero across \(T\) gives a distributional local
    finite-energy solution to which the local endpoint theorem of
