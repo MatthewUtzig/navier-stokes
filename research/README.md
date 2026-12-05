@@ -571,3 +571,8 @@ These are coefficient-level ODE and finite-dimensional evolution lemmas. Their a
 
 - [Exponential profile-error to critical-observable accumulation](DSS_EXPONENTIAL_PROFILE_DEFECT_TO_CRITICAL_NORM_20261205.md) gives an explicit sufficient condition: uniform boundedness plus exponential convergence in the relevant profile norm makes the powered observable defect integrable, with error at most `a K^(a-1) C exp(-delta s0)/delta`. Proving the PDE provides that decay remains open.
 - Exact-rational regression: `check_dss_exponential_profile_defect.py` checks the bounded-interval power inequality and integrated prefactor; it does not establish a PDE stability estimate.
+
+
+## Parity closure of the DSS velocity recurrence
+- [Parity closure of the velocity-coefficient recurrence](DSS_PARITY_CLOSURE_OF_VELOCITY_RECURRENCE_20261205.md) derives the inversion-parity rules for the projected similarity recurrence. It explains why the leading even U is admissible at the first projected order because Delta U = 2 grad(z/r^3) is a pure gradient, then shows the prescribed even/odd U+sum a_k V_k pattern fails at the next order because the even U-V_1 solenoidal interaction has nonzero curl.
+- Exact-rational checker: check_dss_parity_recurrence.py; it verifies the leading gradient identity, harmonicity, and first-order curl witness. The conclusion excludes only the stated single-parity tail; mixed-parity coefficient families remain open.
