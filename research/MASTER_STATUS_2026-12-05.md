@@ -65,3 +65,21 @@ PR status is time-sensitive; inspect live GitHub state before relying on this li
 5. Obtain the actual Appendix B certificate and complete the independent verifier audit.
 6. Validate and publish the staged Q5 interpolation and interval-reference contributions through reviewed PRs.
 7. Publish the master task ledger and proof dependency graph so future branch chats have one canonical coordination source.
+
+
+## Late Q5 addendum — 2026-12-05, after 21:55 UTC
+
+- Added the general covariance evolution identity for \(\partial_t f+\nabla\cdot(Uf)=\nu\Delta f+R\), including the centroid and unnormalized covariance equations.
+- Derived the affine determinant clock \((\log\det S)'=2\operatorname{tr}B+2\nu M\operatorname{tr}(S^{-1})+\operatorname{tr}(S^{-1}R_2)\).
+- For the Q5 power equation, retained the lifted drift divergence and the negative-semidefinite gradient sink in \(R_2\). The exact lifted equation must be checked before substituting the p=4 moment identity.
+- Exact-rational diagonal affine sanity check staged. Pure trace-free affine inviscid strain preserves covariance determinant; diffusion increases it. This confirms the static affine interpolation floor alone does not produce blow-up.
+- New note: Q5_COVARIANCE_EVOLUTION_IDENTITY_R5_20261205.md and checker: check_q5_covariance_evolution_identity.py. Scratch publication only; GitHub status unconfirmed.
+
+
+## DSS proof-audit addendum — 2026-12-05
+
+- Added the exact type-I similarity-time conversion for s=-log(T-t) versus eta=-1/2 log(T-t), including derivative, measure, and period factors.
+- Derived the standard self-similar Navier-Stokes profile equation under the s convention and its eta form.
+- Proved an a.e.-to-every-phase liminf lemma under a common equicontinuity modulus, and supplied a continuous counterexample showing Fatou/a.e. convergence alone is insufficient.
+- This directly addresses the open review issues in PR #491, but the actual branch's time variable and the required uniform energy modulus must still be mapped and verified.
+- New files: DSS_SIMILARITY_TIME_PHASE_UNIFORMITY_LEMMA_20261205.md and check_dss_similarity_time_phase_lemma.py. Scratch publication only; GitHub status unconfirmed.

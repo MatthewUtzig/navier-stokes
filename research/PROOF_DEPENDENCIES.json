@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "objective": "Rigorous finite-time breakdown for an actual smooth, divergence-free, finite-energy solution of the unforced 3D incompressible Navier-Stokes equations.",
-  "note": "Alternative proof routes are shown separately. No route is complete at this checkpoint.",
+  "note": "Alternative proof routes are shown separately. No route is complete at this checkpoint. Necessary profile exclusions do not construct a profile.",
   "routes": [
     {
       "id": "AB-certificate",
@@ -48,12 +48,56 @@
       ]
     },
     {
+      "id": "DSS-zero-trace-exclusion",
+      "priority": "P0",
+      "nodes": [
+        {
+          "id": "similarity_time_convention_consistency",
+          "status": "partial"
+        },
+        {
+          "id": "a.e.-to-every-phase_equicontinuity_lemma",
+          "status": "derived_conditional"
+        },
+        {
+          "id": "uniform_phase_modulus_for_actual_energy",
+          "status": "unproved"
+        },
+        {
+          "id": "zero_trace_ESS_exclusion",
+          "status": "conditional_open_PR_491"
+        },
+        {
+          "id": "nonzero_trace_necessary_condition",
+          "status": "conditional"
+        }
+      ],
+      "edges": [
+        [
+          "similarity_time_convention_consistency",
+          "zero_trace_ESS_exclusion"
+        ],
+        [
+          "a.e.-to-every-phase_equicontinuity_lemma",
+          "zero_trace_ESS_exclusion"
+        ],
+        [
+          "uniform_phase_modulus_for_actual_energy",
+          "zero_trace_ESS_exclusion"
+        ],
+        [
+          "zero_trace_ESS_exclusion",
+          "nonzero_trace_necessary_condition"
+        ]
+      ]
+    },
+    {
       "id": "DSS-profile",
       "priority": "P0",
       "nodes": [
         {
           "id": "nonzero_exact_profile_existence",
-          "status": "conditional"
+          "status": "unproved"
         },
         {
           "id": "pressure_reconstruction",
@@ -120,6 +164,10 @@
           "status": "partial"
         },
         {
+          "id": "covariance_determinant_clock",
+          "status": "derived_conditional"
+        },
+        {
           "id": "pressure_sign_closure",
           "status": "unproved"
         },
@@ -139,6 +187,10 @@
         ],
         [
           "radial_axial_moment_control",
+          "covariance_determinant_clock"
+        ],
+        [
+          "covariance_determinant_clock",
           "pressure_sign_closure"
         ],
         [

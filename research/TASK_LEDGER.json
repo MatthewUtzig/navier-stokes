@@ -48,9 +48,10 @@
     {
       "id": "NS-08",
       "priority": "P0",
-      "title": "Close DSS zero-trace ESS exclusion with consistent time coordinate",
+      "title": "Close DSS zero-trace ESS exclusion with consistent time coordinate and phase-uniformity proof",
       "status": "in_progress_review",
-      "pr": 491
+      "pr": 491,
+      "notes": "Similarity-time normalization and a.e.-to-every-phase equicontinuity lemma staged; actual PR variable mapping and uniform modulus remain to be checked."
     },
     {
       "id": "NS-09",
@@ -69,7 +70,7 @@
       "priority": "P1",
       "title": "Close Q5 moving-core mass, pressure, and Riccati/Fisher feedback",
       "status": "in_progress_model_side",
-      "notes": "Sharp anisotropic, affine-covariant, and covariance-ellipsoid localized moment floors staged; PDE feedback remains open."
+      "notes": "Sharp anisotropic, affine-covariant, covariance-ellipsoid localized, and Schur-complement cross-covariance floors staged; general covariance evolution and determinant-clock identity staged. Actual lifted Q5 source/gradient covariance bounds and PDE feedback remain open."
     },
     {
       "id": "NS-12",
@@ -87,6 +88,12 @@
       "id": "NS-14",
       "priority": "P0",
       "title": "Publish canonical master instructions, task ledger, and proof dependency graph",
+      "status": "staged_unpublished"
+    },
+    {
+      "id": "NS-15",
+      "priority": "P0",
+      "title": "Audit DSS logarithmic-time normalization and phase-uniformity step",
       "status": "staged_unpublished"
     }
   ],
