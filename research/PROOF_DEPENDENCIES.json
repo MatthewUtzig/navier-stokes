@@ -314,6 +314,74 @@
           "weak_profile_existence"
         ]
       ]
+    },
+    {
+      "id": "DSS-weak-profile-Caccioppoli",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "weak_profile_existence",
+          "status": "unproved"
+        },
+        {
+          "id": "K_method_Lorentz_norm_convention",
+          "status": "fixed_PR758"
+        },
+        {
+          "id": "tensor_double_Riesz_operator_norm",
+          "status": "conditional_upper_117_over_4_PR758"
+        },
+        {
+          "id": "pressure_product_norm_compatibility",
+          "status": "pending_normalization_match"
+        },
+        {
+          "id": "Sobolev_absorbed_Caccioppoli_energy",
+          "status": "corrected_factor_two_PR757"
+        },
+        {
+          "id": "trajectory_to_profile_L32_tracking",
+          "status": "unproved"
+        },
+        {
+          "id": "Caccioppoli_BKM_transfer",
+          "status": "conditional_PR750_PR757"
+        },
+        {
+          "id": "finite_time_breakdown",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "K_method_Lorentz_norm_convention",
+          "tensor_double_Riesz_operator_norm"
+        ],
+        [
+          "tensor_double_Riesz_operator_norm",
+          "pressure_product_norm_compatibility"
+        ],
+        [
+          "weak_profile_existence",
+          "pressure_product_norm_compatibility"
+        ],
+        [
+          "pressure_product_norm_compatibility",
+          "Caccioppoli_BKM_transfer"
+        ],
+        [
+          "Sobolev_absorbed_Caccioppoli_energy",
+          "Caccioppoli_BKM_transfer"
+        ],
+        [
+          "trajectory_to_profile_L32_tracking",
+          "Caccioppoli_BKM_transfer"
+        ],
+        [
+          "Caccioppoli_BKM_transfer",
+          "finite_time_breakdown"
+        ]
+      ]
     }
   ],
   "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."

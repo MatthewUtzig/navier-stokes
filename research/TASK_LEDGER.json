@@ -139,6 +139,26 @@
       "base_sha": "6e1569bddadf68dfe700000ad8cd8ea1f0eb17c7",
       "notes": "PR 757 records the corrected one-half gradient coefficient and exact-rational absorption budget. The qualitative L(3,2) to BKM limit remains conditional; this is not a blow-up theorem.",
       "pr": 757
+    },
+    {
+      "id": "NS-19",
+      "priority": "P1",
+      "title": "Bounded-rate approximation of the Q5 two-endpoint Riccati extremizer",
+      "status": "in_progress_review",
+      "pr": 759,
+      "branch": "research/NS-19-q5-two-endpoint-bounded-rate-20261205",
+      "base_sha": "2a8dcf3e3bf361819d534b6035e6efe39e10289a",
+      "notes": "PR 759 adds the bounded-rate two-endpoint approximation; scalar-control regularization only, no PDE feedback closure."
+    },
+    {
+      "id": "NS-20",
+      "priority": "P1",
+      "title": "Bound the weak-profile tensor double-Riesz pressure operator in Lorentz space",
+      "status": "merged_R1",
+      "branch": "research/lorentz-riesz-pressure-constant-20261205-gpt62",
+      "base_sha": "3f3febf090f8818756560fc24b22b38c390fd3f0",
+      "pr": 758,
+      "notes": "PR 758 derives C_T <= 117/4 for the explicitly K-normalized L(3/2,2) and Frobenius tensor norm, from the exact directional Riesz Lp norms and real interpolation. This is an operator receipt only: the parent Lorentz pressure-product estimate must use the same norm convention or include norm-equivalence factors. PR 757 independently corrects the Caccioppoli absorption factor; the corrected pressure coefficient is bounded by 936 P C_phi M. No profile existence or blow-up theorem is proved."
     }
   ],
   "evidence_levels": [

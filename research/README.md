@@ -749,3 +749,11 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [Half-period rotation doubles the DSS critical-\(L^3\) shell density](DSS_HALF_PERIOD_ROTATION_DOUBLES_L3_SHELL_DENSITY.md) uses the exact \(\pi/19\) half-period screw symmetry to halve the log-shell spacing and double the explicit lower-bound coefficient. It remains conditional on profile existence, positive trace, far-field control, and the stated tracking estimate.
 - Exact-rational regression: check_dss_half_period_rotation_l3_shell_density.py; run python3 -B -W error research/check_dss_half_period_rotation_l3_shell_density.py. It checks algebraic constants and exponents, not the PDE hypotheses or numerical certificate.
 - The candidate-class strict positivity \(L_{\rm av}>0\) is supplied conditionally by the zero-trace/ESS exclusion audit (DSS_ZERO_TRACE_EXCLUSION_SUITABLE_WEAK_ESS_20261205.md). The identity-period note uses \(L_{\rm av}\); the fixed-phase and relative-\(H^{-1}\) notes use \(L_{\rm int}=P L_{\rm av}\). These results do not verify the missing numerical certificate or independently establish the full blow-up claim.
+
+
+## Q5 bounded-rate two-endpoint regularization — 2026-12-05
+
+- [Bounded-rate approximation of the two-endpoint Riccati extremizer](Q5_TWO_ENDPOINT_BOUNDED_RATE_REGULARIZATION_20261205.md) replaces the relaxed endpoint atoms \(m_0\delta_0+b\delta_T\) by two disjoint \(L^\infty\)-bounded pulses with exactly the same total debt. It proves \(m_L(T)=-b+\kappa(m_0^3+b^3)/(3L)+O(L^{-2})\), with a first-order coefficient independent of \(T\).
+- [High-precision pulse regression](check_q5_two_endpoint_bounded_rate.py) compares the hyperbolic-tangent formula with an independent linearized \(2\times2\) hyperbolic-flow formula and checks the asymptotic under Python normal, -O, and -OO.
+- Run: python3 -B -W error research/check_q5_two_endpoint_bounded_rate.py.
+- This complements merged PR #737's measure-valued endpoint extremizer and merged PR #749's bounded-rate approximation for \(0<D<m_0\). It does not prove fixed-cap optimality or the missing Q5 Navier–Stokes observable/debt inequality.
