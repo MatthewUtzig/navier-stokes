@@ -316,3 +316,7 @@ Run the regression with:
 ## Exponential physical-time measure floor for DSS L3 windows
 - [Exponential physical-time measure floor for DSS L3 blow-up windows](DSS_PHYSICAL_L3_WINDOW_MEASURE_FLOOR_20261205.md) converts the similarity phase-set measure into an exponential physical-time lower bound and an exact-rational enclosure. It corrects the reversed e^-x inequality; no polynomial 1/n duration claim is made.
 - Exact-rational checker: `check_dss_physical_l3_window_measure.py`.
+
+## Endpoint uniform-integrability criterion for DSS L3 tracking
+- [Endpoint uniform-integrability criterion for DSS critical-L3 phase overlap](DSS_L3_ENDPOINT_UNIFORM_INTEGRABILITY.md) weakens the bounded `L^q_t H^1_x`, `q>3`, tracking hypothesis to uniform integrability of the cubic local-H1 envelope. It supplies an explicit tail-modulus inequality, recovers the previous power-moment rate, and shows why a bounded cubic moment without uniform integrability is insufficient.
+- Exact-rational checker: `check_dss_l3_endpoint_uniform_integrability.py`. Scalar checks only; the PDE derivation of uniform integrability remains open.
