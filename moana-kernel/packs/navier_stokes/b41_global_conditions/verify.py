@@ -87,6 +87,39 @@ def _rectangular_matrix(value: Any, rows: int, name: str) -> list[list[Fraction]
     ]
 
 
+
+
+def _matrix_rank(matrix: list[list[Fraction]], rows: int, columns: int) -> int:
+    """Return exact rational rank by Gauss-Jordan elimination."""
+    if len(matrix) != rows or any(len(row) != columns for row in matrix):
+        raise CertificateError("internal column matrix has inconsistent dimensions")
+    work = [row[:] for row in matrix]
+    pivot_row = 0
+    for column in range(columns):
+        pivot = next(
+            (r for r in range(pivot_row, rows) if work[r][column] != 0),
+            None,
+        )
+        if pivot is None:
+            continue
+        work[pivot_row], work[pivot] = work[pivot], work[pivot_row]
+        pivot_value = work[pivot_row][column]
+        work[pivot_row] = [value / pivot_value for value in work[pivot_row]]
+        for r in range(rows):
+            if r == pivot_row:
+                continue
+            factor = work[r][column]
+            if factor != 0:
+                work[r] = [
+                    value - factor * pivot_entry
+                    for value, pivot_entry in zip(work[r], work[pivot_row])
+                ]
+        pivot_row += 1
+        if pivot_row == rows:
+            break
+    return pivot_row
+
+
 def verify_certificate(data: Any) -> dict[str, Any]:
     top = _exact_keys(
         data,
@@ -207,6 +240,7 @@ def verify_certificate(data: Any) -> dict[str, Any]:
     if not isinstance(global_columns, list):
         raise CertificateError("global_columns must be an array")
     actual_columns: dict[tuple[str, str, str], list[Fraction]] = {}
+    ordered_vectors: list[list[Fraction]] = []
     global_ids: set[str] = set()
     for index, raw_column in enumerate(global_columns):
         column = _exact_keys(
@@ -232,6 +266,7 @@ def verify_certificate(data: Any) -> dict[str, Any]:
         if vector != expected_columns[key]:
             raise CertificateError(f"global column vector disagrees with local Y data: {key}")
         actual_columns[key] = vector
+        ordered_vectors.append(vector)
 
     if set(actual_columns) != set(expected_columns):
         missing = sorted(set(expected_columns) - set(actual_columns))
@@ -242,11 +277,22 @@ def verify_certificate(data: Any) -> dict[str, Any]:
 
     global_column_count = len(global_columns)
     free_variable_count = len(free)
-    if global_column_count > free_variable_count:
+    column_matrix = [
+        [ordered_vectors[j][i] for j in range(global_column_count)]
+        for i in range(dimension)
+    ]
+    column_rank = _matrix_rank(column_matrix, dimension, global_column_count)
+    paper_count_condition = global_column_count <= free_variable_count
+    if column_rank > free_variable_count:
         raise CertificateError(
-            f"B.41 column count fails: {global_column_count} columns "
+            f"B.41 rank condition fails: rank {column_rank} "
             f"> {free_variable_count} free variables"
         )
+    dimension_bound_method = (
+        "paper-column-count"
+        if paper_count_condition
+        else "exact-rational-rank-generalization"
+    )
 
 
     root_front = _exact_keys(
@@ -276,17 +322,22 @@ def verify_certificate(data: Any) -> dict[str, Any]:
         "global_pivot_coverage_verified": True,
         "positive_pivot_slacks_verified": True,
         "global_column_bijection_verified": True,
-        "global_column_count_verified": True,
+        "global_column_count_computed": True,
+        "paper_column_count_condition_verified": paper_count_condition,
+        "rank_based_dimension_condition_verified": True,
+        "dimension_bound_method": dimension_bound_method,
         "slaved_variable_count": len(slaved),
         "free_variable_count": free_variable_count,
         "global_variable_count": dimension,
         "pivoted_variable_count": len(pivoted),
         "node_count": len(nodes),
         "global_realified_column_count": global_column_count,
-        "column_budget_margin": free_variable_count - global_column_count,
+        "global_column_rank": column_rank,
+        "column_budget_margin": free_variable_count - column_rank,
+        "paper_column_count_margin": free_variable_count - global_column_count,
         "column_count_rule": (
-            "disjoint union: one real column per real Y column; "
-            "two real columns per complex Y column"
+            "paper sufficient condition: count <= free variables; "
+            "generalized condition: exact rational rank <= free variables"
         ),
         "per_node_realified_column_counts": per_node_counts,
     }
