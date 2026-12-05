@@ -58,3 +58,17 @@ These observations were collected with low-priority, single-CPU local commands. 
 The existing Alpöge–Buckmaster audit in this worktree confirms that the upstream paper is a concrete unforced blow-up program, but its load-bearing numerical certificate is absent from the public repository snapshot. The paper's printed digest is not a complete release contract: the hash algorithm, canonical serialization/bytes, and covered file list are unspecified. The independent Arb/FLINT verifier's green dummy-data tests do not verify that missing certificate, and its field-coverage matrix still has unverified obligations among the 15 CellSystemCondition requirements.
 
 The formal Lean package also does not encode every quantitative conclusion stated in the paper: the written smoothness, approximate-profile closeness, prescribed symmetries, blow-up rate, and similarity-variable convergence must be audited separately against the formal statements. No independent certificate verification or Clay resolution is established. The next high-value mathematical/reproducibility step is to obtain the actual certificate plus canonical hash/serialization specification, then close the field-by-field interval-verification matrix before treating the profile input as certified.
+
+
+## Second mathematical slice: quadratic Taylor cancellation
+
+Added DSS_PRESSURE_KERNEL_QUADRATIC_TAYLOR_CANCELLATION_20261205_GPT62.md and an exact-rational angular-moment checker. The derivative of the Newtonian Hessian kernel is odd and homogeneous of degree -4. Its zeroth and second moments vanish by parity; its first moment vanishes by the already-established exact second/fourth spherical-moment identity. Consequently the kernel annihilates every Taylor polynomial of degree at most two on a centered spherical annulus.
+
+For a scalar component f in C^3 on the corresponding ball, with M3 = sup ||D^3 f||_op, the annular remainder obeys the explicit componentwise bound
+\[
+\left|\int_{a<|z|<b}H_{ijk}(z)f(x-z)\,dz\right|
+\le 2M_3(b^2-a^2).
+\]
+The new checker uses exact rational sphere moments and enumerates 27 zeroth-moment, 81 first-moment, and 243 second-moment index combinations. It completed successfully on one pinned CPU at low priority.
+
+This is a conditional local pressure-kernel estimate. It only improves the usable remainder if the actual DSS profile supplies favorable third-derivative bounds; the bound grows like M3*b^2 and is not itself a far-field decay improvement. The distributional contact term at the origin remains separate.
