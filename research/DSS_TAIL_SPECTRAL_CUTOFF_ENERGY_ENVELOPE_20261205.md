@@ -1,6 +1,6 @@
 # Sharp Sobolev-envelope bounds for the DSS leading-tail cutoff cost
-**Date:** 2026-12-05 20:05 UTC  
-**Parent:** `DSS_HOMOGENEOUS_TAIL_EXPLICIT_ANGULAR_CORRECTION_20261205.md`  
+**Date:** 2026-12-05 20:05 UTC
+**Parent:** `DSS_HOMOGENEOUS_TAIL_EXPLICIT_ANGULAR_CORRECTION_20261205.md`
 **Status:** exact consequence of the spherical-harmonic cutoff identity; no actual profile coefficients assumed.
 
 ## 1. Starting identity
