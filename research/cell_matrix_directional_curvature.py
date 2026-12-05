@@ -32,7 +32,10 @@ def upper_curvature(p, dimension, box, axis):
 
 def verify(data):
     require(type(data) is dict and data.get("schema")==SCHEMA,"invalid schema")
-    d,p,threshold,depth_cap,cap = parse(dict(data,schema=BASE))
+    return verify_parsed(*parse(dict(data,schema=BASE)))
+
+def verify_parsed(d,p,threshold,depth_cap,cap):
+    """Internal exact arithmetic routine; public JSON validation stays in verify."""
     todo = [((F(0),F(1),F(0),F(1)),0)]
     visited,leaves,unknown = 0,0,0
     result = {"upstream_mapping_verified":False,"full_certificate_verified":False}
