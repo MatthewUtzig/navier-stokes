@@ -71,10 +71,13 @@ new proof of the final Navier-Stokes assertion.
 
 ## Remaining formal boundary
 
-The current `lean/CellLayerChallenge.lean` has explicit `sorry`
-placeholders in all three final implications from CellSystemCondition
-(space, torus, and their conjunction). Even an authenticated candidate
-that passes every numerical predicate does not by itself close those
-Lean theorem bodies. This checker narrows one local correspondence
-problem; the actual data, proof linkage and sorry-free final reduction
-remain separate requirements.
+The challenge file and CellLayerTheorems intentionally contain sorry
+placeholders, as explained by lean/README.md. The actual solution
+route in lean/Solution.lean invokes the composed space theorem in
+Breakdown/CellReduction/CellLayerBreakdownClosed.lean and the torus
+and combined theorems in Breakdown/CertTorus/CertificateCorollary.lean.
+The existence of those proof bodies is not a fresh successful Lean
+build or axiom audit. The numerical certificate data, correspondence
+proofs, and clean validation of the Solution route remain separate
+requirements. The intentional challenge placeholders are not by
+themselves unresolved proof obligations of Solution.
