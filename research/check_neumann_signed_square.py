@@ -24,11 +24,28 @@ def interval_square(a):
 
 
 def square(R):
-    """Enclose R*R, keeping signs until after summation."""
+    """Exact entrywise hull of R*R over an independent interval-entry box.
+
+    The two off-diagonal terms k=i and k=j share R_ij. Factor
+    them before interval evaluation; all remaining factor groups
+    involve disjoint entries. Diagonal self-products use squares.
+    """
     n = len(R)
-    return [[sum((interval_square(R[i][k]) if i == j == k
-                  else R[i][k].multiply(R[k][j]) for k in range(n)), I(F(0)))
-             for j in range(n)] for i in range(n)]
+    P = []
+    for i in range(n):
+        row = []
+        for j in range(n):
+            if i == j:
+                a = interval_square(R[i][i])
+                a += sum((R[i][k].multiply(R[k][i]) for k in range(n)
+                          if k != i), I(F(0)))
+            else:
+                a = R[i][j].multiply(R[i][i] + R[j][j])
+                a += sum((R[i][k].multiply(R[k][j]) for k in range(n)
+                          if k != i and k != j), I(F(0)))
+            row.append(a)
+        P.append(row)
+    return P
 
 
 def abs_matrix(A):
@@ -108,8 +125,9 @@ class Tests(unittest.TestCase):
         self.assertEqual(BASE.verify_certificate(c)["status"],"inconclusive")
         r = verify(c)
         bound = r["selected"]["inverse_norm_inf_upper"]
+        self.assertEqual(r["selected"]["square_q"],F(301,5000))
         self.assertGreater(bound,3)
-        self.assertLess(bound,F(7,2))
+        self.assertLess(bound,F(3683,1150))
         for da,db,dc,dd in itertools.product([-e,F(0),e], repeat=4):
             a,b,c_,d = da,-1+db,1+dc,2+dd
             det = a*d-b*c_
@@ -123,6 +141,26 @@ class Tests(unittest.TestCase):
     def test_square_crosses_zero(self):
         r = interval_square(I(F(-2),F(1)))
         self.assertEqual((r.lo,r.hi),(0,4))
+
+    def test_exact_entrywise_hull_three_by_three(self):
+        R = [[I(F(-1),F(2)), I(F(1),F(3)), I(F(-2),F(0))],
+             [I(F(-3),F(-1)), I(F(-2),F(1)), I(F(0),F(2))],
+             [I(F(1),F(2)), I(F(-1),F(1)), I(F(-1),F(3))]]
+        choices = []
+        for i in range(3):
+            for j in range(3):
+                a = R[i][j]
+                choices.append([a.lo,a.hi] + ([F(0)] if i==j and a.lo<0<a.hi else []))
+        values = [[[] for j in range(3)] for i in range(3)]
+        for v in itertools.product(*choices):
+            for i in range(3):
+                for j in range(3):
+                    values[i][j].append(sum(v[3*i+k]*v[3*k+j] for k in range(3)))
+        P = square(R)
+        for i in range(3):
+            for j in range(3):
+                self.assertEqual((P[i][j].lo,P[i][j].hi),
+                                 (min(values[i][j]),max(values[i][j])))
 
     def test_original_certificate_retained(self):
         c = BASE.example_certificate()

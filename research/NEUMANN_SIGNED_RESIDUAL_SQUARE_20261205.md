@@ -63,3 +63,32 @@ was obtained, evidence hashes, any required paper theorem correspondence,
 nor a true numerical blow-up certificate. Failure is inconclusive.
 The arithmetic cost is cubic in the bounded matrix dimension; no numerical
 optimization, floating point, or distributed worker execution is needed.
+
+## Follow-up: exact entrywise hull of the squared residual
+
+The original independent-product enclosure can be sharpened without any
+extra matrix products. For i != j, group the shared variable R_ij:
+
+    (R^2)_ij = R_ij (R_ii + R_jj) + sum_(k != i,j) R_ik R_kj.
+
+For i=j, use
+
+    (R^2)_ii = R_ii^2 + sum_(k != i) R_ik R_ki.
+
+For each fixed output entry the displayed groups involve disjoint sets of
+independent input entries. Each group has an exact interval range: ordinary
+interval sum and product for distinct factors, scalar square for repeated
+factors. Since the groups are independent, their ranges add exactly.
+Therefore these formulas give the tight entrywise interval hull over the
+independent residual-entry box. They need not be tight over the original
+V-box, whose residual entries can be correlated, and simultaneous extrema
+of different output entries need not be attainable.
+
+Grouping is never worse than expanding the k=i and k=j products and
+adding independent intervals, by interval inclusion. In the radius-1/100
+nilpotent example, the absolute diagonal square bounds are 1/25 and
+the off-diagonal bounds are 101/5000. The contraction drops from 2/25 to
+301/5000. The previous 81 sample checks remain, and an additional 3x3
+exact-rational test enumerates 1728 endpoint/diagonal-zero choices to
+verify all nine predicted extrema. This improves the same certificate
+without changing its hypotheses or adding fleet computation.
