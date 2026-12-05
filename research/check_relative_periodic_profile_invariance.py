@@ -2,8 +2,9 @@
 """Exact Fourier checks for relative-periodic profile covariance.
 
 All Fourier coefficients are Gaussian rationals. The script verifies spatial
-identities and rotation covariance on a manufactured periodic field; it is
-not a Navier-Stokes solver or a proof of profile existence.
+identities and full orthogonal covariance (including reflections) on a
+manufactured periodic field. It is not a Navier-Stokes solver or a proof
+of profile existence.
 """
 from fractions import Fraction as F
 
@@ -108,12 +109,12 @@ def determinant(q: Matrix) -> int:
     )
 
 
-def check_proper_rotation(q: Matrix) -> None:
+def check_orthogonal_isometry(q: Matrix) -> None:
     for i in range(3):
         for j in range(3):
             dot = sum(q[k][i] * q[k][j] for k in range(3))
             assert dot == (1 if i == j else 0)
-    assert determinant(q) == 1
+    assert determinant(q) in (-1, 1)
 
 
 def divergence(w: list[Poly]) -> Poly:
@@ -262,8 +263,8 @@ def check_spatial_identities(w: list[Poly]) -> None:
     assert vorticity_gradient_norm_sq(w) == laplacian_norm_sq(w) == F(7, 2)
 
 
-def check_rotation_covariance(w: list[Poly], q: Matrix) -> None:
-    check_proper_rotation(q)
+def check_orthogonal_covariance(w: list[Poly], q: Matrix) -> None:
+    check_orthogonal_isometry(q)
     omega = curl(w)
     strain = strain_matrix(w)
     rotated = vector_transform(w, q)
@@ -271,7 +272,11 @@ def check_rotation_covariance(w: list[Poly], q: Matrix) -> None:
     rotated_strain = strain_matrix(rotated)
 
     assert divergence(rotated) == {}
-    assert rotated_omega == vector_transform(omega, q)
+    # Vorticity is an axial vector: reflections contribute det(Q) = -1.
+    assert rotated_omega == [
+        pscale(value, F(determinant(q)))
+        for value in vector_transform(omega, q)
+    ]
     assert rotated_strain == matrix_transform(strain, q)
     assert convection(rotated) == vector_transform(convection(w), q)
     assert [plap(value) for value in rotated] == vector_transform(
@@ -296,12 +301,16 @@ def main() -> None:
     ]
     check_spatial_identities(w)
 
-    # Proper quarter-turns about z and x. The second also moves the field's
-    # original z-independent modes into z-dependent modes.
+    # Signed permutation matrices test two proper quarter-turns and a
+    # reflection. The reflection checks the axial-vector determinant sign.
     qz: Matrix = ((0, -1, 0), (1, 0, 0), (0, 0, 1))
     qx: Matrix = ((1, 0, 0), (0, 0, -1), (0, 1, 0))
-    check_rotation_covariance(w, qz)
-    check_rotation_covariance(w, qx)
+    reflection: Matrix = ((-1, 0, 0), (0, 1, 0), (0, 0, 1))
+    assert determinant(qz) == determinant(qx) == 1
+    assert determinant(reflection) == -1
+    check_orthogonal_covariance(w, qz)
+    check_orthogonal_covariance(w, qx)
+    check_orthogonal_covariance(w, reflection)
 
     print("mean vortex stretching:", pmean(vorticity_stretching(w)))
     print("mean gradient nonlinear term:", pmean(gradient_nonlinear(w)))
@@ -309,7 +318,7 @@ def main() -> None:
     print("mean |omega|^2 = mean |grad W|^2:", sum_means_of_squares(curl(w)))
     print("mean |grad omega|^2 = mean |Delta W|^2:",
           vorticity_gradient_norm_sq(w))
-    print("PASS: exact Fourier identities and SO(3) covariance")
+    print("PASS: exact Fourier identities and O(3) covariance, including reflection sign")
 
 
 if __name__ == "__main__":
