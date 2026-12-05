@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:moana:x24-fleet-roster-v1",
+  "title": "Moana X48 hub and four X24 workers roster",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "canonical_roster_approved",
+    "hub",
+    "workers",
+    "network",
+    "policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "moana-x24-fleet-v1"
+    },
+    "canonical_roster_approved": {
+      "type": "boolean"
+    },
+    "hub": {
+      "$ref": "#/$defs/hub"
+    },
+    "workers": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/worker"
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transport",
+        "private_route_verified",
+        "bulk_sync_public_egress",
+        "same_vpc_required",
+        "same_az_required"
+      ],
+      "properties": {
+        "transport": {
+          "enum": [
+            "private-vpc",
+            "public-internet",
+            "other"
+          ]
+        },
+        "private_route_verified": {
+          "type": "boolean"
+        },
+        "bulk_sync_public_egress": {
+          "type": "boolean"
+        },
+        "same_vpc_required": {
+          "type": "boolean"
+        },
+        "same_az_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_cpu_psi_avg10",
+        "max_memory_psi_avg10",
+        "max_io_psi_avg10",
+        "max_load_per_vcpu",
+        "max_d_state_processes",
+        "min_available_memory_mib",
+        "min_scratch_free_mib",
+        "max_probe_age_seconds"
+      ],
+      "properties": {
+        "max_cpu_psi_avg10": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "max_memory_psi_avg10": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "max_io_psi_avg10": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "max_load_per_vcpu": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.75
+        },
+        "max_d_state_processes": {
+          "const": 0
+        },
+        "min_available_memory_mib": {
+          "type": "integer",
+          "minimum": 1024
+        },
+        "min_scratch_free_mib": {
+          "type": "integer",
+          "minimum": 2048
+        },
+        "max_probe_age_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hub": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device_id",
+        "role",
+        "private_ipv4",
+        "vpc_id",
+        "availability_zone",
+        "architecture",
+        "max_cpu_threads",
+        "max_concurrency"
+      ],
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "private_ipv4": {
+          "type": "string",
+          "format": "ipv4"
+        },
+        "vpc_id": {
+          "type": "string",
+          "pattern": "^vpc-[0-9a-f]{8,17}$"
+        },
+        "availability_zone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "architecture": {
+          "enum": [
+            "aarch64",
+            "arm64",
+            "x86_64",
+            "amd64"
+          ]
+        },
+        "max_cpu_threads": {
+          "const": 1
+        },
+        "max_concurrency": {
+          "const": 1
+        },
+        "role": {
+          "const": "x48-hub"
+        }
+      }
+    },
+    "worker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device_id",
+        "role",
+        "private_ipv4",
+        "vpc_id",
+        "availability_zone",
+        "architecture",
+        "max_cpu_threads",
+        "max_concurrency"
+      ],
+      "properties": {
+        "device_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "private_ipv4": {
+          "type": "string",
+          "format": "ipv4"
+        },
+        "vpc_id": {
+          "type": "string",
+          "pattern": "^vpc-[0-9a-f]{8,17}$"
+        },
+        "availability_zone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "architecture": {
+          "enum": [
+            "aarch64",
+            "arm64",
+            "x86_64",
+            "amd64"
+          ]
+        },
+        "max_cpu_threads": {
+          "const": 1
+        },
+        "max_concurrency": {
+          "const": 1
+        },
+        "role": {
+          "const": "x24-worker"
+        }
+      }
+    }
+  }
+}

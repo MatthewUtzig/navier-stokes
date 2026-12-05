@@ -216,3 +216,13 @@ raw column-count condition, it computes the exact rational rank of the global
 column matrix and checks the weaker sufficient dimension condition
 `rank(Y) <= |B|`. This rank generalization is not yet connected to a Lean
 theorem; the current `PassesPivotCount` development still uses the raw count.
+
+
+## X48/X24 worker-fleet admission
+
+`fleet_admission.py` adds a fail-closed preflight for one X48 hub and exactly
+four X24 workers. It requires a manually approved canonical roster, verified
+private-VPC routing, same-VPC/same-AZ placement, no public bulk egress, fresh
+health probes, CPU/memory/I/O PSI limits, zero D-state processes, adequate
+memory/scratch, and one thread/job per worker. It is a validator only: it
+never dispatches or starts remote work. See `FLEET_ADMISSION.md`.
