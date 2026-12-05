@@ -3,7 +3,12 @@ import math
 import unittest
 from pathlib import Path
 
-from moana_admission import evaluate_worker, plan_dispatch
+from moana_admission import (
+    evaluate_worker,
+    plan_dispatch,
+    plan_fleet_dispatch,
+    validate_fleet_topology,
+)
 
 
 POLICY_PATH = Path(__file__).with_name("moana-kernel-policy.example.json")
@@ -38,11 +43,66 @@ def ready_worker(worker_id="w1", load=0.25):
     }
 
 
+def ready_coordinator():
+    return {
+        "worker_id": "canonical-x48",
+        "role": "x48-coordinator",
+        "registered": True,
+        "identity_attestation_verified": True,
+        "signed_heartbeat_verified": True,
+        "private_application_handshake": True,
+        "x48_x24_private_route_verified": True,
+        "transfer_cost_path_verified": True,
+        "public_nat_fallback_excluded": True,
+        "public_route_used": False,
+        "vpc_id": "vpc-x48",
+    }
+
+
+def ready_fleet_workers():
+    workers = []
+    for index in range(1, 5):
+        worker = ready_worker(f"canonical-x24-{index:02d}", load=index / 10)
+        worker.update({
+            "role": "x24-worker",
+            "architecture": "aarch64",
+            "vpc_id": "vpc-x24",
+            "x24_mesh_route_verified": True,
+            "x48_x24_private_route_verified": True,
+            "public_nat_fallback_excluded": True,
+        })
+        workers.append(worker)
+    return workers
+
+
 class MoanaAdmissionTests(unittest.TestCase):
     def policy_enabled(self):
         policy = json.loads(json.dumps(POLICY))
         policy["deployment_state"]["dispatch_enabled"] = True
         policy["deployment_state"]["operator_approval"] = True
+        return policy
+
+    def fleet_policy_enabled(self):
+        policy = self.policy_enabled()
+        policy["topology"] = {
+            "coordinator_id": "canonical-x48",
+            "coordinator_role": "x48-coordinator",
+            "worker_role": "x24-worker",
+            "worker_architecture": "aarch64",
+            "required_worker_count": 4,
+            "required_worker_ids": [
+                "canonical-x24-01",
+                "canonical-x24-02",
+                "canonical-x24-03",
+                "canonical-x24-04",
+            ],
+            "roster_attestation_verified": True,
+            "require_same_worker_vpc": True,
+            "require_coordinator_separate_vpc": True,
+            "require_x24_mesh_route": True,
+            "require_x48_private_route": True,
+            "require_public_nat_fallback_excluded": True,
+        }
         return policy
 
     def test_ready_worker_is_admitted(self):
@@ -273,6 +333,150 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(decision["admitted"])
         self.assertIn("invalid_policy:allow_public_worker_hub_traffic", decision["blockers"])
         self.assertIn("public_route_not_excluded", decision["blockers"])
+
+
+    def test_example_policy_keeps_four_x24_dispatch_fail_closed(self):
+        plan = plan_fleet_dispatch(ready_coordinator(), ready_fleet_workers(), POLICY)
+        self.assertEqual(plan["assignments"], [])
+        self.assertEqual(plan["reason"], "topology_blocked")
+        self.assertIn("canonical_worker_roster_unverified", plan["topology"]["blockers"])
+        self.assertIn("worker_roster_attestation_not_verified", plan["topology"]["blockers"])
+
+    def test_validate_fleet_topology_returns_attested_roster_summary(self):
+        result = validate_fleet_topology(
+            ready_coordinator(), ready_fleet_workers(), self.fleet_policy_enabled()
+        )
+        self.assertTrue(result["verified"], result["blockers"])
+        self.assertEqual(result["coordinator_vpc_id"], "vpc-x48")
+        self.assertEqual(result["worker_vpc_ids"], ["vpc-x24"])
+        self.assertEqual(
+            result["worker_ids"],
+            [
+                "canonical-x24-01",
+                "canonical-x24-02",
+                "canonical-x24-03",
+                "canonical-x24-04",
+            ],
+        )
+
+    def test_four_attested_x24_workers_pass_topology_gate_but_initial_cap_two(self):
+        plan = plan_fleet_dispatch(
+            ready_coordinator(), ready_fleet_workers(), self.fleet_policy_enabled()
+        )
+        self.assertTrue(plan["topology"]["verified"], plan["topology"]["blockers"])
+        self.assertEqual(len(plan["eligible"]), 4)
+        self.assertEqual(
+            plan["assignments"],
+            ["canonical-x24-01", "canonical-x24-02"],
+        )
+        self.assertEqual(plan["parallel_cap"], 2)
+
+    def test_missing_fourth_canonical_worker_blocks_dispatch(self):
+        plan = plan_fleet_dispatch(
+            ready_coordinator(), ready_fleet_workers()[:3], self.fleet_policy_enabled()
+        )
+        self.assertEqual(plan["assignments"], [])
+        self.assertIn("worker_roster_incomplete", plan["topology"]["blockers"])
+        self.assertIn("canonical_worker_identity_missing", plan["topology"]["blockers"])
+
+    def test_unverified_host_alias_cannot_replace_canonical_fourth_worker(self):
+        workers = ready_fleet_workers()
+        extra = ready_worker("ip-10-75-48-125", load=0.4)
+        extra.update({
+            "role": "x24-worker",
+            "architecture": "aarch64",
+            "vpc_id": "vpc-x24",
+            "x24_mesh_route_verified": True,
+            "x48_x24_private_route_verified": True,
+            "public_nat_fallback_excluded": True,
+        })
+        workers[-1] = extra
+        plan = plan_fleet_dispatch(
+            ready_coordinator(), workers, self.fleet_policy_enabled()
+        )
+        self.assertEqual(plan["assignments"], [])
+        self.assertIn("unexpected_worker_identity", plan["topology"]["blockers"])
+        self.assertIn("canonical_worker_identity_missing", plan["topology"]["blockers"])
+
+    def test_x24_workers_must_share_one_vpc(self):
+        workers = ready_fleet_workers()
+        workers[-1]["vpc_id"] = "vpc-other"
+        plan = plan_fleet_dispatch(
+            ready_coordinator(), workers, self.fleet_policy_enabled()
+        )
+        self.assertIn("x24_workers_not_in_same_vpc", plan["topology"]["blockers"])
+        self.assertEqual(plan["assignments"], [])
+
+    def test_x48_coordinator_must_be_in_separate_vpc(self):
+        coordinator = ready_coordinator()
+        coordinator["vpc_id"] = "vpc-x24"
+        plan = plan_fleet_dispatch(
+            coordinator, ready_fleet_workers(), self.fleet_policy_enabled()
+        )
+        self.assertIn("coordinator_worker_vpc_not_separated", plan["topology"]["blockers"])
+        self.assertEqual(plan["assignments"], [])
+
+    def test_private_routes_and_no_public_nat_fallback_are_required(self):
+        workers = ready_fleet_workers()
+        workers[0]["x24_mesh_route_verified"] = False
+        workers[1]["x48_x24_private_route_verified"] = False
+        workers[2]["public_nat_fallback_excluded"] = False
+        plan = plan_fleet_dispatch(
+            ready_coordinator(), workers, self.fleet_policy_enabled()
+        )
+        self.assertIn("x24_mesh_route_not_verified", plan["topology"]["blockers"])
+        self.assertIn("x48_x24_private_route_not_verified", plan["topology"]["blockers"])
+        self.assertIn("public_nat_fallback_not_excluded", plan["topology"]["blockers"])
+        self.assertEqual(plan["assignments"], [])
+
+    def test_coordinator_identity_and_role_are_pinned(self):
+        coordinator = ready_coordinator()
+        coordinator["worker_id"] = "unverified-alias"
+        coordinator["role"] = "x24-worker"
+        plan = plan_fleet_dispatch(
+            coordinator, ready_fleet_workers(), self.fleet_policy_enabled()
+        )
+        self.assertIn("coordinator_identity_mismatch", plan["topology"]["blockers"])
+        self.assertIn("coordinator_role_mismatch", plan["topology"]["blockers"])
+        self.assertEqual(plan["assignments"], [])
+
+    def test_worker_role_and_architecture_are_pinned(self):
+        workers = ready_fleet_workers()
+        workers[0]["role"] = "coordinator"
+        workers[1]["architecture"] = "x86_64"
+        plan = plan_fleet_dispatch(
+            ready_coordinator(), workers, self.fleet_policy_enabled()
+        )
+        self.assertIn("worker_role_mismatch", plan["topology"]["blockers"])
+        self.assertIn("worker_architecture_mismatch", plan["topology"]["blockers"])
+        self.assertEqual(plan["assignments"], [])
+
+    def test_roster_attestation_is_mandatory(self):
+        policy = self.fleet_policy_enabled()
+        policy["topology"]["roster_attestation_verified"] = False
+        plan = plan_fleet_dispatch(ready_coordinator(), ready_fleet_workers(), policy)
+        self.assertIn("worker_roster_attestation_not_verified", plan["topology"]["blockers"])
+        self.assertEqual(plan["assignments"], [])
+
+    def test_topology_safety_gates_cannot_be_disabled(self):
+        for field in (
+            "require_same_worker_vpc",
+            "require_coordinator_separate_vpc",
+            "require_x24_mesh_route",
+            "require_x48_private_route",
+            "require_public_nat_fallback_excluded",
+        ):
+            with self.subTest(field=field):
+                policy = self.fleet_policy_enabled()
+                policy["topology"][field] = False
+                plan = plan_fleet_dispatch(
+                    ready_coordinator(), ready_fleet_workers(), policy
+                )
+                self.assertIn(
+                    f"topology_requirement_not_enabled:{field}",
+                    plan["topology"]["blockers"],
+                )
+                self.assertEqual(plan["assignments"], [])
 
 
 if __name__ == "__main__":

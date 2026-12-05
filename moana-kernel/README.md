@@ -113,3 +113,23 @@ artifact transfer is authorized by M1.
 No stage is enabled merely by adding its interface. Production trust,
 provider-identity verification, private routing, sandboxing, and integration
 tests must exist before dispatch or native execution is permitted.
+
+## Four-X24 topology gate
+
+The pure fleet planner now exposes `validate_fleet_topology` and
+`plan_fleet_dispatch`. The latter requires a trusted X48 coordinator record
+and exactly four canonical X24 worker identities before it calls the existing
+per-worker admission and bounded parallel-cap planner. It checks that the
+four X24 workers share one VPC, the X48 coordinator is in a separate VPC,
+each worker's X24 mesh route and X48 private route are verified, and public
+NAT fallback is excluded. Worker role and ARM64 architecture are pinned from
+the authenticated roster. Hostnames and IP aliases are never accepted as
+canonical identities.
+
+The example policy deliberately leaves the coordinator ID unset, the four
+worker IDs empty, and roster attestation false. It therefore fails closed.
+Populate those fields only from the authenticated signed fleet roster; do not
+copy attestation booleans from worker-supplied JSON. The topology planner is
+still pure: it does not verify signatures, contact hosts, create leases, move
+artifacts, or dispatch jobs. M1 remains observation-only until the official
+Moana/Kūkülü control plane and private routes are restored.

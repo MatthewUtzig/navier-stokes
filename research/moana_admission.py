@@ -308,3 +308,185 @@ def plan_dispatch(
         "current_running_jobs": current_running_jobs,
         "reason": "admission_complete",
     }
+
+
+def _nonblank_string(value: Any) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def validate_fleet_topology(
+    coordinator: Mapping[str, Any] | None,
+    workers: Sequence[Mapping[str, Any]],
+    policy: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Validate the authenticated X48 + exact four-X24 topology.
+
+    This is a pure fail-closed validator. Its attestation fields must be
+    supplied by the trusted control plane, never copied from worker JSON.
+    It does not contact hosts, verify signatures, or authorize execution.
+    """
+    blockers: list[str] = []
+    if not isinstance(policy, Mapping):
+        return {"verified": False, "blockers": ["invalid_policy:topology"]}
+
+    topology = _section(policy, "topology", blockers)
+    required_count = topology.get("required_worker_count")
+    if not _positive_int(required_count):
+        blockers.append("invalid_policy:required_worker_count")
+        required_count = 0
+
+    expected_ids = topology.get("required_worker_ids")
+    roster_valid = (
+        isinstance(expected_ids, list)
+        and len(expected_ids) == required_count
+        and all(_nonblank_string(item) and item == item.strip() for item in expected_ids)
+        and len(set(expected_ids)) == len(expected_ids)
+    )
+    if not roster_valid:
+        blockers.append("canonical_worker_roster_unverified")
+        expected_set: set[str] = set()
+    else:
+        expected_set = set(expected_ids)
+
+    if _policy_bool(topology, "roster_attestation_verified", False, blockers) is not True:
+        blockers.append("worker_roster_attestation_not_verified")
+
+    coordinator_id = topology.get("coordinator_id")
+    if not _nonblank_string(coordinator_id) or coordinator_id != coordinator_id.strip():
+        blockers.append("coordinator_identity_missing")
+        coordinator_id = None
+    coordinator_role = topology.get("coordinator_role", "x48-coordinator")
+    worker_role = topology.get("worker_role", "x24-worker")
+    worker_architecture = topology.get("worker_architecture", "aarch64")
+    if not all(_nonblank_string(value) for value in (
+        coordinator_role, worker_role, worker_architecture
+    )):
+        blockers.append("invalid_policy:topology_roles_or_architecture")
+
+    def required_topology_gate(key: str) -> bool:
+        if topology.get(key) is not True:
+            blockers.append(f"topology_requirement_not_enabled:{key}")
+            return False
+        return True
+
+    # These are hard safety invariants, not operator-tunable optimizations.
+    require_same_worker_vpc = required_topology_gate("require_same_worker_vpc")
+    require_coordinator_separate_vpc = required_topology_gate(
+        "require_coordinator_separate_vpc"
+    )
+    require_x24_mesh_route = required_topology_gate("require_x24_mesh_route")
+    require_x48_private_route = required_topology_gate("require_x48_private_route")
+    require_no_public_nat = required_topology_gate(
+        "require_public_nat_fallback_excluded"
+    )
+
+    if not isinstance(coordinator, Mapping):
+        blockers.append("coordinator_record_missing")
+        coordinator_record: Mapping[str, Any] = {}
+    else:
+        coordinator_record = coordinator
+
+    if coordinator_id is not None and coordinator_record.get("worker_id") != coordinator_id:
+        blockers.append("coordinator_identity_mismatch")
+    if coordinator_record.get("role") != coordinator_role:
+        blockers.append("coordinator_role_mismatch")
+    for field, code in (
+        ("registered", "coordinator_not_authenticated_registered"),
+        ("identity_attestation_verified", "coordinator_identity_attestation_not_verified"),
+        ("signed_heartbeat_verified", "coordinator_signed_heartbeat_not_verified"),
+        ("private_application_handshake", "coordinator_private_application_handshake_not_verified"),
+        ("x48_x24_private_route_verified", "x48_x24_private_route_not_verified"),
+        ("transfer_cost_path_verified", "coordinator_transfer_cost_path_not_verified"),
+    ):
+        if coordinator_record.get(field) is not True:
+            blockers.append(code)
+    if require_no_public_nat and coordinator_record.get("public_nat_fallback_excluded") is not True:
+        blockers.append("coordinator_public_nat_fallback_not_excluded")
+    if coordinator_record.get("public_route_used") is not False:
+        blockers.append("coordinator_public_route_not_excluded")
+
+    coordinator_vpc = coordinator_record.get("vpc_id")
+    if not _nonblank_string(coordinator_vpc):
+        blockers.append("coordinator_vpc_identity_missing")
+
+    if not isinstance(workers, Sequence) or isinstance(workers, (str, bytes)):
+        blockers.append("invalid_worker_list")
+        worker_records: list[Mapping[str, Any]] = []
+    else:
+        worker_records = [w for w in workers if isinstance(w, Mapping)]
+        if len(workers) != required_count:
+            blockers.append("worker_roster_incomplete")
+        if len(worker_records) != len(workers):
+            blockers.append("invalid_worker_record")
+
+    seen: list[str] = []
+    worker_vpcs: set[str] = set()
+    for worker in worker_records:
+        worker_id = worker.get("worker_id")
+        if not _nonblank_string(worker_id) or worker_id != worker_id.strip():
+            blockers.append("worker_identity_missing")
+            continue
+        seen.append(worker_id)
+        if roster_valid and worker_id not in expected_set:
+            blockers.append("unexpected_worker_identity")
+        if worker.get("role") != worker_role:
+            blockers.append("worker_role_mismatch")
+        if worker.get("architecture") != worker_architecture:
+            blockers.append("worker_architecture_mismatch")
+        worker_vpc = worker.get("vpc_id")
+        if not _nonblank_string(worker_vpc):
+            blockers.append("worker_vpc_identity_missing")
+        else:
+            worker_vpcs.add(worker_vpc)
+        if require_x24_mesh_route and worker.get("x24_mesh_route_verified") is not True:
+            blockers.append("x24_mesh_route_not_verified")
+        if require_x48_private_route and worker.get("x48_x24_private_route_verified") is not True:
+            blockers.append("x48_x24_private_route_not_verified")
+        if require_no_public_nat and worker.get("public_nat_fallback_excluded") is not True:
+            blockers.append("public_nat_fallback_not_excluded")
+        if worker.get("transfer_cost_path_verified") is not True:
+            blockers.append("transfer_cost_path_not_verified")
+
+    if len(seen) != len(set(seen)):
+        blockers.append("duplicate_worker_id")
+    if roster_valid and expected_set - set(seen):
+        blockers.append("canonical_worker_identity_missing")
+    if require_same_worker_vpc and len(worker_vpcs) > 1:
+        blockers.append("x24_workers_not_in_same_vpc")
+    if (
+        require_coordinator_separate_vpc
+        and _nonblank_string(coordinator_vpc)
+        and coordinator_vpc in worker_vpcs
+    ):
+        blockers.append("coordinator_worker_vpc_not_separated")
+
+    return {
+        "verified": not blockers,
+        "blockers": sorted(set(blockers)),
+        "coordinator_id": coordinator_id,
+        "coordinator_vpc_id": coordinator_vpc if _nonblank_string(coordinator_vpc) else None,
+        "worker_ids": sorted(set(seen)),
+        "worker_vpc_ids": sorted(worker_vpcs),
+        "required_worker_count": required_count,
+    }
+
+
+def plan_fleet_dispatch(
+    coordinator: Mapping[str, Any] | None,
+    workers: Sequence[Mapping[str, Any]],
+    policy: Mapping[str, Any],
+    current_running_jobs: int = 0,
+) -> dict[str, Any]:
+    """Apply the topology gate before the existing bounded worker planner."""
+    topology = validate_fleet_topology(coordinator, workers, policy)
+    if not topology["verified"]:
+        return {
+            "assignments": [],
+            "eligible": [],
+            "decisions": [],
+            "reason": "topology_blocked",
+            "topology": topology,
+        }
+    plan = plan_dispatch(workers, policy, current_running_jobs=current_running_jobs)
+    plan["topology"] = topology
+    return plan

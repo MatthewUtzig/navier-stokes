@@ -33,6 +33,20 @@
     "max_jobs_per_worker": 1,
     "max_cpu_slots_per_worker": 1
   },
+  "topology": {
+    "coordinator_id": null,
+    "coordinator_role": "x48-coordinator",
+    "worker_role": "x24-worker",
+    "worker_architecture": "aarch64",
+    "required_worker_count": 4,
+    "required_worker_ids": [],
+    "roster_attestation_verified": false,
+    "require_same_worker_vpc": true,
+    "require_coordinator_separate_vpc": true,
+    "require_x24_mesh_route": true,
+    "require_x48_private_route": true,
+    "require_public_nat_fallback_excluded": true
+  },
   "control_plane": {
     "max_parallel_workers_initial": 2,
     "max_parallel_workers_active": 2,

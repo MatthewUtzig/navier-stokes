@@ -117,3 +117,41 @@ The X24-A, X24-B, and X24-D endpoints were observed on 10.74.16.0/24; the additi
 The Moana/Kūkülü runtime executable and signed worker configurations were not found on the inspected X24-D host. The approved dispatch path and a subagent-spawn endpoint are not available in the current tool surface. No worker job, subagent task, or VPC artifact transfer was launched.
 
 **Conclusion:** preserve the X48-as-hub / X24-as-workers design, but keep dispatch fail-closed until authenticated Moana/Kūkülü admission is restored. Use X24-D for local low-cost proof work only while its active Git jobs remain healthy; use X48 only for light coordination. The Moana Kernel remains a modular, versioned user-space research runtime, not an OS-kernel patching system. The Navier–Stokes blow-up proof remains the primary objective.
+
+## 10. Fresh topology and runtime recheck — 2026-12-05
+
+The current connected-device registry shows three canonical X24 candidates
+(ip-10-74-16-123, ip-10-74-16-152, and ip-10-74-16-24) plus an additional
+ARM64 host (ip-10-75-48-125). The fourth canonical X24 identity is not
+established. The extra host is not admitted as a substitute based on its
+hostname, IP, CPU count, or architecture.
+
+The approved shared tracker entrypoint
+`/mnt/voltmp/moana-tracker-20261117/moana/run.py` was rechecked and is absent
+on the X48 coordinator and all four connected IP endpoints. The expected
+worker configuration files were also checked for existence (not read) on
+the four IP endpoints and are absent. The current tool surface exposes no
+subagent-spawn endpoint. Consequently no Moana/Kūkülü dispatch, subagent
+delegation, or bulk artifact transfer was performed.
+
+The pure planner now has an explicit topology gate. It requires a
+control-plane-attested canonical roster of exactly four X24 IDs, a separately
+attested X48 coordinator, one shared X24 VPC, a distinct X48 VPC, verified
+X24 mesh and X48-to-X24 private routes, and exclusion of public NAT fallback.
+Its example policy intentionally remains incomplete and dispatch-disabled.
+Synthetic tests demonstrate that a complete attested fixture is capped at
+two initial workers, while a missing fourth identity or the unverified
+10.75.48.125 alias is rejected. This is planner validation only, not live
+worker attestation.
+
+A low-cost local exact-rational research check ran on ip-10-74-16-123. Its
+CPU PSI some-avg10 was 0%, but I/O PSI some-avg10 was 10.73% and full-avg10
+was 10.30%, above the example policy's 10%/5% limits. Do not launch heavy
+numerical work on that host until fresh I/O telemetry clears the admission
+thresholds. No Python-to-Zig conversion is justified by CPU pressure; the
+exact-rational check is small and Python remains the reference backend.
+
+**Current decision:** preserve the X48 coordinator / four-X24 worker design,
+but keep the fleet observation-only until the authoritative runtime, signed
+roster, worker configs, fresh health, and private inter-VPC route are restored.
+The Navier–Stokes blow-up research remains the primary objective.
