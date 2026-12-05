@@ -559,3 +559,7 @@ These are coefficient-level ODE and finite-dimensional evolution lemmas. Their a
 ## Exact-rational Neumann certificate for matrix invertibility
 
 - [Interval-matrix Neumann invertibility certificate](NEUMANN_INTERVAL_MATRIX_INVERTIBILITY_CERTIFICATE_20261205.md) proves that an outward interval bound `q >= ||I - V B||_infinity < 1` certifies every matrix in the supplied interval box is invertible, with `||V^-1||_infinity <= ||B||_infinity/(1-q)`. The exact-rational Moana pack computes the residual and bound itself; it rejects `q >= 1` as inconclusive. This is a reusable finite-dimensional certificate primitive, not a validation of the missing Alpöge–Buckmaster certificate or a blow-up theorem.
+
+## Momentum-parity obstruction for the prescribed U + sum a_k V_k tail
+- [Momentum-parity obstruction](DSS_MOMENTUM_PARITY_OBSTRUCTION_U_V_TAIL_20261205.md) computes the even U-V_k cross-convection and shows its curl is nonzero at k=1: curl(C_1)_x(1,1,1) = -2 a_1/(3 sqrt(3)). The subleading V_i-V_j convection is odd and cannot cancel this even term; pressure can cancel it only if the cross convection is a gradient. This rules out the prescribed parity-restricted tail when a_1 is nonzero, not a general DSS profile.
+- Exact-rational polynomial checker: check_dss_momentum_parity_obstruction.py; it verifies the nonzero curl witness and the parity of all subleading cross terms through k=8.
