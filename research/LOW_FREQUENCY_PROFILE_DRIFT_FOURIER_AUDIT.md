@@ -83,15 +83,23 @@ Moreover \(\|\mathcal D\phi\|_2>0\) for every nonzero compactly supported \(\phi
 
 ## 4. What this does not prove
 
-A time-dependent family may have \(\partial_sW\) of order \(L^{3/2}\), potentially cancelling the drift term. The estimate above does not control that cancellation, nor does it rule out oscillatory or discretely self-similar temporal behavior. A valid extension would need a temporal coercivity, phase condition, modulation equation, or a direct estimate from the full profile PDE.
+A time-dependent family may have \(\partial_sW\) of order \(L^{3/2}\), potentially cancelling the drift term. The stationary estimate above does not control that cancellation by itself. A weighted temporal coercivity estimate for fixed rotational recurrence is now given in `WEIGHTED_TEMPORAL_DILATION_COERCIVITY.md`; it excludes the specific tail-compatible family `W_L=L^{-1} phi(s,y/L)` under uniform weighted derivative bounds. It does not rule out arbitrary oscillatory or DSS profiles. A general extension to arbitrary profiles still needs control of high-frequency concentration, modulation, and the full profile PDE.
 
 The Fourier identity also requires sufficient regularity/decay to interpret the transform and nonlinear product; for critical \(r^{-1}\) tails it must be stated distributionally or with cutoffs and justified limits.
 
 ## 5. Decisive next tests
 
-1. Derive a time-period-averaged lower bound for \(\partial_sW+\mathcal DW\) that is invariant under the allowed discrete similarity recurrence.
-2. Check whether the candidate profile's time-frequency support can cancel the low-frequency radial transport in Fourier space.
-3. Add the exact drift residual as a diagnostic to any profile solver; evaluate it separately from viscosity and nonlinearity.
-4. Do not infer a whole-profile coercive estimate from the stationary-family result.
+1. **Completed:** the follow-up note
+   LOW_FREQUENCY_TEMPORAL_DILATION_COERCIVITY_20261205.md proves an exact
+   period-averaged dilation coercivity identity for every spatial derivative
+   order m >= 1. It rules out cancellation of the derivative-space drift by
+   time modulation alone.
+2. Combine the m=2 and higher-order residual inequalities with the
+   strain-moment hierarchy, seeking a profile-specific contradiction or a
+   stronger relation between A and B.
+3. Add the exact drift residual as a diagnostic to any profile solver;
+   evaluate it separately from viscosity and nonlinearity.
+4. Do not infer a whole-profile coercive estimate from the stationary-family
+   result or from the bounded-shape family exclusion.
 
 **Evidence classification:** exact Fourier identity; exact dilation scaling; rigorous exclusion of the specified stationary test family from small-residual profile sequences. No existence, stability, certificate verification, or finite-time blow-up claim.

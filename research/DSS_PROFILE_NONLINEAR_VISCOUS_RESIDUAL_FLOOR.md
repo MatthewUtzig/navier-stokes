@@ -42,7 +42,11 @@ where
 N(W):=\int_{\mathbb R^3}
 \partial_jW_k\,\partial_kW_i\,\partial_jW_i\,dy.
 \]
-The Betchov identity and the trace-free symmetric-matrix inequality imply
+With (S=(\nabla W+\nabla W^T)/2), the integrated Betchov identity in this convention is
+\[
+N(W)=\frac43\int_{\mathbb R^3}\operatorname{tr}(S^3)\,dy.
+\]
+The trace-free symmetric-matrix inequality then implies
 \[
 |N(W)|\le\frac4{3\sqrt6}\|S\|_3^3,
 \qquad S=\frac{\nabla W+\nabla W^T}{2}.

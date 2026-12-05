@@ -35,7 +35,10 @@ def check_constants() -> None:
             == Fraction(1, 2), "X_c power of 2")
     require(inverse_strain_three_exponent + minimum_three_exponent
             == Fraction(3, 2), "X_c power of 3")
-    require(Fraction(3, 4) == Fraction(3, 4), "X_c viscosity exponent")
+    xc_viscosity_exponent = Fraction(3, 4)
+    xc_squared_viscosity_exponent = 2 * xc_viscosity_exponent
+    require(xc_squared_viscosity_exponent == Fraction(3, 2),
+            "X_c squared viscosity exponent")
 
     # X_c^2 = 54*pi^2*nu^(3/2); the temporal gap is c=1/4.
     xc_squared_coefficient = 54

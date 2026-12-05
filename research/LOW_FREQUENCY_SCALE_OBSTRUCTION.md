@@ -59,15 +59,37 @@ A valid scale-independent lower bound for $A/B$ must use additional information 
 
 Each candidate must be proved for the profile class used in the blow-up argument. Imposing a periodic-box Poincaré inequality on the whole-space problem is invalid.
 
-## 4. Consequence for the current moment hierarchy
+## 4. Profile-equation temporal coercivity
+
+The follow-up note
+LOW_FREQUENCY_TEMPORAL_DILATION_COERCIVITY_20261205.md closes an important
+loophole in the stationary-family test. For every derivative order m >= 1,
+DSS-periodicity up to an orthogonal rotation gives the exact identity
+
+\[
+\overline{\| (\partial_s+D_m)\nabla^m W\|_2^2}
+=
+\overline{\| (\partial_s+\tfrac12(y\cdot\nabla+\tfrac32))
+\nabla^m W\|_2^2}
++\frac{(2m-1)^2}{16}\overline{\|\nabla^m W\|_2^2},
+\quad D_m=\tfrac12(y\cdot\nabla+m+1).
+\]
+
+Thus time-periodic modulation cannot make the drift-plus-time-derivative
+small in the period-averaged L2 derivative norm. Applied to the profile PDE,
+this excludes uniformly controlled time-dependent low-frequency dilation
+families, not just stationary ones. It still does not give a universal
+positive lower bound for A/B for arbitrary profiles. Section 7 of the follow-up note further generalizes the identity to power weights w_alpha=|y|^{-alpha}, with c_{m,alpha}=(2m+alpha-1)/4 whenever -3<alpha<3 and 2m+alpha>1. This includes the weighted velocity estimate for m=0 and extends it to higher derivatives, excluding uniformly controlled tail-compatible low-frequency dilation families. Section 8 also gives a pressure-free weighted vorticity estimate with coefficient (alpha+1)/4, equal to 3/4 at alpha=2. These are necessary profile conditions, not a profile construction or blow-up theorem.
+
+## 5. Consequence for the current moment hierarchy
 
 The inequality
 \[
 Y_*\ge \frac{3^{5/4}\pi}{2}\nu(A/B)^{3/4}
 \]
-at $q=2$ is correct under the stated averaged identity and smoothness/decay assumptions. The scaling family shows why it is not yet a uniform positive lower bound. The next mathematical task is not to optimize another scalar moment: it is to derive a profile-equation estimate that controls low-frequency concentration or otherwise links $A$ and $B$.
+at $q=2$ is correct under the stated averaged identity and smoothness/decay assumptions. The scaling family shows why it is not yet a uniform positive lower bound. The next task is to combine the m=2 and higher-order residual bounds with the strain-moment hierarchy and candidate-profile estimates, then determine whether they yield a profile-specific contradiction or a stronger relation between $A$ and $B$. No universal gap has been established.
 
-## 5. Scope and evidence classification
+## 6. Scope and evidence classification
 
 - **Proved:** the dilation identities and failure of a whole-space Poincaré-type gradient/Laplacian gap.
 - **Not proved:** that a solution of the similarity-profile PDE can realize this low-frequency family.
@@ -75,3 +97,34 @@ at $q=2$ is correct under the stated averaged identity and smoothness/decay assu
 - **Not proved:** finite-time blow-up.
 
 This note is an obstruction map for the next profile-equation analysis, not evidence of a singular solution.
+
+
+## 7. Tail-controlled weighted vorticity enstrophy
+
+The follow-up note WEIGHTED_VORTICITY_ENSTROPHY_TAIL_IDENTITY_20261205.md
+derives an exact weighted vorticity balance for \(w_\alpha=|y|^{-\alpha}\),
+\(0<\alpha<1\):
+\[
+\mathcal T_\alpha
+=\frac{1+\alpha}{4}\mathcal B_\alpha
++\nu\mathcal A_\alpha
++\frac{\nu\alpha(1-\alpha)}{2}\mathcal E_\alpha
++\frac{\alpha}{2}\mathcal J_\alpha.
+\]
+Here \(\mathcal B_\alpha\), \(\mathcal A_\alpha\), and \(\mathcal E_\alpha\)
+are the weighted vorticity, vorticity-gradient, and \(r^{-2}\)-weighted
+vorticity moments; \(\mathcal J_\alpha\) is the radial transport correction.
+If \(C_W=\sup_{s,y}|y||W(s,y)|\), then
+\[
+\mathcal T_\alpha\geq
+\frac{1+\alpha}{4}\mathcal B_\alpha+\nu\mathcal A_\alpha
++\frac{\alpha}{2}\big(\nu(1-\alpha)-C_W\big)\mathcal E_\alpha.
+\]
+Thus \(C_W\leq\nu(1-\alpha)\) yields a positive weighted enstrophy lower
+bound with coefficient \((1+\alpha)/4\). This is a complementary
+tail-sensitive estimate, not a stronger bound on the unweighted norm.
+It does not establish the required tail bound \(C_W<\nu\).
+
+**Next test:** obtain a rigorous \(C_W\) estimate for a candidate DSS profile,
+then investigate whether the weighted Betchov flux correction can be
+controlled without losing the positive enstrophy contribution.

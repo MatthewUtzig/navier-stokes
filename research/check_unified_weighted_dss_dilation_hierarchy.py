@@ -86,6 +86,8 @@ def check_coefficients_and_scaling() -> None:
     require(gap(3, Fraction(2), 0) == Fraction(1, 4), "3D weighted H0")
     require(gap(3, Fraction(2), 1) == Fraction(3, 4), "3D weighted H1")
     require(gap(3, Fraction(2), 2) == Fraction(5, 4), "3D weighted H2")
+    require(gap(3, Fraction(2), 1) == Fraction(3, 4),
+            "3D pressure-free vorticity drift coefficient")
 
     for dimension in range(2, 9):
         for alpha in (Fraction(0), Fraction(1, 2),
@@ -128,8 +130,12 @@ def check_orthogonal_recurrence_invariance() -> None:
                 "matrix is not orthogonal")
         require(determinant3(matrix) == expected_det,
                 "unexpected determinant")
-        require(norm2(matvec(matrix, vector)) == norm2(vector),
+        transformed = matvec(matrix, vector)
+        require(norm2(transformed) == norm2(vector),
                 "orthogonal map changed the radial weight argument")
+        axial = [expected_det * value for value in transformed]
+        require(norm2(axial) == norm2(vector),
+                "axial-vector determinant factor changed the weighted norm")
 
 
 def check() -> None:

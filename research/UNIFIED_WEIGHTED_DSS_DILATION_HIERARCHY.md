@@ -175,7 +175,51 @@ If \(\beta>-1\) and \(c_{d,\alpha,m}\ne0\), the right-hand side tends to zero, a
 
 A family that saturates or lies below a \(1/r\) velocity envelope at its scale \(r\asymp L\) has \(\beta\ge1\), provided the rescaled shapes are uniformly bounded and nonzero there. Thus every such tail-compatible large-scale family is excluded under the stated uniform derivative and nonlinear bounds. The stationary \(\beta=0\) case and the \(1/r\)-compatible \(\beta=1\) case are both included.
 
-## 6. What this adds and what it does not prove
+## 6. Pressure-free weighted vorticity estimate
+
+In three dimensions, let \(\omega=\nabla\times W\). Taking curl of the profile equation gives
+\[
+\partial_s\omega+\mathcal D_\omega\omega
+=\nu\Delta\omega-(W\cdot\nabla)\omega+(\omega\cdot\nabla)W,
+\qquad
+\mathcal D_\omega\omega=\frac12(y\cdot\nabla\omega+2\omega).
+\]
+The coefficient \(2\) is important: it comes from both the curl of \(y\cdot\nabla W\) and the curl of \(W\).
+
+For \(w_\alpha=|y|^{-\alpha}\), decompose
+\[
+\mathcal D_\omega
+=K_{3,\alpha}+\frac{\alpha+1}{4}I,
+\qquad
+K_{3,\alpha}=\frac12y\cdot\nabla+\frac{3-\alpha}{4}I.
+\]
+The same weighted integration by parts makes \(K_{3,\alpha}\) skew-symmetric. Relative periodicity preserves the weighted vorticity norm: under \(R\in O(3)\), vorticity transforms as an axial vector,
+\[
+\omega(s+S,y)=\det(R)\,R\,\omega(s,R^{-1}y),
+\]
+and the determinant factor has absolute value one. Thus
+\[
+\|\partial_s\omega+\mathcal D_\omega\omega\|_{S,\alpha,0}^2
+=
+\|\partial_s\omega+K_{3,\alpha}\omega\|_{S,\alpha,0}^2
++\left(\frac{\alpha+1}{4}\right)^2
+\|\omega\|_{S,\alpha,0}^2.
+\]
+In particular,
+\[
+\boxed{
+\frac{\alpha+1}{4}\|\omega\|_{S,\alpha,0}
+\le
+\nu\|\Delta\omega\|_{S,\alpha,0}
++\|(W\cdot\nabla)\omega\|_{S,\alpha,0}
++\|(\omega\cdot\nabla)W\|_{S,\alpha,0}.}
+\tag{5}
+\]
+This estimate is pressure-free because it is obtained by taking curl. At \(\alpha=2\), the coercivity coefficient is \(3/4\). For a smooth profile with \(\omega=O((1+|y|)^{-2})\), the weighted vorticity norm is finite for \(1<\alpha<3\); the displayed right-hand norms require the corresponding higher derivative decay.
+
+This gives an independent audit channel for a candidate certificate: it can bound vorticity transport and stretching directly, without reconstructing the pressure. It remains a necessary estimate, not a profile-existence theorem.
+
+## 7. What this adds and what it does not prove
 
 This single identity unifies the earlier unweighted derivative coercivity and weighted \(1/r\)-tail coercivity:
 
