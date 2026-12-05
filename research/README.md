@@ -142,3 +142,8 @@ Run the regression with:
 
 - [Lp fractional DSS dilation-duality coercivity](LP_FRACTIONAL_DSS_DILATION_DUALITY_COERCIVITY.md) extends the fractional temporal-dilation identity to \(L^p\)-based homogeneous Sobolev spaces. It gives the exact shift \((\sigma-(d/p-1))/2\), identifying both critical \(L^3\) and \(\dot H^{1/2}\) in three dimensions as zero-gap endpoints.
 - `check_lp_dss_dilation_coercivity.py` checks rational critical indices, duality shifts, endpoint examples, and the \(L^{-2}\) large-scale residual/profile scaling. It does not prove the continuum duality identity or a blow-up theorem.
+
+## Endpoint-optimal physical critical-L3 growth
+
+- [Endpoint-optimal physical critical-L3 growth](DSS_PROFILE_TO_PHYSICAL_L3_ENDPOINT_OPTIMALITY.md) sharpens the fixed-`a<2\kappa` transfer by taking `R_n=R_*e^{2\kappa nP}/n^2`. The profile lower bound reaches the limiting coefficient `(2\kappa K n)^(1/3)`, while the (L^6)-to-local-(L^3) stability error decays as (n^{-1}). A parameterized phase-set argument proves the endpoint coefficient in an essential-supremum liminf, with the guaranteed phase measure tending to zero as the coefficient approaches one.
+- `check_dss_l3_endpoint_optimality.py` checks the phase-threshold witnesses and polynomial-slack exponent cancellation with exact rational arithmetic. The profile-tail and stability hypotheses remain analytic inputs; this is not an independent blow-up proof.
