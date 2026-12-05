@@ -132,7 +132,8 @@ def verify_mixed_tree(data,tau,L,gauge=()):
     Y=[[c[i] for c in Z] for i in range(n)]
     result=weighted_terminal_certificate(D,Y,W,tau,L,gauge)
     metric=result["Q_lower_metric"]
-    return {"status":"reference-only-verified" if result["pass_certificate"] else "inconclusive",
+    return {**({"adaptive_index_cover":result["adaptive_index_cover"]} if "adaptive_index_cover" in result else {}),
+            "status":"reference-only-verified" if result["pass_certificate"] else "inconclusive",
             "node_receipts":receipts,"root_front_psd_verified":True,
             "lower_form_gauge_independence_verified":True,
             "root_to_total_by_telescope_verified":True,

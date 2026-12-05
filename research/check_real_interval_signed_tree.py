@@ -162,6 +162,7 @@ def verify_interval_tree(data,tau,L,gauge=()):
     result=terminal_certificate([s[0] for s in slack],Y,tau,L,gauge)
     M=result["Q_lower_metric"]
     return {
+        **({"adaptive_index_cover":result["adaptive_index_cover"]} if "adaptive_index_cover" in result else {}),
         "status":"reference-only-verified" if result["pass_certificate"] else "inconclusive",
         "local_interval_row_conditions_verified":True,
         "root_to_total_by_telescope_verified":True,

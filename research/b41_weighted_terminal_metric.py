@@ -1,5 +1,6 @@
 """Basis-free terminal metric for weighted rational negative columns."""
 from fractions import Fraction as F
+from b41_weighted_adaptive_cover import adaptive_terminal_fallback
 from b41_descartes_index import rat
 from b41_basis_free_terminal_metric import inverse_spd
 from b41_weighted_gram_inertia import weighted_shift_intervals, certify_weighted
@@ -28,6 +29,12 @@ def weighted_terminal_certificate(diagonal,box,weights,tau,L,gauge=()):
                     quotient_metric=[],Q_lower_metric=[],
                     strict_if_nonzero_retained_state=True)
     r=certify_weighted([d[i] for i in R],[box[i] for i in R],weights,b,tau)
+    if not r["pass"]:
+        adaptive=adaptive_terminal_fallback([d[i] for i in R],
+                     [box[i] for i in R],weights,b,tau)
+        if adaptive is not None:
+            r={"pass":True,"bad_index_upper":b}
+            common["adaptive_index_cover"]=adaptive
     common["bad_index_upper"]=r["bad_index_upper"]
     if not r["pass"]:
         return dict(common,pass_certificate=False,quotient_metric=None,
