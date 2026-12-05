@@ -9,3 +9,5 @@
 
 Research notes are evidence-led. They do not replace the source paper, formal code, numerical certificate, or an independent mathematical review.
 - [Strain superlevel moment sharpness](STRAIN_SUPERLEVEL_MOMENT_SHARPNESS.md) — exact first-moment enstrophy-tail bound and proof that the lower q-moment hierarchy does not improve it; includes an exact-rational regression checker.
+
+- [DSS zero-slice rigidity](DSS_ZERO_SLICE_RIGIDITY.md) — derives a conditional energy/Gronwall uniqueness lemma showing that a zero-gradient phase forces an entire periodic (or fixed-rotation recurrent) decaying profile to vanish; includes an exact-rational coefficient regression. It closes a nonvanishing sub-obligation only under explicit regularity, decay, pressure, and recurrence hypotheses.
