@@ -68,3 +68,63 @@ This execution block began at approximately 07:57 UTC and this handoff was prepa
 3. Resume certificate reconstruction and independent proof audit as the highest-priority blow-up research, keeping forced and unforced problems separate.
 4. Extend the profile-tail obstruction only after proving the required derivative and pressure asymptotics from the profile equation or a validated certificate.
 5. Keep the x48 coordinator as the hub and use VPC-only pinned artifact transport after admission is genuinely authorized.
+
+
+---
+
+## Continuation update — 2026-12-05 (X48 hub session)
+
+### New mathematical improvement: weak annular tail selection
+
+Added PERIODIC_HOMOGENEOUS_TAIL_SELECTION.md and its exact-rational regression checker.
+
+For an exact unforced 3D profile satisfying the backward similarity equation and closing after one similarity period up to a fixed orthogonal map, assume a uniform homogeneous leading tail
+\[
+W(s,r\theta)=r^{-\alpha}A(s,\theta)+o(r^{-\alpha}),\qquad \alpha>0.
+\]
+Rescale on annuli by \(W_R(s,z)=R^\alpha W(s,Rz)\) and test the momentum equation against divergence-free curl test fields. Pressure vanishes exactly; diffusion is lower by \(R^{-2}\); convection is lower by \(R^{-1-\alpha}\). No derivative or pressure tail estimate is needed. The limiting equation is
+\[
+\partial_s(\nabla\times V)+\frac{1-\alpha}{2}(\nabla\times V)=0.
+\]
+
+Consequences:
+- for alpha != 1, periodicity up to an orthogonal isometry forces the leading tail to be curl-free;
+- harmonic-potential classification shows nonzero curl-free tails can occur only at alpha=2,3,4,...;
+- at alpha=1, the leading coefficient is independent of similarity time;
+- in particular, a nonzero uniform homogeneous alpha=3/2 tail is impossible.
+
+This strengthens the previous logarithmic-endpoint energy obstruction: the new result removes its additional grad-W=O(r^-5/2) and q=O(r^-3) assumptions for an exact uniform homogeneous leading tail. It does not exclude logarithmically modulated tails with zero rescaled limit or asymptotics without a uniform homogeneous leading term. It is a conditional profile-tail theorem, not a profile construction or blow-up proof.
+
+### Validation
+
+- check_periodic_homogeneous_tail_selection.py — PASS (exact-rational rescaling exponents, alpha=3/2 harmonic obstruction, and harmonic-potential exceptional exponents).
+- check_homogeneous_tail_dilation_coefficients.py — PASS.
+- check_log_endpoint_remainder_scales.py — PASS.
+- git diff --check — PASS.
+- No Lean build, certificate replay, or PDE simulation was performed.
+
+### Moana / fleet / Moana Kernel
+
+- X48 gary-i8g48 (OS hostname ip-10-75-48-74) is the coordination hub; low-priority work only.
+- X24-123 is the best observed compute candidate, but has no authenticated Moana/Kukulu worker admission. X24-24 is limited to light work; X24-152 and X24-125 remain paused due high load and D-state counts.
+- X48 local Moana policy exists, but moana-fleet is missing. The advisory record is invalid_capture, candidate_workers=[], dispatch_authorized=false, lease_acquired=false, job_submitted=false. The policy requires a mounted /mnt/voltmp scratch root and live authenticated scheduler/lease evidence.
+- The installed fleet policy forbids bypass through direct SSH or guessed worker configuration. No worker dispatch, VPC artifact transfer, compiler job, or subagent spawn was attempted.
+- MOANA_KERNEL_DESIGN.md records a safe modular scientific-runtime design. It is a design specification, not an implemented or deployed kernel. The OS kernel will not be hot-patched; runtime backends will be versioned, signed, benchmarked and rollbackable.
+- Exact-rational checks were not CPU-bound; Python-to-Zig or assembly conversion was not warranted.
+
+### Git state and time accounting
+
+- Working from a fresh shallow, blob-filtered clone of MatthewUtzig/navier-stokes on X48.
+- Branch: research/periodic-homogeneous-tail-selection-20261205.
+- Base commit at clone: a5a168e1a9d4a769e80ae3bb6d31d8d594e7df0f.
+- The mathematical note, checker, research index, and this handoff update are local and require review, commit, push, and PR merge.
+- This execution block has not yet completed the requested one-hour duration. No unattended compute was left running.
+
+### Next tasks
+
+1. Review the weak annular limit proof independently, especially the test-field scaling and harmonic-gradient classification.
+2. Add the exact-rational rescaling regression to the normal research test set and run the full lightweight suite.
+3. Publish the branch and merge the documentation/math lemma after review.
+4. Extend the tail classification to approximate profiles only with a certified rescaled residual bound.
+5. Obtain the actual Alpöge–Buckmaster numerical certificate and reconcile its Appendix B conditions with Lean and the external verifier.
+6. Restore the authenticated Moana/Kūkülü runtime and worker identities before any X24 dispatch.
