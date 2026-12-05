@@ -113,14 +113,33 @@ This remains valid when \(D\) is only an upper bound, \(\mu([0,T])\le D\): the p
 
 ## PDE interface and limitations
 
-This result closes only the scalar measure-control subproblem. A Q5 application still has to derive the correct distributional comparison, for example an observable \(M\) satisfying
+This result closes only the scalar measure-control subproblem. A Q5 application still has to derive the correct distributional comparison, for example a finite-variation observable \(M\) satisfying
 \[
 dM\ \ge\ \kappa M^2\,dt-d\mu,
-\qquad \mu\ge0,
+\qquad \mu\ge0,\qquad M(0^-)=m_0,
 \]
-with the correct initial value and a proved upper bound on the total debt. The inequality direction is essential. If the actual PDE estimate has the opposite direction, this theorem does not imply PDE blow-up.
+with a proved upper bound \(\mu([0,T])\le D<m_0\). The inequality direction is essential. If the actual PDE estimate has the opposite direction, this theorem does not imply PDE blow-up.
 
-If a PDE observable does satisfy the displayed lower comparison and its debt mass is at most \(D<m_0\), then the most protective scalar debt schedule still cannot remain finite past \(1/[\kappa(m_0-D)]\). A rigorous comparison theorem would then transfer this scalar obstruction to that observable. No such PDE comparison is asserted here.
+**Conditional comparison transfer.** Let \(m\) solve the scalar equality with the same \(\mu\), and suppose \(M\) remains finite on a common interval. Set \(z=M-m\). Subtracting the equations gives
+\[
+dz\ge\kappa(M^2-m^2)\,dt
+=\kappa(M+m)z\,dt.
+\]
+Multiplication by the positive integrating factor
+\[
+\exp\!\left(-\int_0^t\kappa(M(s)+m(s))\,ds\right)
+\]
+shows that \(z\ge0\) from \(z(0^-)=0\). Hence
+\[
+M(t)\ge m(t)\ge
+\frac{m_0-D}{1-\kappa t(m_0-D)}
+\quad\text{for }t<T_*=\frac1{\kappa(m_0-D)}.
+\]
+The right side diverges as \(t\uparrow T_*\). Therefore any such \(M\) cannot remain finite through \(T_*\). For a target horizon \(T\), the budget-only sufficient threshold is
+\[
+D\le m_0-\frac1{\kappa T},
+\]
+when the right side is positive; strict inequality forces breakdown before \(T\), while equality gives the pole at \(T\). This is a rigorous conditional transfer lemma, not yet a Navier–Stokes result: the missing step is to identify an actual NS observable and prove the displayed differential inequality and debt budget.
 
 The endpoint atoms are admissible in the relaxed finite-measure problem. If the PDE source is restricted to a bounded density, the atoms are not admissible and the constrained optimum may differ. Unbounded narrow pulses can approximate endpoint atoms in weaker control classes, but that approximation must be quantified for any application.
 
