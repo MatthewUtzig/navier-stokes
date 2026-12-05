@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Exact-rational regression for the radial local-energy flux coefficients.
 
-This checks dimensional coefficients, decay exponents, and cutoff boundary
-cancellation only. It does not verify the Navier--Stokes profile or the
-analytic integration-by-parts proof.
+This checks dimensional coefficients, decay exponents, cutoff cancellation,
+and the finite-energy pressure scaling exponents only. It does not verify the
+Navier--Stokes profile or replace the analytic proof in the accompanying note.
 """
 from fractions import Fraction as Q
 
@@ -40,8 +40,12 @@ def main():
     assert set(flux_exponents.values()) == {-1}
     assert 2 + 2 * (-2) == -2  # shell dissipation
 
+    # L4 interpolation: 1/4 = (1/4)(1/2) + (3/4)(1/6).
+    assert Q(1, 4) == Q(1, 4) * Q(1, 2) + Q(3, 4) * Q(1, 6)
+    # For q(s,y)=tau*p(t,sqrt(tau)*y), ||q||_2^2 scales as tau^(2-3/2).
+    assert Q(2) - Q(3, 2) == Q(1, 2)
+
     # The cutoff identity is integral Phi = [rho chi(rho)^2]_0^infinity = 0.
-    # chi is finite at 0 and compactly supported, so both endpoint terms vanish.
     chi_at_zero = Q(1)
     endpoint_zero = Q(0) * chi_at_zero**2
     endpoint_infinity = Q(2) * Q(0)
@@ -55,6 +59,7 @@ def main():
 
     print("PASS: exact 3D drift cancellation in the radial shell equation")
     print(f"PASS: radial flux exponents {flux_exponents}; dissipation exponent -2")
+    print("PASS: L4 interpolation and similarity pressure scaling exponents")
     print("PASS: cutoff boundary term and radial integrability exponents")
     print("SCOPE: algebraic regression only; no profile or blow-up claim")
 
