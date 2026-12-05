@@ -1,6 +1,6 @@
 # Moana Kernal: four-x24 worker admission and runtime design
 
-This directory contains a conservative admission-gate prototype for coordinating four heterogeneous X24 worker instances from an X48 coordinator. The worker manifest records their actual 64- or 96-core allocations. The preflight and resource governor are read-only safeguards, deliberately separate from the installed Moana/Kukulu release until its live worker schema and enrollment process are confirmed.
+This directory contains a conservative admission-gate prototype for coordinating four heterogeneous X24 worker instances from an X48 coordinator. The manifest records their actual 64- or 96-core allocations. The preflight and resource governor are read-only safeguards, deliberately separate from the installed Moana/Kukulu release until its live worker schema and enrollment process are confirmed.
 
 ## Current operational finding
 
@@ -76,7 +76,7 @@ Until steps 1–4 pass, no x24 compute is dispatched. This avoids bypassing Moan
 
 ## Advisory resource governor
 
-`resource_governor.py` has two read-only operations:
+`resource_governor.py` provides two read-only operations:
 
 - `snapshot` collects local CPU utilization, load per core, CPU/I/O pressure, available memory, scratch/data free space, and D-state process counts. It reads procfs and filesystem metadata only; it makes no network calls and writes no files.
 - `advise` evaluates a coordinator snapshot and four worker snapshots against the manifest resource policy and the existing identity/private-route preflight. It returns `READY_FOR_SIGNED_LEASE_REVIEW` or `HOLD`; `dispatch_enabled` is always false.
