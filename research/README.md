@@ -32,6 +32,8 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 - check_weak_l2_annular_dss_tail_rigidity.py — exact-rational regression for Potter decay, weak-limit residual scaling, monodromy exponents, and harmonic-mode exceptions; it does not verify the analytic weak-limit argument.
 - WEAK_L2_SUBLEADING_DSS_TAIL_GAP.md — extends the \(1<\beta<3\) subleading-tail exclusion after subtracting the stationary \(r^{-1}\) vortical background, replacing the uniform two-term expansion by a full-scale weak space-time \(L^2_{\mathrm{loc}}\) annular limit.
 - check_weak_l2_subleading_dss_tail_gap.py — exact-rational regression for the slowly varying background, cross-interaction and self-interaction powers, residual scaling, DSS monodromy, and the \(\beta=2\) monopole exception.
+- DSS_SUBLEADING_TAIL_TO_LAPLACIAN_L2.md — combines leading weak-annular stationarity with a differentiated subleading tail to derive \(\Delta W\in L^2\) without a pointwise second-derivative hypothesis; explicitly avoids the invalid inference that an \(L^2\) combination separates into two \(L^2\) summands.
+- check_dss_subleading_tail_laplacian_l2.py — exact-rational regression for the radial integrability threshold \(\delta>1/2\), the leading \(r^{-1}\) nonintegrable tail, and the derivative/cutoff terms.
 
 The global DSS plus uniform \(L^2\cap\dot H^1\) profile scenario would imply strong \(L^3\) control by interpolation and trigger the Escauriaza–Seregin–Šverák endpoint criterion. This is a conditional compatibility check, not a refutation: the exact spatial scope, profile norms, periodicity, and perturbation argument must be audited.
 
