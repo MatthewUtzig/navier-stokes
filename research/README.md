@@ -289,3 +289,5 @@ Run the regression with:
 ## Pointwise logarithmic L3 blow-up sequence
 - [Pointwise sequence extraction from the DSS physical L3 phase-set bound](DSS_POINTWISE_L3_LOG_SEQUENCE_20261205.md) selects one physical time from each positive-measure geometric window and obtains an explicit logarithmic lower bound on the cube of the critical L3 norm.
 - Exact-rational sequence checker: `check_dss_pointwise_l3_log_sequence.py`.
+
+- [DSS profile (L^3) tail versus (\dot H^1) stability](DSS_PROFILE_L3_TAIL_VS_H1_STABILITY_20261205.md): quantifies the (O(R^{-1/2})) divergence-free (\dot H^1) cost of truncating a (1/r) profile tail, explaining why profile Lorentz divergence does not automatically transfer through (\dot H^1) stability to the physical solution.
