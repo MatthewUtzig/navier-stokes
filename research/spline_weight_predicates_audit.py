@@ -71,7 +71,8 @@ def constant(p):
     return p.get((0,0), F(0))
 
 
-def verify_weight(data):
+def verify_weight(data, *, _prove_cell=positivity):
+    """Verify field predicates; optional cell prover is trusted internal code."""
     keys(data, "schema kind decay central_radius max_subdivision_depth chart", "weight")
     require(data["schema"] == SCHEMA, "unsupported weight schema")
     kind = data["kind"]
@@ -110,7 +111,7 @@ def verify_weight(data):
         for t,x,p in halves:
             for i in range(len(t)-1):
                 for j in range(len(x)-1):
-                    bounds.append(positivity(p[i][j], (t[i],t[i+1],x[j],x[j+1]),
+                    bounds.append(_prove_cell(p[i][j], (t[i],t[i+1],x[j],x[j+1]),
                                              depth, boxes))
         lower = str(min(bounds))
     return {"status":"reference-only-verified", "kind":kind, "join_order":order,
