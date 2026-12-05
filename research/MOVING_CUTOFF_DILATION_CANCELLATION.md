@@ -6,7 +6,7 @@
 
 ## 1. Similarity equation and transport generator
 
-For the velocity profile, write the similarity transport operator as
+Use the normalized similarity clock \(s=-\log((T-t)/T)\) and coordinate \(y=x/\sqrt{T-t}\), so \(T-t=Te^{-s}\). For the velocity profile, write the similarity transport operator as
 \[
 \mathcal L_{\rm sim}=\partial_s+\frac12(I+y\cdot\nabla_y).
 \]
