@@ -358,9 +358,10 @@ Run the regression with:
 
 ## Time-integrated canonical pressure variation
 
-- [Time-integrated canonical pressure control for DSS phase tracking](DSS_L3_TIME_INTEGRATED_PRESSURE_VARIATION.md) replaces period-uniform-in-time pressure factors by mixed norms \(L^2_tL^\infty_x\) and \(L^2_tL^3_x\), yielding an \(L^1_tL^3_x\) pressure contribution and a profile-dependent total-variation modulus. Uniform phase windows still require a uniform-integrability hypothesis; this is conditional and does not construct a profile or prove blow-up.
-- The estimate extends to every conjugate pair `1/p + 1/q = 1`; the two factors have compensating Navier–Stokes scaling powers, so their product is critical. One similarity-period bound does not imply finite physical-time Serrin norm across infinitely many periods.
-- Exact-rational regression: `check_dss_time_integrated_pressure_variation.py` verifies finite-sequence Cauchy–Schwarz, mixed-norm control without time-uniform envelopes, and scaling cancellation for conjugate exponents; analytic hypotheses remain external.
+- [Time-integrated canonical pressure control for DSS phase tracking](DSS_L3_TIME_INTEGRATED_PRESSURE_VARIATION.md) replaces period-uniform pressure factors by profile mixed norms \(L^2_sL^\infty_y\) and \(L^2_sL^3_y\) over one similarity period, yielding an \(L^1_sL^3_y\) pressure contribution and a profile-dependent total-variation modulus. Uniform phase windows still require a uniform-integrability hypothesis; this is conditional and does not construct a profile or prove blow-up.
+- The estimate extends to every conjugate pair `1/a + 1/b = 1`; conjugacy is the Hölder condition, while physical dilation acts on a DSS profile by a similarity-time shift. A single-period bound does not imply finite physical-time norms across infinitely many periods.
+- [Profile versus physical scaling audit](DSS_PRESSURE_PROFILE_PHYSICAL_SCALING_AUDIT_20261205.md) derives the profile shift, exact pressure-gradient/time-Jacobian identity, and exponential weights in physical mixed norms.
+- Exact-rational regression: `check_dss_time_integrated_pressure_variation.py` verifies Cauchy–Schwarz, unbounded time-envelope examples, physical scaling cancellation, periodic profile-shift invariance, and similarity-time Jacobian exponents; analytic hypotheses remain external.
 
 ## Exponential physical-time measure floor for DSS L3 windows
 - [Exponential physical-time measure floor for DSS L3 blow-up windows](DSS_PHYSICAL_L3_WINDOW_MEASURE_FLOOR_20261205.md) converts the similarity phase-set measure into an exponential physical-time lower bound and an exact-rational enclosure. It corrects the reversed e^-x inequality; no polynomial 1/n duration claim is made.
