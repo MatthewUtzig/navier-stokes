@@ -63,7 +63,7 @@ Since \(q\le q_0:=\sqrt{\rho_0}<1\), \(\nu\ge\nu_0\), and \(h\) is decreasing, (
 X_*\ge 4\sqrt3\,\pi\,\nu_0^{3/4}h(q_0).
 \tag{2}
 \]
-The implementation returns a rational lower bound for the right-hand side. It uses:
+The implementation returns a rational lower bound for the right-hand side. If a separate validated computation supplies an upper enclosure for the full-period peak strain, `excludes_candidate(gate, peak_upper)` returns true only when that upper bound is strictly below the certified lower floor. Equality or overlapping enclosures are not treated as exclusion. It uses:
 - an upward dyadic enclosure of \(q_0=\sqrt{\rho_0}\);
 - a downward dyadic enclosure of \(a(q_0)\);
 - an upward dyadic enclosure of its square root in the denominator;
