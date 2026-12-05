@@ -30,3 +30,11 @@ The primary checkout contains concurrent modifications and untracked files from 
 
 ## Status
 This is a small rigorous logical cleanup in a conditional necessary-condition argument. No finite-time blow-up construction, global regularity proof, or independently verified breakthrough is claimed. This continuation is not a claim that the requested one-hour window has elapsed.
+
+
+## Additional mathematical improvement — nonlinear localization stress
+- Added research/SOLENOIDAL_CUTOFF_NONLINEAR_STRESS_HM1.md and research/check_solenoidal_cutoff_stress_exponents.py.
+- Under the already-derived Bogovskii bounds ||grad B_R||_2=O(R^-1/2), ||B_R||_2=O(R^1/2), and the profile tail ||W||_infinity(A_R)=O(R^-1), proved ||V_R tensor V_R - W tensor W||_2=O(R^-1/2).
+- Therefore the Leray-projected nonlinear term changes by O(R^-1/2) in H^-1. The proof uses the R^3 Sobolev inequality, L2-L6 interpolation to L4, and the L2 boundedness of the Leray projection.
+- Exact rational exponent checker passed, Python byte-compilation passed, and git diff --check passed.
+- Commit 6542a2d (research: bound nonlinear stress of solenoidal cutoff) pushed to origin. This is a nonlinear-stress estimate only; it does not bound the dilation term y dot grad B_R, correction time derivative, or full profile residual, and does not prove blow-up.
