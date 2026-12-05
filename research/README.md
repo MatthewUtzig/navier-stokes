@@ -343,7 +343,7 @@ DSS_NONZERO_LOG_ANNULAR_TANGENT_FROM_POSITIVE_TRACE.md extracts a locally unifor
 
 ## Critical tail mass law
 
-DSS_CRITICAL_TAIL_MASS_LAW_FROM_POSITIVE_TRACE.md converts the positive shell-average limit into quantitative space-time mass growth: \(L^2\) mass grows linearly with radius, while the critical \(L^3\) mass grows at least logarithmically. The result concerns the global DSS profile/tangent, not the original finite-energy solution. The rational coefficient checker is check_dss_critical_tail_mass_law.py.
+DSS_CRITICAL_TAIL_MASS_LAW_FROM_POSITIVE_TRACE.md converts the positive shell-average limit into quantitative space-time mass growth: \(L^2\) mass grows linearly with radius, while the critical \(L^3\) mass grows at least logarithmically. The \(L^2\) non-integrability is a statement about the period-averaged space-time norm \(L^2([0,P]\times\mathbb R^3)\), not every fixed-time slice; the \(L^3\) lower bound is likewise space-time over one similarity period. Neither conclusion transfers automatically to the original finite-energy solution. The rational coefficient checker is check_dss_critical_tail_mass_law.py.
 
 
 ## Tangent transport limit
