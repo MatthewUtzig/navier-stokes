@@ -79,3 +79,7 @@ These notes are diagnostics, not claims that the announced theorem is false or i
 - `research/TRACEFREE_STRAIN_SPECTRAL_FACTOR.md` sharpens the conditional enstrophy-weighted strain second-moment estimate by using that the incompressible strain is symmetric and trace-free: `lambda_max(S)^2 <= (2/3)|S|_F^2`. The exact-rational regression `research/check_tracefree_strain_spectral_factor.py` checks 81 trace-free eigenvalue triples and sharp equality. This improves the prior conditional prefactor by one third but does not supply the missing PDE time-integrability bounds or prove blow-up.
 
 - `research/PRESSURE_RECONSTRUCTION_AND_HARMONIC_MODE_AUDIT.md` derives the whole-space pressure reconstruction from a decaying curl-free profile residual, proves the Leray/curl identity `||P F||_2 = ||curl F||_{dot H^-1}`, and identifies the periodic harmonic mean mode missed by vorticity-only checks. `research/check_pressure_hodge_identity.py` checks the Fourier-mode identity and zero-mode obstruction.
+
+## Quantitative enstrophy threshold for nonzero similarity profiles
+
+- `research/ENSTROPHY_PROFILE_LOWER_BOUND.md` combines the period-averaged enstrophy identity, the (L^3) Biot–Savart/Riesz estimate, and Sobolev interpolation to derive an explicit necessary lower bound on period-integrated enstrophy. The companion exact-rational checker verifies the one-variable minimization. The bound is conditional on the stated identity and the absence of a harmonic remainder; it is not a blow-up proof.
