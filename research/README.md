@@ -309,3 +309,7 @@ Run the regression with:
 - [Time-integrated canonical pressure control for DSS phase tracking](DSS_L3_TIME_INTEGRATED_PRESSURE_VARIATION.md) replaces period-uniform-in-time pressure factors by mixed norms \(L^2_tL^\infty_x\) and \(L^2_tL^3_x\), yielding an \(L^1_tL^3_x\) pressure contribution and a profile-dependent total-variation modulus. Uniform phase windows still require a uniform-integrability hypothesis; this is conditional and does not construct a profile or prove blow-up.
 - The estimate extends to every conjugate pair `1/p + 1/q = 1`; the two factors have compensating Navier–Stokes scaling powers, so their product is critical. One similarity-period bound does not imply finite physical-time Serrin norm across infinitely many periods.
 - Exact-rational regression: `check_dss_time_integrated_pressure_variation.py` verifies finite-sequence Cauchy–Schwarz, mixed-norm control without time-uniform envelopes, and scaling cancellation for conjugate exponents; analytic hypotheses remain external.
+
+## Rational physical-time measure floor for DSS L3 windows
+- [Rational physical-time measure floor for DSS L3 blow-up windows](DSS_PHYSICAL_L3_WINDOW_MEASURE_FLOOR_20261205.md) converts the similarity phase-set measure into a rational lower bound on physical-time duration using e^-x >= 1/(1+x).
+- Exact-rational checker: `check_dss_physical_l3_window_measure.py`.
