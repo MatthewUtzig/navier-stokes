@@ -12,3 +12,12 @@ Outstanding work:
 5. If nonzero, certify the logarithmic pressure coefficient; if zero, identify the exact cancellation and advance to the next allowed order.
 
 The model-pair calculation is not evidence that the actual profile has nonzero amplitudes in those modes.
+
+
+## Phase-averaged vorticity-tail lower bound (2026-12-05)
+
+1. Verify the exact leading vorticity-tail expansion \(\Omega=r^{-2}B(s-2\log r,\theta)+\mathcal R\) for the certified profile.
+2. Establish a positive period mass \(m^2=\int_0^P\int_{S^2}|B|^2\,d\theta ds\), independently of numerical heuristics.
+3. Produce a rigorous outward-rounded bound for the phase-averaged exterior remainder \(P^{-1}\int_0^P\|\mathcal R(s)\|_{L^2(r\ge r_0)}^2ds\) at a radius satisfying \(P\eta_{r_0}^2\le m^2/4\).
+4. Match the profile phase and norm conventions to the full-time \(\dot H^1\) stability theorem before transferring the lower bound to the physical solution.
+5. This averaged condition is weaker than a uniform pointwise tail bound, but still requires certificate data and an independent verifier.
