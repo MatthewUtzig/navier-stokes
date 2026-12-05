@@ -412,3 +412,8 @@ Run the regression with:
 - `DSS_PHYSICAL_MIXED_NORM_CRITICALITY_LEMMA_20261205T1145Z_GPT62.md` derives the exact physical-time weight for arbitrary spatial derivative order and dimension, distinguishing scale-critical physical norms from one-period profile norms. Its exact-rational checker covers dimensions 2–8 and derivative orders 0–3; this is a scaling identity, not a regularity theorem.
 - `DSS_PRESSURE_PROFILE_PHYSICAL_SCALING_AUDIT_20261205.md` derives the similarity-time translation induced by physical dilation, the exact pressure-gradient/time-Jacobian identity, and the exponential weights in physical mixed norms.
 - `DSS_L3_TIME_INTEGRATED_PRESSURE_VARIATION.md` and `check_dss_time_integrated_pressure_variation.py` now distinguish similarity-profile norms from physical-field norms and test phase-shift invariance and scaling exponents exactly.
+
+## Complete resonant pressure logarithm recursion
+
+- [Complete triangular inversion of the resonant radial pressure operator](D19_COMPLETE_RESONANT_LOG_RECURSION.md) derives the full lower-log polynomial particular solution for the decaying spherical-harmonic resonance, not only the leading logarithmic coefficient. For a polynomial source S(z), it gives an exact finite sum for every coefficient and keeps the Poisson sign convention explicit.
+- Exact rational checker: `check_d19_resonant_log_recursion.py`; regression: `test_d19_resonant_log_recursion.py`. These validate the radial ODE identity for one resonant angular channel; they do not compute the candidate profile's source projection or establish blow-up.
