@@ -272,3 +272,8 @@ Run the regression with:
 
 ## Moana fleet roster conflict
 - [Moana X24 roster conflict — dispatch blocker](MOANA_ROLE_ROSTER_CONFLICT_20261205.md) records the conflicting logical rosters and the required canonical-board reconciliation. Dispatch remains disabled until the x24-coordinator board resolves roles and signed worker enrollment is complete.
+
+## DSS profile certificate-ready bound pipeline
+- dss_profile_bounds_pipeline.py combines exact-rational witness, enstrophy, local-radius, profile-rate, and stability-onset calculations.
+- Input contract: dss_profile_bounds_input.schema.json; synthetic example: dss_profile_bounds_example.json.
+- All caller-supplied profile/stability inputs are explicitly labelled not independently verified; the tool does not validate PDE residuals, numerical certificates, or profile existence.
