@@ -284,8 +284,10 @@ Run the regression with:
 
 ## Moana admission resource gates
 
-- The federated admission policy pins four X24 worker identities, requires fresh attested telemetry, same-VPC/same-AZ private routes by default, verified persistent scratch, bounded memory/CPU/load, CPU and I/O PSI limits including full I/O pressure, zero D-state processes, and a clean coordinator envelope.
-- Dispatch is disabled by default and requires explicit operator approval. The planner does not itself spawn LLM subagents or establish remote sessions; no such launch API is exposed by the connected tool surface.
+- The pure planner checks a four-worker, revision-pinned canonical roster; exact worker role, instance ID/type, architecture, VPC, and availability-zone matches; identity attestation; private-route and private-application-handshake evidence; no-NAT/IGW and transfer-cost-path evidence; fresh telemetry; CPU/I/O PSI; D-state count; memory/scratch capacity; root-disk utilization; CPU slots; and active jobs.
+- The v3 roster contract requires a canonical JSON SHA-256 digest, a non-empty board revision, a separate attestation digest from the trusted control plane, and worker receipts echoing the revision and roster digest. The digest covers exactly `role`, `instance_id`, `instance_type`, `architecture`, `vpc_id`, and `availability_zone` for each worker ID.
+- The planner does not itself verify cryptographic signatures, signed heartbeats, persistent-scratch mount attestation, plugin ABI, or kernel digest. Those remain host-control-plane prerequisites; the example policy leaves the roster empty/unattested and keeps dispatch disabled.
+- Dispatch requires explicit operator approval. The planner does not itself spawn LLM subagents or establish remote sessions; no such launch API is exposed by the connected tool surface.
 - `test_moana_admission_strict_numeric.py` adds fail-closed validation for malformed numeric telemetry, huge integer overflow, negative policy limits, and invalid PSI percentage thresholds.
 
 ## Moana fleet roster conflict

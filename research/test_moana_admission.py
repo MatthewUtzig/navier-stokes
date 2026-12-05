@@ -2,12 +2,25 @@ import json
 import unittest
 from pathlib import Path
 
-from moana_admission import evaluate_worker, plan_dispatch
+from moana_admission import canonical_worker_roster_sha256, evaluate_worker, plan_dispatch
 
 
 HASH_A = "a" * 64
 HASH_B = "b" * 64
 HASH_C = "c" * 64
+TEST_ROSTER_REVISION = "test-canonical-roster-v1"
+TEST_ROSTER = {
+    f"x24-0{index}": {
+        "role": "x24-compute",
+        "instance_id": f"i-x24-0{index}",
+        "instance_type": "i8g.24xlarge",
+        "architecture": "aarch64",
+        "vpc_id": "vpc-a",
+        "availability_zone": "us-east-2b",
+    }
+    for index in range(1, 5)
+}
+TEST_ROSTER_SHA256 = canonical_worker_roster_sha256(TEST_ROSTER)
 
 
 def make_coordinator(**overrides):
@@ -46,6 +59,11 @@ def make_policy(**overrides):
         "required_worker_count": 4,
         "min_ready_workers": 4,
         "required_worker_ids": ["x24-01", "x24-02", "x24-03", "x24-04"],
+        "worker_roster_revision": TEST_ROSTER_REVISION,
+        "worker_roster_attested": True,
+        "worker_roster_sha256": TEST_ROSTER_SHA256,
+        "worker_roster_attestation_sha256": HASH_A,
+        "worker_roster": {worker_id: dict(entry) for worker_id, entry in TEST_ROSTER.items()},
         "max_parallel_jobs": 2,
         "max_jobs_per_worker": 1,
         "max_cpu_slots_per_worker": 2,
@@ -81,10 +99,9 @@ def make_policy(**overrides):
 def make_worker(worker_id, **overrides):
     record = {
         "worker_id": worker_id,
-        "role": "x24-compute",
-        "instance_id": "i-" + worker_id,
-        "vpc_id": "vpc-a",
-        "availability_zone": "us-east-2b",
+        **dict(TEST_ROSTER[worker_id]),
+        "worker_roster_revision": TEST_ROSTER_REVISION,
+        "worker_roster_sha256": TEST_ROSTER_SHA256,
         "status": "ready",
         "identity_attested": True,
         "identity_attestation_sha256": HASH_A,
@@ -204,6 +221,76 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(decision.admitted)
         self.assertIn("wrong_worker_role", decision.reasons)
 
+    def test_worker_identity_must_match_attested_roster(self):
+        decision = evaluate_worker(make_worker("x24-01", instance_id="i-impostor"), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("worker_identity_mismatch:instance_id", decision.reasons)
+
+    def test_worker_architecture_and_instance_type_must_match_roster(self):
+        decision = evaluate_worker(
+            make_worker("x24-01", architecture="x86_64", instance_type="c8g.24xlarge"),
+            make_policy(),
+        )
+        self.assertFalse(decision.admitted)
+        self.assertIn("worker_identity_mismatch:architecture", decision.reasons)
+        self.assertIn("worker_identity_mismatch:instance_type", decision.reasons)
+
+    def test_roster_digest_rejects_extra_or_missing_identity_fields(self):
+        malformed = {worker_id: dict(entry) for worker_id, entry in TEST_ROSTER.items()}
+        malformed["x24-01"]["unexpected"] = "value"
+        self.assertIsNone(canonical_worker_roster_sha256(malformed))
+
+    def test_worker_must_echo_pinned_roster_revision_and_digest(self):
+        decision = evaluate_worker(
+            make_worker("x24-01", worker_roster_revision="stale-roster", worker_roster_sha256=HASH_B),
+            make_policy(),
+        )
+        self.assertFalse(decision.admitted)
+        self.assertIn("worker_roster_revision_mismatch", decision.reasons)
+        self.assertIn("worker_roster_hash_mismatch", decision.reasons)
+
+    def test_missing_roster_attestation_fails_closed(self):
+        decision = evaluate_worker(make_worker("x24-01"), make_policy(worker_roster_attested=False))
+        self.assertFalse(decision.admitted)
+        self.assertIn("worker_roster_not_attested", decision.reasons)
+
+    def test_roster_revision_is_required(self):
+        decision = evaluate_worker(
+            make_worker("x24-01"),
+            make_policy(worker_roster_revision=""),
+        )
+        self.assertFalse(decision.admitted)
+        self.assertIn("worker_roster_revision_missing", decision.reasons)
+
+    def test_roster_attestation_digest_is_required(self):
+        decision = evaluate_worker(
+            make_worker("x24-01"),
+            make_policy(worker_roster_attestation_sha256=""),
+        )
+        self.assertFalse(decision.admitted)
+        self.assertIn("worker_roster_attestation_hash_missing", decision.reasons)
+
+    def test_roster_digest_mismatch_blocks_dispatch_before_assignment(self):
+        result = plan_dispatch(
+            four_workers(),
+            [{"task_id": "task-1"}],
+            make_policy(worker_roster_sha256=HASH_B),
+        )
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "worker_roster_hash_mismatch")
+        self.assertEqual(result["assignments"], [])
+
+    def test_roster_keys_must_match_pinned_worker_ids(self):
+        policy = make_policy()
+        policy["worker_roster"]["x24-99"] = policy["worker_roster"].pop("x24-04")
+        result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "worker_roster_does_not_match_pinned_ids")
+
+    def test_roster_digest_is_independent_of_mapping_insertion_order(self):
+        reversed_roster = dict(reversed(list(TEST_ROSTER.items())))
+        self.assertEqual(canonical_worker_roster_sha256(TEST_ROSTER), canonical_worker_roster_sha256(reversed_roster))
+
     def test_cross_vpc_is_blocked_by_default(self):
         decision = evaluate_worker(
             make_worker("x24-01", vpc_id="vpc-b", network_path_kind="vpc_peering"),
@@ -214,9 +301,12 @@ class MoanaAdmissionTests(unittest.TestCase):
 
     def test_cross_vpc_requires_explicit_private_route_and_cost_approval(self):
         policy = make_policy(require_same_vpc=False, allow_cross_vpc_private_sync=True)
+        policy["worker_roster"]["x24-01"]["vpc_id"] = "vpc-b"
+        policy["worker_roster_sha256"] = canonical_worker_roster_sha256(policy["worker_roster"])
         worker = make_worker(
             "x24-01",
             vpc_id="vpc-b",
+            worker_roster_sha256=policy["worker_roster_sha256"],
             network_path_kind="vpc_peering",
             cross_vpc_transfer_cost_approved=True,
         )
@@ -307,6 +397,9 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(policy["dispatch_enabled"])
         self.assertFalse(policy["operator_approval"])
         self.assertEqual(policy["required_worker_count"], 4)
+        self.assertFalse(policy["worker_roster_attested"])
+        self.assertEqual(policy["worker_roster"], {})
+        self.assertEqual(policy["worker_roster_sha256"], "")
         self.assertFalse(policy["coordinator"]["identity_attested"])
         self.assertIsNone(policy["coordinator"]["telemetry_age_seconds"])
 
