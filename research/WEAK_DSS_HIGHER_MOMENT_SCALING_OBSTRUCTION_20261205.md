@@ -56,7 +56,7 @@ After integrating over the pulse, (\int\|H_L\|_2^2ds\sim L^2\delta_L\sim1). But
 \int_{\mathrm{pulse}}\int |G_L|^2|\Omega_L|^2\,dy\,ds
 \sim (L^6L^{-3})\delta_L=L.
 \]
-Thus the listed norm bounds alone cannot yield a uniform finite (M_2) estimate. Divergence-free compatibility can be retained at the spatial-seed level by taking (G_L=\nabla W_L) and (\Omega_L=\operatorname{curl}W_L) from a smooth divergence-free seed. The time-pulsed family is not asserted to satisfy the weak similarity equation or exact DSS recurrence; it only tests what follows from the norm bounds without those PDE constraints.
+For the actual strain moment, choose a fixed smooth compactly supported divergence-free seed W_0 for which lambda_max(sym grad W_0)>0 and curl W_0 is nonzero on a common set of positive measure. On that set, for every fixed c and sufficiently large L, (lambda_max(S_L)-c)_+^2 |Omega_L|^2 has the same L^6 pointwise scaling as |G_L|^2|Omega_L|^2. Thus the time-integrated M_2 scales like L. Such seeds exist generically: the symmetric and antisymmetric parts of a trace-free gradient can both be nonzero at a point, and a compactly supported divergence-free field can realize this locally. The time-pulsed family is still not asserted to satisfy the weak similarity equation or exact DSS recurrence; it only tests what follows from the norm bounds without those PDE constraints.
 
 ## 3. Research consequence
 
