@@ -1,0 +1,22 @@
+{
+  "max_cpu_tasks": 2,
+  "max_io_tasks": 1,
+  "throttled_cpu_tasks": 1,
+  "throttled_io_tasks": 1,
+  "normal_load_per_core": 0.65,
+  "throttled_load_per_core": 0.30,
+  "hard_load_per_core": 1.5,
+  "soft_cpu_psi_some_pct": 10.0,
+  "hard_cpu_psi_full_pct": 1.0,
+  "soft_io_psi_some_pct": 10.0,
+  "hard_io_psi_full_pct": 1.0,
+  "memory_soft_floor_pct": 25.0,
+  "memory_hard_floor_pct": 20.0,
+  "scratch_soft_floor_gib": 20.0,
+  "scratch_hard_floor_gib": 10.0,
+  "root_disk_soft_ceiling_pct": 85.0,
+  "root_disk_hard_ceiling_pct": 90.0,
+  "max_d_state_processes": 0,
+  "max_sample_age_seconds": 30.0,
+  "healthy_samples_to_resume": 3
+}

@@ -173,3 +173,8 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 
 - `research/RADIAL_PROFILE_ALGEBRAIC_FAR_FIELD.md` derives the conditional algebraic tail for the separable symmetry-plane profile, with exact-rational checks. `research/RADIAL_PROFILE_FAR_FIELD_STABLE_MANIFOLD_WKB_20261205.md` adds the formal four-mode WKB count: one algebraic and one stretched-exponential decaying mode, plus two growing modes. The resulting two-dimensional stable-manifold picture motivates two-parameter axis shooting; `verify_radial_profile_wkb_mode_balance.py` checks six coefficient balances exactly. These are reduced-ODE asymptotics, not a global profile or Navier–Stokes blow-up proof.
+
+
+### Moana per-worker resource governor
+
+- `research/MOANA_RESOURCE_GOVERNOR.md` documents the non-authorizing resource governor. `research/moana_resource_governor.py` recommends CPU/I/O budgets for new work only, fails closed on stale or malformed telemetry, pauses on hard pressure, throttles soft pressure, accounts for active jobs, and requires three clean samples before resuming normal capacity. `research/moana-resource-governor-policy.example.json` is the typed policy template; `research/test_moana_resource_governor.py` covers its behavior. The governor does not enroll workers or enable dispatch.
