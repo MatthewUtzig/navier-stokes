@@ -54,6 +54,7 @@ The `research/` directory contains supplementary audit notes that do not alter t
 
 - `research/INTERFACE_JUMP_AUDIT.md` derives the distributional Hessian surface term for continuous piecewise-C2 multipliers and gives an explicit compactly supported divergence-free witness; `research/verify_interface_jump_witness.py` checks the witness reduction using exact rational arithmetic.
 - `research/FORMAL_JOIN_REQUIREMENTS.md` records the join predicates found in the Lean cell-layer input schema and lists the remaining paper/certificate/verifier reconciliation steps.
+- `research/interface_join_audit.py` and `research/test_interface_join_audit.py` provide exact-rational trace checks with mirrored-plane parity and fail-closed schema validation; they do not verify the unavailable numerical certificate.
 - `research/SELF_SIMILAR_BLOWUP_SCALING_AUDIT.md` derives the gradient blow-up exponent and general critical-norm scaling, while recording the additional profile nonvanishing and existence obligations.
 - `research/SIMILARITY_PROFILE_EQUATION_AUDIT.md` derives the rescaled unforced PDE and checks the chain-rule signs.
 - `research/INDEPENDENT_VERIFIER_AUDIT.md` statically audits the separate certificate verifier and documents what it does not currently prove.
