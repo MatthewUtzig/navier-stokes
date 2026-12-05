@@ -51,29 +51,69 @@ For fixed \(t>0\), this kernel is smooth near \(x=0\); at infinity
 \(m\) is \(O(|x|^{-3-m})\). Thus all the derivative kernels below belong
 to \(L^{6/5}(\mathbb R^3)\).
 
-Define the finite unit-time operator norms
-\[
-\begin{aligned}
-A_k&=\|D^k e^{\Delta}\mathbb P\nabla\!\cdot\|_{L^3(\mathbb R^3;\mathbb R^{3\times3})
-\to L^6(\mathbb R^3;\mathbb R^{3\times3})},\quad k=0,1,2,\\
-B_1&=\|\nabla e^{\Delta}\mathbb P\|_{L^3(\mathbb R^3;\mathbb R^3)
-\to L^6(\mathbb R^3;\mathbb R^{3\times3})}.
-\end{aligned}
-\tag{5}
-\]
-They are finite by Young's inequality with the \(L^{6/5}\) derivative
-kernels. Parabolic scaling gives
-\[
-\|D^k e^{\nu t\Delta}\mathbb P\nabla\!\cdot F\|_6
-\leq A_k(\nu t)^{-3/4-k/2}\|F\|_3,\quad k=0,1,2,
-\tag{6}
-\]
-and
-\[
-\|\nabla e^{\nu t\Delta}\mathbb P g\|_6
-\leq B_1(\nu t)^{-3/4}\|g\|_3.
-\tag{7}
-\]
+For (j=1,2,3), let (mathcal T_j=(mathbb R^3)^{otimes j})
+with its Euclidean/Frobenius norm. Thus (mathcal T_1=mathbb R^3),
+(mathcal T_2=mathbb R^{3	imes3}), and
+(mathcal T_3=mathbb R^{3	imes3	imes3}). Define the finite unit-time
+operator norms
+[
+A_k=|D^k e^Deltamathbb P
+abla!cdot|_
+{L^3(mathbb R^3;mathcal T_2)	o L^6(mathbb R^3;mathcal T_{k+1})},
+quad k=0,1,2.
+]
+For the first derivative of the Stokes semigroup, define
+[
+B_1=maxleft{
+|
+abla e^Deltamathbb P|_
+{L^3(mathbb R^3;mathcal T_1)	o L^6(mathbb R^3;mathcal T_2)},
+|(
+abla e^Deltamathbb P)_{
+m col}|_
+{L^3(mathbb R^3;mathcal T_2)	o L^6(mathbb R^3;mathcal T_3)}
+
+ight}.
+]
+Here the columnwise operator acts separately on the three vector columns:
+if (F=(F_1,F_2,F_3)), then
+((
+abla e^Deltamathbb P)_{
+m col}F
+=(
+abla e^Deltamathbb P F_1,
+abla e^Deltamathbb P F_2,
+
+abla e^Deltamathbb P F_3)). This is the extension used when the
+source is (
+abla(ucdot
+abla v)). All these norms are finite by
+Young's inequality with the (L^{6/5}) derivative kernels.
+
+Parabolic scaling gives
+[
+|D^k e^{
+u tDelta}mathbb P
+abla!cdot F|_6
+leq A_k(
+u t)^{-3/4-k/2}|F|_3,quad k=0,1,2,
+	ag{6}
+]
+and, for vector or columnwise tensor inputs respectively,
+[
+|
+abla e^{
+u tDelta}mathbb P g|_6
+leq B_1(
+u t)^{-3/4}|g|_3,qquad
+|(
+abla e^{
+u tDelta}mathbb P)_{
+m col}F|_6
+leq B_1(
+u t)^{-3/4}|F|_3.
+	ag{7}
+]
 
 ## 3. Linear heat bounds
 
@@ -140,7 +180,12 @@ I_1=\int_{1/2}^1(1-r)^{-3/4}r^{-1/2}\,dr.
 \tag{12}
 \]
 For the Hessian, on the late half move one derivative from the heat kernel
-onto \(u\cdot\nabla v\); (10) then belongs to \(L^3\). The result is
+onto (ucdot
+abla v). The matrix (
+abla(ucdot
+abla v)) is handled
+by the columnwise tensor extension of (B_1) in (5); (10) puts it in
+(L^3). The result is
 \[
 \begin{aligned}
 \nu t\|D^2B(u,v)(t)\|_6
