@@ -60,3 +60,32 @@ This work block has not completed the requested one-hour continuous duration. Re
 3. Obtain the Alpöge–Buckmaster numerical certificate and independently reproduce its interval verification; reconcile the certificate with paper and Lean hypotheses.
 4. Prove or disprove the profile regularity/decay assumptions needed by the DSS tail and profile-to-physical transfer lemmas.
 5. Restore authenticated Moana/Kūkülü admission, private route and fenced leases before any distributed computation.
+
+
+## Follow-up update — 2026-12-05 16:47 UTC
+
+### Exact-rational test strengthening
+- Extended the checker to evaluate rational powers exactly when the required roots lie in Q.
+- Added half-integer exponent cases a=3/2, 5/2, 7/2 using perfect-square inputs, and an exact integer nth-root helper.
+- Added rejection coverage when a requested rational power is not rational (e.g. sqrt(2)).
+- Normal, -O and -OO test runs all PASS after the extension.
+- py_compile and git diff --check PASS.
+
+### Upstream proof audit
+Read-only inspection of /home/ubuntu/research-upstream/alpoge-buckmaster on ip-10-74-16-152 (HEAD ad53419) and its README plus lean/README.md confirmed:
+- The numerical Appendix B certificate bytes and 128-bit Arb/FLINT verifier are absent from the repository and not part of Lean.
+- The Lean formal statement from the Section 7 certificate route yields a weak periodic profile; it does not state the paper's smoothness/closeness conclusion from Proposition 7.11.
+- The formal package takes a different weak-profile-to-breakdown route, and its explicit breakdown alternatives do not state the paper's blow-up rate/profile convergence.
+- The Lean README describes a viscosity-scaling/uniqueness/periodic-pressure bridge, which needs independent hypothesis-level audit.
+- These are proof-to-formal correspondence and reproducibility obligations, not a refutation of the blow-up claim.
+
+Added research/ALPOGE_BUCKMASTER_CERTIFICATE_TO_PROFILE_AUDIT_20261205.md to record these precise distinctions and the missing reproducibility artifacts.
+
+### Additional pushed commits
+- f17ae47 — exact-rational half-integer power defect coverage.
+- 64c8aa5 — Alpöge–Buckmaster certificate-to-profile audit obligations.
+- Both pushed successfully to the same research branch. The branch is clean at 64c8aa5.
+- The pull request has not been merged; the x24-coordinator board/claim authority remains unavailable.
+
+### Resource caution
+The certificate source host ip-10-74-16-152 reported /home at 100% (about 9.1 GiB available) during read-only inspection. No build, Lean cache download, full Lean build, large scan, or write was attempted there.
