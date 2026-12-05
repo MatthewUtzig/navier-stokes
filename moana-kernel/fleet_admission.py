@@ -10,6 +10,7 @@ import argparse
 import ipaddress
 import json
 import math
+from decimal import Decimal, InvalidOperation
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -50,7 +51,10 @@ def _strict_int(value: Any, name: str, minimum: int = 0) -> int:
 def _finite_number(value: Any, name: str, minimum: float = 0.0) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise FleetAdmissionError(f"{name} must be a finite number")
-    number = float(value)
+    try:
+        number = float(value)
+    except (OverflowError, ValueError) as exc:
+        raise FleetAdmissionError(f"{name} must be a finite number") from exc
     if not math.isfinite(number) or number < minimum:
         raise FleetAdmissionError(f"{name} must be finite and >= {minimum}")
     return number
@@ -392,9 +396,35 @@ def validate_fleet(
     }
 
 
+def _strict_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject ambiguous JSON objects, including nested and escaped duplicate keys."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise FleetAdmissionError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def _strict_constant(token: str) -> Any:
+    raise FleetAdmissionError("non-finite JSON numeric constant")
+
+
+def _strict_float(token: str) -> float:
+    """Do not let distinct decimal claims alias through float rounding."""
+    try:
+        value = float(token)
+        if math.isfinite(value) and Decimal(token) == Decimal(str(value)):
+            return value
+    except (ValueError, OverflowError, InvalidOperation):
+        pass
+    raise FleetAdmissionError("JSON decimal must round-trip through a finite float")
+
+
 def _load_json(path: Path) -> Any:
     with path.open("r", encoding="utf-8") as stream:
-        return json.load(stream)
+        return json.load(stream, object_pairs_hook=_strict_object,
+                         parse_constant=_strict_constant, parse_float=_strict_float)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -406,7 +436,7 @@ def main(argv: list[str] | None = None) -> int:
         roster = _load_json(args.roster)
         probe = _load_json(args.probe)
         report = validate_fleet(roster, probe)
-    except (OSError, json.JSONDecodeError, FleetAdmissionError) as exc:
+    except (OSError, ValueError, OverflowError, RecursionError) as exc:
         print(json.dumps({"status": "rejected", "admitted": False,
                           "dispatch_ready": False, "dispatch_started": False,
                           "eligible_worker_ids": [], "error": str(exc)}, indent=2))

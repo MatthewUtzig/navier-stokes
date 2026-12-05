@@ -12,6 +12,7 @@ from collections import Counter
 import ipaddress
 import json
 import math
+from decimal import Decimal, InvalidOperation
 import re
 import sys
 from pathlib import Path
@@ -294,9 +295,35 @@ def evaluate_manifest(manifest: dict[str, Any], minimum_workers: int = 1) -> dic
     }
 
 
+def _strict_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject ambiguous JSON objects, including nested and escaped duplicate keys."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def _strict_constant(token: str) -> Any:
+    raise ValueError("non-finite JSON numeric constant")
+
+
+def _strict_float(token: str) -> float:
+    """Do not let distinct decimal claims alias through float rounding."""
+    try:
+        value = float(token)
+        if math.isfinite(value) and Decimal(token) == Decimal(str(value)):
+            return value
+    except (ValueError, OverflowError, InvalidOperation):
+        pass
+    raise ValueError("JSON decimal must round-trip through a finite float")
+
+
 def load_manifest(path: str | Path) -> dict[str, Any]:
     with open(path, "r", encoding="utf-8") as handle:
-        return json.load(handle)
+        return json.load(handle, object_pairs_hook=_strict_object,
+                         parse_constant=_strict_constant, parse_float=_strict_float)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -312,7 +339,7 @@ def main(argv: list[str] | None = None) -> int:
         manifest = load_manifest(args.manifest)
         minimum = int(manifest["policy"]["max_workers"]) if args.require_all else args.minimum_workers
         report = evaluate_manifest(manifest, minimum_workers=minimum)
-    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, OverflowError, RecursionError) as exc:
         print(json.dumps({"error": str(exc), "dispatch_permitted": False}, indent=2))
         return 2
     print(json.dumps(report, indent=2, sort_keys=True))
