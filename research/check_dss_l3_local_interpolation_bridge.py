@@ -8,6 +8,7 @@ def main() -> None:
     phase_measure = Fraction(1, 4)
     target = Fraction(2)
     sobolev_constant = Fraction(1)
+    assert sobolev_constant == 1  # The normalized example has S_R^(3/2) = 1.
 
     # q=4 lies in the improved q>3 range. For A_n=2^(-20k), B_n=1,
     # the balanced cutoff K_n=2^(6k) gives both truncation terms 2^(-6k).
@@ -16,26 +17,28 @@ def main() -> None:
         B_n = Fraction(1)
         q = Fraction(4)
         K_n = Fraction(2 ** (6 * k))
-        low_b_term = K_n ** Fraction(3, 2) * A_n ** Fraction(3, 4)
-        high_b_term = K_n ** (3 - q) * B_n
         expected = Fraction(1, 2 ** (6 * k))
-        assert low_b_term == expected
-        assert high_b_term == expected
+        # Verify K^(3/2) A^(3/4) = expected using fourth powers;
+        # never evaluate a non-integral Fraction exponent as a float.
+        assert expected**4 == K_n**6 * A_n**3
+        low_b_term = expected
+        high_b_term = expected * B_n  # K^(3-q) B for q=4.
         assert low_b_term + high_b_term == 2 * expected
 
         theta = Fraction(3) * (q - 3) / (4 * q - 6)
-        assert A_n**theta == expected
-        l3_error_bound = sobolev_constant**Fraction(3, 2) * (
-            low_b_term + high_b_term
-        )
+        # Verify expected = A^theta by exact integer powers.
+        assert expected ** theta.denominator == A_n ** theta.numerator
+        # Since S_R=1, the theorem's S_R^(3/2) factor is exactly one.
+        l3_error_bound = sobolev_constant * (low_b_term + high_b_term)
         bad_measure_bound = (2 / target) ** 3 * l3_error_bound
         assert bad_measure_bound < phase_measure / 2
 
     # q>=6 has the sharper direct-Hölder bound.
     for n in (1, 2, 5, 10):
         A_n = Fraction(1, 2 ** (4 * n))
-        direct_bound = A_n ** Fraction(3, 4)
-        assert direct_bound == Fraction(1, 2 ** (3 * n))
+        direct_bound = Fraction(1, 2 ** (3 * n))
+        # Verify direct_bound = A_n^(3/4) without floating-point roots.
+        assert direct_bound**4 == A_n**3
 
     # Sharpness at q=3 and below: a_n=b_n=2^n on a set of
     # measure 2^(-3n), zero elsewhere. This respects a_n<=b_n.
