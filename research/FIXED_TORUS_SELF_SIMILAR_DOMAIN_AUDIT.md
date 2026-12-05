@@ -56,3 +56,20 @@ Differentiating this identity at fixed y gives the compatibility relation
 Thus \(\partial_sW\) is not itself periodic in the naive fixed-coordinate sense unless the spatial derivative term vanishes. A correct moving-lattice formulation must retain this transport term (or pull back to a fixed reference torus and derive the corresponding drift/metric terms). This is the concrete boundary-condition term that is lost by simply reusing a fixed-T3 profile equation.
 
 The relation is a chain-rule identity, not a contradiction: it does not force an s-dependent profile to be spatially constant.
+
+## 5. Exact equation on fixed reference coordinates
+
+There is a useful alternative: retain the fixed coordinate \(z=x/L\in\mathbb T^3\) and set
+\[
+u(t,x)=\tau^{-1/2}V(s,z),\qquad p(t,x)=\tau^{-1}P(s,z).
+\]
+A direct chain-rule calculation gives the exact equation
+\[
+\partial_sV+\tfrac12V
++\frac{\sqrt\tau}{L}\big((V\cdot\nabla_z)V+\nabla_zP\big)
+=\frac{\nu\tau}{L^2}\Delta_zV,
+\qquad \nabla_z\cdot V=0.
+\]
+The nonlinear/pressure coefficient is \(\sqrt\tau/L=(\sqrt T/L)e^{-s/2}\), while the diffusion coefficient is \(\nu\tau/L^2=(\nu T/L^2)e^{-s}\). Both vanish as \(s\to\infty\). Thus fixed-reference-torus variables do not yield the same autonomous Euclidean DSS profile equation; they yield a singularly changing balance whose leading equation is \(\partial_sV+V/2=0\).
+
+This does not prove blow-up impossible. It shows that a fixed-torus blow-up construction must handle concentration on shrinking physical length scales, and that a nontrivial profile on a fixed reference torus cannot be obtained by simply copying the autonomous R^3 profile equation.
