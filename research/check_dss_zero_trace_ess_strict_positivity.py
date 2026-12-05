@@ -43,25 +43,21 @@ def main() -> None:
     assert l6_radial_power == F(-4)
     assert l6_radial_power < F(-1)
 
-    # The Leray heat-kernel derivative has time singularity (t-s)^-1/2.
-    duhamel_time_power = F(-1, 2)
-    assert duhamel_time_power > F(-1)
+    # The local ESS theorem gives a positive Hölder exponent alpha.
+    # A fixed-profile velocity difference scales as tau^-1/2, while
+    # the Hölder upper bound across a distance O(sqrt(tau)) is tau^(alpha/2).
+    alpha = F(1, 2)  # any positive alpha works
+    profile_difference_power = F(-1, 2)
+    holder_difference_power = alpha / 2
+    assert holder_difference_power > 0
+    assert profile_difference_power < holder_difference_power
 
-    # Navier--Stokes scaling: u=tau^-1/2 W(x/sqrt(tau)).
-    # L^3 is scale invariant; the local gradient L^2 norm scales as tau^-1/4.
+    # Navier--Stokes scaling: u=tau^-1/2 W(x/sqrt(tau)); L^3 is critical.
     velocity_l3_power = F(-1, 2) + F(3, 6)
-    gradient_l2_power = F(-1) + F(3, 4)
     assert velocity_l3_power == 0
-    assert gradient_l2_power == F(-1, 4)
 
-    # A smooth gradient on B_(R sqrt(tau)) has L^2 norm O(tau^3/4).
-    smooth_local_l2_power = F(3, 4)
-    assert smooth_local_l2_power == F(3, 4)
-    assert gradient_l2_power < smooth_local_l2_power
-    assert smooth_local_l2_power - gradient_l2_power == 1
-
-    print("PASS: zero-trace interpolation, L3/L6 and pressure tails,")
-    print("      local energy integrability, and shrinking-ball scaling.")
+    print("PASS: zero-trace interpolation, L3/pressure tails, local-energy")
+    print("      integrability, and the ESS Hölder-contradiction scaling.")
 
 
 if __name__ == "__main__":
