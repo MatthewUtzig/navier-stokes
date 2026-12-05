@@ -4,6 +4,7 @@ This supplements, but does not change, the upstream acceptance path.
 Nonacceptance is inconclusive. No floating-point or worker admission.
 """
 from fractions import Fraction as F
+import hashlib
 import json
 import sys
 
@@ -23,7 +24,7 @@ def sign_intervals(grids):
     return out
 
 
-def verify(data):
+def prepare(data):
     require(type(data) is dict and data.get("schema") == SCHEMA
             and "max_nonpositive" in data, "invalid index schema")
     b = data["max_nonpositive"]
@@ -36,26 +37,46 @@ def verify(data):
             "characteristic polynomial degree cap")
     a = [[polys[tuple(sorted((i, j)))] for j in range(n)] for i in range(n)]
     root = tuple(power_to_bernstein(p) for p in characteristic_coefficients(a))
-    todo = [(root, 0)]
-    visited = leaves = unresolved = 0
+    return n, b, depth_cap, cell_cap, root
+
+
+COVER_SCHEMA = "navier_stokes.bernstein_positive_index_cover.v1"
+
+
+def input_digest(data):
+    # Call only after prepare() validates the exact rational input schema.
+    payload = json.dumps(data, sort_keys=True, separators=(",", ":"),
+                         ensure_ascii=True, allow_nan=False).encode("ascii")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def verify(data):
+    n, b, depth_cap, cell_cap, root = prepare(data)
+    todo = [(root, "")]
+    visited = unresolved = 0
+    leaves = []
     worst = 0
     while todo and visited < cell_cap:
-        grids, depth = todo.pop()
+        grids, path = todo.pop()
         visited += 1
         upper = upper_nonnegative_roots(sign_intervals(grids))
         if upper <= b:
-            leaves += 1
+            leaves.append(path)
             worst = max(worst, upper)
-        elif depth == depth_cap:
+        elif len(path) == depth_cap:
             unresolved += 1
         else:
-            todo.extend((child, depth+1) for child in split_all(grids))
+            todo.extend((child, path+str(i))
+                        for i, child in enumerate(split_all(grids)))
     complete = not todo and not unresolved
+    receipt = (dict(schema=COVER_SCHEMA, input_sha256=input_digest(data),
+                    leaf_paths=sorted(leaves)) if complete else None)
     return dict(status="CERTIFIED" if complete else "INCONCLUSIVE",
-                visited=visited, certified_leaves=leaves,
+                visited=visited, certified_leaves=len(leaves),
                 unresolved_cells=unresolved+len(todo),
                 max_nonpositive=worst if complete else None,
                 positive_index_lower_bound=n-worst if complete else None,
+                cover_receipt=receipt,
                 upstream_mapping_verified=False, full_certificate_verified=False)
 
 
