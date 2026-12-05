@@ -34,7 +34,7 @@ S(R):=\int_0^P\int_{\partial B_R}|W(s,y)|^2\,dS\,ds
 \longrightarrow L>0.
 \tag{1.2}
 \]
-The period-averaged trace limit is supplied by `WEAK_RADIAL_ENERGY_FLUX_CLOSURE.md`: its limit for the averaged angular mass gives the period-integrated coefficient in (1.2) after multiplication by P. Strict positivity for a profile that genuinely reconstructs a finite-time singularity is supplied conditionally by `DSS_ZERO_TRACE_GLOBAL_ENERGY_ODE.md`, with that note's corrected finite-radius identity, canonical pressure-value bound, and continuation hypotheses. This document keeps (1.2) explicit and does not re-prove those separate gates.
+The period-averaged trace limit is supplied by `WEAK_RADIAL_ENERGY_FLUX_CLOSURE.md`; multiplying its limit by P gives the period-integrated coefficient in (1.2). Strict positivity for a profile that genuinely reconstructs a finite-time singularity is supplied conditionally by `DSS_ZERO_TRACE_EXCLUSION_SUITABLE_WEAK_ESS_20261205.md`, which uses the corrected finite-radius identity, canonical pressure gauge, and similarity clock \(s=-\log(1-t)\). Here (1.2) is the period-integrated coefficient \(L=L_{\rm int}\); the averaged coefficient is \(L_{\rm av}=L/P\). This document keeps (1.2) explicit and does not re-prove those separate gates.
 
 The purpose is to show that (1.2), which is averaged over similarity phase, determines a positive logarithmic-shell trace at **every** fixed phase once the log-radius transport structure is used. The average alone would not imply this conclusion.
 

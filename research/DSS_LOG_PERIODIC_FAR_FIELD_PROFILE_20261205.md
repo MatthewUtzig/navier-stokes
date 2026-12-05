@@ -53,7 +53,7 @@ Writing \(F=F_r\theta+F_T\), it obeys the limiting divergence constraint
 \]
 in distributions (and almost everywhere for its Lipschitz representative).
 
-The averaged radial-trace limit is supplied by WEAK_RADIAL_ENERGY_FLUX_CLOSURE.md. Strict positivity for a profile that genuinely reconstructs a finite-time singularity is supplied conditionally by DSS_ZERO_TRACE_GLOBAL_ENERGY_ODE.md, under its additional hypotheses and period-normalization convention. In the formula below, L is the averaged trace coefficient. It is exactly
+The averaged radial-trace limit is supplied by `WEAK_RADIAL_ENERGY_FLUX_CLOSURE.md`. Strict positivity for a profile that genuinely reconstructs a finite-time singularity is supplied conditionally by `DSS_ZERO_TRACE_EXCLUSION_SUITABLE_WEAK_ESS_20261205.md`; that theorem uses the manuscript's profile-to-physical solution and gradient blow-up statements and the corrected clock \(s=-\log(1-t)\). Here \(L=L_{\rm av}\) is the period-averaged trace coefficient; the period-integrated coefficient is \(L_{\rm int}=P L_{\rm av}\). It is exactly
 \[
 \boxed{
 L=\frac{2}{P}\int_0^{P/2}\int_{\mathbb S^2}|F(\eta,\theta)|^2\,d\theta\,d\eta>0.
@@ -234,7 +234,6 @@ The every-sphere shell law gives the same limit \(L\), so \(L=L_F\). The zero-tr
 
 ## 6. Scope and limitations
 
-- This derivation is for the identity-isometry DSS branch. A nontrivial orthogonal return map gives a corresponding twisted-periodic tail relation and requires writing that case separately.
+- This derivation is for the identity-isometry DSS branch. The orthogonal relative-return case is treated separately in DSS_RELATIVE_ORTHOGONAL_HMINUS1_LOG_RADIUS_TAIL_20261205_GPT62.md, where the slab bounds are stated explicitly as hypotheses.
 - The \(O(r^{-7/5})\) remainder is a robust interpolation rate, not an optimal asymptotic expansion.
 - The result identifies the leading far-field structure and its positive trace; it does not construct the profile or verify the numerical blow-up certificate.
-

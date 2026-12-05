@@ -135,3 +135,12 @@ Do not live-patch executable pages, replace the operating-system kernel, or allo
 6. Only then expand to parallel profile, spectral, interval-arithmetic, and regularity workstreams.
 
 **Current decision:** X48 is the designated hub; no four-X24 fleet is yet authenticated; no cross-VPC bulk transfer and no worker dispatch are claimed. The mathematical objective remains rigorous unforced three-dimensional Navier–Stokes blow-up from smooth finite-energy data.
+
+
+## 8. Admission implementation update — 2026-12-05
+
+The four-slot Moana preflight now requires worker and hub region/AZ equality in addition to the existing same-VPC/private-IP checks. Each worker must carry a route-receipt SHA-256 and attest bidirectional direct private-IP reachability, same VPC/region/AZ, no cross-VPC/NAT/internet-gateway/cross-AZ/cross-region/public-IP path, and zero estimated egress cost per GB. Missing or malformed evidence fails closed. The digest is shape-checked only: this pure preflight does not authenticate the receipt, inspect AWS route tables, or establish billing treatment. The trusted control plane must verify those facts before a fenced lease.
+
+The live integration inventory reports that the designated X48 hub and the confirmed m8gd.24xlarge candidate are in different VPCs. Cross-VPC traffic remains prohibited; no private route or zero-cost path is established. Therefore the new policy intentionally blocks that candidate until topology and transfer-cost evidence are independently verified. The canonical four-worker roster is not authenticated, and no worker dispatch is enabled.
+
+Validation: `moana.tests.test_admission` passes 38/38 under normal Python, `-O`, and `-OO`. The example manifest continues to produce zero eligible workers, zero admitted workers, and `dispatch_permitted=false`.

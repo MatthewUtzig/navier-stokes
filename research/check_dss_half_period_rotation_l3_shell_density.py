@@ -38,6 +38,8 @@ def check_case(
         "R0 must make r*|E| <= a0/4 for all r >= R0",
     )
     require(F(0) < kappa < F(1, 4), "Theorem 1.1 supplies one kappa in (0,1/4)")
+    radius_decay_exponent = F(1, 2) - 2 * kappa
+    require(radius_decay_exponent > 0, "physical concentration radius must decay")
     require(gamma > 0, "logarithmic margin must be positive")
 
     # For 0 < sigma <= 1, the alternating Taylor lower bound gives
@@ -88,7 +90,8 @@ def main() -> None:
     print("PASS: explicit remainder threshold")
     print("PASS: half-period rotation doubles shell density")
     print("PASS: fixed-kappa all-time L3 transfer coefficient")
-    print("PASS: physical concentration radius shrinks")
+    print("PASS: physical concentration radius exponent is positive")
+    print("PASS: logarithmic margin is positive")
     print("NOTE: algebraic regression only; no PDE or certificate verification")
 
 

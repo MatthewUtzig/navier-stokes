@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "upstream_mapping_verified",
+    "normalized_b41_bound_assumed",
+    "dispatch_authorized",
+    "dimension",
+    "eta",
+    "block_tests",
+    "input_sha256"
+  ],
+  "properties": {
+    "status": {
+      "const": "reference-only-verified"
+    },
+    "upstream_mapping_verified": {
+      "const": false
+    },
+    "normalized_b41_bound_assumed": {
+      "const": true
+    },
+    "dispatch_authorized": {
+      "const": false
+    },
+    "dimension": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "eta": {
+      "type": "string"
+    },
+    "block_tests": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

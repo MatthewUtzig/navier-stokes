@@ -110,6 +110,7 @@ S(R):=\int_0^P\int_{\partial B_R}|W(s,y)|^2\,dS\,ds
 \longrightarrow L>0.
 \tag{3.3}
 \]
+Here \(L=L_{\rm int}\); the period-averaged coefficient is \(L_{\rm av}=L/P\). For the candidate profile class, strict positivity is supplied conditionally by `DSS_ZERO_TRACE_EXCLUSION_SUITABLE_WEAK_ESS_20261205.md`.
 From (2.3),
 \[
 RW(s,R\theta)=F(\log R-s/2,\theta)+O(R^{-2/5}).

@@ -514,6 +514,8 @@ Run the regression with:
 ## DSS characteristic tail and ESS zero-trace exclusion
 
 - [Global characteristic tail profile](DSS_GLOBAL_CHARACTERISTIC_TAIL_PROFILE.md) constructs the log-periodic leading tail with an O(r^-2) remainder under uniform second-derivative and pressure-gradient bounds, then excludes a zero L2 tail trace using the Escauriaza–Seregin–Šverák endpoint theorem. The zero-trace contradiction explicitly verifies finite energy, pressure integrability, cutoff-flux decay, and recurring shrinking-ball gradient blow-up. The result remains conditional on the paper's smooth-profile theorem, canonical pressure identification, and the unavailable numerical certificate.
+- [Energy-based ESS zero-trace exclusion](DSS_ZERO_TRACE_EXCLUSION_SUITABLE_WEAK_ESS_20261205.md) gives an independent route under the first-order velocity tail and canonical pressure bounds: the zero-trace alternative yields a whole-space periodic energy ODE, uniform L2 and L3 profile bounds, and an ESS contradiction. It explicitly uses the standard similarity clock s=-log(T-t), distinguishes period-averaged from period-integrated trace constants, and extends the a.e. energy bound to every phase by Fatou. This remains conditional on the profile/shell hypotheses and the manuscript's profile-to-physical blow-up statement.
+- [Energy-based ESS scaling checker](check_dss_zero_trace_ess_scaling.py) checks similarity exponents, the local-energy time coefficient, and elementary time integrability; it does not verify the PDE estimates or ESS theorem.
 - [Exact-rational regression](check_dss_global_characteristic_tail_profile.py) checks the averaging, scaling, tail-integrability, and cutoff-flux exponents only; it does not verify the PDE profile, certificate, or blow-up theorem.
 
 
@@ -655,22 +657,95 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - [Local period-error stability implies BKM divergence](DSS_LOCAL_PERIOD_ERROR_TO_BKM_TRANSFER.md) weakens global homogeneous-\dot H^1 tracking to an eventual per-period local curl-error budget on the finite ball carrying positive profile vorticity mass. The exact-rational checker and unit tests certify only the scalar bound propagation; the profile mass and local error receipt remain analytic inputs. This is a conditional transfer theorem, not a blow-up construction.
 - Run: `python3 -B research/test_dss_local_period_error_to_bkm_transfer.py`.
+## Swirl-dependent cancellation of the first axisymmetric pressure resonance
+
+- [Swirl-dependent first pressure resonance](AXISYMMETRIC_SWIRL_PRESSURE_RESONANCE_20261205.md) extends the no-swirl \(r^{-1}\) axisymmetric tail calculation by including an azimuthal swirl component. The first \(l=3\) pressure source becomes \(-93\alpha^3/10+18\alpha\sigma^2\), independent of viscosity and the harmonic \(l=1\) pressure dipole.
+- The forced \(r^{-4}\log r\,P_3\) pressure coefficient is \(L_3=3\alpha(60\sigma^2-31\alpha^2)/70\), so this first resonance cancels at \(\sigma^2/\alpha^2=31/60\). The result is conditional on the stated stationary, differentiated axisymmetric far-field expansion; it does not show that the actual DSS profile has this tail or ratio.
+- Exact-rational companion: check_axisymmetric_swirl_pressure_resonance.py checks 240 parameter tuples; test_axisymmetric_swirl_pressure_resonance.py contains 17 tests. Both use only the Python standard library.
 
 
-## Candidate half-period rotational symmetry and critical-L3 transfer
+- [All higher forced axisymmetric pressure resonances excluded](DSS_ALL_HIGHER_PRESSURE_RESONANCES_SELECTION_RULE_20261205.md) proves by induction that, under the stated degree hierarchy including free harmonic modes, every pressure source at order n>=2 has angular degree at most 2n, while the resonant mode is l=2n+1. The first l=3 order remains exceptional.
+- Exact-rational companion: `check_dss_all_higher_pressure_resonances.py`; tests: `test_dss_all_higher_pressure_resonances.py`. These verify the degree algebra, not profile existence or blow-up.
 
-- [Half-period rotation doubles the DSS critical-L3 shell density](DSS_HALF_PERIOD_ROTATION_DOUBLES_L3_SHELL_DENSITY.md) uses the exact profile symmetry (W(s+S/2,y)=QW(s,Q^{-1}y)), with (Q) the candidate's (pi/19) rotation, to show that the far-field angular mass is (S/4)-periodic. This halves the log-radius shell spacing and doubles the profile's logarithmic (L^3)-mass coefficient. Combined with the single (kappain(0,1/4)) supplied by Theorem 1.1, it gives an all-time lower bound (8kappa m_0/S) for the scale-invariant physical (L^3) norm cubed divided by (log(T/(T-t))). Conditional on the far-field tail, positive trace, exact symmetry and stability hypotheses; it does not verify the missing certificate.
-- Exact-rational regression: **check_dss_half_period_rotation_l3_shell_density.py**. It checks cap/patch constants, the tail-radius threshold, the factor-of-two shell density, and the fixed-(kappa) transfer coefficient; it does not verify any PDE or certificate hypothesis.
+- [Global matching of the free r^-6 P5 pressure mode](DSS_FREE_HARMONIC_PRESSURE_GLOBAL_MATCHING_20261205.md) derives its exact rank-five STF stress-moment formula for compactly supported divergence-free data. A 1/r tail alone does not control the required third moment; cutoff dependence can be O(R^4) absent angular cancellation.
+- Exact-rational companion: `check_dss_free_harmonic_pressure_multipole.py`; tests: `test_dss_free_harmonic_pressure_multipole.py`. These verify normalization and scaling, not the unknown profile moment.
 
-## Fixed-phase log-shell trace from log-radius transport
+- [Global stress-moment hierarchy for free harmonic pressure modes](DSS_FREE_HARMONIC_MODE_MULTIPOLE_HIERARCHY_20261205.md) identifies the free \(r^{-2n}P_{2n-1}\) coefficient with the rank-\(2n-1\) STF moment of \(u\otimes u\) at moment order \(2n-3\). For a \(1/r\) tail, its natural cutoff scale is \(R^{2n-2}\) absent angular cancellation.
+- Exact-rational companion: `check_dss_free_harmonic_mode_multipole_hierarchy.py`; tests: `test_dss_free_harmonic_mode_multipole_hierarchy.py`.
 
-- [Fixed-phase logarithmic shell trace](DSS_FIXED_PHASE_LOG_SHELL_TRACE_FROM_LOG_RADIUS_TRANSPORT_20261205_GPT62.md) derives the missing all-phase shell lower bound from the profile equation, log-radius characteristic transport, relative DSS covariance, and the positive radial-trace limit. It retains the logarithmic pressure-gradient loss and works for orthogonal relative recurrence.
-- The result gives a uniform positive (L^2) logarithmic-shell trace, a fixed-phase annular (L^3) lower bound, and a uniform all-phase profile (L^3) tail. Combined with the separate global (dot H^1) tracking estimate, it supplies the profile input for the conditional all-time shrinking-ball concentration theorem.
-- Scope: conditional profile analysis only; the radial-trace limit, strong profile bounds, stability theorem, and numerical certificate remain separate verification obligations.
+- [SO(3) selection rule for the filtered 3D expansion](DSS_NONAXISYMMETRIC_HIGHER_RESONANCE_SELECTION_RULE_20261205.md) extends the angular-degree argument beyond axisymmetry: Clebsch-Gordan coupling bounds the generated source sectors by L<=2n, below the resonant L=2n+1. This is conditional on excluding extra high-angular-momentum homogeneous modes.
+- Exact integer companion: `check_dss_nonaxisymmetric_resonance_selection.py`; tests: `test_dss_nonaxisymmetric_resonance_selection.py`.
+
+- [Finite-energy cutoff scaling of free pressure harmonics](DSS_FINITE_ENERGY_CUTOFF_PRESSURE_MATCHING_20261205.md) shows that a 1/r similarity tail can have order-one physical energy under an outer cutoff R=L/sqrt(T-t), while the free r^-2n P_(2n-1) pressure coefficient scales as R^(2n-2) and can remain order one in physical variables. The annular STF stress moments must be computed; they cannot be discarded locally.
+- Exact-rational companion: `check_dss_finite_energy_cutoff_matching.py`; tests: `test_dss_finite_energy_cutoff_matching.py`.
+
+- [P versus NP bridge audit](P_NP_TO_NAVIER_STOKES_BLOWUP_BRIDGE_AUDIT_20261205.md) finds no direct implication for continuum blow-up. P=NP could accelerate finite Galerkin/constraint searches only after an independent, checkable approximation-to-PDE bridge is proved.
+
+- [Divergence-free cutoff annulus scaling](DSS_DIVERGENCE_FREE_CUTOFF_ANNULUS_SCALING_20261205.md) gives an explicit smooth vector potential for the leading axisymmetric swirl field and its exactly solenoidal cutoff. The annular correction is O(R^-1), with O(R) energy and O(R^(m+1)) stress moments. The leading cutoff's rank-three and rank-five STF moments vanish by equatorial parity; higher-order cross terms still require calculation.
+- [Fixed-physical-radius cutoff identity](DSS_FIXED_PHYSICAL_CUTOFF_SIMILARITY_RESIDUAL_20261205.md) shows that the time-dependent similarity cutoff cancels the drift term exactly. Local annular diffusion/nonlinearity defects are O(R^-3) (L2 size O(R^-3/2)); nonlocal pressure matching remains the principal unresolved residual.
+- [Pressure multipole renormalization hierarchy](DSS_PRESSURE_MULTIPOLE_RENORMALIZATION_HIERARCHY_20261205.md) separates each global STF coefficient into outer-cutoff power terms, a resonant logarithm, and a finite part. The logarithm occurs exactly at the local resonance order; cancellation removes it but does not set the free global multipole to zero.
+- Exact exponent companion: `check_dss_divergence_free_cutoff_scaling.py`; tests: `test_dss_divergence_free_cutoff_scaling.py`.
+
+- [Alternating axisymmetric parity of free pressure modes](DSS_AXISYMMETRIC_ALTERNATING_PARITY_PRESSURE_MODES_20261205.md) is a conditional invariant-subspace result only. The explicit viscous first correction has J1=2 nu sigma-alpha sigma c, so the assumed parity class fails for nonzero nu*sigma; the r^-6 P5 coefficient is not thereby excluded for the actual swirl profile. See the [first-correction audit](DSS_FIRST_CORRECTION_L3_RESONANCE_AUDIT_20261205.md).
+- Exact-rational companion: `check_dss_axisymmetric_alternating_parity.py`; tests: `test_dss_axisymmetric_alternating_parity.py`.
+
+- [First global STF matching moments](DSS_FIRST_GLOBAL_STF_MATCHING_20261205.md) computes the exact a×C rank-three and rank-five angular contractions. At the l=3 cancellation ratio the rank-three log moment vanishes, but the rank-five power moment remains nonzero; this identifies the P5 outer-matching term rather than discarding it by the conditional parity argument.
+
+## Next-order axisymmetric pressure selection rule
+
+- [No forced l=7 resonance at the next pressure order](DSS_NEXT_ORDER_NO_L7_RESONANCE_20261205.md) places the free r^-6 P5 pressure mode in the next velocity coefficient E (not D), then proves the combined a-E and C-D source at radial order r^-10 has angular degree at most six. Thus no r^-8 log(r) P7 term is forced under the stated axisymmetric polynomial-tail assumptions.
+- Exact-rational companion: `check_dss_next_order_no_l7_resonance.py`; tests: `test_dss_next_order_no_l7_resonance.py`. These verify degree bounds, not the actual DSS profile or blow-up.
 
 
-## Relative-orthogonal DSS H^{-1} tail extension
+- [No forced l=5 resonance at the next pressure order](DSS_NEXT_ORDER_NO_L5_RESONANCE_20261205.md) shows that, under the same differentiated axisymmetric polynomial-tail assumptions, the next pressure source at radial order r^-8 has angular degree at most four. The only resonant mode for an r^-6 pressure coefficient is l=5, so no r^-6 log(r) P5 term is forced at this order.
+- The bound includes a free l=3 harmonic pressure mode at the preceding order and the logarithmic l=3 velocity coefficient. It does not exclude a free harmonic r^-6 P5 term or higher-order resonances.
+- Exact-rational companion: check_dss_next_order_no_l5_resonance.py checks 256 deterministic polynomial samples; test_dss_next_order_no_l5_resonance.py contains 17 tests.
+- Assumption clarification for the preceding swirl calculation: its harmonic pressure-dipole coefficient beta is constant in similarity time. A time-dependent beta would contribute a time derivative at order r^-3 and requires a separate coefficient equation.
 
-- [Relative-orthogonal H^{-1} log-cylinder tail](DSS_RELATIVE_ORTHOGONAL_HMINUS1_LOG_RADIUS_TAIL_20261205_GPT62.md) extends the H^{-1} far-field argument from identity return to any orthogonal relative DSS map. The vector tail is twisted-periodic, but its angular \(L^2\) energy is \(P/2\)-periodic.
-- Under the existing slab \(H^{-1}\), \(H^1\), and Lipschitz estimates, this yields an \(O(r^{-7/5})\) velocity-tail error, a fixed-phase logarithmic shell trace, and a uniform all-phase profile \(L^3\) tail. It does not require a pointwise pressure-gradient estimate beyond what is needed to establish the slab bounds.
-- Scope remains conditional on the slab estimates and positive radial-trace limit; profile existence, zero-trace exclusion, and the numerical certificate remain separate.
+
+## Homogeneous DSS-tail angular correction and energy localization
+
+- [Explicit angular divergence correction for a homogeneous DSS tail](DSS_HOMOGENEOUS_TAIL_EXPLICIT_ANGULAR_CORRECTION_20261205.md) solves the leading annular divergence defect by a mean-zero spherical Poisson equation. It gives the exact general harmonic energy coefficient and shows that the correction preserves angular and discrete screw symmetries.
+- [Radial-cutoff correction in the published dot-H1 topology](DSS_RADIAL_CUTOFF_DOT_H1_COMPATIBILITY_20261205.md) gives a full-source annular Bogovskii correction under the paper's pointwise profile bounds, without requiring a homogeneous asymptotic expansion. The compactly supported divergence-free seed converges in dot-H1 at rate O(R^-1/2), followed by compactly supported mollification.
+- [Critical-L3 lower bound for a prescribed divergence defect](DSS_ZERO_TRACE_DIVERGENCE_CORRECTION_LOWER_BOUND_20261205.md) records the correct negative-Sobolev duality estimate for the explicit model tail. It is norm-specific and does not obstruct the paper's dot-H1 stability topology.
+- Exact-rational companions: `check_dss_homogeneous_tail_explicit_angular_correction.py`, `check_dss_radial_cutoff_dot_h1_compatibility.py`, and `check_zero_trace_divergence_lower_bound.py`.
+- These are localization and scaling lemmas only. They do not construct the DSS profile, supply the missing numerical certificate, or prove Navier-Stokes blow-up. The angular expansion is optional; the full-source dot-H1 cutoff uses only the published pointwise profile bounds and global smooth solenoidality.
+
+
+## Dihedral symmetry gap for the DSS radial tail
+
+- [Dihedral symmetry gap for the DSS radial tail](DSS_DIHEDRAL_SYMMETRY_RADIAL_HARMONIC_GAP_20261205.md) derives the spatial symmetry forced by the Lean certificate interface: a half-period axial screw plus a zero-time x-axis half-turn, with period-one time. For azimuth order m=1 the first radial harmonic may be degree one; for m>=2 the first permitted invariant is degree two, represented by x^2+y^2-2z^2.
+- The resulting exact leading-cutoff coefficients are 150/7 for m=1 and 170/21 for m>=2. The latter is 17/45 of the unrestricted coefficient. The actual numerical azimuth order and existence of a leading homogeneous tail remain unverified because the certificate data are absent.
+- Exact algebra/source companion: `check_dss_dihedral_symmetry_harmonic_gap.py`. It checks the polynomial invariances, rational constants, and the relevant Lean declaration text; it is not a Lean kernel proof.
+- This formal symmetry class is dihedral, not octahedral. Do not claim the degree-four octahedral gap for this profile without additional certificate-backed symmetries.
+
+
+## Log-periodic DSS cutoff energy–enstrophy scaling
+
+- [Cutoff energy–enstrophy scaling from the characteristic tail](DSS_CUTOFF_ENERGY_ENSTROPHY_FROM_LOG_PERIODIC_TAIL_20261205_GPT62.md) derives the \(\Theta(R)\) kinetic-energy, \(\Theta(1)\) enstrophy, and \(\Theta(\log R)\) critical-\(L^3\) costs from the actual log-periodic profile tail. It explicitly avoids assuming that time recurrence implies exact spatial DSS on the physical initial slice.
+- [Exact-rational shell-scaling checker](check_dss_cutoff_log_periodic_energy_enstrophy.py) checks the shell exponents, periodic-moment constants, and geometric cutoff bounds; it does not verify the profile or its certificate.
+- Run: `python3 -B -W error research/check_dss_cutoff_log_periodic_energy_enstrophy.py`.
+
+
+## D19 vector-type pressure coupling — 2026-12-05
+
+- [All vector-harmonic types can feed the first D19 pressure resonance](DSS_D19_VECTOR_TYPE_PRESSURE_COUPLINGS_20261205.md) derives the distinct inversion-parity filters for P-P/T-T versus P-T and gives exact divergence-free model pairs with nonzero projection in all three sectors at (L,M,N)=(39,38,0).
+- Exact Gaussian-rational companion: check_dss_d19_vector_type_pressure_couplings.py. It verifies divergence-free P/T modes, D19/Floquet and triangle constraints, half-turn compatibility, three nonzero couplings, and two parity-forbidden zero projections.
+- Scope: model-pair and selection-rule result only. The actual profile coefficients, complete order-19 sum, certified tail bounds, and numerical certificate remain outstanding.
+
+
+## 2026-12-05 — D19 resonant pressure stress-multipole improvements
+
+- \`DSS_D19_RESONANT_PRESSURE_STRESS_MULTIPOLE_IDENTITY_20261205.md\`: exact divergence-free stress/Hessian identity, ordered-mode formula for the complete order-19 coefficient, and exact model-pair coefficient \(6403/210\).
+- \`check_dss_d19_pressure_stress_multipole.py\`: separate exact-rational stress-Hessian calculation for the (9,10) poloidal model pair.
+- \`DSS_D19_STRESS_MULTIPOLE_SPECTRAL_TAIL_BOUND_20261205.md\`: explicit \(C_H=76\sqrt{1370}\) and angular/Floquet Fourier truncation bounds, including the nonvanishing test \(|\mathcal R_{N,M}|>E_{N,M}\).
+- \`check_dss_d19_stress_multipole_tail_bound.py\`: exact-integer verification of the uniform Hessian constant.
+
+## Log-periodic DSS far-field and critical-\(L^3\) transfer
+
+- [Identity-period log-periodic far-field profile](DSS_LOG_PERIODIC_FAR_FIELD_PROFILE_20261205.md) derives a nonzero Lipschitz \(r^{-1}\) coefficient \(F(\log r-s/2,\theta)\) with an \(O(r^{-7/5})\) remainder from the \(H^{-1}\)-to-\(L^\infty\) characteristic argument. Its trace coefficient is period-averaged \(L_{\rm av}\).
+- [Fixed-phase log-shell trace](DSS_FIXED_PHASE_LOG_SHELL_TRACE_FROM_LOG_RADIUS_TRANSPORT_20261205_GPT62.md) upgrades the phase-averaged trace to every physical phase for any orthogonal relative return map, under its stated pointwise profile and pressure-gradient tails. It yields a uniform \(L^2\) log-shell floor, an annular \(L^3\) floor, and an all-phase profile \(L^3\) tail.
+- [Relative-orthogonal \(H^{-1}\) log-cylinder tail](DSS_RELATIVE_ORTHOGONAL_HMINUS1_LOG_RADIUS_TAIL_20261205_GPT62.md) extends the \(H^{-1}\) tail argument to orthogonal monodromy under explicit slab bounds, without requiring the pointwise pressure-gradient estimate used by the preceding fixed-phase argument. Its trace coefficient is period-integrated \(L_{\rm int}\).
+- [Half-period rotation doubles the DSS critical-\(L^3\) shell density](DSS_HALF_PERIOD_ROTATION_DOUBLES_L3_SHELL_DENSITY.md) uses the exact \(\pi/19\) half-period screw symmetry to halve the log-shell spacing and double the explicit lower-bound coefficient. It remains conditional on profile existence, positive trace, far-field control, and the stated tracking estimate.
+- Exact-rational regression: check_dss_half_period_rotation_l3_shell_density.py; run python3 -B -W error research/check_dss_half_period_rotation_l3_shell_density.py. It checks algebraic constants and exponents, not the PDE hypotheses or numerical certificate.
+- The candidate-class strict positivity \(L_{\rm av}>0\) is supplied conditionally by the zero-trace/ESS exclusion audit (DSS_ZERO_TRACE_EXCLUSION_SUITABLE_WEAK_ESS_20261205.md). The identity-period note uses \(L_{\rm av}\); the fixed-phase and relative-\(H^{-1}\) notes use \(L_{\rm int}=P L_{\rm av}\). These results do not verify the missing numerical certificate or independently establish the full blow-up claim.

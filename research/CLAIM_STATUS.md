@@ -7,3 +7,23 @@
 **Established exact model calculation:** a divergence-free poloidal pair at radial orders a=9 and b=10, angular modes (19,19) and (20,19), and logarithmic frequencies +1 and -1 has exact cross source \\( (6403/210)\cos\theta\sin^{38}\theta e^{i38\phi} \\), with a positive exact projection onto (ell,m,n)=(39,38,0). The corrected Gaussian-rational checker verifies both divergence constraints, the source polynomial, and the beta integral. An earlier stale expected polynomial was caught by running the checker and replaced; see DSS_D19_FIRST_ALLOWED_VECTOR_PRESSURE_COUPLING_20261205.md.
 
 **Classification:** proved selection rule and proved nonzero model-pair coefficient. Not a theorem about the exact Alpöge–Buckmaster profile: actual coefficient amplitudes and the complete order-19 source sum remain unverified. No blow-up conclusion follows from this calculation.
+
+
+## 2026-12-05 — D19 resonant pressure stress-multipole identity
+
+**Established exact identity:** for divergence-free homogeneous fields (U=r^{-\lambda_1}F), (V=r^{-\lambda_2}G), and a harmonic solid polynomial (H_L), when (\lambda_1+\lambda_2=L+1), the annular resonant pressure moment equals the logarithmic radial factor times the stress-Hessian integral (\int_{S^2}(F_jG_i+G_jF_i)\partial_{ij}\overline{H_L}\,d\omega). Boundary fluxes cancel because they are radius-independent. The identity extends to opposite log-periodic Fourier modes.
+
+**Established exact model evaluation:** the (a,b)=(9,10), (ell,m)=(19,19),(20,19), (n,-n)=(1,-1) model pair gives polar stress moment (J=60474625179628676606590976/550302524703764553262917375), target-harmonic polar norm (N), and (J/N=6403/210). For (-\Delta p=S), the corresponding unnormalized L=39 pressure-log coefficient is (6403/16590). The separate stress-Hessian checker (sharing exact polynomial arithmetic helpers) verifies the trace-free target Hessian, stress polynomial, exact beta-moment integral, and coefficient.
+
+**Classification:** exact stress-multipole identity and exact model-pair coefficient only. The actual profile coefficients and complete order-19 sum remain unknown; no blow-up conclusion follows.
+
+Companion files: `DSS_D19_RESONANT_PRESSURE_STRESS_MULTIPOLE_IDENTITY_20261205.md` and `check_dss_d19_pressure_stress_multipole.py`.
+
+
+## 2026-12-05 — D19 stress-multipole spectral tail bounds
+
+**Established conditional truncation theorem:** for the unnormalized harmonic \(H_{39,38}=z(x+iy)^{38}\), the Cartesian Hessian satisfies the explicit uniform bound \(\|D^2H\|_F\leq C_H=76\sqrt{1370}\) on \(S^2\). This yields angular spectral-tail and log-periodic Fourier-tail bounds for the ordered D19 stress-multipole coefficient. The combined error \(E_{N,M}\) is explicit in the coefficient-field Sobolev norms, and \(|\mathcal R_{N,M}|>E_{N,M}\) certifies nonvanishing of the full coefficient.
+
+**Classification:** rigorous analytic truncation bounds conditional on certified Sobolev norms. The exact profile norms and finite truncated coefficient have not been recovered from the missing certificate; no actual-profile nonvanishing or blow-up conclusion follows.
+
+Companion files: \`DSS_D19_STRESS_MULTIPOLE_SPECTRAL_TAIL_BOUND_20261205.md\` and \`check_dss_d19_stress_multipole_tail_bound.py\`.

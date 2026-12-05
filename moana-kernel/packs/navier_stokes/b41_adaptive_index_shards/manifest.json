@@ -1,0 +1,85 @@
+{
+  "abi_version": "moana.kernel.pack.v1",
+  "artifacts": [
+    {
+      "path": "verify.py",
+      "role": "entrypoint",
+      "sha256": "5e48548942cef876cab1f72390b76f511b23f3232221f65608c7a32de3a636d8"
+    },
+    {
+      "path": "test_verify.py",
+      "role": "supporting-data",
+      "sha256": "ff93b3ede650bcbaf9ac3061b76011661fa58c40c2d30be490d40886f904c186"
+    },
+    {
+      "path": "b41_adaptive_index_cover.py",
+      "role": "supporting-data",
+      "sha256": "80c2d552b67045fe7e571fce836edc600faf1e691d876d1c908ce6e202582f01"
+    },
+    {
+      "path": "certificate.schema.json",
+      "role": "input-schema",
+      "sha256": "c986196a78d90813947d741744eeaf69e2b38c712c07f09d605c0bebd2c42773"
+    },
+    {
+      "path": "result.schema.json",
+      "role": "output-schema",
+      "sha256": "ef0c866c11d97393e33efe2314331025a039d68eb90f3b0f508a01086431c6f9"
+    },
+    {
+      "path": "README.md",
+      "role": "supporting-data",
+      "sha256": "5b5053ed537cd3cac3724638192e48c28f6a2ad38319d0365cb0ea36f895fb2f"
+    },
+    {
+      "path": "example.json",
+      "role": "supporting-data",
+      "sha256": "853874e33b9c4a2117e09304a2b9eb09331cf723296e645f513dc39fafca9322"
+    }
+  ],
+  "backends": [
+    {
+      "abi_version": "moana.kernel.plugin.v1",
+      "artifact_path": "verify.py",
+      "artifact_sha256": "5e48548942cef876cab1f72390b76f511b23f3232221f65608c7a32de3a636d8",
+      "backend_id": "python-reference",
+      "language": "python",
+      "status": "enabled"
+    },
+    {
+      "backend_id": "zig",
+      "language": "zig",
+      "reason": "Requires measured bottleneck, exact equivalence and bounded ABI validation.",
+      "status": "disabled"
+    },
+    {
+      "backend_id": "arm64",
+      "language": "arm64-asm",
+      "reason": "Requires validated Zig reference and architecture-specific profiling.",
+      "status": "disabled"
+    }
+  ],
+  "capabilities": [
+    "read-artifact"
+  ],
+  "deterministic": true,
+  "domain_id": "pde.navier-stokes",
+  "entrypoint": "verify.py",
+  "input_schema": "certificate.schema.json",
+  "kind": "certificate-verifier",
+  "lifecycle": "experimental",
+  "output_schema": "result.schema.json",
+  "pack_id": "navier-stokes.b41-adaptive-index-shards",
+  "pack_version": "0.1.0",
+  "resource_profile": {
+    "max_cpu_threads": 1,
+    "max_memory_mib": 128,
+    "max_runtime_seconds": 30,
+    "native_build": false,
+    "network": false,
+    "priority": "low",
+    "remote_dispatch": false
+  },
+  "runtime_execution": false,
+  "trust_state": "unsigned-development"
+}

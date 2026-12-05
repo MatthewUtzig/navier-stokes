@@ -10,6 +10,7 @@ import argparse
 import ipaddress
 import json
 import math
+from decimal import Decimal, InvalidOperation
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -50,7 +51,10 @@ def _strict_int(value: Any, name: str, minimum: int = 0) -> int:
 def _finite_number(value: Any, name: str, minimum: float = 0.0) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise FleetAdmissionError(f"{name} must be a finite number")
-    number = float(value)
+    try:
+        number = float(value)
+    except (OverflowError, ValueError) as exc:
+        raise FleetAdmissionError(f"{name} must be a finite number") from exc
     if not math.isfinite(number) or number < minimum:
         raise FleetAdmissionError(f"{name} must be finite and >= {minimum}")
     return number
@@ -368,16 +372,22 @@ def validate_fleet(
             }
         )
 
-    admitted = not reasons
+    preflight_passed = not reasons
     return {
-        "schema_version": "moana-x24-fleet-admission-result-v1",
-        "status": "admitted" if admitted else "rejected",
-        "admitted": admitted,
-        "dispatch_ready": admitted,
+        "schema_version": "moana-x24-fleet-preflight-result-v2",
+        "status": "preflight-passed" if preflight_passed else "rejected",
+        "preflight_passed": preflight_passed,
+        # These legacy authorization fields are permanently fail-closed.
+        "admitted": False,
+        "dispatch_ready": False,
         "dispatch_started": False,
+        "eligible_worker_ids": [],
+        "roster_authenticated": False,
+        "private_route_authenticated": False,
+        "fenced_lease_verified": False,
         "worker_count": len(workers),
-        # Never expose a partial dispatch set after any global rejection.
-        "eligible_worker_ids": eligible_workers if admitted else [],
+        # Self-reported candidates, never an authenticated dispatch set.
+        "preflight_eligible_worker_ids": eligible_workers if preflight_passed else [],
         "probe_age_seconds": age_seconds,
         "private_vpc_only": (
             network["transport"] == "private-vpc"
@@ -392,9 +402,35 @@ def validate_fleet(
     }
 
 
+def _strict_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject ambiguous JSON objects, including nested and escaped duplicate keys."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise FleetAdmissionError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def _strict_constant(token: str) -> Any:
+    raise FleetAdmissionError("non-finite JSON numeric constant")
+
+
+def _strict_float(token: str) -> float:
+    """Do not let distinct decimal claims alias through float rounding."""
+    try:
+        value = float(token)
+        if math.isfinite(value) and Decimal(token) == Decimal(str(value)):
+            return value
+    except (ValueError, OverflowError, InvalidOperation):
+        pass
+    raise FleetAdmissionError("JSON decimal must round-trip through a finite float")
+
+
 def _load_json(path: Path) -> Any:
     with path.open("r", encoding="utf-8") as stream:
-        return json.load(stream)
+        return json.load(stream, object_pairs_hook=_strict_object,
+                         parse_constant=_strict_constant, parse_float=_strict_float)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -406,13 +442,18 @@ def main(argv: list[str] | None = None) -> int:
         roster = _load_json(args.roster)
         probe = _load_json(args.probe)
         report = validate_fleet(roster, probe)
-    except (OSError, json.JSONDecodeError, FleetAdmissionError) as exc:
-        print(json.dumps({"status": "rejected", "admitted": False,
-                          "dispatch_ready": False, "dispatch_started": False,
-                          "eligible_worker_ids": [], "error": str(exc)}, indent=2))
+    except (OSError, ValueError, OverflowError, RecursionError) as exc:
+        print(json.dumps({"schema_version": "moana-x24-fleet-preflight-result-v2",
+                          "status": "rejected", "preflight_passed": False,
+                          "admitted": False, "dispatch_ready": False,
+                          "dispatch_started": False, "eligible_worker_ids": [],
+                          "preflight_eligible_worker_ids": [],
+                          "roster_authenticated": False,
+                          "private_route_authenticated": False,
+                          "fenced_lease_verified": False, "error": str(exc)}, indent=2))
         return 2
     print(json.dumps(report, indent=2, sort_keys=True))
-    return 0 if report["admitted"] else 2
+    return 0 if report["preflight_passed"] else 2
 
 
 if __name__ == "__main__":

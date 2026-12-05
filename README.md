@@ -10,6 +10,8 @@ T. Buckmaster and the Lean 4 formalization that accompanies it.
   - `lean/README.md` explains how the formal statements relate to Theorem 1.1, Theorem 7.1, Corollary 7.2
     and Appendix B of the paper, and where the formal proofs differ from the proofs of the paper.
   - `lean/NOTICE` says in words what each statement file contains and what is proved.
+- `moana/fleet/`: fail-closed four-slot X24 fleet preflight, including same-VPC/region/AZ, bidirectional private-route and zero-egress receipt checks. It never authorizes dispatch.
+- `moana/kernel/`: Zig user-space module lifecycle/state-machine scaffold; not an OS kernel or a deployed dynamic loader.
 
 ## The Lean package
 
@@ -186,3 +188,4 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 
 - research/DSS_ODD_PARITY_FORMAL_RECURSION_AND_FIRST_CORRECTIONS_20261205.md strengthens the all-odd DSS pressure-resonance exclusion: the untwisted periodic pressure operator is invertible on even spherical modes with an explicit spectral gap, and the full coefficient recurrence closes formally at every order. It also gives exact first and second corrections for an \(l=2\) poloidal benchmark and defines a \(C_{19}\)-invariant odd toroidal test seed. research/check_dss_odd_parity_first_two_corrections.py checks the displayed low-order identities and seed properties over exact rationals. This is formal coefficient solvability, not a convergent profile or blow-up theorem.
+- `research/WEAK_DSS_TRACE_TO_SUITABLE_BREAKDOWN_20261205.md` derives the canonical pressure gauge and local energy equality directly from the literal weak DSS profile predicate, proves the radial trace exists and excludes zero trace by the global energy ODE and Escauriaza–Seregin–Šverák endpoint criterion, then obtains phasewise local critical-`L^3` blow-up from positive trace. Combining with the merged weak-DSS `L^q` concentration lemma at the predicate's `q=6` endpoint gives time sets of measure at least `c log(R)/R^(7/2)` on which the local cubic integral is at least `c log(R)`. `research/check_weak_dss_trace_to_suitable_breakdown.py` checks the shell and physical scaling exponents with exact rational arithmetic. This is conditional on existence of the weak profile; it does not supply the Appendix B certificate or prove unconditional blow-up.

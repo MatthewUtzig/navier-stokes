@@ -59,6 +59,7 @@ The parent note identifies the positive radial trace as
 \[
 L=\frac{2}{S}\int_0^{S/2}f(\eta)\,d\eta>0.
 \]
+Here \(L=L_{\rm av}\) is period-averaged; the period-integrated trace is \(L_{\rm int}=S L_{\rm av}\). Strict positivity is conditional on the zero-trace/ESS exclusion hypotheses in `DSS_ZERO_TRACE_EXCLUSION_SUITABLE_WEAK_ESS_20261205.md`.
 Since \(f\) has period \(S/4\), this improves to
 \[
 \boxed{L=\frac{4}{S}\int_0^{S/4}f(\eta)\,d\eta.}
@@ -223,10 +224,9 @@ This is a conditional quantitative corollary, not an independent proof of the Al
 1. The exact profile and its identity period \(S\).
 2. The inherited half-period rotation by \(\pi/19\).
 3. The far-field limit and \(O(r^{-7/5})\) remainder from the parent note.
-4. The positive trace \(L>0\), including the hypotheses of the zero-trace exclusion argument.
+4. The positive trace \(L_{\rm av}>0\), including the hypotheses of DSS_ZERO_TRACE_EXCLUSION_SUITABLE_WEAK_ESS_20261205.md.
 5. The finite-codimension \(\dot H^1\) tracking estimate in Theorem 1.1.
 
 The numerical certificate and 128-bit interval computation remain separate verification gates. The result does not claim that the certificate has been released or independently checked.
 
 **Mathematical improvement:** use the profile's exact half-period screw symmetry, rather than only its full identity period, to halve the log-radius shell spacing and double the explicit critical-\(L^3\) lower-bound coefficient.
-ical improvement:** use the profile's exact half-period screw symmetry, rather than only its full identity period, to halve the log-radius shell spacing and double the explicit critical-\(L^3\) lower-bound coefficient.
