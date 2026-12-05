@@ -12,6 +12,7 @@ from registry import validate_pack  # noqa: E402
 
 
 PACK = KERNEL_ROOT / "packs" / "navier_stokes" / "finite_window_enstrophy"
+SYMMETRY_PACK = KERNEL_ROOT / "packs" / "navier_stokes" / "finite_rotation_group_spectral_gap"
 
 
 class KernelRegistryTests(unittest.TestCase):
@@ -27,6 +28,18 @@ class KernelRegistryTests(unittest.TestCase):
         self.assertFalse(report["execution_allowed"])
         self.assertFalse(report["dispatch_authorized"])
         self.assertEqual(report["trust_state"], "unsigned-development")
+
+    def test_symmetry_pack_hashes_validate_but_execution_is_denied(self):
+        report = validate_pack(SYMMETRY_PACK)
+        self.assertTrue(report["manifest_valid"], report["errors"])
+        self.assertTrue(report["artifact_hashes_valid"], report["errors"])
+        self.assertFalse(report["trusted"])
+        self.assertFalse(report["execution_allowed"])
+        self.assertFalse(report["dispatch_authorized"])
+        self.assertEqual(
+            report["pack_id"],
+            "navier-stokes.finite-rotation-group-spectral-gap",
+        )
 
     def test_hash_mismatch_fails_closed(self):
         with tempfile.TemporaryDirectory() as temp:

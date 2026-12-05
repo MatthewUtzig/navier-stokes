@@ -78,6 +78,23 @@ inputs are assumed outward bounds. It does not recompute the PDE residual,
 validate a numerical certificate, or establish a Navier-Stokes profile or
 blow-up theorem. The bundled example is synthetic only.
 
+## Finite rotation-group spectral-gap pack
+
+The `finite_rotation_group_spectral_gap` pack computes exact spherical-harmonic
+invariant dimensions for finite groups supplied either as rational O(3)
+matrices or as one of the five finite SO(3) conjugacy classes. It supports
+improper transformations, verifies matrix-group closure, and returns the
+conditional DSS quintic-cutoff coefficient. Its output explicitly leaves
+`profile_symmetry_verified=false`; the pack cannot infer that a supplied group
+is a symmetry of the Navier–Stokes profile.
+
+The pack is an unsigned M1 research artifact. The registry validates its
+manifest and hashes but does not execute its entrypoint or authorize dispatch.
+The Python reference CLI can be run directly for local verification. Zig and
+ARM64 assembly backends are declared disabled: this exact-rational workload
+has not shown CPU saturation, and native optimization requires profiling and
+Kūkülü/MauiMake admission.
+
 ## Tests
 
 Run from the repository root:
@@ -85,6 +102,8 @@ Run from the repository root:
     python3 -m unittest discover -s moana-kernel/tests -p 'test_*.py' -v
     python3 moana-kernel/registry.py moana-kernel/packs/navier_stokes/finite_window_enstrophy
     python3 moana-kernel/packs/navier_stokes/finite_window_enstrophy/verify.py --self-test
+    python3 moana-kernel/registry.py moana-kernel/packs/navier_stokes/finite_rotation_group_spectral_gap
+    python3 moana-kernel/packs/navier_stokes/finite_rotation_group_spectral_gap/verify.py --self-test
 
 ## Fleet admission and deployment status
 

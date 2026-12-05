@@ -1,0 +1,6 @@
+{
+  "schema_version": "moana.kernel.symmetry-input.v1",
+  "group_id": "icosahedral-abstract-reference",
+  "group_type": "icosahedral",
+  "max_degree": 8
+}

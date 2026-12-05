@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "moana.kernel.symmetry-input.nav-stokes.finite-rotation.v1",
+  "title": "Finite O(3) symmetry harmonic-gap input",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "group_id", "matrices", "max_degree"],
+      "properties": {
+        "schema_version": { "const": "moana.kernel.symmetry-input.v1" },
+        "group_id": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
+        "max_degree": { "type": "integer", "minimum": 1, "maximum": 256 },
+        "matrices": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "oneOf": [
+                  { "type": "integer" },
+                  { "type": "string", "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?$" }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "group_id", "group_type", "max_degree"],
+      "properties": {
+        "schema_version": { "const": "moana.kernel.symmetry-input.v1" },
+        "group_id": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
+        "group_type": {
+          "enum": ["cyclic", "dihedral", "tetrahedral", "octahedral", "icosahedral"]
+        },
+        "order": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        "max_degree": { "type": "integer", "minimum": 1, "maximum": 256 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "group_type": { "const": "cyclic" } }, "required": ["group_type"] },
+          "then": { "required": ["order"], "properties": { "order": { "minimum": 1 } } }
+        },
+        {
+          "if": { "properties": { "group_type": { "const": "dihedral" } }, "required": ["group_type"] },
+          "then": { "required": ["order"], "properties": { "order": { "minimum": 2 } } }
+        },
+        {
+          "if": {
+            "properties": { "group_type": { "enum": ["tetrahedral", "octahedral", "icosahedral"] } },
+            "required": ["group_type"]
+          },
+          "then": { "not": { "required": ["order"] } }
+        }
+      ]
+    }
+  ]
+}
