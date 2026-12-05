@@ -32,6 +32,32 @@ def test_trace_free_strain_cubic_bound():
     equality = matrices[0]
     assert 6 * trace3(equality) ** 2 == frobenius_sq(equality) ** 3
 
+    rng = random.Random(20261205)
+    for _ in range(64):
+        a, b, c, d, e = [F(rng.randint(-5, 5)) for _ in range(5)]
+        s = [[a, b, c], [b, d, e], [c, e, -a - d]]
+        norm_sq = frobenius_sq(s)
+        assert 6 * trace3(s) ** 2 <= norm_sq ** 3
+
+
+def test_pointwise_cubic_decomposition():
+    # Exact-rational checks of C(A) = tr(S^3) - (1/4) omega.S.omega
+    # for deterministic trace-free gradient matrices.
+    rng = random.Random(20261205)
+    for _ in range(64):
+        a = [[F(rng.randint(-5, 5)) for _ in range(3)] for _ in range(3)]
+        a[2][2] = -(a[0][0] + a[1][1])
+        strain = [[(a[i][j] + a[j][i]) / 2
+                   for j in range(3)] for i in range(3)]
+        omega = [a[2][1] - a[1][2],
+                 a[0][2] - a[2][0],
+                 a[1][0] - a[0][1]]
+        cubic = sum(a[k][j] * a[i][k] * a[i][j]
+                    for i in range(3) for j in range(3) for k in range(3))
+        stretch = sum(omega[i] * strain[i][j] * omega[j]
+                      for i in range(3) for j in range(3))
+        assert cubic == trace3(strain) - F(1, 4) * stretch
+
 
 def test_periodic_betchov_regression():
     # Build a periodic divergence-free Fourier polynomial. Each amplitude
@@ -106,6 +132,7 @@ def test_sharp_sobolev_threshold_algebra():
 
 def main():
     test_trace_free_strain_cubic_bound()
+    test_pointwise_cubic_decomposition()
     test_periodic_betchov_regression()
     test_sharp_sobolev_threshold_algebra()
     print("PASS: trace-free strain inequality, Betchov regression, and sharp peak threshold")
