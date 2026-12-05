@@ -45,3 +45,11 @@ This is an optimization of a lower bound derived from only an integral lower bou
 ## Verification
 
 The accompanying exact-rational regression checks the optimizer against a dense rational grid for several positive integer exponent pairs, including the symmetric case. The calculus argument above proves the full real-parameter statement.
+
+## Corollary for the physical local-L3 amplitude
+
+In the DSS application the local amplitude is naturally A_θ=α_θ^{1/3}, because h_R is a local integral of |W|^3. For an objective A_θ^p |E_θ|^q with p,q>0, substitute a=p/3 and b=q. The optimal split is therefore
+\[
+\boxed{\theta_* = \frac{p}{p+3q}}.
+\]
+This distinction matters: maximizing the cube-amplitude times phase measure corresponds to p=3,q=1 and gives θ*=1/2, whereas maximizing the amplitude (not its cube) times phase measure corresponds to p=1,q=1 and gives θ*=1/4. The objective must be stated before selecting a threshold.

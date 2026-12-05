@@ -22,3 +22,16 @@ assert Q(2, 3) == Q(2, 2 + 1)
 assert Q(1, 3) == Q(1, 1 + 2)
 
 print("PASS: 64 exponent pairs; 999 exact rational comparisons each; symmetric and asymmetric optimizers")
+
+# Physical local-L3 amplitude A=alpha^(1/3): objective A^p |E|^q
+# has alpha exponent a=p/3 and optimal theta=p/(p+3q).
+for p in range(1, 5):
+    for q in range(1, 5):
+        theta_star = Q(p, p + 3*q)
+        a = Q(p, 3)
+        optimum = theta_star**a * (1-theta_star)**q
+        for k in range(1, 1000):
+            theta = Q(k, 1000)
+            assert theta**a * (1-theta)**q <= optimum
+assert Q(3, 3 + 3) == Q(1, 2)  # cube-amplitude x measure
+assert Q(1, 1 + 3) == Q(1, 4)  # amplitude x measure
