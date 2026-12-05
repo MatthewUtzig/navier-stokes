@@ -32,6 +32,8 @@ The client disables proxy use, has bounded timeouts, requires exactly one primar
 
 This is observation, not authorization. The returned identity must be compared field-by-field against a separately pinned manifest held by the coordinator. Never enroll a worker merely because it returned a plausible private IP.
 
+For every non-OBSERVE capability, the dispatch adapter also requires a separately pinned X48 coordinator identity and a fresh coordinator identity-provider result. It compares all six identity fields and requires the selected worker's authenticated VPC ID to equal the authenticated coordinator VPC ID. The existing private-route evidence remains an additional, independent requirement: same-VPC identity does not by itself prove that the intended route is usable.
+
 ## Resource evidence and fixed policy
 
 The Linux resource probe reads telemetry without changing process state or dispatching work. It reports aggregate CPU utilization, MemAvailable, free scratch space, I/O PSI some/full averages, and D-state process count.
@@ -61,9 +63,11 @@ Those three booleans must come from separately authenticated providers. The reso
 ## Capabilities
 
 - OBSERVE: read-only inspection. It still requires exact runtime identity.
-- REPOSITORY_READ: requires the role and verified private route.
-- COMPUTE: requires the compute role, Kūkülü admission, private-route verification, fresh CPU and full resource telemetry.
+- REPOSITORY_READ: requires the role, pinned X48 coordinator identity, exact worker/coordinator VPC equality, and verified private route.
+- COMPUTE: requires the compute role, pinned X48 coordinator identity, exact VPC equality, Kūkülü admission, private-route verification, fresh CPU and full resource telemetry.
 - BUILD: requires all compute checks plus an explicitly ready shared serial MauiMake coordinator.
+
+The coordinator identity provider is called for each non-OBSERVE authorization and must fetch a fresh IMDSv2 snapshot. Missing, unavailable, incomplete, mismatched, or worker-colliding coordinator identity blocks the request before the dispatch callback can run; the adapter does not independently timestamp or attest provider freshness.
 
 A string such as "build" cannot bypass the enum/capability checks. Dispatch callbacks run only after all roster, identity, role, route, authorization and resource checks succeed.
 
@@ -82,13 +86,14 @@ The scratch path is explicit because X24 workers may mount different scratch vol
 ## Current operational limitations
 
 The following pieces are not yet wired to a live production scheduler:
-1. a pinned identity manifest containing the exact current EC2 instance IDs, types, VPCs, subnets, AZs and private IPs for all four roster slots;
-2. authenticated Kūkülü worker-admission evidence;
-3. a private-VPC route proof to the X48 coordinator, with no public fallback;
-4. an authenticated serial MauiMake coordinator status;
-5. a coordinator-side evidence provider that binds all measurements to the same host and sample time;
-6. a content-addressed, SHA-256-verified, VPC-only artifact sync transport;
-7. a task dispatcher that applies per-task CPU, memory, scratch, I/O and wall-clock budgets.
+1. pinned identity manifests containing the exact current EC2 instance IDs, types, VPCs, subnets, AZs and private IPs for the X48 coordinator and all four roster slots;
+2. authenticated, fresh X48 coordinator identity retrieval and exact worker/coordinator VPC equality;
+3. authenticated Kūkülü worker-admission evidence;
+4. a private-VPC route proof to the X48 coordinator, with no public fallback;
+5. an authenticated serial MauiMake coordinator status;
+6. a coordinator-side evidence provider that binds all measurements to the same host and sample time;
+7. a content-addressed, SHA-256-verified, VPC-only artifact sync transport;
+8. a task dispatcher that applies per-task CPU, memory, scratch, I/O and wall-clock budgets.
 
 Until these are present and verified, the framework must remain in observe-only/preflight mode. Do not create fake credentials, infer worker roles from IP aliases, or bypass the gate with direct SSH dispatch.
 
