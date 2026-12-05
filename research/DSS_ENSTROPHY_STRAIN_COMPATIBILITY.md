@@ -125,9 +125,38 @@ Combining (5) and (7) produces the explicit certificate-audit constraint
 \boxed{
 \frac{\left(\nu D_{\rm per}+\frac14B_{\rm per}\right)^2}
 {B_{\rm per}}
-\le \frac{4P}{3\sqrt3\,\pi^2} B_*^{1/2}D_*^{3/2}.
+\le K,\qquad
+K:=\frac{4P}{3\sqrt3\,\pi^2} B_*^{1/2}D_*^{3/2}.
 }
 \tag{8}
+\]
+Expanding the left side gives three nonnegative terms:
+\[
+\nu^2\frac{D_{\rm per}^2}{B_{\rm per}}
++\frac{\nu}{2}D_{\rm per}
++\frac1{16}B_{\rm per}\le K.
+\tag{9}
+\]
+In particular,
+\[
+B_{\rm per}\le16K,\qquad
+D_{\rm per}\le\frac{2K}{\nu},\qquad
+\frac{D_{\rm per}^2}{B_{\rm per}}\le\frac{K}{\nu^2}.
+\tag{10}
+\]
+If the positive profile-gradient floor is \(B_s\ge c_W^2\), then \(B_{\rm per}\ge Pc_W^2\), so
+\[
+c_W^2\le16C_S^3 B_*^{1/2}D_*^{3/2}.
+\tag{11}
+\]
+Using the explicit derivative-tail constants \(B_*=(4\pi/3)C_1^2\) and \(D_*=(2\pi/15)C_2^2\), this becomes
+\[
+\boxed{
+c_W^2\le\frac{256}{135}\sqrt{\frac{2}{15}}\,C_1C_2^3.
+}
+\tag{12}
+\]
+These are necessary consistency bounds, not a contradiction by themselves.
 \]
 Once the interval certificate or a validated profile enclosure supplies enclosures for \(B_{\rm per}\), \(D_{\rm per}\), \(B_*\), and \(D_*\), (8) becomes an independently checkable necessary condition. If the certified lower bound on the left exceeds the certified upper bound on the right, the proposed profile data or one of the stated hypotheses is inconsistent.
 
