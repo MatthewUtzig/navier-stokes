@@ -100,7 +100,17 @@ For reference,
 \frac1{1-\alpha_p}=\frac{2p}{p-3}.
 \tag{8}
 \]
-At \(p=4\), the kernel is \((t-s)^{-7/8}\); at \(p=6\), it is \((t-s)^{-3/4}\). Both are integrable.
+For \(M>0\), an explicit contraction interval is
+\[
+\delta_*=
+\left(\frac{1-\alpha_p}{2C_{\nu,p}M}\right)^{1/(1-\alpha_p)}
+=
+\left(\frac{p-3}{4pC_{\nu,p}M}\right)^{2p/(p-3)}.
+\tag{9}
+\]
+On any subinterval of length at most \(\delta_*\), the contraction coefficient is at most \(1/2\). Thus a compact interval of length \(L\) can be covered by at most \(\lceil L/\delta_*\rceil\) uniqueness steps. As \(p\downarrow3\), the integrability margin tends to zero and this explicit step size degenerates; there is no uniform endpoint limit.
+
+At \(p=4\), the kernel is \((t-s)^{-7/8}\) and \(\delta_*=(16C_{\nu,4}M)^{-8}\). At \(p=6\), the kernel is \((t-s)^{-3/4}\) and \(\delta_*=(8C_{\nu,6}M)^{-4}\). Both kernels are integrable.
 ## 5. No nontrivial DSS profile can vanish at one phase
 
 Suppose \(W(s_0,\cdot)=0\). The reconstructed physical solution then has \(u(t_0,\cdot)=0\), where \(t_0=T(1-e^{-s_0})\). On any compact interval \([t_0,t_1]\) with \(t_1<T\), (4) places \(u\) in \(L^\infty_tL^p_x\) for any chosen finite \(p>3\).

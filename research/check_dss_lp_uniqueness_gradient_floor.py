@@ -32,6 +32,16 @@ def main() -> None:
     assert F(1, 2) + F(3, 2) / 6 == F(3, 4)
     assert F(1, 2) + F(3, 2) / 3 == 1
 
+    # With C_{nu,p}=M=1, the explicit contraction steps give coefficient 1/2.
+    gamma4 = F(1, 8)
+    delta4 = F(1, 16) ** 8
+    assert delta4 == F(1, 16) ** 8
+    assert F(1, 16) / gamma4 == F(1, 2)
+    gamma6 = F(1, 4)
+    delta6 = F(1, 8) ** 4
+    assert delta6 == F(1, 8) ** 4
+    assert F(1, 8) / gamma6 == F(1, 2)
+
     # At p=3 both the Lp tail and contraction integrability hit the endpoint.
     p = F(3)
     alpha = F(1, 2) + F(3, 2) / p
