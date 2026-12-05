@@ -104,6 +104,7 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
     cpu_limit = policy.get("cpu_psi_avg10_max")
     io_limit = policy.get("io_psi_avg10_max")
     io_full_limit = policy.get("io_full_psi_avg10_max")
+    d_state_limit = policy.get("d_state_processes_max")
     reserve = policy.get("coordinator_memory_reserve_gib", 16)
     for key, value in (
         ("cpu_psi_avg10_max", cpu_limit),
@@ -113,10 +114,27 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
     ):
         if not _number(value) or value < 0:
             errors.append(f"resource_policy.{key} must be a nonnegative number")
+    for key, value in (
+        ("cpu_psi_avg10_max", cpu_limit),
+        ("io_psi_avg10_max", io_limit),
+        ("io_full_psi_avg10_max", io_full_limit),
+    ):
+        if _number(value) and value > 100:
+            errors.append(f"resource_policy.{key} must not exceed 100 percent")
+    if type(d_state_limit) is not int or d_state_limit < 0:
+        errors.append("resource_policy.d_state_processes_max must be a nonnegative integer")
 
     for key in ("cpu_psi_avg10", "io_psi_avg10", "io_full_psi_avg10", "memory_available_gib"):
         if not _number(metrics.get(key)):
             errors.append(f"coordinator metric {key} is missing or invalid")
+    for key in ("cpu_psi_avg10", "io_psi_avg10", "io_full_psi_avg10"):
+        if _number(metrics.get(key)) and metrics[key] > 100:
+            errors.append(f"coordinator metric {key} exceeds 100 percent")
+    coordinator_d_state = metrics.get("d_state_processes")
+    if type(coordinator_d_state) is not int or coordinator_d_state < 0:
+        errors.append("coordinator metric d_state_processes is missing or invalid")
+    elif type(d_state_limit) is int and coordinator_d_state > d_state_limit:
+        errors.append("coordinator D-state process count exceeds admission threshold")
     if _number(cpu_limit) and _number(metrics.get("cpu_psi_avg10")) and metrics["cpu_psi_avg10"] > cpu_limit:
         errors.append("coordinator CPU PSI exceeds admission threshold")
     if _number(io_limit) and _number(metrics.get("io_psi_avg10")) and metrics["io_psi_avg10"] > io_limit:
@@ -216,10 +234,33 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
             per_job_memory = 8
         if not _number(worker.get("free_memory_gib")) or worker["free_memory_gib"] < per_job_memory:
             errors.append(f"{label}: free memory is below the per-job memory budget")
-        if not _number(cpu_limit) or not _number(worker.get("cpu_psi_avg10")) or worker["cpu_psi_avg10"] > cpu_limit:
-            errors.append(f"{label}: CPU PSI is missing or exceeds admission threshold")
-        if not _number(io_limit) or not _number(worker.get("io_psi_avg10")) or worker["io_psi_avg10"] > io_limit:
-            errors.append(f"{label}: I/O PSI is missing or exceeds admission threshold")
+        if (
+            not _number(cpu_limit)
+            or not _number(worker.get("cpu_psi_avg10"))
+            or worker["cpu_psi_avg10"] > 100
+            or worker["cpu_psi_avg10"] > cpu_limit
+        ):
+            errors.append(f"{label}: CPU PSI is missing, out of range, or exceeds admission threshold")
+        if (
+            not _number(io_limit)
+            or not _number(worker.get("io_psi_avg10"))
+            or worker["io_psi_avg10"] > 100
+            or worker["io_psi_avg10"] > io_limit
+        ):
+            errors.append(f"{label}: I/O PSI is missing, out of range, or exceeds admission threshold")
+        if (
+            not _number(io_full_limit)
+            or not _number(worker.get("io_full_psi_avg10"))
+            or worker["io_full_psi_avg10"] > 100
+            or worker["io_full_psi_avg10"] > io_full_limit
+        ):
+            errors.append(f"{label}: full I/O PSI is missing, out of range, or exceeds admission threshold")
+
+        worker_d_state = worker.get("d_state_processes")
+        if type(worker_d_state) is not int or worker_d_state < 0:
+            errors.append(f"{label}: D-state process count is missing or invalid")
+        elif type(d_state_limit) is int and worker_d_state > d_state_limit:
+            errors.append(f"{label}: D-state process count exceeds admission threshold")
 
         if len(errors) == before:
             ready_count += 1
@@ -243,10 +284,43 @@ def _read_avg10(path: Path, line_name: str) -> float:
     raise ValueError(f"could not read {line_name} avg10 from {path}")
 
 
-def load_local_metrics() -> dict[str, float]:
+def _count_d_state_processes(proc_root: Path = Path("/proc")) -> int | None:
+    """Return a complete D-state count, or None if procfs cannot be read fully."""
+    try:
+        entries = list(proc_root.iterdir())
+    except OSError:
+        return None
+    count = 0
+    for entry in entries:
+        if not entry.name.isdigit():
+            continue
+        try:
+            stat = (entry / "stat").read_text()
+        except FileNotFoundError:
+            # The process exited after the directory snapshot; it is no longer
+            # part of the live D-state count.
+            continue
+        except OSError:
+            # Permission/I/O errors make the process table incomplete.
+            return None
+        close = stat.rfind(")")
+        if close < 0:
+            return None
+        fields_after_comm = stat[close + 1 :].split()
+        if not fields_after_comm:
+            return None
+        if fields_after_comm[0] == "D":
+            count += 1
+    return count
+
+
+def load_local_metrics() -> dict[str, float | int]:
     cpu = _read_avg10(Path("/proc/pressure/cpu"), "some")
     io_some = _read_avg10(Path("/proc/pressure/io"), "some")
     io_full = _read_avg10(Path("/proc/pressure/io"), "full")
+    d_state = _count_d_state_processes(Path("/proc"))
+    if d_state is None:
+        raise ValueError("could not obtain a complete D-state process count from /proc")
     mem_available_kib = None
     for line in Path("/proc/meminfo").read_text().splitlines():
         if line.startswith("MemAvailable:"):
@@ -258,6 +332,7 @@ def load_local_metrics() -> dict[str, float]:
         "cpu_psi_avg10": cpu,
         "io_psi_avg10": io_some,
         "io_full_psi_avg10": io_full,
+        "d_state_processes": d_state,
         "memory_available_gib": mem_available_kib / (1024.0 * 1024.0),
     }
 
