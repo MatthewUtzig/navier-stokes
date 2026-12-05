@@ -148,3 +148,6 @@ Run the regression with:
 - [Non-homogeneous local tracking target](DSS_NONHOMOGENEOUS_LOCAL_TRACKING_TARGET.md) — specifies the exact local L3 stability exponent needed to beat b3/2 and lists candidate PDE mechanisms; explicitly an open research target, not a proved estimate.
 
 - [Finite-energy DSS profile matching radius](DSS_FINITE_ENERGY_PROFILE_MATCHING_RADIUS.md) — energy scaling bounds the radius on which a finite-energy rescaled solution can remain L2-close to a nonzero 1/r profile tail; this is a consistency constraint, not an L3 no-go theorem.
+
+- [Direct mean-annular-mass to positive-measure blowup rate](DSS_MEAN_ANNULAR_MASS_TO_POSITIVE_MEASURE_BLOWUP_RATE.md) — if the radial-flux argument gives a positive phase-averaged annular lower bound along any unbounded sequence, each annulus supplies its own uniformly positive phase set; this bypasses Arzelà–Ascoli and pressure/equicontinuity inputs.
+- [Mean-annular transfer checker](check_dss_mean_annular_mass_to_positive_measure_rate.py) — exact-rational checks for phase-set measure, period-ceiling timing, time-shell density and the limiting logarithmic coefficient.

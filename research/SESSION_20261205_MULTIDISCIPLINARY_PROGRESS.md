@@ -121,3 +121,7 @@ The unforced energy inequality gives \(\|U(s)\|_2^2\le E_0e^{s/2}\) in similarit
 ### Quantitative density of blowup-time sets
 
 The equicontinuity transfer now also bounds the good-time set's relative measure inside each logarithmic-time shell: if \(\delta=(b_3-\beta)/(C_U-\beta)\), then \(|\mathcal T_j|/|I_{k_j}|\ge P\delta/(e^P-1)\ge\delta e^{-P}>0\). Thus the lower-bound times occupy a uniform positive fraction of every selected logarithmic shell, not merely a nonzero measure that may shrink relative to the shell. The exact-rational checker includes positive rational lower bounds for this density.
+
+### Simpler mean-annulus route (preferred if the radial-flux bound supports it)
+
+A direct argument now bypasses the equicontinuity/Arzelà–Ascoli step entirely. If the phase-average \(P^{-1}\int_0^P g_n\ge b_3\) holds along any unbounded sequence of annulus indices, the superlevel phase set may depend on \(n\) and still has uniform measure \(\ge P(b_3-\beta)/(C_U-\beta)\). Aligning each annulus with its own period block yields positive-measure physical-time sets with uniform positive density in each logarithmic shell and coefficient approaching \(b_3/2\). This is the preferred route if the existing radial-flux proof gives the mean-annulus hypothesis; it does not follow merely from a positive integral of the pointwise \(\limsup_n g_n(s)\). See `DSS_MEAN_ANNULAR_MASS_TO_POSITIVE_MEASURE_BLOWUP_RATE.md`.
