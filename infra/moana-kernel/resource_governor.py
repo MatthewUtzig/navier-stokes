@@ -250,6 +250,8 @@ def build_advice(
     if not isinstance(worker_snapshots, dict):
         raise ValueError("worker snapshots must be an object keyed by worker name")
     now = time.time() if now_epoch is None else now_epoch
+    if not _finite_number(now) or now < 0:
+        raise ValueError("now_epoch must be a finite nonnegative timestamp")
     enriched = json.loads(json.dumps(manifest))
     policy = enriched.get("resource_policy", {})
     if not isinstance(policy, dict):

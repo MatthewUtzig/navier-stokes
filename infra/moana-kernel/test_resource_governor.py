@@ -142,6 +142,13 @@ class FleetAdviceTests(unittest.TestCase):
         self.assertEqual(result["selected_workers"], [])
         self.assertFalse(result["worker_assessments"]["x24-1"]["eligible"])
 
+    def test_nonfinite_or_negative_coordinator_time_fails_closed(self):
+        manifest, coordinator, workers = ready_inputs()
+        for value in (float("nan"), float("inf"), float("-inf"), -1.0, True):
+            with self.subTest(now_epoch=value):
+                with self.assertRaisesRegex(ValueError, "finite nonnegative timestamp"):
+                    build_advice(manifest, coordinator, workers, now_epoch=value)
+
     def test_one_overloaded_worker_prevents_fleet_admission(self):
         manifest, coordinator, workers = ready_inputs()
         workers["x24-3"]["cpu_utilization_pct"] = 90.0
