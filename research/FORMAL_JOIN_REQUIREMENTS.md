@@ -64,3 +64,11 @@ Do not mark a row verified until the actual certificate schema and verifier are 
 The distributional interface term derived in INTERFACE_JUMP_AUDIT.md is nonzero whenever the normal derivative jump is nonzero. The second-order join requirement for strain and vorticity weights is therefore relevant to suppressing the corresponding Hessian surface measure. The order-zero join requirement for epsilon/mu weights alone does not imply derivative matching; audit any integration-by-parts use of their derivatives separately.
 
 This distinction is important: a piecewise weight can be continuous while its first derivative jumps. Whether that jump creates a singular term depends on the differential order used in the proof. The verifier must check the exact regularity order needed by each estimate, not a generic label such as "joined".
+
+## 7. Additional regularity predicates in the coercivity layer
+
+The generic IsAdmissibleWeak structure in lean/ExtendedCoerciveChallenge.lean also requires convD_smooth and convZ_smooth: every classwise convD and convZ field is globally ContDiff R 2 (source around lines 320-328). These coefficient fields therefore have global C2 regularity in the coercivity lemma, independently of the chart spline join conditions.
+
+The cell-layer source also defines IsJoinedSpline a b (around lines 2649-2655), with separate time-join order a and spatial-join order b, and IsStepProfile (around lines 3799-3805), which matches polynomial derivatives through order two at internal breaks. These are distinct predicates and must be traced to their concrete data fields. Do not collapse them into the IsJoinedScalar condition.
+
+This makes the formal join assumptions materially stronger than a bare cellwise Hessian bound. The remaining concern is artifact-level: show that the PDF assumptions and the external certificate/verifier instantiate and check precisely these same global and interface conditions.

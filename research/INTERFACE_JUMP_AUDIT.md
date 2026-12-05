@@ -76,3 +76,11 @@ The statement file ExtendedCoerciveChallenge.lean declares PieceMultiplierDensit
 ### Updated conditional conclusion
 
 The distributional jump concern is mathematically real for merely continuous piecewise-C2 weights. The current Lean cell-layer schema, however, appears to impose explicit joins of the required orders on the weight data. Therefore the correct next question is not simply whether joins are absent from Lean: it is whether the paper's Appendix B assumptions, the formal join predicates, and the certificate's serialized fields agree exactly, and whether the external verifier checks those fields. No conclusion about the actual claimed certificate follows until those three layers are reconciled.
+
+## 7. Additional global regularity predicates (source cross-check)
+
+A second source pass narrows the issue further. In ExtendedCoerciveChallenge.lean, the IsAdmissibleWeak structure requires convD_smooth and convZ_smooth: each classwise convD and convZ multiplier is globally ContDiff R 2. Therefore the primary D/Z coefficient fields in this generic coercivity lemma are not merely piecewise C2 in the formal assumptions.
+
+The cell-layer representation also has an additional IsJoinedSpline a b predicate (CellLayerChallenge.lean around lines 2649-2655), which separately specifies time-join order a and spatial-join order b. IsStepProfile (around lines 3799-3805) matches polynomial derivatives through order two at each internal break. These predicates should be traced to the concrete certificate fields rather than conflated with IsJoinedScalar.
+
+Correction to the interpretation of Section 6: the IsJoinedScalar requirements apply to chart-based strain/vorticity/epsilon/mu weight values; convD/convZ in PieceWeights have their own global C2 requirements. This is stronger evidence against a missing distributional Hessian term in the formal coercivity hypotheses, but it still does not certify the external numerical artifact or prove paper-to-Lean equivalence. The unresolved task is now a three-way audit of paper assumptions, instantiated Lean structures, and verifier-checked certificate bytes.
