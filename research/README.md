@@ -441,3 +441,10 @@ Run the regression with:
 - `DSS_ENERGY_CLASS_PHASE_OVERLAP_END_TO_END_20261205.md` combines the nonzero-profile `L>0` result, the period-averaged logarithmic tail, a uniform positive-measure high-profile phase set, and local `L2_s H1_x` perturbation tracking. It proves essential-supremum `L3` blow-up for the physical solution under explicit profile, tracking, and suitable-weak-solution hypotheses; it does not construct the profile or prove those hypotheses.
 - It does not require a uniform-in-phase profile lower bound, cubic uniform integrability, or global `L3` error convergence. The local tracking conditions follow from the claimed global exponential `dot H1` estimate.
 - Exact-rational constant/overlap checker: `check_dss_energy_class_phase_overlap.py`.
+
+
+## Moana worker admission hardening
+
+- `moana_admission.py` now requires verified registration, signed/fresh heartbeat, persistent scratch identity and mount evidence, pinned plugin ABI, and pinned kernel digest before admitting a worker. The worker template defaults every new verification flag to false/empty.
+- Regression coverage: 30 Moana admission tests pass; the standalone preflight suite and JSON schema/example validation pass. This does not enroll the physical fleet or enable remote dispatch.
+- Design details: `MOANA_KERNEL_DESIGN.md` and `../infra/moana-kernel/README.md`.

@@ -518,3 +518,42 @@ class MoanaAdmissionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_signed_heartbeat_digest_and_age_must_be_present_and_finite(self):
+        worker = make_worker("x24-01")
+        worker["signed_heartbeat_sha256"] = ""
+        worker["heartbeat_age_seconds"] = float("nan")
+        decision = evaluate_worker(worker, make_policy())
+        self.assertIn("signed_heartbeat_hash_missing", decision.reasons)
+        self.assertIn("heartbeat_age_seconds_missing_or_invalid", decision.reasons)
+
+    def test_scratch_mount_evidence_and_absolute_mountpoint_are_required(self):
+        worker = make_worker("x24-01")
+        worker["scratch_volume_id"] = ""
+        worker["scratch_mountpoint"] = "relative/scratch"
+        worker["scratch_mount_evidence_sha256"] = ""
+        decision = evaluate_worker(worker, make_policy())
+        self.assertIn("missing_scratch_volume_id", decision.reasons)
+        self.assertIn("missing_scratch_mountpoint", decision.reasons)
+        self.assertIn(
+            "missing_or_invalid_scratch_mount_evidence_sha256", decision.reasons
+        )
+
+    def test_plugin_and_kernel_verification_flags_and_hashes_are_required(self):
+        worker = make_worker("x24-01")
+        worker["plugin_abi_verified"] = False
+        worker["plugin_abi_sha256"] = ""
+        worker["kernel_digest_verified"] = False
+        worker["kernel_digest_sha256"] = ""
+        decision = evaluate_worker(worker, make_policy())
+        self.assertIn("plugin_abi_not_verified", decision.reasons)
+        self.assertIn("plugin_abi_hash_missing", decision.reasons)
+        self.assertIn("kernel_digest_not_verified", decision.reasons)
+        self.assertIn("kernel_digest_hash_missing", decision.reasons)
+
+    def test_invalid_heartbeat_age_policy_fails_closed(self):
+        policy = make_policy()
+        policy["max_heartbeat_age_seconds"] = -1
+        decision = evaluate_worker(make_worker("x24-01"), policy)
+        self.assertIn("max_heartbeat_age_seconds_missing_or_invalid", decision.reasons)

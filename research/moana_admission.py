@@ -181,6 +181,66 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> Adm
             if worker.get("worker_roster_sha256") != roster_hash:
                 reasons.append("worker_roster_hash_mismatch")
 
+    # Admission requires independently verified registration, heartbeat,
+    # scratch, plugin ABI, and kernel provenance. Hashes bind evidence bytes;
+    # the *_verified booleans must be set only by the trusted control-plane
+    # verifier, never inferred from worker self-report.
+    if worker.get("registration_attested") is not True:
+        reasons.append("registration_attested_missing")
+    if not _valid_sha256(worker.get("registration_attestation_sha256")):
+        reasons.append("registration_attestation_hash_missing")
+
+    if worker.get("signed_heartbeat_verified") is not True:
+        reasons.append("signed_heartbeat_verified_missing")
+    if not _valid_sha256(worker.get("signed_heartbeat_sha256")):
+        reasons.append("signed_heartbeat_hash_missing")
+    heartbeat_age = _finite_number(worker.get("heartbeat_age_seconds"))
+    max_heartbeat_age = _finite_number(policy.get("max_heartbeat_age_seconds"))
+    if max_heartbeat_age is None or max_heartbeat_age < 0:
+        reasons.append("max_heartbeat_age_seconds_missing_or_invalid")
+    if heartbeat_age is None or heartbeat_age < 0:
+        reasons.append("heartbeat_age_seconds_missing_or_invalid")
+    elif max_heartbeat_age is not None and max_heartbeat_age >= 0:
+        if heartbeat_age > max_heartbeat_age:
+            reasons.append("stale_signed_heartbeat")
+
+    if worker.get("persistent_scratch_verified") is not True:
+        reasons.append("persistent_scratch_not_verified")
+    for field, reason in (
+        ("scratch_volume_id", "missing_scratch_volume_id"),
+        ("scratch_filesystem_uuid", "missing_scratch_filesystem_uuid"),
+        ("scratch_mount_evidence_sha256", "missing_or_invalid_scratch_mount_evidence_sha256"),
+    ):
+        value = worker.get(field)
+        if field.endswith("_sha256"):
+            if not _valid_sha256(value):
+                reasons.append(reason)
+        elif not isinstance(value, str) or not value.strip():
+            reasons.append(reason)
+    scratch_mountpoint = worker.get("scratch_mountpoint")
+    if not isinstance(scratch_mountpoint, str) or not scratch_mountpoint.startswith("/"):
+        reasons.append("missing_scratch_mountpoint")
+
+    required_plugin_abi = policy.get("required_plugin_abi")
+    if not isinstance(required_plugin_abi, str) or not required_plugin_abi.strip():
+        reasons.append("required_plugin_abi_missing")
+    elif worker.get("plugin_abi") != required_plugin_abi:
+        reasons.append("plugin_abi_mismatch")
+    if worker.get("plugin_abi_verified") is not True:
+        reasons.append("plugin_abi_not_verified")
+    if not _valid_sha256(worker.get("plugin_abi_sha256")):
+        reasons.append("plugin_abi_hash_missing")
+
+    required_kernel_digest = policy.get("required_kernel_digest_sha256")
+    if not _valid_sha256(required_kernel_digest):
+        reasons.append("required_kernel_digest_missing")
+    elif worker.get("kernel_digest_sha256") != required_kernel_digest:
+        reasons.append("kernel_digest_mismatch")
+    if worker.get("kernel_digest_verified") is not True:
+        reasons.append("kernel_digest_not_verified")
+    if not _valid_sha256(worker.get("kernel_digest_sha256")):
+        reasons.append("kernel_digest_hash_missing")
+
     if worker.get("status") != "ready":
         reasons.append("worker_not_ready")
 

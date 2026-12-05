@@ -73,3 +73,18 @@ This allows the same orchestration kernel to host later math/physics domains wit
 7. Only then assign the certificate, pressure, log-periodic-tail, and independent-review research slices.
 
 Until steps 1–4 pass, no x24 compute is dispatched. This avoids bypassing Moana's scheduler or guessing at worker credentials and network topology.
+
+
+## Worker admission attestation contract
+
+The admission evaluator now fails closed unless each worker record carries independently verified evidence for:
+
+- registration attestation and its SHA-256 evidence digest;
+- signed heartbeat verification, digest, and age within policy;
+- persistent scratch verification, volume ID, absolute mountpoint, filesystem UUID, and mount-evidence digest;
+- plugin ABI verification, exact match to `required_plugin_abi`, and ABI digest;
+- kernel digest verification and exact match to `required_kernel_digest_sha256`.
+
+The policy must pin `max_heartbeat_age_seconds`, `required_plugin_abi`, and a valid `required_kernel_digest_sha256`. Evidence flags must be set by the trusted control-plane verifier; a worker's self-report or a digest string alone is not attestation. The worker template intentionally defaults every verification flag to false and every evidence digest to empty, so a fresh template is never admitted.
+
+This hardens local admission policy only. It does not enable remote dispatch, register physical instances, or establish a private VPC route. Those remain separate deployment gates.

@@ -130,3 +130,20 @@ The reference admission planner now enforces the operational constraints below. 
 The current fleet has not produced a complete four-worker attested roster and the x48-to-x24 private data path has not been approved by the admission evidence. Therefore this change does not authorize dispatch. It hardens the planner so that incomplete registration, pressure, stale telemetry, or unverified VPC routing cannot silently become a job assignment.
 
 The planner coordinates deterministic compute-task manifests; it does not expose an LLM subagent-spawn API. No subagent or worker job is claimed to have been launched by this documentation or code change.
+
+
+## Admission contract hardening (2026-12-05)
+
+The Python admission evaluator now rejects a worker unless the control plane has supplied all of the following independently verified evidence:
+
+- signed/attested registration plus a valid registration-attestation SHA-256;
+- signed heartbeat verification plus digest and a finite, nonnegative age not exceeding the policy's `max_heartbeat_age_seconds`;
+- persistent scratch verification, nonempty volume ID, absolute mountpoint, filesystem UUID, and valid mount-evidence SHA-256;
+- verified plugin ABI, exact equality with policy `required_plugin_abi`, and a valid ABI digest;
+- verified kernel digest, exact equality with policy `required_kernel_digest_sha256`, and a valid digest.
+
+The corresponding worker template defaults these fields to false/empty and therefore remains inadmissible until trusted enrollment. Digests bind evidence artifacts but do not themselves authenticate them. The `*_verified` flags must only be set by a trusted verifier, not copied from worker self-report.
+
+Regression coverage now includes missing registration, stale/unsigned heartbeat, missing scratch identity, ABI mismatch, kernel digest mismatch, missing policy pins, malformed evidence digests, and invalid heartbeat-age policy. The focused admission suite passes 30 tests.
+
+This is a fail-closed local policy improvement, not a claim that the physical X24/X48 fleet is enrolled. The canonical logical roster, physical instance identity, signed heartbeats, persistent scratch attestation, and private inter-VPC path still require independent evidence. Distributed dispatch remains disabled until those gates pass.

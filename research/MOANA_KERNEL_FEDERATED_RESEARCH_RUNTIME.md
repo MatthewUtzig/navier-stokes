@@ -105,3 +105,10 @@ The runtime serves the Navier–Stokes blow-up research program. It must not div
 ## Current deployment gate
 
 This specification does not enroll workers, establish VPC routes, authorize transfers, or start jobs. Until all four canonical worker identities and their private routes are verified and the operator approves dispatch, the fleet remains observation-only.
+
+
+## Worker admission v2 evidence gates (2026-12-05)
+
+The local admission evaluator now fails closed on missing or invalid registration-attestation digest, signed-heartbeat digest/verification/freshness, persistent scratch volume/mount/filesystem identity, plugin ABI verification/pin/digest, and kernel digest verification/pin. The example worker record is deliberately offline and all new verification flags default false. The policy pins a maximum heartbeat age, required plugin ABI, and required kernel SHA-256.
+
+The focused Moana admission suite passes 30 tests, the standalone preflight suite passes, and both policy/template JSON files parse. This is not a live fleet enrollment or a remote dispatcher: no worker is admitted without control-plane verified evidence, and no remote dispatch has been enabled. Current X24/X48 identity, scratch attestation, signed heartbeat, and private VPC route remain separate deployment gates.
