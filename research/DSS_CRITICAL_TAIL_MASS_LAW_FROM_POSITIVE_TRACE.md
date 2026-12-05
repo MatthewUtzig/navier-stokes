@@ -22,9 +22,16 @@ Since \(W=r^{-1}Z\) and \(dy=r^3\,d\rho\,d\theta\),
 &=PL(R-R_0)+O(1).
 \end{aligned}
 \]
-The remainder is bounded independently of \(R\), because
-\(e^\rho(N(\rho)-L)=O(e^{-\rho})\) is integrable on \([\rho_0,\infty)\).
-In particular the global DSS profile is not in \(L^2(\mathbb R^3)\).
+The remainder is bounded independently of \(R\): if
+\(|N(\rho)-L|\le C e^{-2\rho}\), then
+\[
+\left|P\int_{\rho_0}^{\log R}e^\rho(N(\rho)-L)\,d\rho\right|
+\le PC\int_{\rho_0}^{\log R}e^{-\rho}\,d\rho
+=PC\left(\frac1{R_0}-\frac1R\right)
+\le \frac{PC}{R_0}.
+\]
+In particular the period-averaged space-time profile is not in
+\(L^2([0,P]\times\mathbb R^3)\). This conclusion is for the similarity-period average; it does not assert that every fixed-time slice separately fails to be in \(L^2(\mathbb R^3)\).
 
 ## 2. Space-time \(L^3\) mass grows at least logarithmically
 
