@@ -13,7 +13,7 @@ The first supported workload is Navier–Stokes profile analysis, exact-rational
 ## 2. Intended topology
 
 - **X48:** coordinator, source-of-truth task graph, review/merge hub, and content-addressed artifact registry.
-- **Four X24 workers:** isolated compute workers after each machine's canonical identity, enrollment, live capacity, and private route are authenticated.
+- **Four logical X24 registrations:** intended isolated compute endpoints, but physical AWS instance types may differ. Resolve each endpoint against the signed fleet roster; the currently connected IP-addressed machines are not authenticated as those logical workers.
 - **Control plane:** signed worker enrollment, policy, queue, lease, health, cancellation, and result receipt.
 - **Data plane:** private VPC transport for worker-to-hub and worker-to-worker artifacts. Do not move large artifacts between X24 and X48 through public endpoints.
 - **GitHub:** source history, review, PRs, and durable research publication; not a substitute for private worker artifact transport.
@@ -100,14 +100,20 @@ A numerical plot or ordinary floating-point residual is exploratory evidence onl
 
 ## 9. Live fleet snapshot for this session
 
-The connected X48 host is gary-i8g48 (OS hostname ip-10-75-48-74), 192 CPUs, load about 59, 11 D-state processes, and approximately 568 GiB available memory. It is suitable as a low-priority coordination hub, not a reason to launch a large simulation.
+**Observation window:** 2026-12-05 08:40–08:49 UTC. These are host observations, not Moana worker identities or dispatch authorization.
 
-The four online X24 candidates observed were:
-- ip-10-74-16-123: 64 CPUs, load about 1.65, zero D-state processes, about 923 GiB free on its scratch volume; best current compute candidate, but not authenticated for dispatch.
-- ip-10-74-16-24: 96 CPUs, load about 8.66, six D-state processes; light work only.
-- ip-10-74-16-152: 96 CPUs, load about 34.66, 27 D-state processes; paused.
-- ip-10-75-48-125: 64 CPUs, load about 31.14, 23 D-state processes; paused.
+The user-designated X48 hub is **gary-i8g48**, OS hostname `ip-10-75-48-74`, AWS instance type `i8g.48xlarge`, ARM64 Neoverse-V2, 192 vCPUs and 1.5 TiB RAM. Its 1-minute load was about 65.63 at 08:49 UTC, with 16 D-state processes in that sample and about 852 GiB available memory in the preceding inventory. Keep it to low-priority coordination while concurrent Git operations are active; do not launch large clones, builds, or simulations.
 
-These are observed endpoints, not verified logical worker identities. No VPC artifact transfer or worker job was launched.
+Four additional IP-addressed compute endpoints were reachable, but they are **not four identical EC2 24xlarge instances**:
+- `ip-10-74-16-24`: `m8gd.24xlarge`, 96 vCPUs, 1-minute load about 3.83, about 347 GiB available memory.
+- `ip-10-74-16-152`: `m8gd.24xlarge`, 96 vCPUs, 1-minute load about 36.12, about 336 GiB available memory; defer additional work.
+- `ip-10-74-16-123`: `r8gd.16xlarge`, 64 vCPUs, 1-minute load about 4.26, about 471 GiB available memory; light repository inspection only.
+- `ip-10-75-48-125`: `i4g.16xlarge`, 64 vCPUs, 1-minute load about 38.95, about 479 GiB available memory; defer additional work. This is not the physical `i8g.48xlarge` hub at `10.75.48.74`.
+
+Thus only the `10.74.16.24` and `10.74.16.152` endpoints are actual 24xlarge instances. Do not confuse physical EC2 size with the four logical X24 registrations.
+
+**Fresh admission observations:** the 08:08–08:12 UTC Moana refresh found all four canonical X24 registrations offline and no authenticated worker configuration, fresh eligible-worker set, or scheduler lease. Direct read-only checks on the hub and the `10.74.16.24`, `10.74.16.123`, and `10.74.16.152` endpoints found neither `moana-fleet` nor `kukulu` on PATH and no worker JSON at either documented config location. The `/mnt/voltmp` scratch mount is present on the hub (about 39 TiB total, 38 TiB free) but absent on those three worker candidates. The earlier admission record also found no Kūkülü executable on `10.75.48.125`; that endpoint is not authenticated as an X24 worker.
+
+No authenticated health/workers response, fenced lease, worker dispatch, VPC artifact transfer, or numerical job was obtained. Do not map these IP endpoints to logical worker names by inference. Zig was not found on the inspected command paths; the exact-rational checks were lightweight, so Python-to-Zig conversion was not justified.
 
 **Conclusion:** preserve the X48-as-hub / X24-as-workers design, but keep dispatch fail-closed until authenticated Moana/Kūkülü admission is restored. The Moana Kernel remains a modular, versioned scientific runtime design; the Navier–Stokes proof remains the primary objective.
