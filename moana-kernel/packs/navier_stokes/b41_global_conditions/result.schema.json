@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:moana:navier-stokes:b41-global-conditions-result-v1",
+  "title": "B.41 global conditions reference-verifier result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "upstream_mapping_verified",
+    "scope_warning",
+    "root_front_psd_verified",
+    "global_pivot_coverage_verified",
+    "positive_pivot_slacks_verified",
+    "global_column_bijection_verified",
+    "global_column_count_verified",
+    "slaved_variable_count",
+    "free_variable_count",
+    "global_variable_count",
+    "pivoted_variable_count",
+    "node_count",
+    "global_realified_column_count",
+    "column_budget_margin",
+    "column_count_rule",
+    "per_node_realified_column_counts"
+  ],
+  "properties": {
+    "status": {
+      "const": "reference-only-verified"
+    },
+    "upstream_mapping_verified": {
+      "const": false
+    },
+    "scope_warning": {
+      "type": "string",
+      "minLength": 1
+    },
+    "root_front_psd_verified": {
+      "const": true
+    },
+    "global_pivot_coverage_verified": {
+      "const": true
+    },
+    "positive_pivot_slacks_verified": {
+      "const": true
+    },
+    "global_column_bijection_verified": {
+      "const": true
+    },
+    "global_column_count_verified": {
+      "const": true
+    },
+    "slaved_variable_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "free_variable_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "global_variable_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pivoted_variable_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "node_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "global_realified_column_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "column_budget_margin": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "column_count_rule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "per_node_realified_column_counts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["node_id", "kind", "realified_y_columns"],
+        "properties": {
+          "node_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": ["real", "complex"]
+          },
+          "realified_y_columns": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}
