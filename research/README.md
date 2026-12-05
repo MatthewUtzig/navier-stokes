@@ -679,6 +679,8 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [Finite-energy cutoff scaling of free pressure harmonics](DSS_FINITE_ENERGY_CUTOFF_PRESSURE_MATCHING_20261205.md) shows that a 1/r similarity tail can have order-one physical energy under an outer cutoff R=L/sqrt(T-t), while the free r^-2n P_(2n-1) pressure coefficient scales as R^(2n-2) and can remain order one in physical variables. The annular STF stress moments must be computed; they cannot be discarded locally.
 - Exact-rational companion: `check_dss_finite_energy_cutoff_matching.py`; tests: `test_dss_finite_energy_cutoff_matching.py`.
 
+- [P versus NP bridge audit](P_NP_TO_NAVIER_STOKES_BLOWUP_BRIDGE_AUDIT_20261205.md) finds no direct implication for continuum blow-up. P=NP could accelerate finite Galerkin/constraint searches only after an independent, checkable approximation-to-PDE bridge is proved.
+
 ## Next-order axisymmetric pressure selection rule
 
 - [No forced l=7 resonance at the next pressure order](DSS_NEXT_ORDER_NO_L7_RESONANCE_20261205.md) places the free r^-6 P5 pressure mode in the next velocity coefficient E (not D), then proves the combined a-E and C-D source at radial order r^-10 has angular degree at most six. Thus no r^-8 log(r) P7 term is forced under the stated axisymmetric polynomial-tail assumptions.
