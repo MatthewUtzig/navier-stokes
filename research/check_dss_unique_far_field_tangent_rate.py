@@ -68,6 +68,18 @@ def check_dimension_three_interpolation_rate() -> None:
                 "uniform rate should be weaker than the W^-2 rate")
 
 
+def check_period_trace_normalization() -> None:
+    # E(R) integrates over one full period, whereas N(rho) is the period
+    # average. Thus lim N = (lim E(R)/R) / P, not lim E(R)/R itself.
+    for P in (F(2), F(3), F(5, 2)):
+        for unnormalized_trace in (F(1, 2), F(7, 3), F(11, 4)):
+            normalized_trace = unnormalized_trace / P
+            require(P * normalized_trace == unnormalized_trace,
+                    "period-normalized spherical trace lost its factor P")
+            require(normalized_trace > 0,
+                    "positive unnormalized trace must give positive period average")
+
+
 def check_positive_trace_average_window() -> None:
     P = F(3)
     window = P / 2
@@ -84,9 +96,11 @@ def main() -> None:
     check_exponential_cauchy_tail()
     check_polynomial_pressure_growth_integrability()
     check_dimension_three_interpolation_rate()
+    check_period_trace_normalization()
     check_positive_trace_average_window()
     print("PASS: characteristic Cauchy tail, polynomial pressure growth,")
-    print("      dimension-three cube-root interpolation, and positive-trace phase matching.")
+    print("      dimension-three cube-root interpolation, period normalization,")
+    print("      and positive-trace phase matching.")
 
 
 if __name__ == "__main__":
