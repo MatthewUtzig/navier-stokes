@@ -630,7 +630,6 @@ one-sided jets through order two at `eta=0`, with explicit reflected-coordinate
 sign handling. It is not mapped to the upstream certificate; see
 `moana-kernel/packs/navier_stokes/c2_plane_join/README.md`.
 
-
 ### B.41 rank-bound generalization
 
 B.41 pack version 0.2.0 now computes the exact rational rank of the global
@@ -639,3 +638,8 @@ column matrix. Since `rank(Y) = rank(Y^T)`, the dimension condition
 columns exceeds `|B|`. This is a derived extension; the current Lean
 `PassesPivotCount` proof still uses the paper's raw column-count hypothesis.
 See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
+
+## Quantitative whole-space localization constants
+
+- [DSS vector-potential cutoff with explicit constants](DSS_VECTOR_POTENTIAL_CUTOFF_EXPLICIT_CONSTANTS_20261205_GPT62.md) gives a closed-form homogeneous-`H^1` cutoff constant, a rational sufficient cutoff radius in terms of the Proposition 2.1 stability threshold, and an explicit `O(epsilon_0^-2)` finite-energy budget. It is conditional on the recurrent profile bounds and does not verify the certificate or the stability threshold.
+- [Exact-rational cutoff-constant checker](check_dss_vector_potential_cutoff_constants.py) checks the coefficient algebra, rational `pi < 22/7` bounds, and radius/energy scaling; it is a regression check, not the analytic proof.
