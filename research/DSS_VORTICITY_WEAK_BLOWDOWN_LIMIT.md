@@ -221,3 +221,8 @@ the pointwise bounds (3) alone.
 
 The theorem is a conditional structural result for candidate DSS profiles,
 not an independent verification of any claimed blow-up construction.
+
+
+## Velocity-level refinement
+
+The companion note `DSS_VELOCITY_TANGENT_LIOUVILLE.md` uses the vorticity transport limit, incompressibility, and a harmonic Liouville lemma to show that every compatible velocity tangent is itself transported. It also proves zero log-period-averaged leading drift for the tangent profile, while keeping the passage to the original quadratic cutoff flux as a separate compactness problem.

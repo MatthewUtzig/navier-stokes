@@ -80,3 +80,4 @@ These notes are diagnostics, not claims that the announced theorem is false or i
 - `research/SOBOLEV_STRAIN_MOMENT_CLOSURE.md` combines the cap-free optimized strain-excess second-moment lower bound with the trace-free strain decomposition and 3D Sobolev interpolation, yielding `nu^2 A^2/B <= 4 X_* Y_*^3/(9 sqrt(3) pi^2)`; the exact-rational checker validates the algebraic ingredients. This is a necessary profile constraint, not a profile construction or blow-up theorem.
 
 - `research/DSS_VORTICITY_WEAK_BLOWDOWN_LIMIT.md` derives a weak-* tangent-profile theorem for the DSS vorticity tail using only first-derivative decay; its manufactured transport check is `research/check_dss_vorticity_weak_blowdown.py`.
+- `research/DSS_VELOCITY_TANGENT_LIOUVILLE.md` upgrades weak vorticity tangents to transported velocity tangents using a harmonic Liouville lemma; `research/check_dss_velocity_tangent_liouville.py` checks the separated-mode and twisted-drift algebra.
