@@ -113,3 +113,7 @@ A homogeneous weighted/higher-derivative Sobolev calculation shows the annular e
 ### Next coefficient-improvement target
 
 The homogeneous scaling audit identifies the next genuine mathematical gap: prove a profile-adapted local tracking estimate \(\|U-W\|_{L^3(A_n\cap\Omega_s)}\le Ce^{\eta n-\kappa s}\) with \(\eta<2\kappa\). This would improve the current \(b_3/2\) coefficient. Candidate routes are localized energy flux, modulation/spectral gap on the stable subspace, pressure/vorticity cancellation and frequency-localized estimates. No such improved estimate is claimed yet; see `DSS_NONHOMOGENEOUS_LOCAL_TRACKING_TARGET.md`.
+
+### Finite-energy matching-radius check
+
+The unforced energy inequality gives \(\|U(s)\|_2^2\le E_0e^{s/2}\) in similarity variables. If the DSS profile has a phasewise nonzero radial \(L^2\) trace, its dyadic-shell \(L^2\) mass is \(\gtrsim R^{1/2}\). Any L2-close matching shell must therefore satisfy \(R\lesssim e^{s/2}\), or \(s\gtrsim2\log R\). This matches the current b3/2 scale, but is not an L3 no-go theorem. See `DSS_FINITE_ENERGY_PROFILE_MATCHING_RADIUS.md`.

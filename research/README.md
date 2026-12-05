@@ -146,3 +146,5 @@ Run the regression with:
 - [Homogeneous transfer scaling checker](check_dss_homogeneous_transfer_scaling_obstruction.py) — exact-rational checks of the exponent identity, weighted-tail integrability and coefficient invariance.
 
 - [Non-homogeneous local tracking target](DSS_NONHOMOGENEOUS_LOCAL_TRACKING_TARGET.md) — specifies the exact local L3 stability exponent needed to beat b3/2 and lists candidate PDE mechanisms; explicitly an open research target, not a proved estimate.
+
+- [Finite-energy DSS profile matching radius](DSS_FINITE_ENERGY_PROFILE_MATCHING_RADIUS.md) — energy scaling bounds the radius on which a finite-energy rescaled solution can remain L2-close to a nonzero 1/r profile tail; this is a consistency constraint, not an L3 no-go theorem.
