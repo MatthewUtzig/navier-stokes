@@ -135,3 +135,8 @@ Run the regression with:
 
 - [Fixed-physical-radius cutoff cancellation](MOVING_CUTOFF_DILATION_CANCELLATION.md) proves the exact identity \(\partial_s\chi_R+\frac12y\cdot\nabla\chi_R=0\) for a cutoff radius growing as \(e^{s/2}\), and derives the scale-covariant Bogovskii-correction residual. Under a stationary \(1/r\) leading tail and a differentiated \(O(r^{-1-\sigma})\) remainder, the correction residual decays for \(\sigma>1/2\).
 - `check_moving_cutoff_scaling.py` checks the cutoff commutator, fixed-physical-radius scaling, annular corrector exponents, and the \(\sigma>1/2\) threshold with exact rational arithmetic. The analytic pressure decay, profile tail, Bogovskii estimates, and full localization theorem remain explicit obligations.
+
+## Lp fractional DSS dilation-duality coercivity
+
+- [Lp fractional DSS dilation-duality coercivity](LP_FRACTIONAL_DSS_DILATION_DUALITY_COERCIVITY.md) extends the fractional temporal-dilation identity to \(L^p\)-based homogeneous Sobolev spaces. It gives the exact shift \((\sigma-(d/p-1))/2\), identifying both critical \(L^3\) and \(\dot H^{1/2}\) in three dimensions as zero-gap endpoints.
+- `check_lp_dss_dilation_coercivity.py` checks rational critical indices, duality shifts, endpoint examples, and the \(L^{-2}\) large-scale residual/profile scaling. It does not prove the continuum duality identity or a blow-up theorem.
