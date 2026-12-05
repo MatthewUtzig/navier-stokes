@@ -7,17 +7,35 @@
   "admission": {
     "require_private_application_handshake": true,
     "require_verified_transfer_cost_path": true,
+    "require_signed_worker_heartbeat": true,
+    "max_worker_heartbeat_age_seconds": 60,
     "require_same_availability_zone": true,
+    "require_scratch_mount": true,
+    "require_workspace_capacity_telemetry": true,
+    "require_worker_service_active": true,
+    "min_scratch_free_gib": 32,
+    "min_workspace_free_gib": 32,
     "max_load1_per_vcpu": 0.75,
     "min_available_memory_gib": 8,
     "require_cpu_pressure_telemetry": true,
-    "max_cpu_psi_some_avg10_percent": 10
+    "max_cpu_psi_some_avg10_percent": 10,
+    "require_io_pressure_telemetry": true,
+    "max_io_psi_some_avg10_percent": 10,
+    "require_io_full_pressure_telemetry": true,
+    "max_io_psi_full_avg10_percent": 10
   },
   "transport": {
-    "allow_public_worker_hub_traffic": false
+    "allow_public_worker_hub_traffic": false,
+    "require_same_vpc_id": true,
+    "hub_vpc_id": null
   },
   "worker_pool": {
     "require_authenticated_registration": true,
+    "require_pinned_worker_key": true,
+    "reject_revoked_workers": true,
+    "required_instance_type_suffix": ".24xlarge",
+    "required_vcpu_count": 96,
+    "required_architecture": "aarch64",
     "max_jobs_per_worker": 1,
     "max_cpu_slots_per_worker": 1
   },

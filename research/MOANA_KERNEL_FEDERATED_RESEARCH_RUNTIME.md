@@ -50,10 +50,12 @@ Default example policy:
 - private authenticated transport only;
 - maximum one job and one CPU slot per worker;
 - initial parallel cap two, absolute cap four;
-- load, memory, and CPU pressure thresholds;
+- finite, nonnegative load and memory telemetry;
+- CPU PSI plus both I/O PSI `some` and `full` avg10 thresholds, each constrained to [0, 100];
+- verified workspace and scratch mounts with independent free-space minima;
 - no implicit scale-up.
 
-Each worker also needs independent CPU, I/O, memory, scratch, wall-time, and output quotas. Coordinator policy and worker policy must both pass.
+Each worker also needs independent CPU, I/O, memory, workspace, scratch, wall-time, and output quotas. Coordinator policy and worker policy must both pass.
 
 ## Execution lifecycle
 
@@ -90,3 +92,22 @@ The runtime serves the Navier–Stokes blow-up research program. It must not div
 ## Current deployment gate
 
 This specification does not enroll workers, establish VPC routes, authorize transfers, or start jobs. Until all four canonical worker identities and their private routes are verified and the operator approves dispatch, the fleet remains observation-only.
+
+
+The 2026-12-05 admission hardening requires both I/O PSI `some` and `full` avg10 telemetry, finite and within [0, 100], bounded separately from CPU PSI. It also requires finite nonnegative free-space telemetry on a verified workspace mount, in addition to the scratch mount. Missing, nonfinite, out-of-range, or over-limit telemetry blocks admission. The planner remains pure; dispatch and operator approval remain disabled, and no live worker roles or route configuration are changed.
+
+## Admission hardening recorded 2026-12-05
+
+The pure admission planner now fails closed unless the coordinator supplies a verified enrollment/heartbeat receipt with a nonempty worker ID, a pinned 64-character lowercase SHA-256 worker-key fingerprint, an explicit non-revoked state, a verified heartbeat signature, matching worker ID and key fingerprint, and a finite nonnegative heartbeat age no greater than 60 seconds. The planner consumes verifier-produced fields; it does not itself perform cryptographic signature verification.
+
+Scratch admission now requires finite nonnegative free-space telemetry and at least 32 GiB on the verified scratch mount. Missing, NaN, infinite, negative, or insufficient scratch telemetry blocks admission. The example policy keeps dispatch and operator approval disabled, same-VPC transport required, and the hub VPC identity unset until verified.
+
+Regression coverage: 16 Moana admission/contract tests pass. Live fleet health remains unavailable because the x48 coordinator's authenticated worker configuration is absent; no worker dispatch, transfer, or remote execution was attempted.
+
+## Moana Kernel module execution contract (design; not yet deployed)
+
+The kernel is domain-neutral: each task declares a domain namespace (for example navier-stokes, analysis, number-theory, geometry, or physics) and an immutable module identity containing name, semantic version, ABI version, target architecture, and SHA-256 digest. A module may be loaded only after its signed release manifest, digest, ABI, architecture, resource envelope, and deterministic test vectors have been checked against the coordinator registry.
+
+Runtime replacement occurs only at task boundaries. Never hot-patch a proof-critical process or replace a kernel while an interval certificate is being generated. For validated mathematics, the Python reference implementation remains the oracle; Zig/ARM64 kernels must reproduce exact rational endpoints or rigorously outward-rounded interval enclosures and pass differential tests before admission. Floating-point or custom-assembly search kernels may propose candidates but cannot certify them.
+
+Use Zig's stable C ABI for Python interop, with a Graviton/ARM64 assembly backend selected only by explicit target detection and measured benchmarks. Resource admission remains governed by CPU, memory, scratch, same-VPC transfer, heartbeat freshness, and operator-approval gates. This contract is an architecture specification, not evidence that a hot-swap runtime or distributed worker pool is currently deployed.

@@ -5,7 +5,20 @@ processes, transfer artifacts, or perform Git operations.
 """
 from __future__ import annotations
 
+import math
+import re
 from typing import Any, Mapping, Sequence
+
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def _finite_number(value: Any) -> bool:
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(value)
+    except (OverflowError, TypeError):
+        return False
 
 
 def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> dict[str, Any]:
@@ -16,10 +29,44 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> dic
     transport = policy.get("transport", {})
     deployment = policy.get("deployment_state", {})
 
+    worker_id = worker.get("worker_id")
+    if not isinstance(worker_id, str) or not worker_id.strip():
+        blockers.append("worker_id_missing_or_invalid")
+
     if not deployment.get("dispatch_enabled", False):
         blockers.append("dispatch_disabled")
     if pool.get("require_authenticated_registration", True) and worker.get("registered") is not True:
         blockers.append("worker_not_authenticated_registered")
+
+    # These fields must be populated only from a coordinator-verified
+    # enrollment/heartbeat receipt; this pure planner does not verify signatures.
+    if pool.get("require_pinned_worker_key", True):
+        key_fingerprint = worker.get("worker_key_fingerprint_sha256")
+        if not isinstance(key_fingerprint, str) or not _SHA256.fullmatch(key_fingerprint):
+            blockers.append("worker_key_fingerprint_missing_or_invalid")
+        if worker.get("worker_key_pinned") is not True:
+            blockers.append("worker_key_not_pinned")
+    if pool.get("reject_revoked_workers", True) and worker.get("revoked") is not False:
+        blockers.append("worker_revocation_state_unverified_or_revoked")
+
+    if admission.get("require_signed_worker_heartbeat", True):
+        if worker.get("heartbeat_signature_valid") is not True:
+            blockers.append("worker_heartbeat_signature_not_verified")
+        if worker.get("heartbeat_worker_id") != worker.get("worker_id"):
+            blockers.append("worker_heartbeat_identity_mismatch")
+        heartbeat_fingerprint = worker.get("heartbeat_key_fingerprint_sha256")
+        key_fingerprint = worker.get("worker_key_fingerprint_sha256")
+        if not isinstance(heartbeat_fingerprint, str) or heartbeat_fingerprint != key_fingerprint:
+            blockers.append("worker_heartbeat_key_mismatch")
+        heartbeat_age = worker.get("heartbeat_age_seconds")
+        max_heartbeat_age = admission.get("max_worker_heartbeat_age_seconds", 60)
+        if not _finite_number(heartbeat_age) or heartbeat_age < 0:
+            blockers.append("worker_heartbeat_age_missing_or_invalid")
+        elif not _finite_number(max_heartbeat_age) or max_heartbeat_age < 0:
+            blockers.append("worker_heartbeat_age_policy_invalid")
+        elif heartbeat_age > max_heartbeat_age:
+            blockers.append("worker_heartbeat_stale")
+
     if admission.get("require_private_application_handshake", True) and worker.get("private_application_handshake") is not True:
         blockers.append("private_application_handshake_not_verified")
     if admission.get("require_verified_transfer_cost_path", True) and worker.get("transfer_cost_path_verified") is not True:
@@ -41,30 +88,46 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> dic
 
     load = worker.get("load1_per_vcpu")
     max_load = admission.get("max_load1_per_vcpu")
-    if not isinstance(load, (int, float)) or isinstance(load, bool):
+    if load is None:
         blockers.append("load_average_telemetry_missing")
-    elif isinstance(max_load, (int, float)) and load > max_load:
+    elif not _finite_number(load) or load < 0:
+        blockers.append("load_average_telemetry_invalid")
+    elif not _finite_number(max_load) or max_load < 0:
+        blockers.append("load_average_policy_invalid")
+    elif load > max_load:
         blockers.append("load_average_per_vcpu_over_limit")
 
     memory = worker.get("available_memory_gib")
     min_memory = admission.get("min_available_memory_gib")
-    if not isinstance(memory, (int, float)) or isinstance(memory, bool):
+    if memory is None:
         blockers.append("available_memory_telemetry_missing")
-    elif isinstance(min_memory, (int, float)) and memory < min_memory:
+    elif not _finite_number(memory) or memory < 0:
+        blockers.append("available_memory_telemetry_invalid")
+    elif not _finite_number(min_memory) or min_memory < 0:
+        blockers.append("available_memory_policy_invalid")
+    elif memory < min_memory:
         blockers.append("available_memory_below_minimum")
 
     if admission.get("require_cpu_pressure_telemetry", True):
         psi = worker.get("cpu_psi_some_avg10_percent")
         psi_limit = admission.get("max_cpu_psi_some_avg10_percent")
-        if not isinstance(psi, (int, float)) or isinstance(psi, bool):
+        if psi is None:
             blockers.append("cpu_pressure_telemetry_missing")
-        elif isinstance(psi_limit, (int, float)) and psi > psi_limit:
+        elif not _finite_number(psi) or not 0 <= psi <= 100:
+            blockers.append("cpu_pressure_telemetry_invalid")
+        elif not _finite_number(psi_limit) or not 0 <= psi_limit <= 100:
+            blockers.append("cpu_pressure_policy_invalid")
+        elif psi > psi_limit:
             blockers.append("cpu_pressure_over_limit")
 
     active_jobs = worker.get("active_jobs")
     max_jobs = pool.get("max_jobs_per_worker", 1)
     if not isinstance(active_jobs, int) or isinstance(active_jobs, bool):
         blockers.append("active_job_count_missing")
+    elif active_jobs < 0:
+        blockers.append("active_job_count_invalid")
+    elif not isinstance(max_jobs, int) or isinstance(max_jobs, bool) or max_jobs < 1:
+        blockers.append("worker_job_slot_policy_invalid")
     elif active_jobs >= max_jobs:
         blockers.append("worker_job_slots_full")
 
@@ -72,6 +135,10 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> dic
     required_slots = pool.get("max_cpu_slots_per_worker", 1)
     if not isinstance(cpu_slots, int) or isinstance(cpu_slots, bool):
         blockers.append("cpu_slot_telemetry_missing")
+    elif cpu_slots < 0:
+        blockers.append("cpu_slot_telemetry_invalid")
+    elif not isinstance(required_slots, int) or isinstance(required_slots, bool) or required_slots < 1:
+        blockers.append("cpu_slot_policy_invalid")
     elif cpu_slots < required_slots:
         blockers.append("cpu_slots_insufficient")
 
@@ -79,16 +146,56 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> dic
         blockers.append("plugin_abi_not_verified")
     if admission.get("require_io_pressure_telemetry", True):
         io_psi = worker.get("io_psi_some_avg10_percent")
-        if not isinstance(io_psi, (int, float)) or isinstance(io_psi, bool):
+        io_psi_limit = admission.get("max_io_psi_some_avg10_percent", 10)
+        if io_psi is None:
             blockers.append("io_pressure_telemetry_missing")
-        elif io_psi > float(admission.get("max_io_psi_some_avg10_percent", 10)):
+        elif not _finite_number(io_psi) or not 0 <= io_psi <= 100:
+            blockers.append("io_pressure_telemetry_invalid")
+        elif not _finite_number(io_psi_limit) or not 0 <= io_psi_limit <= 100:
+            blockers.append("io_pressure_policy_invalid")
+        elif io_psi > io_psi_limit:
             blockers.append("io_pressure_over_limit")
+
+    if admission.get("require_io_full_pressure_telemetry", True):
+        io_full = worker.get("io_psi_full_avg10_percent")
+        io_full_limit = admission.get("max_io_psi_full_avg10_percent", 10)
+        if io_full is None:
+            blockers.append("io_full_pressure_telemetry_missing")
+        elif not _finite_number(io_full) or not 0 <= io_full <= 100:
+            blockers.append("io_full_pressure_telemetry_invalid")
+        elif not _finite_number(io_full_limit) or not 0 <= io_full_limit <= 100:
+            blockers.append("io_full_pressure_policy_invalid")
+        elif io_full > io_full_limit:
+            blockers.append("io_full_pressure_over_limit")
+
+    if admission.get("require_workspace_capacity_telemetry", True):
+        if worker.get("workspace_mount_ready") is not True:
+            blockers.append("workspace_mount_not_verified")
+        workspace_free = worker.get("workspace_free_gib")
+        min_workspace = admission.get("min_workspace_free_gib", 32)
+        if workspace_free is None:
+            blockers.append("workspace_space_telemetry_missing")
+        elif not _finite_number(workspace_free) or workspace_free < 0:
+            blockers.append("workspace_space_telemetry_invalid")
+        elif not _finite_number(min_workspace) or min_workspace < 0:
+            blockers.append("workspace_space_policy_invalid")
+        elif workspace_free < min_workspace:
+            blockers.append("workspace_space_below_minimum")
 
     if worker.get("kernel_sha256_verified") is not True:
         blockers.append("kernel_digest_not_verified")
 
-    if admission.get("require_scratch_mount", True) and worker.get("scratch_mount_ready") is not True:
-        blockers.append("scratch_mount_not_verified")
+    if admission.get("require_scratch_mount", True):
+        if worker.get("scratch_mount_ready") is not True:
+            blockers.append("scratch_mount_not_verified")
+        scratch_free = worker.get("scratch_free_gib")
+        min_scratch = admission.get("min_scratch_free_gib", 32)
+        if not _finite_number(scratch_free) or scratch_free < 0:
+            blockers.append("scratch_space_telemetry_missing")
+        elif not _finite_number(min_scratch) or min_scratch < 0:
+            blockers.append("scratch_space_policy_invalid")
+        elif scratch_free < min_scratch:
+            blockers.append("scratch_space_below_minimum")
     if admission.get("require_worker_service_active", True) and worker.get("worker_service_active") is not True:
         blockers.append("worker_service_not_active")
 
