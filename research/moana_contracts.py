@@ -18,6 +18,11 @@ _PROOF_STATUSES = {
     "lean-kernel-checked",
     "independently-proved",
 }
+_PROOF_GRADE_STATUSES = {
+    "interval-validated",
+    "lean-kernel-checked",
+    "independently-proved",
+}
 _TEST_STATUSES = {"pass", "fail", "skip"}
 _SECRET_FRAGMENTS = ("token", "password", "secret", "credential", "private_key", "access_key")
 
@@ -49,6 +54,10 @@ def validate_task_manifest(
     policy: Mapping[str, Any] | None = None,
 ) -> list[str]:
     """Validate a task manifest and optional worker resource policy."""
+    if not isinstance(task, Mapping):
+        return ["invalid:task"]
+    if policy is not None and not isinstance(policy, Mapping):
+        return ["invalid:policy"]
     errors: list[str] = []
     required = (
         "schema_version", "task_id", "domain", "question", "git_commit",
@@ -111,6 +120,12 @@ def validate_task_manifest(
         if policy is not None:
             pool = policy.get("worker_pool", {})
             runtime = policy.get("runtime", {})
+            if not isinstance(pool, Mapping):
+                errors.append("invalid:policy.worker_pool")
+                pool = {}
+            if not isinstance(runtime, Mapping):
+                errors.append("invalid:policy.runtime")
+                runtime = {}
             max_cpu = pool.get("max_cpu_slots_per_worker")
             max_wall = runtime.get("max_wall_seconds")
             if type(budgets.get("cpu_slots")) is int and type(max_cpu) is int:
@@ -144,6 +159,13 @@ def validate_result_manifest(
     task: Mapping[str, Any],
 ) -> list[str]:
     """Validate a worker result against its immutable task manifest."""
+    if not isinstance(result, Mapping):
+        return ["invalid:result"]
+    if not isinstance(task, Mapping):
+        return ["invalid:task"]
+    task_errors = validate_task_manifest(task)
+    if task_errors:
+        return [f"invalid_task:{error}" for error in task_errors]
     errors: list[str] = []
     required = (
         "schema_version", "task_id", "worker_id", "kernel_sha256",
@@ -200,6 +222,8 @@ def validate_result_manifest(
 
     if type(result.get("exit_code")) is not int:
         errors.append("invalid:exit_code")
+    elif result["exit_code"] != 0:
+        errors.append("execution_failed:exit_code")
     for key in ("elapsed_seconds", "cpu_seconds"):
         value = result.get(key)
         valid_number = (
@@ -213,21 +237,28 @@ def validate_result_manifest(
     if type(rss) is not int or rss < 0:
         errors.append("invalid:peak_rss_bytes")
 
+    proof_status = result.get("proof_status")
+    proof_grade = (
+        isinstance(proof_status, str) and proof_status in _PROOF_GRADE_STATUSES
+    )
     tests = result.get("tests")
     if not isinstance(tests, list):
         errors.append("invalid:tests")
     else:
+        if proof_grade and not tests:
+            errors.append("proof_tests_missing")
         for index, item in enumerate(tests):
             if not isinstance(item, Mapping):
                 errors.append(f"invalid:tests[{index}]")
                 continue
             if not _nonempty_string(item.get("name")):
                 errors.append(f"invalid:tests[{index}].name")
-            if item.get("status") not in _TEST_STATUSES:
+            status = item.get("status")
+            if not isinstance(status, str) or status not in _TEST_STATUSES:
                 errors.append(f"invalid:tests[{index}].status")
-
-    proof_status = result.get("proof_status")
-    if proof_status not in _PROOF_STATUSES:
+            elif proof_grade and status != "pass":
+                errors.append(f"proof_test_not_passed:tests[{index}]")
+    if not isinstance(proof_status, str) or proof_status not in _PROOF_STATUSES:
         errors.append("invalid:proof_status")
     artifacts = result.get("proof_artifacts", {})
     if not isinstance(artifacts, Mapping):
@@ -258,8 +289,10 @@ def validate_result_manifest(
     return errors
 
 
-def classify_claim(result: Mapping[str, Any], validation_errors: list[str] | None = None) -> str:
-    """Classify evidence without promoting numerical output to a theorem."""
+def classify_claim(result: Mapping[str, Any], validation_errors: list[str]) -> str:
+    """Classify only a result that the caller has explicitly validated."""
+    if not isinstance(result, Mapping) or not isinstance(validation_errors, list):
+        return "rejected"
     if validation_errors:
         return "rejected"
     status = result.get("proof_status")

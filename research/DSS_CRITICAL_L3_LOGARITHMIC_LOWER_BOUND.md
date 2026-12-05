@@ -26,7 +26,7 @@ The period-averaged radial energy identity gives a finite limit
 \[
 L=\lim_{R\to\infty}\frac{E(R)}R.
 \]
-For every nonzero profile in this class, the finite-part identity proves \(L>0\).
+The corrected finite-part identity proves only \(L\ge0\). This theorem is conditional on an independently established \(L>0\); the radial identity alone does not exclude the zero-trace branch.
 
 The quantitative spherical-trace estimate gives
 \[
@@ -97,7 +97,7 @@ In particular,
 \qquad
 \operatorname*{ess\,sup}_{s\in[0,P]}\|W(s)\|_{L^3}=\infty.
 \]
-The second conclusion follows because a finite essential supremum would make the period integral finite.
+The second conclusion follows because a finite essential supremum would make the period integral finite. This lower bound is conditional on an independently established L>0; the radial finite-part identity alone does not provide that positivity.
 
 This is a quantitative critical-tail obstruction obtained **without** assuming a pointwise asymptotic coefficient \(A(s,\theta)\), a uniform-in-\(s\) lower bound on a sphere, or a far-field expansion. It uses the period-averaged energy identity, the every-sphere trace estimate, and finite-measure Hölder only.
 
@@ -112,7 +112,7 @@ the critical norm is scale invariant:
 \[
 \|u(t)\|_{L^3_x}^3=\|W(s(t))\|_{L^3_y}^3.
 \]
-Thus the profile cannot supply a uniform \(L^\infty_sL^3_y\) bound. This is consistent with the Escauriaza–Seregin–Šverák endpoint criterion: the profile necessarily lies outside the critical class that would preclude a singularity.
+Conditional on the independently established L>0, the profile cannot supply a uniform \(L^\infty_sL^3_y\) bound. This is consistent with the Escauriaza–Seregin–Šverák endpoint criterion: the profile necessarily lies outside the critical class that would preclude a singularity.
 
 This is not a contradiction to the proposed construction. The profile already has infinite kinetic energy, since \(E(R)\sim LR\); the construction uses finite-radius localization to obtain finite-energy initial data. The new estimate shows that the profile's critical \(L^3\) mass also diverges, at least logarithmically after averaging over one similarity period.
 

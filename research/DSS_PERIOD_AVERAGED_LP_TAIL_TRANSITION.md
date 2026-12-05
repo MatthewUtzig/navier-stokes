@@ -1,7 +1,7 @@
 # Period-averaged \(L^p\) tail transition for backward-DSS profiles
 
 **Date:** 2026-12-05
-**Status:** conditional profile theorem derived from the positive every-sphere trace law; not a blow-up theorem.
+**Status:** conditional profile theorem assuming an independently established positive every-sphere trace L>0; not a blow-up theorem.
 
 ## 1. Hypotheses
 

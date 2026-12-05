@@ -2,9 +2,14 @@
 
 This module is a pure policy evaluator. It never contacts machines, launches
 jobs, or treats self-reported fields as verified. Callers must pass normalized
-worker records produced by trusted identity, route, and telemetry verifiers.
+worker records produced by trusted registration, identity, heartbeat, route,
+scratch, ABI, kernel, telemetry, and canonical roster-attestation verifiers.
+Evidence digests are integrity checks, not signatures; trust in their
+attestations remains with the host control plane.
 """
 from dataclasses import asdict, dataclass
+import hashlib
+import json
 import math
 import re
 from typing import Any, Dict, Iterable, List, Mapping, Sequence
@@ -12,6 +17,14 @@ from typing import Any, Dict, Iterable, List, Mapping, Sequence
 
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _EXPECTED_WORKERS = 4
+_ROSTER_FIELDS = (
+    "role",
+    "instance_id",
+    "instance_type",
+    "architecture",
+    "vpc_id",
+    "availability_zone",
+)
 _MAX_PARALLEL_JOBS = 2
 _MAX_COORDINATOR_JOBS = 1
 _MAX_COORDINATOR_CPU_SLOTS = 1
@@ -50,6 +63,66 @@ def _nonnegative_integer(value):
 
 def _valid_sha256(value):
     return isinstance(value, str) and bool(_SHA256.fullmatch(value.lower()))
+
+
+def canonical_worker_roster_sha256(roster: Mapping[str, Any]):
+    """Hash a canonical four-worker identity map, rejecting ambiguous records."""
+    if not isinstance(roster, Mapping) or not roster:
+        return None
+    worker_ids = list(roster.keys())
+    if any(not isinstance(worker_id, str) or not worker_id.strip() for worker_id in worker_ids):
+        return None
+
+    canonical = {}
+    for worker_id in sorted(worker_ids):
+        entry = roster.get(worker_id)
+        if not isinstance(entry, Mapping) or set(entry.keys()) != set(_ROSTER_FIELDS):
+            return None
+        normalized = {}
+        for field in _ROSTER_FIELDS:
+            value = entry.get(field)
+            if not isinstance(value, str) or not value.strip() or value != value.strip():
+                return None
+            normalized[field] = value
+        canonical[worker_id] = normalized
+
+    try:
+        payload = json.dumps(canonical, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    except (TypeError, ValueError):
+        return None
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _validate_worker_roster(policy: Mapping[str, Any]):
+    """Require a trusted, revision-pinned roster whose digest matches its contents."""
+    required_ids = policy.get("required_worker_ids")
+    if (
+        not isinstance(required_ids, (list, tuple))
+        or len(required_ids) != _EXPECTED_WORKERS
+        or any(not isinstance(item, str) or not item.strip() for item in required_ids)
+        or len(set(required_ids)) != _EXPECTED_WORKERS
+    ):
+        return None, None, "worker_roster_does_not_match_pinned_ids"
+
+    roster = policy.get("worker_roster")
+    if not isinstance(roster, Mapping) or set(roster.keys()) != set(required_ids):
+        return None, None, "worker_roster_does_not_match_pinned_ids"
+
+    revision = policy.get("worker_roster_revision")
+    if not isinstance(revision, str) or not revision.strip() or revision != revision.strip():
+        return None, None, "worker_roster_revision_missing"
+    if policy.get("worker_roster_attested") is not True:
+        return None, None, "worker_roster_not_attested"
+    if not _valid_sha256(policy.get("worker_roster_attestation_sha256")):
+        return None, None, "worker_roster_attestation_hash_missing"
+
+    computed = canonical_worker_roster_sha256(roster)
+    if computed is None:
+        return None, None, "worker_roster_malformed"
+    declared = policy.get("worker_roster_sha256")
+    if not _valid_sha256(declared) or declared.lower() != computed:
+        return None, None, "worker_roster_hash_mismatch"
+    return roster, computed, None
 
 
 def _append_required_flag(worker, field, expected, reasons):
@@ -91,6 +164,22 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> Adm
     if not isinstance(worker_id, str) or not worker_id.strip():
         worker_id = "unidentified"
         reasons.append("missing_worker_id")
+
+    roster, roster_hash, roster_error = _validate_worker_roster(policy)
+    if roster_error:
+        reasons.append(roster_error)
+    else:
+        expected_identity = roster.get(worker_id)
+        if not isinstance(expected_identity, Mapping):
+            reasons.append("worker_not_in_pinned_roster")
+        else:
+            for field in _ROSTER_FIELDS:
+                if worker.get(field) != expected_identity.get(field):
+                    reasons.append("worker_identity_mismatch:" + field)
+            if worker.get("worker_roster_revision") != policy.get("worker_roster_revision"):
+                reasons.append("worker_roster_revision_mismatch")
+            if worker.get("worker_roster_sha256") != roster_hash:
+                reasons.append("worker_roster_hash_mismatch")
 
     if worker.get("status") != "ready":
         reasons.append("worker_not_ready")
@@ -300,6 +389,10 @@ def plan_dispatch(
     min_ready = _nonnegative_integer(policy.get("min_ready_workers"))
     if required_count != _EXPECTED_WORKERS or min_ready != _EXPECTED_WORKERS:
         return _plan_result(False, "policy_must_require_all_four_x24_workers", [], [])
+
+    _, _, roster_error = _validate_worker_roster(policy)
+    if roster_error:
+        return _plan_result(False, roster_error, [], [])
 
     if not isinstance(workers, (list, tuple)) or len(workers) != required_count:
         return _plan_result(False, "worker_roster_incomplete", [], [])

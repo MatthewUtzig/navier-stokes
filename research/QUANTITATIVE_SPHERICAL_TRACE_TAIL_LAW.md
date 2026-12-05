@@ -1,14 +1,12 @@
-# Quantitative spherical-trace tail law
+# Quantitative spherical-trace tail law — corrected viscosity sign
 
 **Date:** 2026-12-05
-
-**Status:** conditional theorem under the smooth periodic-profile hypotheses; not a profile-existence or blow-up theorem.
-
-**Depends on:** CRITICAL_TAIL_ENERGY_FLUX_IDENTITY.md.
+**Status:** conditional theorem under smooth periodic-profile hypotheses; not a profile-existence or blow-up theorem.
+**Correction:** this version uses E-4 nu G=R S+Remainder. The finite-part identity alone does not establish L>0.
 
 ## 1. Setup and hypotheses
 
-Use the notation and profile equation of the companion note. Assume a similarity-time period \(P\), orthogonal period matching, and uniform bounds
+Assume the profile equation, periodicity, and uniform bounds
 \[
 |W(s,y)|\le C_W(1+|y|)^{-1},\quad
 |\nabla W(s,y)|\le C_\nabla(1+|y|)^{-2},\quad
@@ -20,105 +18,67 @@ E(R)=\int_0^P\int_{B_R}|W|^2,\quad
 G(R)=\int_0^P\int_{B_R}|\nabla W|^2,\quad
 S(R)=E'(R).
 \]
-Thus
+The corrected exact finite-radius identity is
 \[
-S(R)=\int_0^P\int_{\partial B_R}|W|^2,
+E(R)-4\nu G(R)=R S(R)+\mathcal R(R).
 \]
-and write \(G_\infty=\lim_{R\to\infty}G(R)\).
-
-The exact finite-radius identity from the companion note is
+Pressure normalization gives |q-c(s)|<=C_qstar(1+|y|)^(-2), with C_qstar=(pi+1/2)C_q. For R>=1, take
 \[
-E(R)+4\nu G(R)=R S(R)+\mathcal R(R).
-\]
-The pressure normalization there gives
-\[
-|q(s,y)-c(s)|\le C_{q,*}(1+|y|)^{-2},
-\qquad C_{q,*}=(\pi+\tfrac12)C_q.
-\]
-For \(R\ge1\), one valid explicit remainder bound is
-\[
-|\mathcal R(R)|\le \frac{C_{\mathcal R}}R,
-\quad
-C_{\mathcal R}=8\pi P C_W^3
-+16\pi P C_W C_{q,*}
+|\mathcal R(R)|\le C_{\mathcal R}/R,\quad
+C_{\mathcal R}=8\pi P C_W^3+16\pi P C_W C_{q,*}
 +16\pi\nu P C_W C_\nabla.
 \]
-
-The exterior gradient energy obeys
+Also
 \[
-0\le G_\infty-G(R)
-\le 4\pi P C_\nabla^2\int_R^\infty r^2(1+r)^{-4}\,dr
-\le \frac{C_G}{R},
-\qquad C_G=4\pi P C_\nabla^2.
+0\le G_\infty-G(R)\le C_G/R,\qquad C_G=4\pi P C_\nabla^2.
 \]
 
-## 2. Quantitative finite-part expansion
+## 2. Correct finite-part expansion
 
-Put \(F(R)=E(R)/R\). The exact identity yields
+Put F(R)=E(R)/R. Then
 \[
 F'(R)=\frac{R E'(R)-E(R)}{R^2}
-=\frac{4\nu G(R)-\mathcal R(R)}{R^2}.
+=\frac{-4\nu G(R)-\mathcal R(R)}{R^2}.
 \]
-In particular, \(F'\) is integrable at infinity, so \(F(R)\to L\ge0\). Integrating from \(R\) to infinity and separating \(G_\infty\) gives
+Since F(R) tends to L>=0,
 \[
-F(R)=L-\frac{4\nu G_\infty}{R}
-+4\nu\int_R^\infty\frac{G_\infty-G(\rho)}{\rho^2}\,d\rho
+F(R)=L+\frac{4\nu G_\infty}{R}
+-4\nu\int_R^\infty\frac{G_\infty-G(\rho)}{\rho^2}\,d\rho
 +\int_R^\infty\frac{\mathcal R(\rho)}{\rho^2}\,d\rho.
 \]
-The two final integrals are bounded respectively by
-\(C_G/(2R^2)\) and \(C_{\mathcal R}/(2R^2)\). Hence
+The last two integrals are bounded by C_G/(2R^2) and C_Remainder/(2R^2), respectively. Therefore
 \[
-\boxed{
-|E(R)-LR+4\nu G_\infty|
-\le \frac{2\nu C_G+C_{\mathcal R}/2}{R}.
-}
+\boxed{|E(R)-LR-4\nu G_\infty|
+\le\frac{2\nu C_G+C_{\mathcal R}/2}{R}.}
 \]
 
 ## 3. Every-sphere trace estimate
 
-Rearrange the exact finite-radius identity:
+Rearranging the corrected identity,
 \[
 S(R)-L=
-\frac{E(R)-LR+4\nu G_\infty+4\nu(G(R)-G_\infty)-\mathcal R(R)}{R}.
+\frac{E(R)-LR-4\nu G_\infty
++4\nu(G_\infty-G(R))-\mathcal R(R)}{R}.
 \]
-Using the finite-part estimate, the gradient-tail estimate, and the boundary-remainder estimate proves
+Hence
 \[
-\boxed{
-|S(R)-L|
-\le \frac{6\nu C_G+\tfrac32 C_{\mathcal R}}{R^2}
-\qquad(R\ge1).
-}
+\boxed{|S(R)-L|
+\le\frac{6\nu C_G+\tfrac32 C_{\mathcal R}}{R^2},
+\qquad R\ge1.}
 \]
 
-## 4. Consequences and proof-audit use
+## 4. What can be concluded
 
-The companion finite-part argument shows that \(L=0\) forces
-\(G_\infty=0\), hence \(W\equiv0\) by spatial decay. Thus every nonzero
-profile in this class has \(L>0\). The estimate above then gives
+The finite-part identity alone proves only L>=0. If an independent argument supplies L>0, then
 \[
 S(R)\ge L/2
-\quad\text{whenever}\quad
-R\ge \max\left(1,
-\sqrt{\frac{2(6\nu C_G+\tfrac32 C_{\mathcal R})}{L}}\right).
+\quad\text{for}\quad
+R\ge\max\left(1,\sqrt{\frac{2(6\nu C_G+\tfrac32C_{\mathcal R})}{L}}\right).
 \]
-This is a lower bound on every sufficiently large sphere, not merely
-on one radius selected from each dyadic shell.
+If L=0, the same estimate gives S(R)=O(R^{-2}); it does not exclude a nonzero profile. One proposed independent route is the conditional anisotropic phase-interpolation/Kato argument in ANISOTROPIC_PHASE_INTERPOLATION_ZERO_TRACE.md; its regularity, pressure, mild-solution, and nontriviality gates must be independently verified.
 
-If, in addition, a uniform angular asymptotic
-\[
-W(s,r\theta)=r^{-1}A(s,\theta)+o(r^{-1})
-\]
-holds with a dominated remainder sufficient for the spherical integral,
-then
-\[
-L=\int_0^P\int_{\mathbb S^2}|A(s,\theta)|^2\,d\theta\,ds.
-\]
-The trace law does not assume this expansion; it supplies a necessary
-period-integrated spherical-mass condition even when no leading angular
-coefficient has been constructed.
+If a uniform angular asymptotic W(s,r theta)=r^{-1}A(s,theta)+o(r^{-1}) is independently established with a dominated remainder, then L is the period-averaged angular L2 mass of A. This is a conditional identification, not a proof that L>0.
 
-The accompanying exact-rational script checks the finite-part-to-trace
-algebra and its constant propagation on rational model data. It does not
-verify the PDE, the profile hypotheses, or the analytic tail estimates.
-This result is a conditional profile diagnostic, not a profile-existence
-or Navier–Stokes blow-up theorem.
+## 5. Evidence boundary
+
+The exact-rational checker validates the finite-part and trace algebra only. It does not verify the PDE, the profile hypotheses, or the analytic tail estimates. Any downstream critical-L3 lower bound must explicitly assume a positive L until the zero-trace branch is excluded independently.

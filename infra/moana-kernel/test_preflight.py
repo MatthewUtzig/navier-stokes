@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
-from preflight import validate_manifest
+from preflight import _count_d_state_processes, validate_manifest
 
 
 ROOT = Path(__file__).resolve().parent
@@ -12,6 +13,7 @@ GOOD_METRICS = {
     "cpu_psi_avg10": 1.0,
     "io_psi_avg10": 1.0,
     "io_full_psi_avg10": 0.1,
+    "d_state_processes": 0,
     "memory_available_gib": 64.0,
 }
 
@@ -30,6 +32,8 @@ def ready_manifest():
             "free_memory_gib": 32,
             "cpu_psi_avg10": 1.0,
             "io_psi_avg10": 1.0,
+            "io_full_psi_avg10": 1.0,
+            "d_state_processes": 0,
         })
         worker["network_path"].update({
             "kind": "same_vpc",
@@ -83,7 +87,123 @@ class MoanaPreflightTests(unittest.TestCase):
     def test_high_io_pressure_is_rejected(self):
         metrics = dict(GOOD_METRICS, io_psi_avg10=50.0)
         errors = validate_manifest(ready_manifest(), metrics)
-        self.assertTrue(any("I/O PSI exceeds" in error for error in errors))
+        self.assertTrue(any("I/O PSI" in error for error in errors))
+
+    def test_psi_metrics_and_policy_limits_are_bounded_by_100_percent(self):
+        for field in ("cpu_psi_avg10", "io_psi_avg10", "io_full_psi_avg10"):
+            with self.subTest(metric=field):
+                metrics = dict(GOOD_METRICS)
+                metrics[field] = 100.01
+                errors = validate_manifest(ready_manifest(), metrics)
+                self.assertTrue(any(f"coordinator metric {field} exceeds 100 percent" in e for e in errors))
+        for field in ("cpu_psi_avg10_max", "io_psi_avg10_max", "io_full_psi_avg10_max"):
+            with self.subTest(policy=field):
+                manifest = ready_manifest()
+                manifest["resource_policy"][field] = 100.01
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(any(f"resource_policy.{field} must not exceed 100 percent" in e for e in errors))
+
+    def test_procfs_d_state_counter_handles_parentheses_in_comm(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            proc = Path(temp_dir)
+            (proc / "123").mkdir()
+            (proc / "123" / "stat").write_text("123 (name with ) paren) D 1 2 3\\n")
+            (proc / "124").mkdir()
+            (proc / "124" / "stat").write_text("124 (running) S 1 2 3\\n")
+            self.assertEqual(_count_d_state_processes(proc), 1)
+
+    def test_worker_psi_above_100_percent_is_rejected(self):
+        for field in ("cpu_psi_avg10", "io_psi_avg10", "io_full_psi_avg10"):
+            with self.subTest(metric=field):
+                manifest = ready_manifest()
+                manifest["workers"][0][field] = 100.01
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(any("out of range" in error for error in errors))
+
+    def test_worker_d_state_requires_exact_nonnegative_integer(self):
+        for value in (True, 1.0, "1", -1):
+            with self.subTest(value=value):
+                manifest = ready_manifest()
+                manifest["workers"][0]["d_state_processes"] = value
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(any("D-state process count is missing or invalid" in error for error in errors))
+
+    def test_procfs_d_state_counter_skips_a_process_that_exited(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            proc = Path(temp_dir)
+            (proc / "123").mkdir()
+            self.assertEqual(_count_d_state_processes(proc), 0)
+
+    def test_procfs_d_state_counter_fails_closed_on_unreadable_stat(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            proc = Path(temp_dir)
+            (proc / "123").mkdir()
+            (proc / "123" / "stat").mkdir()
+            self.assertIsNone(_count_d_state_processes(proc))
+
+    def test_worker_full_io_boundary_and_d_state_boundary_are_admitted(self):
+        manifest = ready_manifest()
+        manifest["workers"][0]["io_full_psi_avg10"] = 5.0
+        manifest["workers"][0]["d_state_processes"] = 2
+        self.assertEqual(validate_manifest(manifest, GOOD_METRICS), [])
+
+    def test_worker_full_io_above_threshold_is_rejected(self):
+        manifest = ready_manifest()
+        manifest["workers"][0]["io_full_psi_avg10"] = 5.01
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("full I/O PSI" in error for error in errors))
+
+    def test_missing_or_null_worker_full_io_fails_closed(self):
+        for value in ("missing", None):
+            with self.subTest(value=value):
+                manifest = ready_manifest()
+                if value == "missing":
+                    del manifest["workers"][0]["io_full_psi_avg10"]
+                else:
+                    manifest["workers"][0]["io_full_psi_avg10"] = None
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(any("full I/O PSI" in error for error in errors))
+
+    def test_worker_d_state_above_threshold_is_rejected(self):
+        manifest = ready_manifest()
+        manifest["workers"][0]["d_state_processes"] = 3
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("D-state process count exceeds" in error for error in errors))
+
+    def test_missing_or_null_worker_d_state_fails_closed(self):
+        for value in ("missing", None):
+            with self.subTest(value=value):
+                manifest = ready_manifest()
+                if value == "missing":
+                    del manifest["workers"][0]["d_state_processes"]
+                else:
+                    manifest["workers"][0]["d_state_processes"] = None
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(any("D-state process count is missing" in error for error in errors))
+
+    def test_coordinator_d_state_above_threshold_is_rejected(self):
+        metrics = dict(GOOD_METRICS, d_state_processes=3)
+        errors = validate_manifest(ready_manifest(), metrics)
+        self.assertTrue(any("coordinator D-state process count" in error for error in errors))
+
+    def test_missing_or_invalid_coordinator_d_state_fails_closed(self):
+        for value in ("missing", None, True, -1, 0.5):
+            with self.subTest(value=value):
+                metrics = dict(GOOD_METRICS)
+                if value == "missing":
+                    del metrics["d_state_processes"]
+                else:
+                    metrics["d_state_processes"] = value
+                errors = validate_manifest(ready_manifest(), metrics)
+                self.assertTrue(any("coordinator metric d_state_processes" in error for error in errors))
+
+    def test_invalid_d_state_policy_fails_closed(self):
+        for value in (None, True, -1, 2.5):
+            with self.subTest(value=value):
+                manifest = ready_manifest()
+                manifest["resource_policy"]["d_state_processes_max"] = value
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(any("d_state_processes_max" in error for error in errors))
 
     def test_four_way_parallelism_is_rejected(self):
         manifest = ready_manifest()
