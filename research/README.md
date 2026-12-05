@@ -9,6 +9,7 @@
 
 - [Trace-free strain half-identity audit](TRACEFREE_STRAIN_HALF_IDENTITIES_AUDIT.md) — derives the sharp trace-free spectral factor and the exact half-norm Plancherel identities used in the weighted strain estimate, with exact-rational regression checks.
 - [Periodic trace-free half-identity extension](PERIODIC_TRACEFREE_HALF_IDENTITIES.md) — extends the strain/vorticity half-norm identities to the three-torus, explicitly handles the zero Fourier mode and records the torus-dependent Poincare/Sobolev constants; includes an exact-rational mode regression.
+- [Fixed-torus self-similar domain audit](FIXED_TORUS_SELF_SIMILAR_DOMAIN_AUDIT.md) — records that backward similarity rescales a fixed physical torus to an expanding lattice, so fixed-T3 Fourier identities cannot automatically be substituted into the Euclidean profile equation.
 
 Research notes are evidence-led. They do not replace the source paper, formal code, numerical certificate, or an independent mathematical review.
 - [Strain superlevel moment sharpness](STRAIN_SUPERLEVEL_MOMENT_SHARPNESS.md) — exact first-moment enstrophy-tail bound and proof that the lower q-moment hierarchy does not improve it; includes an exact-rational regression checker.
