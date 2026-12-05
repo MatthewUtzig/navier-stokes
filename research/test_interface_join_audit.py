@@ -42,6 +42,13 @@ class InterfaceJoinAuditTests(unittest.TestCase):
         report = audit_document(sample("mesh"))
         self.assertTrue(report["trace_joins_passed"])
 
+    def test_passing_trace_does_not_claim_global_regularity_or_certificate(self):
+        report = audit_document(sample())
+        strain = report["interfaces"][0]["multipliers"]["strain"]
+        self.assertTrue(strain["schema_join_satisfied"])
+        self.assertFalse(strain["global_regularity_checked"])
+        self.assertFalse(report["full_certificate_verified"])
+
     def test_absolute_value_witness_exposes_hessian_surface_term(self):
         document = sample()
         row = document["interfaces"][0]["multipliers"]["strain"]

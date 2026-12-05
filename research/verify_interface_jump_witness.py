@@ -88,9 +88,14 @@ def run(m):
     lhs = 2 * phi_x_sq_integral * (j1 + j2)
     rhs = 2 * phi_x_sq_integral
 
-    assert g[0] == 1
-    assert j1 + j2 == 1, (m, j1, j2)
-    assert lhs == rhs, (m, lhs, rhs)
+    checks = (
+        (g[0] == 1, "chi(0)=1"),
+        (j1 + j2 == 1, f"J1+J2 for m={m}: {j1}+{j2}"),
+        (lhs == rhs, f"weighted identity for m={m}: {lhs} != {rhs}"),
+    )
+    for passed, message in checks:
+        if not passed:
+            raise AssertionError(message)
     return {
         "m": m,
         "regularity_of_g": f"C^{m - 1}",

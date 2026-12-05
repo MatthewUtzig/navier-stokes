@@ -54,5 +54,6 @@ The `research/` directory contains supplementary audit notes that do not alter t
 
 - `research/INTERFACE_JUMP_AUDIT.md` derives the distributional Hessian surface term for continuous piecewise-C2 multipliers and gives an explicit compactly supported divergence-free witness.
 - `research/FORMAL_JOIN_REQUIREMENTS.md` records the join predicates found in the Lean cell-layer input schema and lists the remaining paper/certificate/verifier reconciliation steps.
+- `research/interface_join_audit.py`, `research/test_interface_join_audit.py`, and `research/verify_interface_jump_witness.py` provide exact-rational trace and compact-support witness checks; they deliberately do not claim to verify the missing numerical certificate.
 
 These notes are diagnostics, not claims that the announced theorem is false or independently verified.
