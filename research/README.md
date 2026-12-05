@@ -689,6 +689,8 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [Alternating axisymmetric parity of free pressure modes](DSS_AXISYMMETRIC_ALTERNATING_PARITY_PRESSURE_MODES_20261205.md) is a conditional invariant-subspace result only. The explicit viscous first correction has J1=2 nu sigma-alpha sigma c, so the assumed parity class fails for nonzero nu*sigma; the r^-6 P5 coefficient is not thereby excluded for the actual swirl profile. See the [first-correction audit](DSS_FIRST_CORRECTION_L3_RESONANCE_AUDIT_20261205.md).
 - Exact-rational companion: `check_dss_axisymmetric_alternating_parity.py`; tests: `test_dss_axisymmetric_alternating_parity.py`.
 
+- [First global STF matching moments](DSS_FIRST_GLOBAL_STF_MATCHING_20261205.md) computes the exact a×C rank-three and rank-five angular contractions. At the l=3 cancellation ratio the rank-three log moment vanishes, but the rank-five power moment remains nonzero; this identifies the P5 outer-matching term rather than discarding it by the conditional parity argument.
+
 ## Next-order axisymmetric pressure selection rule
 
 - [No forced l=7 resonance at the next pressure order](DSS_NEXT_ORDER_NO_L7_RESONANCE_20261205.md) places the free r^-6 P5 pressure mode in the next velocity coefficient E (not D), then proves the combined a-E and C-D source at radial order r^-10 has angular degree at most six. Thus no r^-8 log(r) P7 term is forced under the stated axisymmetric polynomial-tail assumptions.
