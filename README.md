@@ -55,5 +55,8 @@ The `research/` directory contains supplementary audit notes that do not alter t
 - `research/INTERFACE_JUMP_AUDIT.md` derives the distributional Hessian surface term for continuous piecewise-C2 multipliers and gives an explicit compactly supported divergence-free witness.
 - `research/FORMAL_JOIN_REQUIREMENTS.md` records the join predicates found in the Lean cell-layer input schema and lists the remaining paper/certificate/verifier reconciliation steps.
 - `research/interface_join_audit.py`, `research/test_interface_join_audit.py`, and `research/verify_interface_jump_witness.py` provide exact-rational trace and compact-support witness checks; they deliberately do not claim to verify the missing numerical certificate.
+- `research/UNIFORM_STRAIN_SIMILARITY_PROFILE_RIGIDITY.md` corrects a factor-of-two error in the earlier similarity scaling and gives the harmonic stationary-profile obstruction.
+- `research/UNSTEADY_AFFINE_STRAIN_SWIRL.md` derives the classical time-dependent Burgers-vortex heat reduction, Gaussian core-width law, and circulation-dependent rates; the affine solution is infinite energy and does not establish finite-energy blow-up.
+- `research/unsteady_affine_strain_swirl.py`, `research/test_unsteady_affine_strain_swirl.py`, and `research/test_uniform_strain_similarity_profile_rigidity.py` provide exact-rational exponent and algebra checks; they are not a PDE solver.
 
-These notes are diagnostics, not claims that the announced theorem is false or independently verified.
+These notes are diagnostics and model calculations, not claims that the announced theorem is false or independently verified.
