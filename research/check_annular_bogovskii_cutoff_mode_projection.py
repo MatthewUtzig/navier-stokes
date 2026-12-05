@@ -36,6 +36,18 @@ def critical_log_tail_rate(gamma: Fraction):
     return Fraction(1) - gamma  # O((log R)^(1-gamma))
 
 
+def cancel_two_coordinates(matrix, defect):
+    """Exact 2x2 example of a_R=-M^{-1}c_R."""
+    a, b = map(Fraction, matrix[0])
+    c, d = map(Fraction, matrix[1])
+    u, v = map(Fraction, defect)
+    determinant = a * d - b * c
+    if determinant == 0:
+        raise ValueError("mode/test pairing matrix is singular")
+    return ((-d * u + b * v) / determinant,
+            (c * u - a * v) / determinant)
+
+
 def main() -> None:
     # Annular Bogovskii scaling: g_R has amplitude R^-2 on a volume O(R^3),
     # so ||g_R||_2 = O(R^-1/2); the H1 right inverse has the same gradient
@@ -68,7 +80,18 @@ def main() -> None:
     assert annular_log_rate < critical_log_tail_rate(gamma)  # annular term is smaller
     assert critical_log_tail_rate(Fraction(1)) is None
     assert critical_log_tail_rate(Fraction(1, 2)) is None
-    print("PASS: exact-rational annular cutoff and adjoint-mode projection exponents")
+
+    # A nondegenerate finite-dimensional pairing matrix cancels the cutoff
+    # projection defect exactly: M a_R + c_R = 0.
+    matrix = [[Fraction(1), Fraction(1, 2)],
+              [Fraction(1, 3), Fraction(1)]]
+    defect = [Fraction(1, 4), Fraction(-1, 8)]
+    a1, a2 = cancel_two_coordinates(matrix, defect)
+    assert a1 == Fraction(-3, 8) and a2 == Fraction(1, 4)
+    assert matrix[0][0] * a1 + matrix[0][1] * a2 + defect[0] == 0
+    assert matrix[1][0] * a1 + matrix[1][1] * a2 + defect[1] == 0
+
+    print("PASS: exact-rational annular cutoff, mode projections, and coordinate cancellation")
 
 
 if __name__ == "__main__":
