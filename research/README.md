@@ -6,6 +6,8 @@ This directory contains independent reference checks and analytical audits suppo
 - [MOVING_LATTICE_PROFILE_RIGIDITY.md](MOVING_LATTICE_PROFILE_RIGIDITY.md) — a continuous-period group argument ruling out nonconstant stationary spatial profiles on an expanding lattice.
 - [BETCHOV_L2_PERIOD_AVERAGED_RESIDUAL_FLOOR.md](BETCHOV_L2_PERIOD_AVERAGED_RESIDUAL_FLOOR.md) — explicit peak-strain lower bound from a period-averaged residual budget.
 
+- [DSS periodic-coefficient Fourier resolvent](DSS_PERIODIC_COEFFICIENT_FOURIER_RESOLVENT.md) — proves the full Fourier multiplier formula for periodic coefficient ODEs, including resonant mean compatibility and a sharp Sobolev multiplier bound; exact-rational regression included.
+
 ## Reference certificate checks
 
 | Area | Implementation | Tests | Scope |
@@ -27,6 +29,8 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 - [Finite-radius critical-tail coefficient enclosure](FINITE_RADIUS_CRITICAL_TAIL_COEFFICIENT_ENCLOSURE_20261205.md) — corrected sign; lower/upper L bounds use E-4 nu G and explicitly retain the zero-trace branch when the certified lower endpoint is zero.
 
 - [Radial energy and spherical-trace sign correction](CRITICAL_TAIL_ENERGY_FLUX_IDENTITY.md) and [quantitative corrected trace law](QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md) correct the viscous term to E-4 nu G=R S+remainder. The radial identity proves L>=0, not L>0; downstream critical-L3 tail claims require an independent positive-trace argument. The zero-trace interpolation/Kato route is conditional on its six explicit gates.
+- [Zero-trace exclusion from the phase-resolved global energy ODE](DSS_ZERO_TRACE_GLOBAL_ENERGY_ODE.md) derives S(R)=O(R^-2) in the L=0 branch, passes the local energy identity to a periodic scalar ODE, and obtains uniform profile L2/H1/L3 bounds; Kato continuation then excludes a singular zero-trace profile under the stated strong-tail and reconstruction hypotheses.
+- check_dss_zero_trace_global_energy_ode.py checks the local-energy coefficients, radial decay powers, periodic-kernel normalization, and L2/L6-to-L3 interpolation with exact rational arithmetic; it does not verify the PDE passage or profile hypotheses.
 - The exact-rational spherical-trace regression now checks the corrected sign and an algebraically admissible L=0, G_infty>0 branch.
 
 - DSS_LOGARITHMIC_PHASE_WINDOW_FROM_POINTWISE_TAILS.md — sharpens the local similarity-time derivative envelope from a crude O(R) drift bound to O((log R)^(1/3)) under uniform pointwise velocity, derivative, Laplacian, and pressure-gradient tails; at the logarithmic radius R(M), this gives L_R=O(M) and a uniform positive phase-window lower bound. Conditional on all four tail hypotheses.
@@ -408,3 +412,22 @@ Run the regression with:
 
 - [DSS_GRADIENT_BLOWUP_PHASE_LOWER_BOUND_20261205.md](DSS_GRADIENT_BLOWUP_PHASE_LOWER_BOUND_20261205.md) — distinguishes a positive period-averaged profile gradient from a strict positive all-phase minimum; the former gives a repeated phase-window/subsequence lower bound, the latter a full-time two-sided rate; includes the reverse-triangle perturbation step for vanishing \\dot H^1 profile error.
 - [check_dss_gradient_blowup_phase_lower_bound.py](check_dss_gradient_blowup_phase_lower_bound.py) — synthetic rational regression for the logical distinction. It does not evaluate trigonometric functions or verify a PDE profile.
+## Physical mixed-norm scaling clarification (2026-12-05)
+
+- `DSS_PHYSICAL_MIXED_NORM_CRITICALITY_LEMMA_20261205T1145Z_GPT62.md` derives the exact physical-time weight for arbitrary spatial derivative order and dimension, distinguishing scale-critical physical norms from one-period profile norms. Its exact-rational checker covers dimensions 2–8 and derivative orders 0–3; this is a scaling identity, not a regularity theorem.
+- `DSS_PRESSURE_PROFILE_PHYSICAL_SCALING_AUDIT_20261205.md` derives the similarity-time translation induced by physical dilation, the exact pressure-gradient/time-Jacobian identity, and the exponential weights in physical mixed norms.
+- `DSS_L3_TIME_INTEGRATED_PRESSURE_VARIATION.md` and `check_dss_time_integrated_pressure_variation.py` now distinguish similarity-profile norms from physical-field norms and test phase-shift invariance and scaling exponents exactly.
+
+## Complete resonant pressure logarithm recursion
+
+- [Complete triangular inversion of the resonant radial pressure operator](D19_COMPLETE_RESONANT_LOG_RECURSION.md) derives the full lower-log polynomial particular solution for the decaying spherical-harmonic resonance, not only the leading logarithmic coefficient. For a polynomial source S(z), it gives an exact finite sum for every coefficient and keeps the Poisson sign convention explicit.
+- Exact rational checker: `check_d19_resonant_log_recursion.py`; regression: `test_d19_resonant_log_recursion.py`. These validate the radial ODE identity for one resonant angular channel; they do not compute the candidate profile's source projection or establish blow-up.
+
+## Nonresonant radial Floquet polynomial inverse
+
+- [Finite polynomial inverse for nonresonant radial Floquet modes](D19_NONRESONANT_FLOQUET_POLYNOMIAL_INVERSE.md) gives the exact finite Neumann inverse of the conjugated radial Laplacian on polynomial-log amplitudes whenever the radial indicial multiplier is nonzero. Resonant exponents are explicitly excluded and handled by the separate logarithmic recursion.
+- Exact rational checker: `check_d19_nonresonant_floquet_inverse.py`; regression: `test_d19_nonresonant_floquet_inverse.py`. This is a modewise operator identity, not a DSS profile calculation or blow-up result.
+## One-sign-swirl exclusion of the full leading toroidal DSS tangent
+- [Full toroidal-tail exclusion from angular momentum](DSS_AXISYMMETRIC_SWIRL_L1_TOROIDAL_EXCLUSION.md) first uses finite conserved axial angular momentum to force the periodic \(l=1\) projection to vanish, then uses strong local \(L^6\) tracking and the closed one-sign cone to show the entire leading \(F_\theta(\xi,\theta)\) vanishes. Under odd axisymmetric symmetry, the \(36/7\) Hodge gap follows from the remaining poloidal modes; higher-order/subleading swirl is not excluded.
+- Exact-rational scaling/spectral regression: **check_dss_axisymmetric_swirl_l1_toroidal_exclusion.py**; run in normal, **-O**, and **-OO** modes. The full sign-inheritance corollary is an analytic argument, not a finite-grid numerical check.
+- Evidence boundary: conditional on the profile's uniform far-field tangent expansion, periodicity, strict \(L^6\) tracking, one-sign swirl, and finite angular momentum. It excludes the complete leading toroidal tail; it does not construct a profile or prove blow-up.
