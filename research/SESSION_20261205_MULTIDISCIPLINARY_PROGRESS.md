@@ -125,3 +125,7 @@ The equicontinuity transfer now also bounds the good-time set's relative measure
 ### Simpler mean-annulus route (preferred if the radial-flux bound supports it)
 
 A direct argument now bypasses the equicontinuity/Arzelà–Ascoli step entirely. If the phase-average \(P^{-1}\int_0^P g_n\ge b_3\) holds along any unbounded sequence of annulus indices, the superlevel phase set may depend on \(n\) and still has uniform measure \(\ge P(b_3-\beta)/(C_U-\beta)\). Aligning each annulus with its own period block yields positive-measure physical-time sets with uniform positive density in each logarithmic shell and coefficient approaching \(b_3/2\). This is the preferred route if the existing radial-flux proof gives the mean-annulus hypothesis; it does not follow merely from a positive integral of the pointwise \(\limsup_n g_n(s)\). See `DSS_MEAN_ANNULAR_MASS_TO_POSITIVE_MEASURE_BLOWUP_RATE.md`.
+
+### Closing the mean-annulus dependency
+
+A separate bridge lemma now shows that if the existing phase-averaged radial L2 trace satisfies \(L(r)\ge L_0-Kr^{-2}\), then Hölder on phase × sphere gives a sphere-time L3 lower bound, and logarithmic radial averaging yields \(\liminf_n P^{-1}\int_0^P g_n\ge L_0^{3/2}/\sqrt{4\pi}>0\). This supplies the exact hypothesis needed by the simpler mean-annulus-to-time-set theorem. The remaining check is whether the published DSS flux identity really supplies this uniform-in-r trace estimate with O(r^-2) error. See `DSS_RADIAL_L2_TRACE_TO_MEAN_ANNULAR_L3.md`.

@@ -151,3 +151,6 @@ Run the regression with:
 
 - [Direct mean-annular-mass to positive-measure blowup rate](DSS_MEAN_ANNULAR_MASS_TO_POSITIVE_MEASURE_BLOWUP_RATE.md) — if the radial-flux argument gives a positive phase-averaged annular lower bound along any unbounded sequence, each annulus supplies its own uniformly positive phase set; this bypasses Arzelà–Ascoli and pressure/equicontinuity inputs.
 - [Mean-annular transfer checker](check_dss_mean_annular_mass_to_positive_measure_rate.py) — exact-rational checks for phase-set measure, period-ceiling timing, time-shell density and the limiting logarithmic coefficient.
+
+- [Radial L2 trace to mean annular L3 bridge](DSS_RADIAL_L2_TRACE_TO_MEAN_ANNULAR_L3.md) — Hölder on phase × sphere converts a nonzero averaged radial L2 trace with O(r^-2) error into a positive mean-annular L3 lower bound, which feeds the direct time-set transfer.
+- [Radial-trace bridge checker](check_dss_radial_l2_trace_to_mean_annular_l3.py) — exact-rational checks of the logarithmic radial averaging error and convergence rate; it does not verify the PDE radial-flux identity.
