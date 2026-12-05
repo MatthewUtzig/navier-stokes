@@ -4,27 +4,46 @@
 **Status:** conditional analytic profile inequality; sharp algebraic constants.  
 **Scope:** improves the direct cubic-gradient constraint by using a spatial cancellation and the exact symmetric-gradient derivative norm. It is not a blow-up construction.
 
-## 1. Betchov identity under decay or periodic boundary conditions
+## 1. Betchov divergence identity under decay or periodic boundary conditions
 
-Let \(A=\nabla W=S+K\), where \(S=S^{\mathsf T}\), \(K=-K^{\mathsf T}\), and \(\operatorname{tr}S=0\). For a divergence-free field with sufficient decay (or on a periodic domain), integration by parts gives
+Let \(A_{ij}=\partial_jW_i\). Define the flux
 \[
-\int_{\mathbb R^3}\operatorname{tr}(A^3)\,dx=0.
+F_j=W_iA_{jk}A_{ki}-\frac12W_j\operatorname{tr}(A^2).
 \]
-For clarity, in indices the integrand is
+The product rule gives
 \[
-I=\int \partial_jW_i\,\partial_kW_j\,\partial_iW_k\,dx.
+\begin{aligned}
+\partial_j(W_iA_{jk}A_{ki})
+={}&A_{ij}A_{jk}A_{ki}
++W_i(\partial_jA_{jk})A_{ki}
++W_iA_{jk}\partial_jA_{ki}\\
+={}&\operatorname{tr}(A^3)
++\frac12W_i\partial_i\operatorname{tr}(A^2).
+\end{aligned}
 \]
-Integrating by parts in \(j\) and using \(\partial_jW_j=0\) gives
+Here \(\partial_jA_{jk}=\partial_k(\nabla\cdot W)=0\), and
+\(A_{jk}\partial_jA_{ki}=\tfrac12\partial_i\operatorname{tr}(A^2)\).
+Also
 \[
-I=-\int W_i\,\partial_kW_j\,\partial_{ij}W_k\,dx=-J.
+\partial_j\left(\frac12W_j\operatorname{tr}(A^2)\right)
+=\frac12W_j\partial_j\operatorname{tr}(A^2)
 \]
-A second integration by parts in \(i\) gives \(2J=-T\), where
+because \(\nabla\cdot W=0\). Therefore
 \[
-T=\int W_i\,\partial_{ik}W_j\,\partial_jW_k\,dx.
+\boxed{\partial_jF_j=\operatorname{tr}(A^3).}
 \]
-Integrating \(T\) by parts in \(i\) gives \(T=-J\). Hence \(J=0\), and therefore \(I=0\).
+For compactly supported \(W\), integration immediately gives
+\(\int_{\mathbb R^3}\operatorname{tr}(A^3)\,dx=0\). More generally, if
+\[
+|W(x)|=O(|x|^{-1}),\qquad
+|\nabla W(x)|=O(|x|^{-2}),
+\]
+then \(F(x)=O(|x|^{-5})\), so the flux through \(\partial B_R\) is
+\(O(R^{-3})\) and vanishes as \(R\to\infty\). The same identity holds on a
+periodic domain because the integral of a periodic divergence is zero.
 
-The algebraic decomposition satisfies
+Write \(A=S+K\), where \(S=S^{\mathsf T}\), \(K=-K^{mathsf T}\), and
+\(\operatorname{tr}S=0\). The algebraic decomposition is
 \[
 \operatorname{tr}(A^3)
 =\operatorname{tr}(S^3)+3\operatorname{tr}(SK^2),
@@ -35,7 +54,7 @@ Since \(\operatorname{tr}S=0\),
 \[
 \operatorname{tr}(SK^2)=\frac14\Omega\cdot S\Omega.
 \]
-Thus
+Integrating the flux identity consequently yields
 \[
 \boxed{
 \int \Omega\cdot S\Omega\,dx

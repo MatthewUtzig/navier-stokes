@@ -139,6 +139,15 @@ class MoanaContractTests(unittest.TestCase):
         }
         self.assertEqual(validate_result_manifest(result, TASK), [])
 
+    def test_result_rejects_nonfinite_or_boolean_timing_metrics(self):
+        for value in (float("nan"), float("inf"), float("-inf"), True, False):
+            for field in ("elapsed_seconds", "cpu_seconds"):
+                with self.subTest(field=field, value=value):
+                    result = dict(RESULT)
+                    result[field] = value
+                    errors = validate_result_manifest(result, TASK)
+                    self.assertIn(f"invalid:{field}", errors)
+
 
 if __name__ == "__main__":
     unittest.main()

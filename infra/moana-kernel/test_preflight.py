@@ -89,7 +89,7 @@ class MoanaPreflightTests(unittest.TestCase):
         manifest = ready_manifest()
         manifest["resource_policy"]["max_parallel_workers"] = 4
         errors = validate_manifest(manifest, GOOD_METRICS)
-        self.assertTrue(any("max_parallel_workers must equal 2" in error for error in errors))
+        self.assertTrue(any("max_parallel_workers must equal integer 2" in error for error in errors))
 
     def test_non_private_worker_ip_is_rejected(self):
         manifest = ready_manifest()
@@ -117,6 +117,78 @@ class MoanaPreflightTests(unittest.TestCase):
         manifest["workers"][0]["network_path"]["kind"] = []
         errors = validate_manifest(manifest, GOOD_METRICS)
         self.assertTrue(errors)
+
+
+    def test_nonfinite_and_negative_coordinator_metrics_fail_closed(self):
+        for field, value in (
+            ("cpu_psi_avg10", float("nan")),
+            ("io_psi_avg10", float("inf")),
+            ("io_full_psi_avg10", -1.0),
+            ("memory_available_gib", float("inf")),
+        ):
+            with self.subTest(field=field):
+                metrics = dict(GOOD_METRICS)
+                metrics[field] = value
+                errors = validate_manifest(ready_manifest(), metrics)
+                self.assertTrue(
+                    any(f"coordinator metric {field} is missing or invalid" in e for e in errors),
+                    errors,
+                )
+
+    def test_nonfinite_and_negative_worker_telemetry_fail_closed(self):
+        for field, value in (
+            ("heartbeat_age_seconds", float("nan")),
+            ("cpu_psi_avg10", float("nan")),
+            ("io_psi_avg10", float("inf")),
+            ("free_memory_gib", -1.0),
+        ):
+            with self.subTest(field=field):
+                manifest = ready_manifest()
+                manifest["workers"][0][field] = value
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(errors, field)
+
+    def test_nonfinite_policy_thresholds_fail_closed(self):
+        for field, value in (
+            ("heartbeat_ttl_seconds", float("nan")),
+            ("cpu_psi_avg10_max", float("nan")),
+            ("io_psi_avg10_max", float("inf")),
+            ("io_full_psi_avg10_max", -1.0),
+            ("coordinator_memory_reserve_gib", float("inf")),
+        ):
+            with self.subTest(field=field):
+                manifest = ready_manifest()
+                manifest["resource_policy"][field] = value
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(errors, field)
+
+    def test_boolean_schema_and_coordinator_limits_are_not_integers(self):
+        for path in ("schema_version", "coordinator.max_jobs", "coordinator.cpu_slots"):
+            with self.subTest(path=path):
+                manifest = ready_manifest()
+                if path == "schema_version":
+                    manifest["schema_version"] = True
+                else:
+                    key = path.split(".")[1]
+                    manifest["coordinator"][key] = True
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(errors, path)
+
+    def test_unlisted_public_path_kind_is_rejected(self):
+        manifest = ready_manifest()
+        manifest["network_policy"]["allowed_path_kinds"].append("public")
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("exactly the supported private path kinds" in e for e in errors))
+
+    def test_non_object_manifest_or_metrics_fail_closed(self):
+        self.assertIn("manifest must be an object", validate_manifest(None, GOOD_METRICS))
+        self.assertIn("coordinator metrics must be an object", validate_manifest(ready_manifest(), None))
+
+    def test_unrepresentably_large_numeric_telemetry_fails_closed(self):
+        manifest = ready_manifest()
+        manifest["workers"][0]["heartbeat_age_seconds"] = 10 ** 10000
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("heartbeat is missing, invalid, or stale" in e for e in errors))
 
 
 if __name__ == "__main__":

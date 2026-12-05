@@ -159,13 +159,15 @@ For the backward similarity representation
 u(t,x)=(T-t)^{-1/2}
 W\!\left(s(t),\frac{x-x_0}{\sqrt{T-t}}\right),
 \qquad
-s(t)=s_0-\frac12\log(T-t),
+s(t)=s_0-\\log(T-t),
 \]
 critical scaling gives
 \[
 \|u(t)\|_{L^3_x}=\|W(s(t))\|_{L^3_y}.
 \]
-The set \(E\) repeats every similarity period and has positive measure in each period. The monotone smooth map \(s\mapsto t\) therefore sends it to positive-measure time sets in every logarithmic time period, accumulating at \(T\). Thus the exact DSS profile solution fails the \(L^\infty_tL^3_x\) endpoint bound on positive-measure time sets, not merely at an exceptional set of phases.
+The set \(E\) repeats every similarity period and has positive measure in each period. The physical similarity representation uses the same logarithmic clock as the backward profile equation. With `tau = T-t`, `s = s_0 - log(tau)`, and `y = (x-x_0)/sqrt(tau)`, one has `ds/dt = 1/tau` and `dy/dt = y/(2 tau)`. These are exactly the coefficients that produce the profile drift `partial_s W + (W + y dot grad W)/2`. A factor `1/2` in front of `log(tau)` would instead produce `(partial_s W)/2` and is incompatible with the profile equation used here.
+
+The monotone smooth map \(s\mapsto t\) therefore sends it to positive-measure time sets in every logarithmic time period, accumulating at \(T\). Thus the exact DSS profile solution fails the \(L^\infty_tL^3_x\) endpoint bound on positive-measure time sets, not merely at an exceptional set of phases.
 
 This is consistent with the Escauriaza–Seregin–Šverák endpoint continuation criterion: a singular candidate cannot have a bounded critical \(L^\infty_tL^3_x\) norm.
 
