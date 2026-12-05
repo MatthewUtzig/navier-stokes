@@ -434,3 +434,10 @@ Run the regression with:
 - `DSS_ZERO_TRACE_GLOBAL_ENERGY_ODE.md` now includes an exact relative-DSS sequence: any nonzero profile produces pointwise velocity growth `exp((s0+nP)/2)` at points approaching the terminal point. Combined with the zero-trace global-energy ODE and the `L^3` continuation criterion, this proves `W != 0 => L > 0` under the stated strong profile hypotheses, without assuming a separate blow-up theorem.
 - The resulting positive trace activates the quantitative spherical-trace `L^3` logarithmic tail in `DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md`. This remains conditional on existence and verification of a profile satisfying the strong tail, pressure, and relative-periodicity assumptions.
 - Exact scaling/orthogonal-monodromy regression: `check_dss_nonzero_profile_positive_trace.py`.
+
+
+## End-to-end critical-L3 blow-up gate via energy-class phase overlap
+
+- `DSS_ENERGY_CLASS_PHASE_OVERLAP_END_TO_END_20261205.md` combines the nonzero-profile `L>0` result, the period-averaged logarithmic tail, a uniform positive-measure high-profile phase set, and local `L2_s H1_x` perturbation tracking. It proves essential-supremum `L3` blow-up for the physical solution under explicit profile, tracking, and suitable-weak-solution hypotheses; it does not construct the profile or prove those hypotheses.
+- It does not require a uniform-in-phase profile lower bound, cubic uniform integrability, or global `L3` error convergence. The local tracking conditions follow from the claimed global exponential `dot H1` estimate.
+- Exact-rational constant/overlap checker: `check_dss_energy_class_phase_overlap.py`.

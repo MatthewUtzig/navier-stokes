@@ -1,8 +1,8 @@
 # End-to-end DSS critical-L3 blow-up gate from energy-class phase overlap
 
-**Date:** 2026-12-05  
-**Status:** conditional composite theorem; no profile or physical solution is constructed.  
-**Parents:** \`DSS_ZERO_TRACE_GLOBAL_ENERGY_ODE.md\`, \`DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md\`, \`DSS_L3_PARAMETERIZED_PHASE_TRADEOFF.md\`, and \`DSS_L3_ENERGY_CLASS_MEASURE_OVERLAP.md\`.
+**Date:** 2026-12-05
+**Status:** conditional composite theorem; no profile or physical solution is constructed.
+**Parents:** `DSS_ZERO_TRACE_GLOBAL_ENERGY_ODE.md`, `DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md`, `DSS_L3_PARAMETERIZED_PHASE_TRADEOFF.md`, and `DSS_L3_ENERGY_CLASS_MEASURE_OVERLAP.md`.
 
 ## 1. Purpose
 
@@ -21,7 +21,7 @@ Let \(P>0\), \(R_*\ge1\), and let \(W(s,y)\) be smooth and relative-periodic:
 W(s+P,y)=QW(s,Q^{-1}y),\qquad Q\in O(3).
 \tag{1}
 \]
-Assume the strong profile/pressure/radial-energy hypotheses in \`DSS_ZERO_TRACE_GLOBAL_ENERGY_ODE.md\`. In particular, assume the corrected finite-part identity and the pointwise tails needed for the zero-trace global-energy argument.
+Assume the strong profile/pressure/radial-energy hypotheses in `DSS_ZERO_TRACE_GLOBAL_ENERGY_ODE.md`. In particular, assume the corrected finite-part identity and the pointwise tails needed for the zero-trace global-energy argument.
 
 If \(W\not\equiv0\), Section 8 of that note proves \(L>0\): the \(L=0\) branch gives a bounded \(L^3\) exact reconstruction and hence regular continuation, while a nonzero relative-DSS profile has pointwise amplitude growing like \(e^{(s_0+nP)/2}\) along a sequence approaching its terminal point.
 
@@ -106,13 +106,19 @@ B_n(R):=\int_{I_n}\|v(s)\|_{H^1(B_{2R})}^2\,ds
 \]
 No cubic uniform-integrability or \(L^3_sL^3_x\) error convergence is assumed.
 
-For \(R\ge1\), a scale-uniform local Sobolev/extension inequality gives
+For \(R\ge1\), rescale the standard extension operator on \(B_2\) to \(B_{2R}\). Its gradient estimate is
+\[
+\|\nabla \widetilde f\|_{L^2(\mathbb R^3)}
+\le C\left(\|\nabla f\|_{L^2(B_{2R})}
++R^{-1}\|f\|_{L^2(B_{2R})}\right).
+\]
+The whole-space Sobolev inequality and \(R^{-1}\le1\) therefore give the scale-uniform local estimate
 \[
 \|f\|_{L^6(B_R)}
 \le C_{\rm loc}\|f\|_{H^1(B_{2R})},
 \tag{11}
 \]
-with \(C_{\rm loc}\) independent of \(R\). Interpolation yields
+with \(C_{\rm loc}\) independent of \(R\ge1\). Interpolation yields
 \[
 \|v(s)\|_{L^3(B_R)}^2
 \le C_{\rm loc}
@@ -168,7 +174,7 @@ On this set, (7)–(8) and the triangle inequality give
 >\frac{3M}{2}.
 \tag{17}
 \]
-Critical \(L^3\) scaling gives
+On each finite interval \(I_n\), the map \(t(s)=T-e^{-s}\) is bi-Lipschitz because \(dt/ds=e^{-s}\) is bounded above and below by positive constants. Thus a positive-measure overlap in similarity time maps to a positive-measure physical-time set. Critical \(L^3\) scaling gives
 \[
 \|u(t)\|_{L^3(B_{R_M\sqrt{T-t}}(x_0))}
 =\|U(-\log(T-t))\|_{L^3(B_{R_M})}.
@@ -217,9 +223,9 @@ For the local-energy overlap, a sufficient exact-rational check for the bad set 
 The companion checker validates (20)–(22) with exact fractions. It does not certify the profile tail, \(C_W\), \(K\), local Sobolev hypotheses, or the PDE tracking moments.
 
 Run:
-\`\`\`sh
+```sh
 python3 research/check_dss_energy_class_phase_overlap.py
-\`\`\`
+```
 
 ## 8. What this closes and what remains
 
