@@ -74,7 +74,11 @@ The upstream paper/repository provides a 64-hex-character digest, but issue [#8]
 
 The upstream repository tree contained Lean certificate-related modules and comparator JSON files, but no released Appendix B numerical certificate data. The repository's latest commit was dated 2026-11-20; no release entry was listed.
 
-The local environment used for this static audit did not have `python-flint` installed, so the external verifier was not executed. The code-level equality counterexample does not depend on executing Arb.
+The local environment used for this audit did not have `python-flint` installed, so the external verifier was not executed against real Arb arithmetic. A minimal Arb-compatible shim was used only to call the actual `b4_signs_weights` implementation and reproduce the interval-containing-zero false acceptance; it does not validate Arb's arithmetic behavior.
+
+The upstream CI configuration independently confirms a dependency gap: [`.github/workflows/ci.yml`](https://github.com/JCMax1A1/ns-cert-verifier/blob/main/.github/workflows/ci.yml#L9-L18) installs `pytest` but does not install `python-flint`. GitHub Actions run [#13](https://github.com/JCMax1A1/ns-cert-verifier/actions/runs/46947719828), dated 2026-12-02, failed at the pytest step with `RuntimeError: python-flint not installed` in B2 multiplier, B3 cell bounds, B4 norm bounds, B4 adjoint bounds, and B4 signs/weights tests. The two latest runs at the time of this audit, [#14](https://github.com/JCMax1A1/ns-cert-verifier/actions/runs/47497963026) and [#15](https://github.com/JCMax1A1/ns-cert-verifier/actions/runs/47498246108), completed with `action_required`, not a passing test result.
+
+Therefore the advertised interval-arithmetic test suite is not currently reproducible in the clean GitHub Actions environment.
 
 ## 7. What is substantively implemented
 
