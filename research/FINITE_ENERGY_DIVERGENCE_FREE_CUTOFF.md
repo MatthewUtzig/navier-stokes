@@ -207,3 +207,7 @@ exact scaling identity; not a proof of finite-time blow-up.
 ## 8. Analytic input
 
 The only non-elementary ingredient is the standard Bogovskii right inverse on a ball: for a bounded star-shaped domain B, there is a bounded linear map from L²₀(B) to H¹₀(B; R³) satisfying div B g = g and ||grad B g||₂ ≤ C_B ||g||₂. The scale-invariant form used above follows by dilation. A reference is R. G. Durán, “An elementary proof of the continuity from L²₀(Ω) to H¹₀(Ω)ⁿ of Bogovskii’s right inverse of divergence,” Revista de la Unión Matemática Argentina 53 (2012), 59–78.
+
+## Finite-codimensional stability correction
+
+The cutoff can be moved onto a linear stable slice, or a local finite-codimensional stable manifold, without losing compact support if the finite-dimensional complement is spanned by smooth compactly supported divergence-free fields. The quantitative correction and its (O(\varepsilon^{-2})) energy cost are recorded in `FINITE_CODIMENSIONAL_CUTOFF_STABLE_SLICE.md`. This remains conditional on the actual stability theorem having the required transversality and support properties.
