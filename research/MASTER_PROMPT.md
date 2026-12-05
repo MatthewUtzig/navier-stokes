@@ -205,6 +205,7 @@ Produce:
 The governing principle: **prove the exact equation, with the exact data class, using an auditable chain from mathematics to formal statements to numerical artifacts.**
 
 
+<<<<<<< HEAD
 ## 2026-12-05 mathematical progress and governing constraints
 
 The following necessary-condition results were added to the repository during the 5 December research session. They are **not** a blow-up construction and do not settle the Clay problem.
@@ -282,3 +283,15 @@ A staged v91 role snapshot failed an import-coverage check because observation-o
 ## Execution and publication protocol update
 
 Continue in the authorized chat-connected Remote Desktop Commander environment; do not request a Work-mode handoff for this research. Before compute, inspect CPU/load, disk, processes, network route, and worker admission. Use Kukulu/Moana only through their documented coordinator and signed admission path. If Python reaches sustained CPU saturation, profile first and port only a stable hot loop to Zig; do not introduce speculative assembly or runtime kernel swapping before a tested performance need exists. When the user explicitly authorizes pushing and merging, create small reviewable branches, run targeted tests, verify mergeability, and record the merge commit. Never claim a push, merge, sync, or dispatch until its success is confirmed.
+=======
+## Current continuation: NS-U03 shifted strain–vorticity envelope
+
+The exact fixed-gradient envelope and its conditional profile consequence are documented in JOINT_SHIFTED_STRAIN_VORTICITY_ENVELOPE.md. Preserve the positive (1/4) similarity-drift shift rather than dropping it before optimization. The general-moment certified-gradient-cap corollary extends the existing quadratic cap closure to m in [2,4]. The high-precision regression is check_joint_shifted_strain_vorticity_envelope.py. These are sharp pointwise matrix inequalities and conditional necessary profile constraints, not a profile construction or blow-up theorem.
+
+The corresponding Moana Kernel plugin contract is MOANA_KERNEL_NS_PLUGIN.md. Keep it queued until exact worker identity, authenticated Kūkülü admission, resource limits, serialized build coordination, and the private artifact route are verified. The X48 hub is a coordinator, not an automatically admitted compute worker. Do not launch ad-hoc subagents or copy data between hosts outside the admitted private-sync path.
+>>>>>>> 7ef7c78 (research: add shifted strain-vorticity envelope and cap closure)
+
+
+## Current continuation: NS-U04 local Lp tracking-to-breakdown
+
+Use LP_TRACKING_TO_SMOOTH_BREAKDOWN.md to replace unnecessarily strong pointwise tracking requirements with a local Lp criterion. A nonzero smooth decaying DSS profile supplies a repeated local gradient norm on a rotation-invariant ball. If the exact rescaled solution's gradient-tracking error is smaller in Lp, physical rescaling rules out smooth continuation; p=2 gives the (T-t)^(-1/4) gradient lower bound. The exact-rational checker verifies scaling exponents only. Independently audit whether the Alpöge–Buckmaster perturbation theorem supplies the required local H1/L2 error bound; do not assume it does.

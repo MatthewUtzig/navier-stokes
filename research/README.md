@@ -62,4 +62,12 @@ All fixtures are synthetic. The checkers validate only the supplied reference sc
 
 Never mark the Navier–Stokes problem proved based solely on a passing synthetic test, a numerical plot, or a Lean kernel check whose formal statement has not been matched to the paper.
 
+<<<<<<< HEAD
 - research/RESIDUAL_AWARE_BETCHOV_TALENTI_PEAK_FLOOR.md derives a residual-aware Betchov–Talenti peak-enstrophy floor for smooth approximate DSS profiles under a uniform scalar residual-pairing margin; research/check_residual_aware_betchov_peak_floor.py checks the exact-rational minimization and constants. This is a conditional necessary bound, not a profile construction or blow-up theorem.
+=======
+- [Exact shifted joint strain–vorticity envelope](JOINT_SHIFTED_STRAIN_VORTICITY_ENVELOPE.md) — sharp fixed-gradient optimization retaining the positive 1/4 similarity-drift shift, plus a general-moment certified-gradient-cap corollary; a conditional profile constraint, not a blow-up theorem.
+- [Moana Kernel NS plugin contract](MOANA_KERNEL_NS_PLUGIN.md) — task, artifact, admission, private-sync, and Python/Zig promotion contract for NS-U03; dispatch remains fail-closed until worker identity, Kūkülü admission, and private routing are verified.
+- [Session continuation — shifted envelope](SESSION_CONTINUATION_20261205_SHIFTED_ENVELOPE.md) — records the exact shifted-envelope and cap-corollary improvements, regression results, and Moana/VPC admission blockers.
+>>>>>>> 7ef7c78 (research: add shifted strain-vorticity envelope and cap closure)
+
+- [Local Lp tracking to smooth breakdown](LP_TRACKING_TO_SMOOTH_BREAKDOWN.md) — proves that local gradient Lp tracking below a nonzero DSS profile norm rules out smooth continuation; p=2 yields the tau^(-1/4) lower bound.
