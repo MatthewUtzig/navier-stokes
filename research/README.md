@@ -382,3 +382,8 @@ Run the regression with:
 ## DSS BKM Sobolev and Besov hierarchy
 - [DSS-to-BKM Sobolev/Besov hierarchy](DSS_BKM_SOBOLEV_BESOV_HIERARCHY.md) extends the H^{8/3} corollary to every homogeneous H^s order s>5/2 and gives the homogeneous Besov endpoint embedding bound. It is conditional on the BKM slab lower bound and does not certify the DSS profile.
 - Exact-rational checker and tests: `check_dss_bkm_sobolev_besov_hierarchy.py`, `test_dss_bkm_sobolev_besov_hierarchy.py`.
+
+## Uniform all-late-time physical critical-L3 growth
+- [Uniform physical L3 logarithmic growth from growing-radius DSS tracking](DSS_UNIFORM_PHYSICAL_L3_LOG_RATE_20261205.md) uses the paper's uniform profile log-tail lower bound and exponential homogeneous-H1 tracking. Taking a similarity radius that grows exponentially more slowly than the inverse tracking error gives an all-sufficiently-late-times physical bound, rather than only a high-norm sequence or positive-measure windows.
+- The note includes a rational onset inequality and the coefficient/onset tradeoff as the radius-growth rate approaches twice the stability rate.
+- Exact-rational checker: `check_dss_uniform_physical_l3_log_rate.py`; unit tests: `test_dss_uniform_physical_l3_log_rate.py`. The checker validates scaling, Hölder loss, and rational onset only; profile and stability constants remain externally certified inputs.
