@@ -202,3 +202,9 @@ Run the regression with:
 
 ## DSS enstrophy time-regularity bridge
 - [Time regularity bridge for the DSS enstrophy identity](DSS_ENSTROPHY_TIME_REGULARITY_HMINUS1_BRIDGE.md) derives Ω_s in L2_loc(H^-1) from the profile's first- and second-derivative decay, while Ω is in L2_loc(H^1). The Hilbert-triple chain rule then justifies absolute continuity and differentiation of enstrophy. This closes a time-differentiation proof obligation conditionally; it does not construct a profile or establish blow-up.
+
+## General non-tangential DSS tail cutoff
+
+- [General solenoidal tail cutoff and Laplacian-energy closure](DSS_GENERAL_SOLENOIDAL_TAIL_LAPLACIAN_L2.md) extends the conditional \\(\\Delta W\\in L^2\\) reduction to a general critical \\(r^{-1}A(\\theta)\\) tail with radial component. It solves \\(\\Delta_{S^2}\\phi=A_r\\) and adds the annular correction \\(-\\chi'(r)\\nabla_{S^2}\\phi\\), giving an exactly divergence-free cutoff without assuming \\(A_r=0\\).
+- The proof first freezes \\(A\\) by the independent homogeneous-tail amplitude equation, then subtracts a stationary cutoff. This avoids inferring \\(\\partial_s A\\in L^2\\) from an equation in which the uncontrolled \\(\\Delta V\\) could cancel it. The remainder's \\(\\partial_sR\\in L^2\\) bound is derived from the profile equation, so it is not a separate tail hypothesis.
+- `check_dss_general_solenoidal_tail_cutoff.py` passes 12 exact Legendre eigen identities, 12 mean-zero/Poisson checks, and 972 exact-rational divergence-cancellation cases. This is a regression check, not a verification of the profile's tail hypotheses.
