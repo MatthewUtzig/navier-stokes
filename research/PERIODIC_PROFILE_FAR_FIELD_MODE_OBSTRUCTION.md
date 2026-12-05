@@ -12,7 +12,7 @@ Use the backward similarity variables and convention
  +(W\cdot\nabla)W=-\nabla q+\Delta W,
 \qquad \nabla\cdot W=0.
 \]
-Assume \(W(s+P,y)=W(s,y)\) for some \(P>0\). Suppose that, uniformly in \(s\) modulo \(P\) and \(\theta\in S^2\),
+Assume the discrete equivariance in the formal profile statement: \(W(s+P,y)=R W(s,R^{-1}y)\), where \(P>0\) and \(R\) is a fixed linear isometry. Suppose that, uniformly in \(s\) modulo \(P\) and \(\theta\in S^2\),
 \[
 W(s,r\theta)=r^{-1}A(s,\theta)+r^{-1-\delta}B(s,\theta)
 +o(r^{-1-\delta}),\quad 0<\delta<2,
@@ -47,10 +47,13 @@ Thus
 \[
 B(s,\theta)=e^{\delta s/2}B(0,\theta).
 \]
-Periodicity gives
+The coefficient inherits the equivariance
 \[
-B(s+P,\theta)=B(s,\theta)
-=e^{\delta P/2}B(s,\theta).
+B(s+P,\theta)=R B(s,R^{-1}\theta).
+\]
+The coefficient ODE instead gives \(B(s+P,\theta)=e^{\delta P/2}B(s,\theta)\). Taking the \(L^2(S^2)\) norm and using that \(R\) preserves surface measure and vector norms yields
+\[
+\|B(s)\|_{L^2(S^2)}=e^{\delta P/2}\|B(s)\|_{L^2(S^2)}.
 \]
 Because \(\delta P>0\), this is possible only if
 \[
@@ -63,14 +66,13 @@ The two-term cutoff expansion in `TWO_TERM_RENORMALIZED_CUTOFF_ASYMPTOTICS.md` h
 \[
 \int_{S^2}A\cdot B\,d\theta.
 \]
-Under the stronger profile-equation and periodicity hypotheses above, every fractional correction exponent \(0<\delta<2\) has \(B=0\). Therefore that particular subleading contribution is absent. This does **not** prove that the renormalized energy vanishes: the first forced correction can occur at order \(r^{-3}\) (the \(\delta=2\) resonance), where diffusion, pressure, and quadratic convection enter the coefficient equation together.
+Under the stronger profile-equation and discrete-equivariance hypotheses above, every fractional correction exponent \(0<\delta<2\) has \(B=0\). Therefore that particular subleading contribution is absent. This does **not** prove that the renormalized energy vanishes: the first forced correction can occur at order \(r^{-3}\) (the \(\delta=2\) resonance), where diffusion, pressure, and quadratic convection enter the coefficient equation together.
 
 ## 4. What remains open
 
 - Establish whether the actual certificate/profile has the differentiated asymptotic expansion assumed here.
-- Determine whether the profile is exactly periodic in similarity time or satisfies a more general discrete equivariance.
 - Derive the resonant \(r^{-3}\) coefficient equation, including pressure and nonlinear interactions.
 - Check whether logarithmic terms such as \(r^{-3}\log r\) are permitted at resonance.
 - Do not apply this lemma to a profile with only a pointwise \(O(r^{-1})\) bound.
 
-**Conclusion:** a periodic unforced profile cannot have a nonzero pure-power correction \(r^{-1-\delta}B\) with \(0<\delta<2\), provided the stated uniform differentiated asymptotics and \(O(r^{-3})\) remainder estimates hold. This narrows the admissible far-field expansion but does not establish profile nonexistence or blow-up.
+**Conclusion:** an unforced profile that is periodic up to the fixed spatial isometry \\(R\\) cannot have a nonzero pure-power correction \(r^{-1-\delta}B\) with \(0<\delta<2\), provided the stated uniform differentiated asymptotics and \(O(r^{-3})\) remainder estimates hold. This narrows the admissible far-field expansion but does not establish profile nonexistence or blow-up.
