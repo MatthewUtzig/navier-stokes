@@ -89,17 +89,35 @@ def check_superlevel_mass_fraction():
     return checked
 
 
+def check_biaxial_extension_energy_fraction():
+    checked = 0
+    for nu, r2, delta in product(
+        (F(1), F(3, 2), F(5, 7)),
+        (F(1, 10), F(1, 2), F(3, 4), F(2)),
+        (F(0), F(1, 5), F(2)),
+    ):
+        m_cap = F(3, 8) + F(3, 2) * nu * r2 + delta
+        fraction = F(3, 2) * (nu * r2 + F(1, 4)) / m_cap
+        assert 0 < fraction <= 1
+        if delta == 0:
+            assert fraction == 1
+        checked += 1
+    return checked
+
+
 def main():
     matrix_cases = check_trace_free_eigenvalue_factorization()
     ratio_cases = check_cap_to_frequency_ratio()
     check_envelope_branch_point()
     check_monotonicity_region()
     tail_cases = check_superlevel_mass_fraction()
+    biaxial_cases = check_biaxial_extension_energy_fraction()
     print(f"PASS: {matrix_cases} exact trace-free eigenvalue cases")
     print(f"PASS: {ratio_cases} exact cap/frequency-ratio reductions")
     print("PASS: piecewise envelope branch point and matching")
     print("PASS: monotonicity region and strict 3/8 floor")
     print(f"PASS: {tail_cases} strain-superlevel mass reductions")
+    print(f"PASS: {biaxial_cases} biaxial-extension energy fractions")
     print("LIMIT: algebraic regression only; no profile or blow-up certified")
 
 

@@ -48,3 +48,16 @@ At \(\theta=3/8\), this reduces to
 \(\{\lambda_{max}>3/8\}\) is at least
 `3 nu r^2 / (2(M_cap-3/8))`.
 The exact-rational checker now also verifies the superlevel-mass reductions.
+
+
+## Biaxial-extension structure
+
+Because `det(S)=tr(S^3)/3`, the peak-time identity also forces
+`integral (-det(S))_+ >= (1/4)(nu Y_*^2 + X_*^2/4)`.
+The set `det(S)<0` has two positive strain eigenvalues and one negative
+eigenvalue. Under a certified global principal-strain cap (M_{cap}), at
+least the fraction
+`3 (nu r^2 + 1/4)/(2 M_cap)`
+of the strain energy must lie in this biaxial-extension region. The
+algebraic checker now tests this fraction and its equality case at the
+minimal cap.

@@ -227,3 +227,40 @@ arbitrarily small amount of strain energy above \(3/8\) while keeping a
 fixed global strain cap. This is a strain-energy-weighted concentration
 condition, complementary to the vorticity-weighted tail estimates elsewhere
 in the repository.
+
+
+## 9. Biaxial-extension strain-energy fraction
+
+For trace-free symmetric (3\times3) strain,
+\(\det S=\tfrac13\operatorname{tr}(S^3)\). Equation (1) therefore gives
+\[
+\int(-\det S)_+\,dy
+\geq -\int\det S\,dy
+=\frac14\left(\nu Y_*^2+\frac14X_*^2\right).
+\tag{10}
+\]
+For trace-free (S), \(\det S<0\) means that two eigenvalues are positive
+and one is negative: a biaxial-extension / uniaxial-compression strain
+configuration.
+
+On this set, (3) implies
+\[
+(-\det S)_+
+\leq\frac13\lambda_{\max}(S)|S|^2
+\leq\frac{M_{\rm cap}}{3}|S|^2.
+\]
+Consequently any certified global cap gives the strain-energy fraction
+\[
+\boxed{
+\frac{\displaystyle\int_{\{\det S<0\}}|S|^2\,dy}
+{\displaystyle\|S\|_2^2}
+\geq
+\frac{3}{2M_{\rm cap}}
+\left(\nu r^2+\frac14\right).
+}
+\tag{11}
+\]
+The right side is at most one whenever the cap satisfies the necessary
+floor (4). This is a structural concentration condition: the negative
+strain-determinant region must carry a definite fraction of the strain
+energy at peak enstrophy.
