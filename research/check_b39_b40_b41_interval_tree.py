@@ -165,7 +165,7 @@ def root_psd(a,w):
 
 
 def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps=12,
-                retain_gains=False):
+                retain_gains=False,local_only=False):
     """Verify local B.39/B.40, aggregate D/Y, then a B.41 dimension test.
 
     Expected IDs must be supplied by a separate complete source mapping;
@@ -183,6 +183,7 @@ def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps
     keys(data,"n bad_dimension nodes leaves negative_columns")
     n,b=data["n"],data["bad_dimension"]
     need(type(retain_gains) is bool,"invalid gain mode")
+    need(type(local_only) is bool,"invalid local-only mode")
     need(type(n) is int and 1<=n<=MAX_N and type(b) is int and 0<=b<n,
          "invalid dimensions")
     nodes={}
@@ -366,7 +367,10 @@ def verify_tree(data,*,expected_leaf_ids,expected_negative_ids,selected=(),steps
     hi=[[col[i][1] for col in all_cols] for i in range(n)]
     # Input endpoints of the composed bounded checker must meet its limits.
     count=len(all_cols)
-    if count<=b:
+    if local_only:
+        ok,mu,upper,dim=False,None,None,None
+        method="local_only"
+    elif count<=b:
         ok,mu,upper,dim=True,F(1),F(1),n-count
         method="column_count"
     else:
