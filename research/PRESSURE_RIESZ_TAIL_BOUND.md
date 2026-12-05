@@ -1,7 +1,7 @@
 # Canonical Riesz pressure tail from critical velocity decay
 
-**Date:** 2026-12-05  
-**Status:** conditional whole-space Calderón–Zygmund estimate; not a profile-existence or blow-up theorem  
+**Date:** 2026-12-05
+**Status:** conditional whole-space Calderón–Zygmund estimate; not a profile-existence or blow-up theorem
 **Purpose:** remove the separate pointwise pressure-decay hypothesis in the radial local-energy closure, provided the pressure uses the canonical whole-space normalization.
 
 ## 1. Assumptions and pressure equation
