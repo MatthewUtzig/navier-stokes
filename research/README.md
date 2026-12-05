@@ -599,3 +599,11 @@ These are coefficient-level ODE and finite-dimensional evolution lemmas. Their a
 ## Weighted Neumann interval-matrix certificate
 
 - [Weighted Neumann certificate](WEIGHTED_NEUMANN_INTERVAL_MATRIX_CERTIFICATE_20261205.md) proves a weighted induced-infinity contraction criterion and converts it to an ordinary inverse-norm bound. Its exact 2x2 example has unweighted residual 11/10 but weighted residual 11/100 using rational weights (10, 1), so weighting certifies a case the unweighted test cannot.
+
+
+## Canonical pressure dipole for finite axisymmetric poloidal tails
+
+- [Canonical pressure dipole as an adjacent-mode quadratic form](DSS_CANONICAL_PRESSURE_DIPOLE_LEGENDRE_COUPLING_20261205.md) specializes the global Riesz-pressure moment to finite axisymmetric poloidal Legendre sums. The exact dipole is a nearest-neighbor quadratic form in the mode amplitudes; for P1+P2, beta = -a1*a2/3.
+- The canonical substitution changes the audited two-mode P3 coefficient to g3 = -a1*(279*a1^2 + 247*a2^2 - 1296*nu*a2)/30. It fixes the pressure dipole rather than treating it as a free harmonic coefficient, but still admits algebraic cancellation branches.
+- Exact-rational checker: check_dss_canonical_pressure_dipole_modes.py. It compares the boundary-flux formula with the global stress-moment formula, checks every degree pair through ten and multi-mode sums through degree twelve, and substitutes the canonical dipole into the previously audited two-mode resonance.
+- Scope: this is a conditional far-field compatibility identity, not a profile construction, certificate validation, or blow-up theorem.
