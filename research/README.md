@@ -17,3 +17,7 @@ Research notes are evidence-led. They do not replace the source paper, formal co
 - [DSS zero-slice rigidity](DSS_ZERO_SLICE_RIGIDITY.md) — derives a conditional energy/Gronwall uniqueness lemma showing that a zero-gradient phase forces an entire periodic (or fixed-rotation recurrent) decaying profile to vanish; includes an exact-rational coefficient regression. It closes a nonvanishing sub-obligation only under explicit regularity, decay, pressure, and recurrence hypotheses.
 - [Periodic DSS homogeneous-tail selection](PERIODIC_HOMOGENEOUS_TAIL_SELECTION.md) — weak annular rescaling classifies uniform homogeneous tails, global zero flux removes the r^-2 monopole, the r^-3/2 tail is excluded, and an exact rescaled-residual condition covers approximate profiles.
 - [Moana Kernel design](MOANA_KERNEL_DESIGN.md) — modular scientific-runtime architecture and fail-closed X48/X24 fleet restoration plan.
+
+- [Weak-L2 annular tangent selection](WEAK_L2_ANNULAR_TANGENT_SELECTION.md) — extends periodic DSS homogeneous-tail selection from uniform annular convergence to weak \(L^2_{\rm loc}\) homogeneous tangent limits, proves the same exponent/critical-time restrictions, and adds a period-independent \(H^{-1}\) residual-stability bound; includes exact-rational scaling checks.
+
+- [Moana live admission status (2026-12-05 11:25 UTC)](MOANA_LIVE_ADMISSION_STATUS_20261205_1125.md) — fresh read-only Kūkülü health checks, worker-identity/roster blockers, CPU and Git-maintenance observations, and the fail-closed restoration sequence.
