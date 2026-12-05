@@ -74,3 +74,9 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 ## Research orchestration
 
 - [Moana Kernel design and fleet restoration plan](MOANA_KERNEL_DESIGN.md) — fail-closed X24 admission, verified private-VPC transport, cross-VPC cost controls, Zig/Python promotion gates, and the current fleet/runtime blockers. This is a design specification; it does not authorize worker dispatch.
+
+## Weak DSS blow-down and endpoint bridge
+
+- [Weak DSS vorticity blow-down](DSS_VORTICITY_WEAK_BLOWDOWN_LIMIT.md) — distributional transport of far-field vorticity tangents under first-derivative decay.
+- [Velocity tangent Liouville lemma](DSS_VELOCITY_TANGENT_LIOUVILLE.md) — harmonic Liouville upgrade from vorticity transport to velocity transport.
+- [Nonzero tangent (L^3) obstruction](NONZERO_DSS_TANGENT_L3_OBSTRUCTION.md) — a nonzero weak-* velocity tangent forces essential unboundedness of the profile strong-(L^3) norm; the nonzero tangent and transfer estimates still require certification.
