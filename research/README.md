@@ -469,3 +469,8 @@ Run the regression with:
 - [Stable-manifold correction for compact DSS cutoffs](STABLE_MANIFOLD_CORRECTION_FOR_COMPACT_DSS_CUTOFFS.md) — quantitative IFT bridge from the O(R^-1/2) divergence-free cutoff to exact finite-codimension constraints. In dot-H1_sigma, compact-support transversality follows automatically from surjectivity by density; the actual PDE stable manifold and surjectivity remain open.
 
 - [Compact solenoidal density implies stable-manifold correction directions](COMPACT_SOLENOIDAL_DENSITY_IMP_USES_SURJECTIVITY.md) proves that a continuous surjective map from a Banach space to finite-dimensional R^N maps any dense linear subspace onto R^N. Thus, in dot-H1_sigma defined as the closure of compactly supported solenoidal fields, the finite-codimension stable-manifold correction directions are automatic.
+
+
+## External numerical-certificate verifier audit
+
+- [External Arb verifier interval-semantics audit](EXTERNAL_ARB_VERIFIER_INTERVAL_SEMANTICS_AUDIT_20261205.md) records the binary64 equality defect in the inspected verifier main branch, the user's open upstream fix PR, its pending CI approval state, and the mathematical checks still missing before any certificate result is trustworthy.
