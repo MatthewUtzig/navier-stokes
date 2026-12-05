@@ -73,3 +73,7 @@ These notes are diagnostics, not claims that the announced theorem is false or i
 - `research/STRAIN_SUPERLEVEL_SECOND_MOMENT.md` adds a conditional Cauchy–Schwarz tail-mass bound from an independently supplied enstrophy-weighted second-moment upper bound. `research/check_strain_superlevel_second_moment.py` checks the exact-rational improvement regime and cases where the first-moment support bound remains stronger. This is an abstract inference lemma; deriving a useful PDE-controlled second-moment upper bound remains open.
 
 - `research/ENSTROPHY_WEIGHTED_STRAIN_SECOND_MOMENT_GN.md` derives a conditional upper bound for the enstrophy-weighted strain second moment using the 3D Gagliardo–Nirenberg inequality and L4 boundedness of Riesz transforms; it makes the required uniform enstrophy and similarity-time `L^(3/2)` derivative control explicit. `research/check_enstrophy_weighted_strain_second_moment_gn.py` checks the interpolation, Hölder and scaling exponents exactly. It does not provide the missing time-uniform PDE estimates or prove blow-up.
+
+## Enstrophy cutoff closure under critical velocity tails
+
+- `research/CUTOFF_ENSTROPHY_TAIL_CLOSURE.md` derives the exact radial-cutoff flux terms and sufficient decay conditions for the period-averaged enstrophy identity when the similarity velocity is only `O(|y|^-1)`. The companion exact-rational checker and tests expose the strict tail thresholds. This is conditional on matching the derivative decay assumptions to the published profile class; it is not a blow-up proof.
