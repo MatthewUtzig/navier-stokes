@@ -20,6 +20,7 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 ## DSS analytical audits
 
 - ESS_DSS_L3_COMPATIBILITY.md — backward-DSS scaling and the conditional strong-\(L^3\) endpoint obstruction.
+- check_dss_l3_profile_physical_transfer.py — exact-rational regression for the finite-ball \(L^6\)-to-local-\(L^3\) exponent, critical \(L^3\) scaling, radius/period-shift quantifiers, phase-measure constants, annular tracking-error decay, and positive physical-time measure. It does not verify the analytic hypotheses or a PDE solution.
 - ess_dss_scaling.py — exact rational velocity norm scaling exponents; 9 tests.
 - DSS_VORTICITY_ENSTROPHY_BALANCE.md — rescaled vorticity equation and localized enstrophy identity, retaining all cutoff terms.
 - dss_vorticity_scaling.py — exact rational vorticity/enstrophy scaling; 8 tests.
