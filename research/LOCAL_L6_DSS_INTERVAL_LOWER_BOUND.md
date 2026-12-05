@@ -53,6 +53,18 @@ The finite-volume inequality then gives
 \ge \frac{N}{2|B_R|^{1/6}}(1-t)^{-1/2}.
 \]
 
+For \(u(t)\in\dot H^1(\mathbb R^3)\), the Sobolev inequality \(\|u(t)\|_{L^6(\mathbb R^3)}\le C_S\|\nabla u(t)\|_{L^2}\), together with global \(L^6\) domination of the local norm, also gives
+
+\[
+\|\nabla u(t)\|_{L^2}
+\ge \frac{N}{2C_S}(1-t)^{-1/4},
+\qquad
+\|\nabla u(t)\|_{L^2}^2
+\ge \left(\frac{N}{2C_S}\right)^2(1-t)^{-1/2}.
+\]
+
+This is a one-sided \(\dot H^1\) blow-up lower bound on the same bands, obtained without assuming a smooth DSS profile. It is compatible with finite total energy dissipation: the integral of \((1-t)^{-1/2}\) over the \(n\)-th band is proportional to \(e^{-s_n/2}\), which is summable in \(n\).
+
 These are interval-wise bounds, not merely bounds at one selected time per period.
 
 ## Critical time-integral consequences
