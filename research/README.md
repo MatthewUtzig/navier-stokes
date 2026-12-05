@@ -23,6 +23,10 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 - dss_cutoff_flux_bounds.py — exact rational cutoff and boundary-flux bounds; 10 tests.
 - DSS_ENSTROPHY_BALANCE_CHECKER.md — interval compatibility with the period-averaged enstrophy identity.
 - dss_enstrophy_balance_check.py — exact interval residual checker; 11 tests.
+- PERIODIC_HOMOGENEOUS_TAIL_SELECTION.md — weak-annular rescaling classifies uniform homogeneous tails, global zero flux removes the \(r^{-2}\) monopole, and the \(r^{-3/2}\) tail is excluded under the stated exact-profile hypotheses.
+- check_periodic_homogeneous_tail_selection.py — exact-rational regression for the homogeneous-tail and residual exponents.
+- REGULARLY_VARYING_DSS_TAIL_SELECTION.md — extends the tail classification to positive slowly varying amplitudes, including logarithmic powers; excludes nonzero \(r^{-3/2}L(r)\) tails under uniform asymptotic hypotheses.
+- check_regularly_varying_dss_tail_selection.py — exact-rational scaling regression for the slowly varying normalization and residual budget.
 
 The global DSS plus uniform \(L^2\cap\dot H^1\) profile scenario would imply strong \(L^3\) control by interpolation and trigger the Escauriaza–Seregin–Šverák endpoint criterion. This is a conditional compatibility check, not a refutation: the exact spatial scope, profile norms, periodicity, and perturbation argument must be audited.
 
@@ -61,3 +65,7 @@ All fixtures are synthetic. The checkers validate only the supplied reference sc
 6. Evaluate the period-averaged enstrophy balance on the actual profile.
 
 Never mark the Navier–Stokes problem proved based solely on a passing synthetic test, a numerical plot, or a Lean kernel check whose formal statement has not been matched to the paper.
+
+- research/RESIDUAL_AWARE_BETCHOV_TALENTI_PEAK_FLOOR.md derives a residual-aware Betchov–Talenti peak-enstrophy floor for smooth approximate DSS profiles under a uniform scalar residual-pairing margin; research/check_residual_aware_betchov_peak_floor.py checks the exact-rational minimization and constants. This is a conditional necessary bound, not a profile construction or blow-up theorem.
+
+- research/RESIDUAL_PAIRING_TIME_INTERPOLATION_PEAK_FLOOR.md replaces the uniform pointwise residual-pairing hypothesis in the residual-aware peak enstrophy floor with a global H1-in-similarity-time bound on the scalar residual pairing; research/check_residual_pairing_time_interpolation.py checks the exact-rational threshold algebra and representative periodic Sobolev examples. This remains a conditional necessary criterion.
