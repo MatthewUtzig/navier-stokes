@@ -12,3 +12,15 @@ Outstanding work:
 5. If nonzero, certify the logarithmic pressure coefficient; if zero, identify the exact cancellation and advance to the next allowed order.
 
 The model-pair calculation is not evidence that the actual profile has nonzero amplitudes in those modes.
+
+
+## New exact representation — complete order-19 stress moment
+
+For every opposite log-periodic Fourier pair and radial split (a+b=19), the resonant ((L,m,n)=(39,38,0)) pressure coefficient can be computed from the stress-Hessian moment rather than the differentiated source:
+
+\[
+\mathcal R_{39,38}^{(0)}=\sum_{a+b=19}\sum_{n\in\mathbb Z}\int_{S^2}F_{a,n,j}F_{b,-n,i}\,\partial_i\partial_j\overline{H_{39,38}}\,d\omega,
+\]
+with the D19/screw angular selection imposed. This is an exact coefficient functional, not a nonvanishing result.
+
+Remaining obligations: recover the exact profile coefficient fields for every contributing radial/Fourier/angular mode; evaluate the complete sum with certified truncation and exterior-tail bounds; determine whether cancellations occur; certify the resulting pressure logarithm. The single (9,10) model pair does not establish that the actual profile has those amplitudes.
