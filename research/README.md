@@ -262,3 +262,10 @@ Run the regression with:
 ## DSS stability transfer to physical gradient blow-up
 - [Transfer the DSS gradient blow-up rate through exponential stability](DSS_STABILITY_TO_PHYSICAL_GRADIENT_RATE_20261205.md) gives an explicit similarity-time onset after which the exponentially small profile error is less than half the certified profile gradient lower bound, yielding a two-sided physical `(T-t)^(-1/4)` rate for the perturbed solution.
 - Exact-rational/dyadic onset checker: `check_dss_stability_physical_gradient_rate.py`.
+
+
+## Moana admission resource gates
+
+- The federated admission policy pins four X24 worker identities, requires fresh attested telemetry, same-VPC/same-AZ private routes by default, verified persistent scratch, bounded memory/CPU/load, CPU and I/O PSI limits including full I/O pressure, zero D-state processes, and a clean coordinator envelope.
+- Dispatch is disabled by default and requires explicit operator approval. The planner does not itself spawn LLM subagents or establish remote sessions; no such launch API is exposed by the connected tool surface.
+- `test_moana_admission_strict_numeric.py` adds fail-closed validation for malformed numeric telemetry, huge integer overflow, negative policy limits, and invalid PSI percentage thresholds.

@@ -1,333 +1,367 @@
-"""Fail-closed admission and dispatch planning for the Moana research runtime.
+"""Fail-closed admission and dispatch planning for Moana research workers.
 
-This module evaluates worker readiness only. It does not contact hosts, launch
-processes, transfer artifacts, or perform Git operations.
-
-Boolean attestation fields are trusted only when populated by the authenticated
-control plane after signature, identity, route, and lease verification. They
-must never be copied from an untrusted worker-supplied JSON payload.
+This module is a pure policy evaluator. It never contacts machines, launches
+jobs, or treats self-reported fields as verified. Callers must pass normalized
+worker records produced by trusted identity, route, and telemetry verifiers.
 """
-from __future__ import annotations
-
+from dataclasses import asdict, dataclass
 import math
-from typing import Any, Mapping, Sequence
+import re
+from typing import Any, Dict, Iterable, List, Mapping, Sequence
 
 
-def _is_finite_nonnegative(value: Any) -> bool:
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+_EXPECTED_WORKERS = 4
+_MAX_PARALLEL_JOBS = 2
+_MAX_COORDINATOR_JOBS = 1
+_MAX_COORDINATOR_CPU_SLOTS = 1
+_MAX_COORDINATOR_MEMORY_GIB = 8.0
+
+
+@dataclass(frozen=True)
+class AdmissionDecision:
+    worker_id: str
+    admitted: bool
+    reasons: tuple
+
+
+def _finite_number(value):
     if isinstance(value, bool):
-        return False
-    if isinstance(value, int):
-        return value >= 0
-    return isinstance(value, float) and math.isfinite(value) and value >= 0
-
-
-def _section(policy: Mapping[str, Any], key: str, blockers: list[str]) -> Mapping[str, Any]:
-    value = policy.get(key, {})
-    if not isinstance(value, Mapping):
-        blockers.append(f"invalid_policy:{key}")
-        return {}
-    return value
-
-
-def _positive_int(value: Any) -> bool:
-    return type(value) is int and value > 0
-
-
-def _nonnegative_int(value: Any) -> bool:
-    return type(value) is int and value >= 0
-
-
-def _policy_bool(
-    section: Mapping[str, Any],
-    key: str,
-    default: bool,
-    blockers: list[str],
-) -> bool:
-    value = section.get(key, default)
-    if type(value) is not bool:
-        blockers.append(f"invalid_policy:{key}")
-        return default
-    return value
-
-
-def _policy_limit(
-    section: Mapping[str, Any],
-    key: str,
-    blockers: list[str],
-    *,
-    strictly_positive: bool = False,
-) -> int | float | None:
-    value = section.get(key)
-    if not _is_finite_nonnegative(value) or (strictly_positive and value <= 0):
-        blockers.append(f"invalid_policy:{key}")
         return None
-    return value
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return number if math.isfinite(number) else None
 
 
-def _check_metric(
-    worker: Mapping[str, Any],
-    field: str,
-    limit: float | None,
-    blockers: list[str],
-    *,
-    missing_code: str,
-    over_code: str | None = None,
-    below_code: str | None = None,
-    minimum: bool = False,
-) -> None:
-    value = worker.get(field)
-    if not _is_finite_nonnegative(value):
-        blockers.append(missing_code)
-    elif limit is not None:
-        if minimum and value < limit:
-            blockers.append(below_code or f"{field}_below_minimum")
-        elif not minimum and value > limit:
-            blockers.append(over_code or f"{field}_over_limit")
+def _nonnegative_integer(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int) and value >= 0:
+        return value
+    if isinstance(value, float) and math.isfinite(value) and value >= 0 and value.is_integer():
+        return int(value)
+    return None
 
 
-def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> dict[str, Any]:
-    """Return an admission decision and explicit blockers for one worker."""
-    blockers: list[str] = []
-    if not isinstance(worker, Mapping):
-        return {
-            "worker_id": "unidentified",
-            "admitted": False,
-            "blockers": ["invalid_worker_record"],
-        }
-    if not isinstance(policy, Mapping):
-        return {
-            "worker_id": str(worker.get("worker_id", "unidentified")),
-            "admitted": False,
-            "blockers": ["invalid_policy"],
-        }
+def _valid_sha256(value):
+    return isinstance(value, str) and bool(_SHA256.fullmatch(value.lower()))
 
-    admission = _section(policy, "admission", blockers)
-    pool = _section(policy, "worker_pool", blockers)
-    transport = _section(policy, "transport", blockers)
-    deployment = _section(policy, "deployment_state", blockers)
 
+def _append_required_flag(worker, field, expected, reasons):
+    if worker.get(field) is not expected:
+        reasons.append("required_flag_not_verified:" + field)
+
+
+def _check_metric(worker, policy, metric, limit_key, comparison, reasons):
+    value = _finite_number(worker.get(metric))
+    limit = _finite_number(policy.get(limit_key))
+    if value is None:
+        reasons.append("missing_or_invalid_metric:" + metric)
+        return
+    if limit is None:
+        reasons.append("missing_or_invalid_policy_limit:" + limit_key)
+        return
+    if value < 0:
+        reasons.append("negative_metric:" + metric)
+        return
+    if metric.endswith("_pct") and value > 100:
+        reasons.append("percentage_out_of_range:" + metric)
+        return
+    if comparison == "max" and value > limit:
+        reasons.append("limit_exceeded:" + metric)
+    elif comparison == "min" and value < limit:
+        reasons.append("below_minimum:" + metric)
+
+
+def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> AdmissionDecision:
+    """Evaluate one normalized worker receipt. Missing evidence always fails closed."""
+    if not isinstance(worker, Mapping) or not isinstance(policy, Mapping):
+        return AdmissionDecision("unidentified", False, ("invalid_worker_or_policy_record",))
+
+    reasons = []
     worker_id = worker.get("worker_id")
-    if not isinstance(worker_id, str) or not worker_id.strip() or worker_id.strip().lower() == "unidentified":
-        blockers.append("worker_identity_missing")
+    if not isinstance(worker_id, str) or not worker_id.strip():
         worker_id = "unidentified"
+        reasons.append("missing_worker_id")
+
+    if worker.get("status") != "ready":
+        reasons.append("worker_not_ready")
+
+    required_role = policy.get("required_worker_role", "x24-compute")
+    if worker.get("role") != required_role:
+        reasons.append("wrong_worker_role")
+
+    for field in ("instance_id", "vpc_id", "availability_zone"):
+        value = worker.get(field)
+        if not isinstance(value, str) or not value.strip():
+            reasons.append("missing_identity_field:" + field)
+
+    _append_required_flag(worker, "identity_attested", True, reasons)
+    _append_required_flag(worker, "private_application_handshake", True, reasons)
+    _append_required_flag(worker, "private_route_verified", True, reasons)
+    _append_required_flag(worker, "no_nat_or_igw_data_path", True, reasons)
+    _append_required_flag(worker, "transfer_cost_path_verified", True, reasons)
+    _append_required_flag(worker, "public_route_used", False, reasons)
+
+    for field in ("identity_attestation_sha256", "route_evidence_sha256", "telemetry_snapshot_sha256"):
+        if not _valid_sha256(worker.get(field)):
+            reasons.append("missing_or_invalid_evidence_hash:" + field)
+
+    network_path_kind = worker.get("network_path_kind")
+    allowed_paths = policy.get("allowed_network_path_kinds", ["same_vpc"])
+    if not isinstance(allowed_paths, (list, tuple)) or network_path_kind not in allowed_paths:
+        reasons.append("network_path_kind_not_allowed")
+
+    coordinator = policy.get("coordinator")
+    if not isinstance(coordinator, Mapping):
+        coordinator = {}
+        reasons.append("missing_coordinator_identity")
+
+    coordinator_vpc = coordinator.get("vpc_id")
+    worker_vpc = worker.get("vpc_id")
+    same_vpc = (
+        isinstance(coordinator_vpc, str) and bool(coordinator_vpc.strip())
+        and isinstance(worker_vpc, str) and bool(worker_vpc.strip())
+        and coordinator_vpc == worker_vpc
+    )
+    require_same_vpc = policy.get("require_same_vpc", True)
+    allow_cross_vpc = policy.get("allow_cross_vpc_private_sync", False)
+    if not isinstance(require_same_vpc, bool) or not isinstance(allow_cross_vpc, bool):
+        reasons.append("invalid_vpc_policy_flags")
+    elif require_same_vpc and allow_cross_vpc:
+        reasons.append("conflicting_vpc_policy_flags")
+    elif require_same_vpc:
+        if not same_vpc:
+            reasons.append("cross_vpc_sync_disabled_or_vpc_identity_missing")
+        elif network_path_kind != "same_vpc":
+            reasons.append("same_vpc_path_kind_mismatch")
+    elif same_vpc:
+        if network_path_kind != "same_vpc":
+            reasons.append("same_vpc_path_kind_mismatch")
     else:
-        worker_id = worker_id.strip()
-
-    worker_roster = pool.get("worker_roster")
-    valid_roles = {"compute", "observer", "repository-observer", "control-plane-witness"}
-    if (
-        not isinstance(worker_roster, Mapping)
-        or not worker_roster
-        or any(
-            not isinstance(key, str) or not key.strip()
-            or not isinstance(value, str) or value not in valid_roles
-            for key, value in worker_roster.items()
+        if not allow_cross_vpc:
+            reasons.append("cross_vpc_private_sync_not_approved")
+        allowed_cross_paths = policy.get(
+            "allowed_cross_vpc_private_path_kinds", ["vpc_peering", "transit_gateway"]
         )
-    ):
-        blockers.append("invalid_policy:worker_roster")
+        if not isinstance(allowed_cross_paths, (list, tuple)) or network_path_kind not in allowed_cross_paths:
+            reasons.append("cross_vpc_path_kind_not_allowed")
+        if worker.get("cross_vpc_transfer_cost_approved") is not True:
+            reasons.append("cross_vpc_transfer_cost_not_approved")
+
+    if policy.get("require_same_availability_zone") is not True:
+        reasons.append("same_availability_zone_requirement_not_enabled")
     else:
-        expected_role = worker_roster.get(worker_id)
-        if expected_role is None:
-            blockers.append("worker_identity_not_allowlisted")
-        else:
-            supplied_role = worker.get("role")
-            if supplied_role != expected_role:
-                blockers.append("worker_role_mismatch")
-            if expected_role != "compute":
-                blockers.append("worker_role_not_compute")
+        coordinator_az = coordinator.get("availability_zone")
+        worker_az = worker.get("availability_zone")
+        if not isinstance(coordinator_az, str) or not coordinator_az.strip():
+            reasons.append("missing_coordinator_availability_zone")
+        elif not isinstance(worker_az, str) or not worker_az.strip():
+            reasons.append("missing_worker_availability_zone")
+        elif coordinator_az != worker_az:
+            reasons.append("cross_availability_zone_path_not_allowed")
 
-    dispatch_enabled = _policy_bool(deployment, "dispatch_enabled", False, blockers)
-    if not dispatch_enabled:
-        blockers.append("dispatch_disabled")
-    if _policy_bool(pool, "require_authenticated_registration", True, blockers) and worker.get("registered") is not True:
-        blockers.append("worker_not_authenticated_registered")
-    if _policy_bool(pool, "require_identity_attestation", True, blockers) and worker.get("identity_attestation_verified") is not True:
-        blockers.append("worker_identity_attestation_not_verified")
-    if _policy_bool(pool, "require_signed_heartbeat", True, blockers) and worker.get("signed_heartbeat_verified") is not True:
-        blockers.append("signed_heartbeat_not_verified")
-
-    if _policy_bool(admission, "require_private_route", True, blockers) and worker.get("private_route_verified") is not True:
-        blockers.append("private_route_not_verified")
-    if _policy_bool(admission, "require_private_application_handshake", True, blockers) and worker.get("private_application_handshake") is not True:
-        blockers.append("private_application_handshake_not_verified")
-    if _policy_bool(admission, "require_verified_transfer_cost_path", True, blockers) and worker.get("transfer_cost_path_verified") is not True:
-        blockers.append("transfer_cost_path_not_verified")
-    if _policy_bool(admission, "require_same_availability_zone", False, blockers) and worker.get("same_availability_zone") is not True:
-        blockers.append("availability_zone_policy_not_met")
-    allow_public = _policy_bool(transport, "allow_public_worker_hub_traffic", False, blockers)
-    if not allow_public and worker.get("public_route_used") is not False:
-        blockers.append("public_route_not_excluded")
-
-    if _policy_bool(admission, "require_persistent_scratch_mount", True, blockers) and worker.get("scratch_mount_verified") is not True:
-        blockers.append("persistent_scratch_mount_not_verified")
-
-    load_limit = _policy_limit(admission, "max_load1_per_vcpu", blockers)
-    memory_min = _policy_limit(admission, "min_available_memory_gib", blockers, strictly_positive=True)
-    scratch_min = _policy_limit(admission, "min_scratch_free_gib", blockers, strictly_positive=True)
-    _check_metric(
-        worker, "load1_per_vcpu", load_limit, blockers,
-        missing_code="load_average_telemetry_missing",
-        over_code="load_average_per_vcpu_over_limit",
+    metric_limits = (
+        ("load1_per_vcpu", "max_load1_per_vcpu", "max"),
+        ("cpu_psi_some_avg10_pct", "max_cpu_psi_some_avg10_pct", "max"),
+        ("io_psi_some_avg10_pct", "max_io_psi_some_avg10_pct", "max"),
+        ("io_psi_full_avg10_pct", "max_io_psi_full_avg10_pct", "max"),
+        ("memory_available_gib", "min_available_memory_gib", "min"),
+        ("scratch_free_gib", "min_scratch_free_gib", "min"),
+        ("root_disk_used_pct", "max_root_disk_used_pct", "max"),
+        ("telemetry_age_seconds", "max_telemetry_age_seconds", "max"),
     )
-    _check_metric(
-        worker, "available_memory_gib", memory_min, blockers,
-        missing_code="available_memory_telemetry_missing",
-        below_code="available_memory_below_minimum",
-        minimum=True,
-    )
-    _check_metric(
-        worker, "scratch_free_gib", scratch_min, blockers,
-        missing_code="scratch_capacity_telemetry_missing",
-        below_code="scratch_capacity_below_minimum",
-        minimum=True,
-    )
+    for metric, limit_key, comparison in metric_limits:
+        _check_metric(worker, policy, metric, limit_key, comparison, reasons)
 
-    if _policy_bool(admission, "require_cpu_pressure_telemetry", True, blockers):
-        cpu_limit = _policy_limit(admission, "max_cpu_psi_some_avg10_percent", blockers)
-        _check_metric(
-            worker, "cpu_psi_some_avg10_percent", cpu_limit, blockers,
-            missing_code="cpu_pressure_telemetry_missing",
-            over_code="cpu_pressure_over_limit",
-        )
-    if _policy_bool(admission, "require_io_pressure_telemetry", True, blockers):
-        io_limit = _policy_limit(admission, "max_io_psi_some_avg10_percent", blockers)
-        _check_metric(
-            worker, "io_psi_some_avg10_percent", io_limit, blockers,
-            missing_code="io_pressure_telemetry_missing",
-            over_code="io_pressure_over_limit",
-        )
-    if _policy_bool(admission, "require_io_full_pressure_telemetry", True, blockers):
-        io_full_limit = _policy_limit(
-            admission, "max_io_full_psi_avg10_percent", blockers
-        )
-        _check_metric(
-            worker, "io_psi_full_avg10_percent", io_full_limit, blockers,
-            missing_code="io_full_pressure_telemetry_missing",
-            over_code="io_full_pressure_over_limit",
-        )
+    d_state = _nonnegative_integer(worker.get("d_state_processes"))
+    max_d_state = _nonnegative_integer(policy.get("max_d_state_processes"))
+    if d_state is None:
+        reasons.append("missing_or_invalid_metric:d_state_processes")
+    elif max_d_state is None:
+        reasons.append("missing_or_invalid_policy_limit:max_d_state_processes")
+    elif d_state > max_d_state:
+        reasons.append("limit_exceeded:d_state_processes")
 
-    d_state_limit = admission.get("max_d_state_processes")
-    if not _nonnegative_int(d_state_limit):
-        blockers.append("invalid_policy:max_d_state_processes")
-    d_state_processes = worker.get("d_state_processes")
-    if not _nonnegative_int(d_state_processes):
-        blockers.append("d_state_telemetry_missing_or_invalid")
-    elif _nonnegative_int(d_state_limit) and d_state_processes > d_state_limit:
-        blockers.append("d_state_processes_over_limit")
+    cpu_slots = _nonnegative_integer(worker.get("cpu_slots_available"))
+    active_jobs = _nonnegative_integer(worker.get("active_jobs"))
+    max_cpu_slots = _nonnegative_integer(policy.get("max_cpu_slots_per_worker"))
+    max_jobs = _nonnegative_integer(policy.get("max_jobs_per_worker"))
 
-    telemetry_age_limit = _policy_limit(
-        admission, "max_telemetry_age_seconds", blockers, strictly_positive=True
-    )
-    heartbeat_age_limit = _policy_limit(
-        admission, "max_heartbeat_age_seconds", blockers, strictly_positive=True
-    )
-    _check_metric(
-        worker, "telemetry_age_seconds", telemetry_age_limit, blockers,
-        missing_code="telemetry_freshness_missing",
-        over_code="telemetry_stale",
-    )
-    _check_metric(
-        worker, "heartbeat_age_seconds", heartbeat_age_limit, blockers,
-        missing_code="heartbeat_freshness_missing",
-        over_code="heartbeat_stale",
-    )
+    if cpu_slots is None:
+        reasons.append("missing_or_invalid_metric:cpu_slots_available")
+    elif max_cpu_slots is None or max_cpu_slots < 1:
+        reasons.append("invalid_policy_limit:max_cpu_slots_per_worker")
+    elif cpu_slots < max_cpu_slots:
+        reasons.append("insufficient_cpu_slots")
 
-    active_jobs = worker.get("active_jobs")
-    max_jobs = pool.get("max_jobs_per_worker", 1)
-    if not _nonnegative_int(active_jobs):
-        blockers.append("active_job_count_missing_or_invalid")
-    elif not _positive_int(max_jobs):
-        blockers.append("invalid_policy:max_jobs_per_worker")
+    if active_jobs is None:
+        reasons.append("missing_or_invalid_metric:active_jobs")
+    elif max_jobs is None or max_jobs < 1:
+        reasons.append("invalid_policy_limit:max_jobs_per_worker")
     elif active_jobs >= max_jobs:
-        blockers.append("worker_job_slots_full")
+        reasons.append("worker_job_limit_reached")
 
-    cpu_slots = worker.get("cpu_slots_available")
-    required_slots = pool.get("max_cpu_slots_per_worker", 1)
-    if not _nonnegative_int(cpu_slots):
-        blockers.append("cpu_slot_telemetry_missing_or_invalid")
-    elif not _positive_int(required_slots):
-        blockers.append("invalid_policy:max_cpu_slots_per_worker")
-    elif cpu_slots < required_slots:
-        blockers.append("cpu_slots_insufficient")
+    if max_cpu_slots is not None and max_cpu_slots > 2:
+        reasons.append("worker_cpu_slot_policy_exceeds_cap")
+    if max_jobs is not None and max_jobs > 1:
+        reasons.append("worker_job_policy_exceeds_cap")
 
-    if worker.get("plugin_abi_compatible") is not True:
-        blockers.append("plugin_abi_not_verified")
-    if worker.get("kernel_sha256_verified") is not True:
-        blockers.append("kernel_digest_not_verified")
+    return AdmissionDecision(worker_id, not reasons, tuple(sorted(set(reasons))))
 
+
+def _plan_result(allowed, reason, assignments, decisions):
+    decision_rows = [asdict(decision) for decision in decisions]
     return {
-        "worker_id": worker_id,
-        "admitted": not blockers,
-        "blockers": blockers,
+        "dispatch_allowed": bool(allowed),
+        "reason": reason,
+        "assignments": assignments,
+        "decisions": decision_rows,
+        "worker_decisions": decision_rows,
     }
 
 
 def plan_dispatch(
     workers: Sequence[Mapping[str, Any]],
+    tasks: Sequence[Mapping[str, Any]],
     policy: Mapping[str, Any],
     current_running_jobs: int = 0,
-) -> dict[str, Any]:
-    """Return a bounded dispatch plan; never starts or contacts a worker."""
+) -> Dict[str, Any]:
+    """Plan at most two jobs, only after all four registered x24 workers pass."""
     if not isinstance(policy, Mapping):
-        return {"assignments": [], "eligible": [], "reason": "invalid_policy"}
-    if type(current_running_jobs) is not int or current_running_jobs < 0:
-        return {"assignments": [], "eligible": [], "reason": "invalid_current_running_jobs"}
-    if not isinstance(workers, Sequence) or isinstance(workers, (str, bytes)):
-        return {"assignments": [], "eligible": [], "reason": "invalid_worker_list"}
+        return _plan_result(False, "invalid_policy", [], [])
 
-    deployment = policy.get("deployment_state", {})
-    control = policy.get("control_plane", {})
-    if not isinstance(deployment, Mapping) or not isinstance(control, Mapping):
-        return {"assignments": [], "eligible": [], "reason": "invalid_policy"}
-    dispatch_enabled = deployment.get("dispatch_enabled", False)
-    operator_approval = deployment.get("operator_approval", False)
-    if type(dispatch_enabled) is not bool or type(operator_approval) is not bool:
-        return {"assignments": [], "eligible": [], "reason": "invalid_policy_dispatch_flags"}
-    if dispatch_enabled is not True:
-        return {"assignments": [], "eligible": [], "reason": "dispatch_disabled"}
-    if operator_approval is not True:
-        return {"assignments": [], "eligible": [], "reason": "operator_approval_required"}
+    if policy.get("dispatch_enabled") is not True:
+        return _plan_result(False, "dispatch_disabled", [], [])
+    if policy.get("operator_approval") is not True:
+        return _plan_result(False, "operator_approval_required", [], [])
 
-    initial_cap = control.get("max_parallel_workers_initial")
-    active_cap = control.get("max_parallel_workers_active", initial_cap)
-    absolute_cap = control.get("max_parallel_workers_absolute", initial_cap)
-    if not all(_nonnegative_int(value) for value in (initial_cap, active_cap, absolute_cap)):
-        return {"assignments": [], "eligible": [], "reason": "invalid_policy_parallel_cap"}
-    if initial_cap > absolute_cap or active_cap > absolute_cap:
-        return {"assignments": [], "eligible": [], "reason": "invalid_policy_parallel_cap"}
+    coordinator = policy.get("coordinator")
+    if not isinstance(coordinator, Mapping) or coordinator.get("role") != "x48-coordinator":
+        return _plan_result(False, "coordinator_role_not_verified", [], [])
+    for field in ("instance_id", "vpc_id", "availability_zone"):
+        value = coordinator.get(field)
+        if not isinstance(value, str) or not value.strip():
+            return _plan_result(False, "coordinator_identity_incomplete", [], [])
+    if coordinator.get("identity_attested") is not True:
+        return _plan_result(False, "coordinator_identity_not_attested", [], [])
+    if not _valid_sha256(coordinator.get("identity_attestation_sha256")):
+        return _plan_result(False, "coordinator_attestation_hash_missing", [], [])
 
-    cap = min(active_cap, absolute_cap)
-    free_slots = max(0, cap - current_running_jobs)
+    coordinator_jobs = _nonnegative_integer(coordinator.get("max_jobs"))
+    coordinator_slots = _nonnegative_integer(coordinator.get("cpu_slots"))
+    coordinator_memory = _finite_number(coordinator.get("memory_budget_gib"))
+    if coordinator_jobs is None or coordinator_jobs != _MAX_COORDINATOR_JOBS:
+        return _plan_result(False, "coordinator_job_budget_exceeded", [], [])
+    if coordinator_slots is None or coordinator_slots != _MAX_COORDINATOR_CPU_SLOTS:
+        return _plan_result(False, "coordinator_cpu_budget_exceeded", [], [])
+    if coordinator_memory is None or coordinator_memory <= 0 or coordinator_memory > _MAX_COORDINATOR_MEMORY_GIB:
+        return _plan_result(False, "coordinator_memory_budget_exceeded", [], [])
+
+    coordinator_metric_limits = (
+        ("load1_per_vcpu", "max_coordinator_load1_per_vcpu", "max"),
+        ("cpu_psi_some_avg10_pct", "max_coordinator_cpu_psi_some_avg10_pct", "max"),
+        ("io_psi_some_avg10_pct", "max_coordinator_io_psi_some_avg10_pct", "max"),
+        ("io_psi_full_avg10_pct", "max_coordinator_io_psi_full_avg10_pct", "max"),
+        ("memory_available_gib", "min_coordinator_memory_available_gib", "min"),
+        ("scratch_free_gib", "min_coordinator_scratch_free_gib", "min"),
+        ("root_disk_used_pct", "max_coordinator_root_disk_used_pct", "max"),
+        ("telemetry_age_seconds", "max_coordinator_telemetry_age_seconds", "max"),
+    )
+    coordinator_reasons = []
+    for metric, limit_key, comparison in coordinator_metric_limits:
+        _check_metric(coordinator, policy, metric, limit_key, comparison, coordinator_reasons)
+    coordinator_d_state = _nonnegative_integer(coordinator.get("d_state_processes"))
+    max_coordinator_d_state = _nonnegative_integer(policy.get("max_coordinator_d_state_processes"))
+    if coordinator_d_state is None or max_coordinator_d_state is None:
+        coordinator_reasons.append("missing_or_invalid_coordinator_d_state")
+    elif coordinator_d_state > max_coordinator_d_state:
+        coordinator_reasons.append("coordinator_d_state_limit_exceeded")
+    coordinator_active_jobs = _nonnegative_integer(coordinator.get("active_jobs"))
+    coordinator_cpu_available = _nonnegative_integer(coordinator.get("cpu_slots_available"))
+    if coordinator_active_jobs is None or coordinator_active_jobs >= 1:
+        coordinator_reasons.append("coordinator_has_active_compute_job")
+    if coordinator_cpu_available is None or coordinator_cpu_available < 1:
+        coordinator_reasons.append("coordinator_control_slot_unavailable")
+    if not _valid_sha256(coordinator.get("telemetry_snapshot_sha256")):
+        coordinator_reasons.append("coordinator_telemetry_hash_missing")
+    if coordinator_reasons:
+        return _plan_result(False, "coordinator_resource_envelope_not_admitted", [], [])
+
+    required_count = _nonnegative_integer(policy.get("required_worker_count"))
+    min_ready = _nonnegative_integer(policy.get("min_ready_workers"))
+    if required_count != _EXPECTED_WORKERS or min_ready != _EXPECTED_WORKERS:
+        return _plan_result(False, "policy_must_require_all_four_x24_workers", [], [])
+
+    if not isinstance(workers, (list, tuple)) or len(workers) != required_count:
+        return _plan_result(False, "worker_roster_incomplete", [], [])
+
+    worker_ids = [w.get("worker_id") if isinstance(w, Mapping) else None for w in workers]
+    if any(not isinstance(worker_id, str) or not worker_id.strip() for worker_id in worker_ids):
+        return _plan_result(False, "worker_roster_has_missing_identity", [], [])
+    if len(set(worker_ids)) != required_count:
+        return _plan_result(False, "worker_roster_has_duplicate_identity", [], [])
+
+    required_ids = policy.get("required_worker_ids")
+    if required_ids is not None:
+        if (
+            not isinstance(required_ids, (list, tuple))
+            or any(not isinstance(item, str) or not item.strip() for item in required_ids)
+            or len(set(required_ids)) != required_count
+            or set(required_ids) != set(worker_ids)
+        ):
+            return _plan_result(False, "worker_roster_does_not_match_pinned_ids", [], [])
 
     decisions = [evaluate_worker(worker, policy) for worker in workers]
-    counts: dict[str, int] = {}
-    for decision in decisions:
-        worker_id = decision["worker_id"]
-        counts[worker_id] = counts.get(worker_id, 0) + 1
-    for decision in decisions:
-        if counts[decision["worker_id"]] > 1:
-            decision["admitted"] = False
-            decision["blockers"].append("duplicate_worker_id")
+    if not all(decision.admitted for decision in decisions):
+        return _plan_result(False, "worker_pool_not_fully_admitted", [], decisions)
 
-    by_id = {
-        str(worker.get("worker_id", "unidentified")).strip(): worker
-        for worker in workers
-        if isinstance(worker, Mapping) and isinstance(worker.get("worker_id"), str)
-    }
-    eligible = [decision for decision in decisions if decision["admitted"]]
-    eligible.sort(
-        key=lambda decision: (
-            by_id[decision["worker_id"]]["load1_per_vcpu"],
-            decision["worker_id"],
+    max_parallel = _nonnegative_integer(policy.get("max_parallel_jobs"))
+    if max_parallel is None or max_parallel < 1 or max_parallel > _MAX_PARALLEL_JOBS:
+        return _plan_result(False, "parallel_job_policy_exceeds_cap", [], decisions)
+
+    running = _nonnegative_integer(current_running_jobs)
+    if running is None:
+        return _plan_result(False, "invalid_current_running_jobs", [], decisions)
+    available_slots = max_parallel - running
+    if available_slots <= 0:
+        return _plan_result(False, "max_parallel_jobs_reached", [], decisions)
+
+    if not isinstance(tasks, (list, tuple)) or not tasks:
+        return _plan_result(False, "no_tasks", [], decisions)
+
+    max_cpu_slots = _nonnegative_integer(policy.get("max_cpu_slots_per_worker"))
+    validated_tasks = []
+    seen_task_ids = set()
+    for task in tasks:
+        if not isinstance(task, Mapping):
+            return _plan_result(False, "invalid_task_record", [], decisions)
+        task_id = task.get("task_id")
+        if not isinstance(task_id, str) or not task_id.strip():
+            return _plan_result(False, "task_missing_task_id", [], decisions)
+        if task_id in seen_task_ids:
+            return _plan_result(False, "duplicate_task_id", [], decisions)
+        seen_task_ids.add(task_id)
+        requested_slots = _nonnegative_integer(task.get("cpu_slots", max_cpu_slots))
+        if requested_slots is None or requested_slots < 1:
+            return _plan_result(False, "task_has_invalid_cpu_slot_request", [], decisions)
+        if max_cpu_slots is None or requested_slots > max_cpu_slots:
+            return _plan_result(False, "task_cpu_request_exceeds_worker_budget", [], decisions)
+        validated_tasks.append((task_id, requested_slots))
+
+    eligible_workers = sorted(workers, key=lambda worker: worker["worker_id"])
+    assignments = []
+    for (task_id, requested_slots), worker in zip(validated_tasks, eligible_workers[:available_slots]):
+        assignments.append(
+            {
+                "task_id": task_id,
+                "worker_id": worker["worker_id"],
+                "cpu_slots": requested_slots,
+            }
         )
-    )
-    assignments = [decision["worker_id"] for decision in eligible[:free_slots]]
 
-    return {
-        "assignments": assignments,
-        "eligible": [decision["worker_id"] for decision in eligible],
-        "decisions": decisions,
-        "parallel_cap": cap,
-        "current_running_jobs": current_running_jobs,
-        "reason": "admission_complete",
-    }
+    if not assignments:
+        return _plan_result(False, "no_assignable_tasks", [], decisions)
+    return _plan_result(True, "admitted", assignments, decisions)
