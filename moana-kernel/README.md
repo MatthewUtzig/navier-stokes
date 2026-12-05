@@ -70,6 +70,18 @@ Example local invocation:
 
 Output goes to stdout for an operator-controlled, separately authenticated collection path. It is not an authorization token and does not enable dispatch.
 
+## Optional EC2 identity observation (IMDSv2)
+
+`imds_identity_probe.py` is a separate, opt-in identity-observation utility for EC2 candidates. It uses an IMDSv2 token with a 60-second TTL and a per-request timeout capped at 3 seconds. It reads only the fixed non-secret paths for instance ID/type, private IPv4, availability zone, and per-interface VPC/subnet IDs; it also records the local OS architecture as an untrusted observation. Redirects are rejected; the token is never emitted. It never reads IAM role credentials, user-data, public keys, or identity credentials.
+
+The JSON is explicitly `unattested_local_observation`, keeps `admission_decision` at `not_authorized`, and always sets `dispatch_authorized` to false. These values do not prove canonical enrollment, signed heartbeat, private route/peering, no-public-egress, transfer-cost path, persistent scratch mount, ABI, kernel digest, or scheduler lease. It does not authorize dispatch and must not be fed directly into trusted planner fields.
+
+Example opt-in invocation:
+
+    python3 -B moana-kernel/imds_identity_probe.py --timeout-seconds 1
+
+The output contains instance IDs and private network topology. Keep it in an operator-controlled private channel; do not commit live output or paste it into public research files. The existing `worker_probe.py` remains network-free by default.
+
 ## Certificate example
 
 The Navier-Stokes finite-window enstrophy pack demonstrates exact Fraction
