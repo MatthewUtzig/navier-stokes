@@ -120,32 +120,39 @@ u\in L_{2,\infty}^{\rm loc}\cap L^2_{\rm loc}(dt;W^{1,2}_{\rm loc}),
 \qquad p\in L^{3/2}_{\rm loc},
 \qquad u\in L^\infty_tL^3_x.
 \]
-These are the hypotheses of the local endpoint regularity theorem of Escauriaza--Seregin--Šverák, Theorem 1.4: the velocity is Hölder continuous near \((T,0)\). Standard local parabolic bootstrapping then gives smooth continuation there.
+These are the hypotheses of the local endpoint regularity theorem of Escauriaza--Seregin--Šverák, Theorem 1.4: the velocity is Hölder continuous near \((T,0)\). The Hölder conclusion alone is sufficient for the contradiction below.
 
-## 4. Nontriviality contradicts local regularity
+## 4. Nontriviality contradicts local Hölder regularity
 
-Choose \(s_0,y_0\) with \(W(s_0,y_0)\ne0\). Since \(W(s_0,\cdot)\) decays at infinity, its gradient cannot vanish identically. Choose a centered ball \(B_R\) large enough that
+Choose \(s_0,y_1\) with \(W(s_0,y_1)\ne0\). Since \(W(s_0,\cdot)\) decays at infinity, choose \(y_2\) sufficiently far away that
 \[
-c:=\|\nabla W(s_0)\|_{L^2(B_R)}>0.
+\delta:=|W(s_0,y_1)-W(s_0,y_2)|>0.
 \]
-The orthogonal DSS recurrence preserves this norm:
+Set \(s_n=s_0+nP\), \(\tau_n=Te^{-s_n}\), \(t_n=T-\tau_n\), and
 \[
-\|\nabla W(s_0+nP)\|_{L^2(B_R)}=c.
+x_{i,n}:=\sqrt{\tau_n}\,Q^n y_i,\qquad i=1,2.
 \]
-Set \(s_n=s_0+nP\), \(\tau_n=Te^{-s_n}\), and \(t_n=T-\tau_n\). Direct scaling gives
+Both spatial points tend to the origin. DSS covariance gives
 \[
-\boxed{
-\|\nabla u(t_n)\|_{L^2(B_{R\sqrt{\tau_n}})}
-= c\,\tau_n^{-1/4}\longrightarrow\infty.
-}
-\tag{5}
+W(s_n,Q^ny_i)=Q^nW(s_0,y_i),
 \]
-But smooth continuation near \((T,0)\) bounds \(|\nabla u|\le M\) on a fixed cylinder. For all sufficiently large \(n\), the shrinking ball lies in that cylinder, so
+so the physical velocity difference is exactly
 \[
-\|\nabla u(t_n)\|_{L^2(B_{R\sqrt{\tau_n}})}
-\le M|B_R|^{1/2}\tau_n^{3/4}\longrightarrow0,
+|u(t_n,x_{1,n})-u(t_n,x_{2,n})|
+=\tau_n^{-1/2}\delta\longrightarrow\infty.
 \]
-contradicting (5). Therefore \(L\ne0\), and since \(L\ge0\), **\(L>0\)**.
+On the other hand,
+\[
+|x_{1,n}-x_{2,n}|=\sqrt{\tau_n}|y_1-y_2|.
+\]
+The local ESS theorem gives a parabolically Hölder continuous representative near \((T,0)\), with some exponent \(\alpha>0\). For all sufficiently large \(n\), both points lie in its regularity cylinder, and hence
+\[
+|u(t_n,x_{1,n})-u(t_n,x_{2,n})|
+\le C|x_{1,n}-x_{2,n}|^\alpha
+=C|y_1-y_2|^\alpha\tau_n^{\alpha/2}
+\longrightarrow0,
+\]
+a contradiction. Therefore \(L\ne0\), and since \(L\ge0\), **\(L>0\)**.
 
 ## 5. Exact logical boundary
 
