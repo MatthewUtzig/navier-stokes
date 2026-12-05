@@ -157,3 +157,8 @@ Run the regression with:
 
 - [DSS pressure decay from profile bounds](DSS_PRESSURE_DECAY_FROM_PROFILE_BOUNDS.md) derives the canonical pressure-gradient O(r^-3) and normalized pressure O(r^-2) bounds from divergence-free structure and uniform O(r^-1), O(r^-2), O(r^-3) velocity, gradient and Hessian decay.
 - `check_dss_pressure_decay_from_profile_bounds.py` checks the kernel, moment-cancellation and radial-decay exponent ledger; it does not prove the singular-integral estimate.
+
+## Nontrivial DSS profile local enstrophy
+
+- [Uniform local enstrophy for nontrivial DSS profiles](NONTRIVIAL_DSS_PROFILE_UNIFORM_LOCAL_ENSTROPHY.md) proves conditional forward non-extinction of vorticity enstrophy, then uses period compactness to obtain a fixed-ball gradient lower bound and the physical `(T-t)^(-1/4)` scaling.
+- `check_dss_nontrivial_local_enstrophy.py` checks the drift coefficient, local vorticity-to-gradient factor, similarity scaling and perturbation margin; the PDE identity and compactness hypotheses remain analytic assumptions.
