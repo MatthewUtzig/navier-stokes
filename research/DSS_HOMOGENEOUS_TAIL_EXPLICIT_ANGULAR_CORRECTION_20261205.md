@@ -1,7 +1,7 @@
 # Explicit angular divergence correction for a homogeneous DSS tail
 
-**Date:** 2026-12-05 19:35 UTC  
-**Status:** exact analytic construction for the leading homogeneous tail; remainder estimate is conditional on the standard annular divergence right inverse.  
+**Date:** 2026-12-05 19:35 UTC
+**Status:** exact analytic construction for the leading homogeneous tail; remainder estimate is conditional on the standard annular divergence right inverse.
 **Related files:** DSS_RADIAL_CUTOFF_DOT_H1_COMPATIBILITY_20261205.md, DSS_ZERO_TRACE_DIVERGENCE_CORRECTION_LOWER_BOUND_20261205.md.
 
 ## 1. Leading homogeneous tail

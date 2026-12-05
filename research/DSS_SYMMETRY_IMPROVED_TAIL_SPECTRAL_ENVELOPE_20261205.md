@@ -1,6 +1,6 @@
 # Symmetry-improved DSS tail cutoff envelope
-**Date:** 2026-12-05 20:20 UTC  
-**Parent:** `DSS_TAIL_SPECTRAL_CUTOFF_ENERGY_ENVELOPE_20261205.md`  
+**Date:** 2026-12-05 20:20 UTC
+**Parent:** `DSS_TAIL_SPECTRAL_CUTOFF_ENERGY_ENVELOPE_20261205.md`
 **Status:** exact conditional estimate; depends only on angular spectral support.
 
 ## Statement

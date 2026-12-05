@@ -1,7 +1,7 @@
 # Radial-cutoff correction is small in the energy topology
 
-**Date:** 2026-12-05 19:15 UTC  
-**Status:** conditional analytic localization lemma; not a blow-up proof.  
+**Date:** 2026-12-05 19:15 UTC
+**Status:** conditional analytic localization lemma; not a blow-up proof.
 **Related files:** DSS_RADIAL_LEADING_TAIL_BOGOVSKII_OBSTRUCTION_20261205.md, DSS_ZERO_TRACE_DIVERGENCE_CORRECTION_LOWER_BOUND_20261205.md, DSS_HOMOGENEOUS_TAIL_EXPLICIT_ANGULAR_CORRECTION_20261205.md.
 
 ## 1. Why the topology matters

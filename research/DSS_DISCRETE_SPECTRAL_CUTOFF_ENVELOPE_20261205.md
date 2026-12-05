@@ -1,7 +1,7 @@
 # Sharp discrete-spectrum lower bound for DSS tail localization
 
-**Date:** 2026-12-05 20:47 UTC  
-**Parent:** `DSS_TAIL_SPECTRAL_CUTOFF_ENERGY_ENVELOPE_20261205.md`  
+**Date:** 2026-12-05 20:47 UTC
+**Parent:** `DSS_TAIL_SPECTRAL_CUTOFF_ENERGY_ENVELOPE_20261205.md`
 **Status:** exact conditional inequality; no actual profile coefficients or blow-up conclusion.
 
 ## 1. Setup

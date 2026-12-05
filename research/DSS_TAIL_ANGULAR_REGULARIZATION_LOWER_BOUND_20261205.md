@@ -1,7 +1,7 @@
 # Angular-regularity lower bound for DSS tail localization cost
 
-**Date:** 2026-12-05 20:2x UTC  
-**Parent:** `DSS_TAIL_SPECTRAL_CUTOFF_ENERGY_ENVELOPE_20261205.md`  
+**Date:** 2026-12-05 20:2x UTC
+**Parent:** `DSS_TAIL_SPECTRAL_CUTOFF_ENERGY_ENVELOPE_20261205.md`
 **Status:** exact conditional inequality for the explicit leading-tail correction; not a profile-existence or blow-up result.
 
 ## 1. Setup
