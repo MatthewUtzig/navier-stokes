@@ -46,7 +46,23 @@ Apply the jump formula separately to every multiplier used in the paper and form
 
 A piecewise formula is safe only if the interface measure is included explicitly or the joins make its coefficient vanish. This witness diagnoses the missing-term mechanism; it does not show that a theorem with stronger global matching assumptions is false.
 
-## 5. Next verification steps
+## 5. Exact-rational regression witness
+
+`research/verify_interface_jump_witness.py` independently evaluates the compactly supported witness using only Python's `fractions.Fraction` and exact polynomial integration. It takes `g(s)=(1-s^2)^m` on `[-1,1]`, zero outside, and `phi(x,y)=g(x)g(y)`, `chi(z)=g(z)`. For `m=4,6,8`, it verifies exactly that
+
+    J1 = integral |z| (chi')^2 dz,
+    J2 = integral |z| chi chi'' dz,
+    J1 + J2 = chi(0)^2 = 1,
+
+and hence the weighted volume integral equals the interface contribution `2 integral |partial_x phi|^2 dx dy`. The three runs produce `J1=(8/7,12/11,16/15)` and `J2=(-1/7,-1/11,-1/15)`, respectively. All arithmetic is rational; no floating-point tolerance is used. The `m=8` witness is compactly supported and `C^7`, sufficient for the classical derivatives in this calculation.
+
+Run with:
+
+    python3 research/verify_interface_jump_witness.py
+
+This verifies the explicit local counterexample to dropping a nonzero interface measure. It does not test the paper's certificate or establish any defect in the paper's stronger joined-multiplier hypotheses.
+
+## 6. Next verification steps
 
 - Transcribe exact multiplier definitions and interface partitions from the pinned paper revision.
 - Compare Appendix B hypotheses with PieceMultiplierDensityWeakHolds and the cell-layer declarations.
@@ -60,7 +76,7 @@ A piecewise formula is safe only if the interface measure is included explicitly
 - Lean declarations: lean/ExtendedCoerciveChallenge.lean, lean/CellLayerChallenge.lean, and corresponding lean/Breakdown/Cert/ proofs.
 - This note records an elementary distributional calculation and explicit test field; it is not a replacement for the complete theorem audit.
 
-## 6. Source-level join conditions found in the Lean model
+## 7. Source-level join conditions found in the Lean model
 
 Inspection of the pinned shallow clone at commit ad53419de079eb8f95f60313473374624a348546 found explicit join predicates in lean/CellLayerChallenge.lean:
 
@@ -77,7 +93,7 @@ The statement file ExtendedCoerciveChallenge.lean declares PieceMultiplierDensit
 
 The distributional jump concern is mathematically real for merely continuous piecewise-C2 weights. The current Lean cell-layer schema, however, appears to impose explicit joins of the required orders on the weight data. Therefore the correct next question is not simply whether joins are absent from Lean: it is whether the paper's Appendix B assumptions, the formal join predicates, and the certificate's serialized fields agree exactly, and whether the external verifier checks those fields. No conclusion about the actual claimed certificate follows until those three layers are reconciled.
 
-## 7. Additional global regularity predicates (source cross-check)
+## 8. Additional global regularity predicates (source cross-check)
 
 A second source pass narrows the issue further. In ExtendedCoerciveChallenge.lean, the IsAdmissibleWeak structure requires convD_smooth and convZ_smooth: each classwise convD and convZ multiplier is globally ContDiff R 2. Therefore the primary D/Z coefficient fields in this generic coercivity lemma are not merely piecewise C2 in the formal assumptions.
 
