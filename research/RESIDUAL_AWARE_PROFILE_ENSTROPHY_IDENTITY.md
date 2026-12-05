@@ -1,7 +1,8 @@
 # Residual-aware enstrophy identity for approximate DSS profiles
 
-**Date:** 2026-12-05  
-**Status:** exact conditional identity and a posteriori necessary condition; not a profile construction or blow-up theorem.  
+**Date:** 2026-12-05
+
+**Status:** exact conditional identity and a posteriori necessary condition; not a profile construction or blow-up theorem.
 **Target:** unforced 3D Navier–Stokes backward self-similar profile equation.
 
 ## 1. Why a residual-aware identity is needed

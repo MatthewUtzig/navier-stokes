@@ -1,7 +1,8 @@
 # Residual-aware vorticity enstrophy identity for DSS profiles
 
-**Date:** 2026-12-05  
-**Status:** exact conditional identity and a posteriori residual bound; not a profile-existence or blow-up theorem  
+**Date:** 2026-12-05
+
+**Status:** exact conditional identity and a posteriori residual bound; not a profile-existence or blow-up theorem
 **Target:** smooth unforced 3D incompressible Navier–Stokes in backward discretely self-similar variables.
 
 ## 1. Profile equation and residual

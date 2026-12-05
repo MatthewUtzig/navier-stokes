@@ -1,6 +1,7 @@
 # Finite-window enstrophy error budget for approximate DSS profiles
 
-**Date:** 2026-12-05  
+**Date:** 2026-12-05
+
 **Status:** exact finite-window identity and rigorous necessary estimate under stated hypotheses; not a blow-up theorem.
 
 ## 1. Motivation
