@@ -452,5 +452,10 @@ Run the regression with:
 
 ## Period-averaged DSS tail gives a quantitative physical L3 limsup rate
 
-- Section 9 of `DSS_ENERGY_CLASS_PHASE_OVERLAP_END_TO_END_20261205.md` shows that the global exponential homogeneous-H1 tracking estimate plus the period-averaged logarithmic profile tail implies `limsup ||u(t)||_3^3 / log(1/(T-t)) >= 2 lambda K / P`. It does not require a uniform-in-phase profile lower tail; the phase set has positive measure for each fixed threshold parameter.
+- Section 9 of `DSS_ENERGY_CLASS_PHASE_OVERLAP_END_TO_END_20261205.md` shows that the global exponential homogeneous-H1 tracking estimate plus the period-averaged logarithmic profile tail implies an essential limsup lower bound `ess limsup ||u(t)||_3^3 / log(1/(T-t)) >= 2 lambda K / P`. It does not require a uniform-in-phase profile lower tail; the phase set has positive measure for each fixed threshold parameter.
 - Exact-rational algebra regression: `check_dss_period_averaged_l3_limsup_rate.py`. This checks the radius exponent, positive phase measure, and asymptotic coefficient only; it does not verify the profile or tracking estimate.
+
+
+## Moana Kernel multi-domain architecture
+
+- `MOANA_KERNEL_MULTIDOMAIN_ROADMAP_20261205.md` defines the domain-agnostic core/plugin split, Python/Zig/ARM64 compute ABI, proof-carrying artifact lifecycle, VPC-only fleet topology, resource governor, and expansion from Navier–Stokes to broader mathematics and physics.

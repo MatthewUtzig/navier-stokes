@@ -301,9 +301,9 @@ Let \(n_M=\lceil S_M/P\rceil\). The phase set \(E_{R_M}^\theta+n_MP\) has measur
 \frac{M}{1-\alpha}-\alpha M>M.
 \tag{30}
 \]
-Choose any such \(s_M\). Since \(n_MP<S_M+P\),
+Every such \(s\) also satisfies
 \[
-S_M\le s_M\le S_M+2P.
+S_M\le s\le S_M+2P.
 \tag{31}
 \]
 For fixed \(\theta,\alpha\),
@@ -313,24 +313,33 @@ S_M=
 +O(\log M).
 \tag{32}
 \]
-Critical \(L^3\) scaling and \(s_M=\log(1/(T-t_M))\), \(t_M=T-e^{-s_M}\), now give
+On the positive-measure high set, critical \(L^3\) scaling therefore gives
 \[
-\limsup_{t\uparrow T}
+\frac{\|u(t)\|_{L^3(\mathbb R^3)}^3}
+{\log(1/(T-t))}
+>
+\frac{M^3}{S_M+2P},
+\qquad t=T-e^{-s}.
+\tag{33}
+\]
+The similarity-to-physical-time map is bi-Lipschitz on each finite period, so this lower bound holds on a positive-measure physical-time set in every sufficiently late terminal interval. Consequently,
+\[
+\operatorname*{ess\,limsup}_{t\uparrow T}
 \frac{\|u(t)\|_{L^3(\mathbb R^3)}^3}
 {\log(1/(T-t))}
 \ge
 \frac{2\lambda\theta K(1-\alpha)^3}{P}.
-\tag{33}
+\tag{34}
 \]
 This holds for every fixed \(\theta,\alpha\in(0,1)\). Taking the supremum over these fixed parameters yields
 \[
 \boxed{
-\limsup_{t\uparrow T}
+\operatorname*{ess\,limsup}_{t\uparrow T}
 \frac{\|u(t)\|_{L^3(\mathbb R^3)}^3}
 {\log(1/(T-t))}
 \ge \frac{2\lambda K}{P}.
 }
-\tag{34}
+\tag{35}
 \]
 If \(K=K_{P,L}\) and \(K_{P,L}^2=L^3/(32\pi P)\), the right-hand side is
 \[
@@ -340,7 +349,7 @@ If \(K=K_{P,L}\) and \(K_{P,L}^2=L^3/(32\pi P)\), the right-hand side is
 
 The phase measure \(\delta_\theta\) tends to zero as \(\theta\uparrow1\), but it is strictly positive for every fixed \(\theta<1\). The order of limits is essential: first take \(M\to\infty\) with \(\theta,\alpha\) fixed, then take \(\theta\uparrow1\), \(\alpha\downarrow0\). No uniform-in-phase lower tail is used.
 
-This is a limsup rate, not a pointwise-in-time lower bound. It requires the stronger global exponential \(\dot H^1\) tracking (19); the weaker local energy-class assumptions (9)–(10) still give the qualitative essential-supremum blow-up in Section 5.
+Here essential limsup means \(\lim_{\varepsilon\downarrow0}\operatorname*{ess\,sup}_{t\in(T-\varepsilon,T)}\). This is an essential limsup lower bound, not a pointwise-in-time lower bound for all times. It requires the stronger global exponential \(\dot H^1\) tracking (19); the weaker local energy-class assumptions (9)–(10) still give the qualitative essential-supremum blow-up in Section 5.
 
 Exact-rational algebra regression:
 ```sh
