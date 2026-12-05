@@ -92,3 +92,44 @@ the off-diagonal bounds are 101/5000. The contraction drops from 2/25 to
 exact-rational test enumerates 1728 endpoint/diagonal-zero choices to
 verify all nine predicted extrema. This improves the same certificate
 without changing its hypotheses or adding fleet computation.
+
+## Follow-up: centered original-box correlation enclosure
+
+Write V=V0+Delta, with V0 the interval midpoint and |Delta_ab|<=U_ab,
+where U is the entrywise radius. For a right residual, put C=I-V0 B,
+E=-Delta B and W=U|B|. Thus R^2=C^2+CE+EC+E^2 with |E|<=W.
+The coefficient of Delta_ab in (CE+EC)_ij is the negative of
+
+    C_ia B_bj + 1_(a=i) (BC)_bj.
+
+Combining the repeated original variables before taking absolute values
+gives the exact linear radius
+
+    ell_ij = sum_(a!=i) |C_ia| W_aj
+           + sum_b |C_ii B_bj + (BC)_bj| U_ib.
+
+For a left residual C=I-BV0, E=-B Delta and W=|B|U, the coefficient
+is the negative of (CB)_ia 1_(b=j) + B_ia C_bj. The exact linear radius is
+
+    ell_ij = sum_(b!=j) W_ib |C_bj|
+           + sum_a |(CB)_ia + B_ia C_jj| U_aj.
+
+In either case let Q be the grouped square enclosure on the symmetric
+entry box [-W,W]. An enclosure for R^2 is C^2+[-ell,ell]+Q. Its
+intersection with the direct grouped residual-square enclosure is sound,
+never wider than either input, and cannot weaken an existing successful
+componentwise square contraction. The comparison supersolutions remain
+monotone under entrywise reductions of M: the initial alpha w decreases,
+and so does every refinement. The work is O(n^3) rational operations.
+
+This is not necessarily the exact range on the original V-box: the linear
+and quadratic terms are still combined by interval addition and the
+quadratic enclosure relaxes correlations.
+
+For V0=[[-1/2,1/2],[3/2,-1/2]], B=[[1,1],[1,-1]], radius U_ij=1/100,
+the right residual midpoint is the earlier nilpotent example. Its
+direct grouped infinity bound is 151/1250 and the intersection improves
+it to 127/1250. The tests check both residual orientations against all
+81 exact rational endpoint/midpoint combinations and check the resulting
+inverse bound. This is an opt-in conditional checker, not validation of
+a concrete Appendix B matrix enclosure.
