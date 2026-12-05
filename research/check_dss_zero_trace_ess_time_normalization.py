@@ -19,13 +19,15 @@ assert residual_coefficient(F(1, 2)) == F(-1, 2)
 assert physical_period_exponent(F(1)) == 1
 assert physical_period_exponent(F(1, 2)) == 2
 
-# The spatial scaling is independent of the speed a:
-# |grad_x u|^2 dx = tau^(-1/2) |grad_y W|^2 dy,
-# and |u|^3 dx = |W|^3 dy.
-gradient_norm_power = F(-1, 4)
-critical_l3_power = F(0)
-assert gradient_norm_power == F(-1, 4)
+# The spatial scaling is independent of the speed a.
+velocity_power = F(-1, 2)
+length_power = F(1, 2)
+critical_l3_power = 3 * velocity_power + 3 * length_power
+gradient_pointwise_power = velocity_power - length_power
+gradient_l2_power = gradient_pointwise_power + F(3, 2) * length_power
 assert critical_l3_power == 0
+assert gradient_pointwise_power == -1
+assert gradient_l2_power == F(-1, 4)
 
 print("PASS: a=1 is required for the stated profile equation")
 print("PASS: a=1/2 leaves residual coefficient -1/2 on d_s W")
