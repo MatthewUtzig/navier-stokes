@@ -167,3 +167,9 @@ Run the regression with:
 - [Finite-radius enclosure for the DSS critical-tail coefficient](FINITE_RADIUS_CRITICAL_TAIL_COEFFICIENT_ENCLOSURE_20261205.md)
 - Exact-rational checker: `check_finite_radius_critical_tail_coefficient_enclosure.py` (validates interval arithmetic only; it does not certify profile data or quadrature)
 - Example input: `examples/finite_radius_critical_tail_coefficient.example.json`
+
+
+## Explicit DSS-to-physical L3 onset index
+- [Explicit onset index for DSS-to-physical critical-L3 growth](EXPLICIT_DSS_PHYSICAL_L3_ONSET_INDEX_20261205.md)
+- Exact-rational checker: `check_explicit_dss_physical_l3_onset_index.py`
+- Example input: `examples/explicit_dss_physical_l3_onset_index.example.json`
