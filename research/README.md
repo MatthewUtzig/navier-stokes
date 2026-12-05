@@ -234,3 +234,8 @@ Run the regression with:
 ## DSS profile witness to explicit local enstrophy
 - [From a DSS profile witness to an explicit local gradient lower bound](DSS_PROFILE_WITNESS_TO_LOCAL_ENSTROPHY_20261205.md) composes the witness-derived period-wide enstrophy floor with the certified vorticity-tail radius estimate.
 - Exact-rational composition checker: `check_dss_profile_witness_local_enstrophy.py`. It checks rational propagation and downward dyadic rounding only, not profile inputs.
+
+
+## Exact Landau-tail Hodge defect
+- [Landau DSS Hodge-excess positive series](LANDAU_DSS_HODGE_EXCESS_POSITIVE_SERIES_20261205.md) computes the kinetic and vorticity angular masses of the degree-minus-one Landau family and derives an exact positive power series for `M - 4L/3`; the sharp Hodge ratio is approached only as the angular amplitude tends to zero.
+- `check_landau_dss_hodge_excess_positive_series.py` checks the exact rational coefficients, strict positivity, and leading ratio asymptotic. The application to a DSS profile remains conditional on differentiated far-field convergence and stationarity.
