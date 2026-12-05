@@ -90,8 +90,7 @@ Minimizing in (r=Y_*/X_*>0), as in the preceding threshold note, gives
 \left(\frac{4\nu}{3}\right)^{3/4}.}
 ]
 This is (3\sqrt3) times the earlier threshold. It is a necessary
-condition, not a contradiction or an existence result. A numerical exclusion
-requires a rigorous value of (C_{GN}) in the scalar convention above.
+condition, not a contradiction or an existence result. An explicit admissible scalar constant is supplied by EXPLICIT_SHARP_SOBOLEV_STRAIN_THRESHOLD.md. It yields the necessary threshold max_s ||grad W(s)||_2 >= 3 sqrt(6) pi nu^(3/4); this is not claimed optimal under the strain compatibility constraints.
 
 ## 5. Verification and scope
 
@@ -102,6 +101,7 @@ identity on a manufactured smooth periodic divergence-free Fourier field.
 
 The periodic Fourier experiment is a regression diagnostic, not a proof of
 the integration-by-parts identities. The analytic derivation above is the
-proof obligation. Smoothness, periodicity in similarity time, spatial decay,
+proof obligation. The explicit Sobolev constant reduction is checked separately
+by check_explicit_sharp_sobolev_threshold.py using exact rational exponents. Smoothness, periodicity in similarity time, spatial decay,
 and all integrability assumptions remain hypotheses. The result does not
 establish that the Alpöge–Buckmaster profile satisfies these hypotheses.
