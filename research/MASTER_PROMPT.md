@@ -203,3 +203,82 @@ Produce:
 7. next smallest falsifiable task.
 
 The governing principle: **prove the exact equation, with the exact data class, using an auditable chain from mathematics to formal statements to numerical artifacts.**
+
+
+## 2026-12-05 mathematical progress and governing constraints
+
+The following necessary-condition results were added to the repository during the 5 December research session. They are **not** a blow-up construction and do not settle the Clay problem.
+
+### Shifted strain-excess envelope
+
+For a smooth divergence-free profile \(W\), write
+\[
+\nabla W=S+K,\quad S=S^{\mathsf T},\quad K=-K^{\mathsf T},\quad
+\operatorname{tr}S=0,\quad \Omega=\nabla\times W,
+\]
+and set \(Q=|\nabla W|_F^2\), \(\lambda=\lambda_{\max}(S)\). The sharp pointwise envelope is
+\[
+(\lambda-c)_+^2|\Omega|^2\le\Phi_c(Q).
+\]
+For \(Q\le3c^2/2\), \(\Phi_c(Q)=0\). For \(Q>3c^2/2\), let
+\(D=\sqrt{9c^2+48Q}\). A numerically stable exact expression is
+\[
+\Phi_c(Q)=\frac{2(D+3c)(2Q-3c^2)^3}{(D+9c)^3}.
+\]
+The normalized coefficient \(\alpha(c,Q)=\Phi_c(Q)/Q^2\) satisfies
+\(0<\alpha(c,Q)<1/3\) on the active branch and increases strictly with \(Q\).
+Its derivative is
+\[
+\partial_Q\alpha(c,Q)=
+\frac{48c(2Q-3c^2)^2}{Q^2(D-3c)(D+9c)^2}>0.
+\]
+The exact envelope is pointwise sharp; a trace-free symmetric strain matrix and a skew matrix realize equality.
+
+### Fixed-threshold lower bound: do not change the threshold
+
+The averaged enstrophy/layer-cake argument gives
+\[
+\overline{\int(\lambda-\tfrac14)_+^2|\Omega|^2}
+\ge\frac{\nu^2A^2}{B},
+\quad
+A=\overline{\|\nabla\Omega\|_2^2},\quad
+B=\overline{\|\Omega\|_2^2}.
+\]
+The auxiliary endpoint \(M\ge1/4\) used in the layer-cake integration is **not** the threshold in the second moment. This positive lower bound is established at the fixed threshold \(c=1/4\). Combine it only with the pointwise upper bound at \(c=1/4\), unless a separate lower bound at another threshold is independently proved.
+
+If a candidate profile has a rigorously certified global cap
+\(Q=|\nabla W|_F^2\le Q_*\), then
+\[
+\frac{\nu^2A^2}{B}
+\le C_S^3\,\alpha(\tfrac14,Q_*)X_*Y_*^3,
+\quad
+C_S=\frac{2^{2/3}}{\sqrt3\pi^{2/3}}.
+\]
+Define \(\rho=\nu^2A^2/(B C_S^3X_*Y_*^3)\). If \(\rho\ge1/3\), no finite cap can satisfy this necessary inequality. For \(0<\rho<1/3\), the minimum required \(Q_*\) is the unique root of \(\alpha(1/4,Q_*)=\rho\). Near \(\rho=1/3\),
+\[
+Q_{\min}\sim\frac{4c^2}{3(1/3-\rho)^2}.
+\]
+
+A pure-Python exact-rational root bracket now uses integer square-root dyadic enclosures and Fraction arithmetic. It certifies only this scalar necessary-condition inversion, not the profile certificate or PDE solution.
+
+### Certificate-verifier status
+
+At verifier revision 6a7d031790627cfe888615526d04f6445b752c85, the interval-constructor collapse bug was fixed and non-point arithmetic tests were added. Remaining audit concerns are binary64 conversion in interval equality, Python min/max endpoint ordering in interval multiplication, incomplete proof-field coverage, and the absence of the actual certificate bytes. No certificate claim may be marked verified until the exact manifest, hashes, serialization, interval verifier, and every Appendix B obligation are independently reproduced.
+
+### Moana/X24 deployment gate
+
+Do not dispatch work merely because a host is online. Current observed topology does not provide four admitted x24 compute workers: only two m8gd.24xlarge hosts were positively identified online; a third candidate is r8gd.16xlarge and a fourth x24 spare was not identified. Worker services and the documented shared tracker mount were absent on inspected hosts. The Moana role map is non-interchangeable: x24-original control-plane-only, x24-01 diagnostic-only, x24-02 conditional compute candidate, x24-i8g repository-observation-only. Preserve signed snapshots, leases, resource caps, and the manual-review admission gate. Do not weaken roles or invent a VPC-only transfer route.
+
+A staged v91 role snapshot failed an import-coverage check because observation-only roles were omitted from the roster partition. A v92 role-pinning update was observed in progress on another worktree; validate the exact committed revision and full tests before deployment. No Moana sync or subagent dispatch was completed in the 5 December session.
+
+### Next decisive research tasks
+
+1. Obtain the Alpöge–Buckmaster numerical certificate, exact file manifest, hashes, and interval scripts.
+2. Reproduce the self-similar profile residual, pressure recovery, periodic conditions, decay, and all interval bounds independently.
+3. Reconcile the written proof, Lean theorem statements, certificate schema, and verifier field coverage line by line.
+4. Run the new rational gradient-cap inversion against actual validated profile bounds once those data are released.
+5. Keep the unforced \(f=0\) problem separate from forced constructions, rough-data weak nonuniqueness, Euler, and modified equations.
+
+## Execution and publication protocol update
+
+Continue in the authorized chat-connected Remote Desktop Commander environment; do not request a Work-mode handoff for this research. Before compute, inspect CPU/load, disk, processes, network route, and worker admission. Use Kukulu/Moana only through their documented coordinator and signed admission path. If Python reaches sustained CPU saturation, profile first and port only a stable hot loop to Zig; do not introduce speculative assembly or runtime kernel swapping before a tested performance need exists. When the user explicitly authorizes pushing and merging, create small reviewable branches, run targeted tests, verify mergeability, and record the merge commit. Never claim a push, merge, sync, or dispatch until its success is confirmed.
