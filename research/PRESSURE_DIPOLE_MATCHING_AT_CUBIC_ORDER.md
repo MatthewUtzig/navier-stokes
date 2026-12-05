@@ -138,7 +138,15 @@ c_2(\lambda)=2\pi\left(2\nu\lambda^2-\frac{\lambda^3}{14}\right)
 \]
 Thus the coefficient can also be negative for an odd leading field with zero pressure dipole (for example, \(\lambda>28\nu\)).
 
-This also gives a symmetry test. If the profile is equivariant under an orthogonal rotation \(R\), then \(b=Rb\). For a nontrivial axial rotation, the pressure dipole must lie on its fixed axis; if \(R\) has no nonzero fixed vector, \(b=0\).
+This also gives quantitative and symmetry tests. By Cauchy–Schwarz,
+\[
+|b|\le\frac1{4\pi}\int_{\mathbb S^2}
+\left(2|A_r||A_T|+|A|^2\right)d\theta
+\le\frac1{2\pi}\int_{\mathbb S^2}|A|^2\,d\theta.
+\]
+Thus the global \(l=1\) pressure mode is bounded directly by the angular \(L^2\) energy of the leading velocity, which is useful when constructing interval enclosures.
+
+If the profile is equivariant under an orthogonal rotation \(R\), then \(b=Rb\). For a nontrivial axial rotation, the pressure dipole must lie on its fixed axis; if \(R\) has no nonzero fixed vector, \(b=0\). If \(A\) is odd as an ambient vector field, \(A(-\theta)=-A(\theta)\), then \(A_r\) is even and \(A_T\) is odd, so the integrand in the dipole formula is odd and \(b=0\).
 
 The monopole pressure coefficient vanishes as well: \(S_W\) is integrable and
 \(\int_{\mathbb R^3}S_W=\lim_{R\to\infty}\int_{|y|=R}N_W\cdot\theta\,dS=0\)

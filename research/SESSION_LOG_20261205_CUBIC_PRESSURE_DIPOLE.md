@@ -24,3 +24,6 @@ This gives a finite-cutoff estimator \(R[4\nu D-\int_0^R(m-m_\infty)\,dr]\to2c_2
 
 
 A second exact angular example uses \(A_r=P_2(z)\), \(A_T=(z/2)(e_3-z\theta)\). It is odd under inversion, has \(b=0\), and gives \(c_2(\lambda)=(\pi/7)\lambda^2(28\nu-\lambda)\). Thus sign-indefiniteness persists even with zero pressure dipole and odd parity. The checker verifies this example in the normalized \(\nu=1\) case.
+
+
+The dipole formula also yields the simple enclosure \(|b|\le(2\pi)^{-1}\int_{\mathbb S^2}|A|^2\,d\theta\). The note records the odd-parity vanishing condition and the checker tests the bound on the mixed-mode example.

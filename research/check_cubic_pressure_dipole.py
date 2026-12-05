@@ -79,6 +79,9 @@ def mixed_mode_pressure_dipole() -> None:
         add(scale(mul(mul(f, h), one_minus_z2), F(2)), mul(z, mass))
     )
     assert b_from_boundary == b_from_A == F(-1, 3)
+    angular_energy = integ(mass)
+    assert angular_energy == F(22, 15)
+    assert abs(b_from_A) <= angular_energy
 
     # B_theta=g*d_theta(g), g=-H*sin(theta), so
     # div_S B_T = d_z[H(1-z^2)(H'(1-z^2)-Hz)].
@@ -148,6 +151,7 @@ def mixed_mode_pressure_dipole() -> None:
     print("mixed-mode divergence-free condition: PASS")
     print("automatic l=1 pressure compatibility: PASS")
     print("global pressure dipole matching: PASS (b_z=-1/3)")
+    print("angular-energy dipole bound: PASS")
     print("mixed-mode angular pressure equation: PASS")
     print("mixed-mode c2 sign change: PASS (lambda=1 positive, lambda=7 negative)")
 
