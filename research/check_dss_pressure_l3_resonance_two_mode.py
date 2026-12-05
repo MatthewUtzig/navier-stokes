@@ -8,6 +8,11 @@ Only fractions.Fraction is used.
 from fractions import Fraction as F
 
 
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
 def trim(p):
     return {k: v for k, v in p.items() if v}
 
@@ -77,7 +82,7 @@ def check_case(a1, a2, nu, beta):
     # A=a1*P1+a2*P2; B=-a1/2-a2*c/2. Check div(a)=0.
     A = add({1: a1}, scale(LEGENDRE[2], a2))
     B = add({0: -a1 / 2}, {1: -a2 / 2})
-    assert add(A, scale(deriv(one_minus_c2_times(B)), F(-1))) == {}
+    require(add(A, scale(deriv(one_minus_c2_times(B)), F(-1))) == {}, "leading tail is not divergence-free")
 
     # Leading convection: r^-3 (N0r*er + sin(theta)*H0*etheta).
     N0r = scale(mul(A, A), F(-1))
@@ -104,10 +109,9 @@ def check_case(a1, a2, nu, beta):
         3: 3 * a1 * a2,
         4: F(48, 35) * a2**2,
     }
-    assert source_coefficients == expected_source, (
-        source_coefficients,
-        expected_source,
-        S0,
+    require(
+        source_coefficients == expected_source,
+        (source_coefficients, expected_source, S0),
     )
 
     # Q solves -2Q-Delta_S Q=S0; beta*P1 is the decaying harmonic dipole.
@@ -123,7 +127,7 @@ def check_case(a1, a2, nu, beta):
         scale(Q, F(-2)),
         scale(sphere_laplace(Q), F(-1)),
     )
-    assert pressure_lhs == S0, (pressure_lhs, S0)
+    require(pressure_lhs == S0, (pressure_lhs, S0))
 
     # Vector Laplacian coefficients for the two poloidal modes.
     delta_ar = add(
@@ -138,7 +142,7 @@ def check_case(a1, a2, nu, beta):
             F(-1),
         ),
     )
-    assert div_delta == {}, div_delta
+    require(div_delta == {}, div_delta)
 
     # C=-nu*Delta(a)+(a.grad)a+grad(q0)=r^-3(Cr*er+s*G*etheta).
     Cr = add(
@@ -153,7 +157,7 @@ def check_case(a1, a2, nu, beta):
         scale(Cr, F(-1)),
         scale(deriv(one_minus_c2_times(G)), F(-1)),
     )
-    assert div_C == {}, div_C
+    require(div_C == {}, div_C)
 
     # Cross-interaction (a.grad)C+(C.grad)a=r^-5(Br*er+s*H*etheta).
     Br = scale(mul(A, Cr), F(-4))
@@ -188,7 +192,7 @@ def check_case(a1, a2, nu, beta):
         - 1296 * a1 * a2 * nu
         + 180 * a2 * beta
     ) / 30
-    assert g3 == expected_g3, (g3, expected_g3, G1)
+    require(g3 == expected_g3, (g3, expected_g3, G1))
     return g3
 
 
@@ -204,25 +208,25 @@ def main():
         (0, 2, 3, F(1, 4)),
     )
     values = [check_case(*sample) for sample in samples]
-    assert len(values) == len(samples)
+    require(len(values) == len(samples), "sample count mismatch")
 
     # The pure l=1 result is independent of the harmonic pressure dipole.
     for a1 in (F(1, 2), F(1), F(-3, 2)):
         for nu in (F(1, 3), F(1), F(7, 4)):
             for beta in (F(-2), F(0), F(5, 3)):
-                assert check_case(a1, 0, nu, beta) == -F(93, 10) * a1**3
+                require(check_case(a1, 0, nu, beta) == -F(93, 10) * a1**3, "pure l=1 regression failed")
 
     # Pure l=2 with beta=0 has no l=3 resonance at this order.
     for a2 in (F(1, 2), F(1), F(-2)):
-        assert check_case(0, a2, F(3, 2), 0) == 0
+        require(check_case(0, a2, F(3, 2), 0) == 0, "pure l=2 regression failed")
 
     # Exact mixed-mode cancellation example.
-    assert check_case(1, 1, F(293, 648), 0) == 0
+    require(check_case(1, 1, F(293, 648), 0) == 0, "mixed cancellation regression failed")
 
     # For beta=0 and a1=nu, the cancellation quadratic has two positive roots.
     discriminant = 1296**2 - 4 * 307 * 279
-    assert discriminant == 1_337_004 and 0 < discriminant < 1296**2
-    assert 1296 > 0 and 279 > 0 and 307 > 0
+    require(discriminant == 1_337_004 and 0 < discriminant < 1296**2, "cancellation discriminant check failed")
+    require(1296 > 0 and 279 > 0 and 307 > 0, "quadratic coefficients must be positive")
 
     print(
         "PASS: exact Fraction two-mode pressure-resonance audit "

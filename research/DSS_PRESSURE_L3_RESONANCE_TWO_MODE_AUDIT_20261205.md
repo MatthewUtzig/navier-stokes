@@ -1,6 +1,6 @@
 # Two-mode axisymmetric pressure resonance audit
 
-**Date:** 2026-12-05  
+**Date:** 2026-12-05
 **Classification:** exact formal-asymptotic coefficient calculation with rational regression; not a profile certificate or blow-up result.
 
 ## 1. Main finding
@@ -145,6 +145,32 @@ G=\nu(a_1+3a_2c)+H_0-Q'.
 \]
 The harmonic dipole contributes \(C_{r,h}=-2\beta c\) and \(G_h=-\beta\). Direct substitution verifies \(\nabla\cdot C=0\).
 
+The coefficient \(C\) is fixed by the backward similarity-profile equation, not by a steady physical-space expansion. With
+\[
+\partial_s W+\frac12(y\cdot\nabla)W+\frac12W+(W\cdot\nabla)W
+=-\nabla P+\nu\Delta W,
+\]
+the dilation operator \(\frac12(y\cdot\nabla+1)\) acts on a homogeneous \(r^{-k}\) term by the scalar \((1-k)/2\). It vanishes on \(a r^{-1}\), equals \(-1\) on \(C r^{-3}\), and equals \(-2\) on the next coefficient \(D r^{-5}\). Thus the \(r^{-3}\) equation is
+\[
+-C+(a\cdot\nabla)a+\nabla q_0-\nu\Delta a=0,
+\]
+which gives (10).
+
+For the stationary formal expansion
+\[
+W=a r^{-1}+C r^{-3}+D r^{-5}+\cdots,\qquad
+P=q_0 r^{-2}+q_1 r^{-4}+\cdots,
+\]
+the \(r^{-5}\) equation is
+\[
+-2D+(a\cdot\nabla)C+(C\cdot\nabla)a+\nabla q_1-\nu\Delta C=0.
+\]
+Because \(D\) and \(C\) are divergence-free, taking divergence yields
+\[
+-\Delta q_1=\nabla\cdot\big((a\cdot\nabla)C+(C\cdot\nabla)a\big).
+\]
+This explains why the cross-interaction in Section 5 determines the next pressure source without requiring the explicit coefficient \(D\). A similarity-time-dependent leading coefficient adds \(\partial_s a\) and \(\partial_s C\) terms at their respective orders; those terms are excluded by the stationary-coefficient hypothesis here.
+
 ## 5. Cross-interaction and resonant projection
 
 The next quadratic cross-interaction is
@@ -224,3 +250,14 @@ This calculation therefore narrows, rather than closes, the pressure-resonance q
 The calculation is conditional on the stationary two-mode outer ansatz and the stated pressure expansion. It does not establish that the Alpöge–Buckmaster profile has this form, determine its coefficients, prove that a logarithmic correction is absent at all orders, or construct a Navier–Stokes solution. It is an exact formal-asymptotic compatibility test.
 
 **Reproducibility:** run **python3 -B research/check_dss_pressure_l3_resonance_two_mode.py** from the repository root. The checker uses only the Python standard library and exact rational coefficients.
+
+
+## 9. Independent cylindrical-coordinate regression
+
+A second checker, check_dss_pressure_l3_resonance_cylindrical.py, reconstructs the first velocity correction's vector Laplacian from the cylindrical component operators and independently computes the quadratic cross-interaction using direct (rho,z) directional derivatives. It then transforms the result back to spherical components and compares the radial and tangential polynomials with (11).
+
+The checker uses exact fractions.Fraction arithmetic and tests 226 deterministic rational parameter choices, including signed l=1 and l=2 amplitudes, positive viscosities, and nonzero harmonic pressure dipoles. It verifies agreement of the cylindrical and spherical vector-Laplacian/cross-interaction coefficients and recovers the stated P3 resonance polynomial in every case.
+
+This is an independent coordinate-level algebra regression, not a symbolic proof for all parameter values, not a profile certificate, and not a blow-up result. Run it with:
+
+    python3 -B research/check_dss_pressure_l3_resonance_cylindrical.py
