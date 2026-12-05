@@ -1,36 +1,58 @@
-# Self-similar profile \(L^2\) nondegeneracy: closure update
+# Self-similar profile \(L^2\) nondegeneracy: quantitative closure
 
 **Date:** 2026-12-05  
-**Status:** the local \(L^2\)-tracking-to-breakdown implication is now proved; the construction-specific tracking estimate remains to be audited.
+**Status:** quantitative profile lower bound proved under the stated uniform vorticity-tail estimate; construction-specific tracking remains to be audited.
 
-## 1. Profile nondegeneracy
+## 1. Quantitative profile-gradient mass from enstrophy
 
-For a smooth, nonzero, spatially decaying DSS profile, \(\nabla W\) cannot vanish identically. If
+Let
 \[
-W(s+S,y)=QW(s,Q^{-1}y)
+B=\frac1S\int_0^S\int_{\mathbb R^3}|\omega(s,y)|^2\,dy\,ds>0.
 \]
-with \(Q\) orthogonal, the Frobenius norm of the gradient is preserved. On a rotation-invariant ball \(K=B_R(0)\), a phase \(s_0\) with nonzero gradient therefore gives
-\[
-\|\nabla W(s_0+nS)\|_{L^2(K)}
-=\|\nabla W(s_0)\|_{L^2(K)}
-=:c_W>0.
-\]
+For a nonzero divergence-free profile decaying at infinity, \(B>0\); otherwise \(\omega=0\), \(\Delta W=0\), and harmonic decay forces \(W=0\).
 
-## 2. The previous \(L^\infty\) requirement was too strong
+DSS periodicity up to orthogonal rotation makes \(f(s)=\|\omega(s)\|_2^2\) continuous and \(S\)-periodic. Thus some phase \(s_0\) has \(f(s_0)\ge B\).
 
-The pointwise tracking lemma used \(L^\infty\) control to obtain pointwise gradient blow-up. That is sufficient, but it is not necessary to rule out a smooth extension. The local \(L^p\)-tracking criterion in LP_TRACKING_TO_SMOOTH_BREAKDOWN.md shows that it is enough to have
+If the certificate supplies
 \[
-\limsup_{n\to\infty}\|\nabla E(s_0+nS)\|_{L^2(K)}<c_W.
+|\omega(s,y)|\le C_\omega(1+|y|)^{-2},
 \]
-The reverse triangle inequality then supplies a positive local \(L^2\) lower bound for the rescaled exact solution. Under the physical similarity scaling,
+then
+\[
+\int_{|y|>R}|\omega(s_0,y)|^2dy
+\le4\pi C_\omega^2\left(
+\frac1{1+R}-\frac1{(1+R)^2}+\frac1{3(1+R)^3}
+\right).
+\]
+The parenthesized factor is at most \((1+R)^{-1}\). Hence any
+\[
+R\ge\max\{0,8\pi C_\omega^2/B-1\}
+\]
+makes the tail at most \(B/2\), and so
+\[
+\int_{B_R}|\omega(s_0,y)|^2dy\ge B/2.
+\]
+Since \(|\nabla W|_F^2\ge|\omega|^2/2\),
+\[
+\|\nabla W(s_0)\|_{L^2(B_R)}\ge\sqrt B/2.
+\]
+The orthogonal DSS rotation preserves this norm on \(B_R\), so the same lower bound holds at every \(s_n=s_0+nS\).
+
+## 2. Corrected tracking threshold
+
+The previous closure audit correctly observed that \(L^2\) profile nondegeneracy alone does not imply pointwise gradient blow-up. However, pointwise blow-up is not required to rule out a smooth extension. The local \(L^p\) criterion in LP_TRACKING_TO_SMOOTH_BREAKDOWN.md shows that it suffices to have
+\[
+\limsup_{n\to\infty}\|\nabla E(s_n)\|_{L^2(B_R)}<\sqrt B/2.
+\]
+Then for some \(c>0\),
 \[
 \|\nabla_xu(t_n)\|_{L^2(B_{R\sqrt{\tau_n}})}
 \ge c\,\tau_n^{-1/4}\to\infty.
 \]
-This contradicts smooth continuation and gives the claimed \(L^2\)-gradient blow-up rate. No \(C^1\) tracking, pointwise lower bound, or global \(L^2\) norm for the rescaled exact solution is needed.
+A decaying \(H^1\) tracking error is sufficient; a uniform error bound strictly below \(\sqrt B/2\) is also sufficient.
 
-## 3. Remaining construction-specific obligation
+## 3. Remaining application-specific obligation
 
-The profile nondegeneracy is automatic for a nonzero smooth decaying DSS profile. The remaining task is to check the Alpöge–Buckmaster perturbation theorem and its exact function-space norms: does it guarantee a local gradient \(L^2\) tracking error strictly smaller than \(c_W\) along the DSS phase sequence? Convergence of that error to zero is sufficient, but a uniform strict smallness bound also works.
+The vorticity-tail constant \(C_\omega\), the period enstrophy \(B\), and the resulting radius \(R\) must come from a validated profile certificate, not a sampled grid. The Alpöge–Buckmaster perturbation theorem must then be checked for a local gradient \(L^2(B_R)\) tracking error below \(\sqrt B/2\). Until that exact estimate and the numerical certificate are independently verified, this remains a conditional proof bridge rather than a verified blow-up construction.
 
-Do not claim the unforced blow-up construction is independently verified until this estimate, the profile certificate, and the other localization/tracking hypotheses have been checked against the actual paper and data.
+The rational tail-integral regression is check_enstrophy_tail_radius.py.

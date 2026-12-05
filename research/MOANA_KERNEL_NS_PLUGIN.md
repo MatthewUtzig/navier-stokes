@@ -81,7 +81,9 @@ A future Zig runtime may load versioned, signed plugin artifacts through a narro
 
 Use LP_TRACKING_TO_SMOOTH_BREAKDOWN.md to audit the exact perturbation theorem in the unforced blow-up construction. The key inputs are a repeated DSS profile-gradient norm \(c_W>0\) on a rotation-invariant compact ball and a tracking-error bound \(e_E<c_W\) in local \(L^p\). The \(p=2\) output is a physical gradient lower bound \(c\tau^{-1/4}\) on a shrinking ball.
 
-The plugin must not infer this tracking bound from a uniform \(H^1\) bound unless the bound is quantitatively smaller than \(c_W\). A decaying \(H^1\) error is sufficient. The output must quote the exact paper theorem, norm, domain, constants, time sequence, and dependence on the numerical profile certificate. The exact-rational regression checks scaling exponents only; it does not verify the PDE perturbation estimate.
+The profile norm can be lower-bounded quantitatively from the period-averaged enstrophy \(B\) and a certified uniform vorticity tail \(|\omega|\le C_\omega(1+|y|)^{-2}\): choose \(R\ge\max\{0,8\pi C_\omega^2/B-1\}\), giving \(c_W=\|\nabla W(s_0)\|_{L^2(B_R)}\ge\sqrt B/2\). The tracking gate is therefore \(\limsup\|\nabla E(s_n)\|_{L^2(B_R)}<\sqrt B/2\).
+
+The plugin must not infer this tracking bound from a uniform \(H^1\) bound unless the bound is quantitatively smaller than \(c_W\). A decaying \(H^1\) error is sufficient. The output must quote the exact paper theorem, norm, domain, constants, time sequence, and dependence on the numerical profile certificate. The exact-rational regressions check the scaling and tail algebra only; they do not verify the PDE perturbation estimate.
 
 ## 9. Current readiness
 

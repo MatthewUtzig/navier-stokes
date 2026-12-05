@@ -125,4 +125,6 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 - `research/SESSION_CONTINUATION_20261205_SHIFTED_ENVELOPE.md` records the NS-U03 derivation, validation commands, fleet admission status, and next certificate obligations.
 >>>>>>> 7ef7c78 (research: add shifted strain-vorticity envelope and cap closure)
 
-- `research/LP_TRACKING_TO_SMOOTH_BREAKDOWN.md` proves a local Lp tracking criterion for loss of smooth continuation, including the energy-space p=2 lower bound `||grad u||_2 >= c (T-t)^(-1/4)` on shrinking balls. The application-specific perturbation estimate still requires verification.
+- `research/LP_TRACKING_TO_SMOOTH_BREAKDOWN.md` proves a local Lp tracking criterion for loss of smooth continuation, including the energy-space p=2 lower bound `||grad u||_2 >= c (T-t)^(-1/4)` on shrinking balls. It also derives the quantitative profile-gradient lower bound `c_W >= sqrt(B)/2` from period enstrophy and a certified vorticity tail. The application-specific perturbation estimate still requires verification.
+- `research/check_enstrophy_tail_radius.py` verifies the exact radial tail antiderivative and explicit half-tail radius used to obtain the `sqrt(B)/2` profile-gradient lower bound.
+- `research/SESSION_CONTINUATION_20261205_ENSTROPHY_LOCAL_L2.md` records the quantitative enstrophy-to-local-gradient threshold and the remaining construction-specific tracking obligation.

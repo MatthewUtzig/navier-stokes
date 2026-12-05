@@ -70,4 +70,6 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 - [Session continuation — shifted envelope](SESSION_CONTINUATION_20261205_SHIFTED_ENVELOPE.md) — records the exact shifted-envelope and cap-corollary improvements, regression results, and Moana/VPC admission blockers.
 >>>>>>> 7ef7c78 (research: add shifted strain-vorticity envelope and cap closure)
 
-- [Local Lp tracking to smooth breakdown](LP_TRACKING_TO_SMOOTH_BREAKDOWN.md) — proves that local gradient Lp tracking below a nonzero DSS profile norm rules out smooth continuation; p=2 yields the tau^(-1/4) lower bound.
+- [Local Lp tracking to smooth breakdown](LP_TRACKING_TO_SMOOTH_BREAKDOWN.md) — proves that local gradient Lp tracking below a nonzero DSS profile norm rules out smooth continuation; p=2 yields the tau^(-1/4) lower bound, with a quantitative c_W >= sqrt(B)/2 from certified period enstrophy and vorticity-tail bounds.
+- [Enstrophy-to-local-gradient nondegeneracy](SELF_SIMILAR_PROFILE_L2_NONDEGENERACY_CLOSURE.md) — derives the explicit (c_W\ge\sqrt B/2) tracking threshold and a certified tail radius from period-averaged enstrophy.
+- [Session continuation — enstrophy/local L2 threshold](SESSION_CONTINUATION_20261205_ENSTROPHY_LOCAL_L2.md) — records the quantitative profile nondegeneracy constant, tail radius, validation, and remaining perturbation-theorem obligation.

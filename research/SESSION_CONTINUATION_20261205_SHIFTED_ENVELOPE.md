@@ -3,7 +3,7 @@
 **Date:** 2026-12-05  
 **Worktree:** research/shifted-strain-vorticity-envelope-20261205 (based on the joint-strain-vorticity closure branch at bd3d021)  
 **Base commit at start:** bd3d021  
-**Status:** merged into main via PR #167; the follow-on NS-U04 local Lp tracking proof bridge is now being developed on a separate branch.
+**Status:** NS-U03 merged via PR #167 and the NS-U04 local Lp tracking proof bridge merged via PR #168. The quantitative enstrophy-to-local-L2 nondegeneracy extension is now being developed on a separate branch.
 
 ## 1. Mathematical improvements
 
