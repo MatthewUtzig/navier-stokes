@@ -284,3 +284,8 @@ Run the regression with:
 ## Explicit onset for the DSS physical L3 lower bound
 - [Explicit onset index for the DSS-to-physical L3 lower bound](DSS_EXPLICIT_L3_ONSET_INDEX_20261205.md) replaces the qualitative “sufficiently large n” stability comparison with a monotone exact-rational cubic inequality and a minimal integer onset search.
 - Exact-rational onset checker: `check_dss_explicit_l3_onset_index.py`.
+
+
+## Pointwise logarithmic L3 blow-up sequence
+- [Pointwise sequence extraction from the DSS physical L3 phase-set bound](DSS_POINTWISE_L3_LOG_SEQUENCE_20261205.md) selects one physical time from each positive-measure geometric window and obtains an explicit logarithmic lower bound on the cube of the critical L3 norm.
+- Exact-rational sequence checker: `check_dss_pointwise_l3_log_sequence.py`.
