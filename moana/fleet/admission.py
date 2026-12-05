@@ -12,6 +12,7 @@ from collections import Counter
 import ipaddress
 import json
 import math
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -25,6 +26,43 @@ RFC1918 = (
 
 def _nonempty(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
+
+
+def _full_commit_sha(value: Any) -> bool:
+    # This repository uses SHA-1 Git object IDs. Reject null and abbreviated
+    # IDs, even if the same self-reported abbreviation appears on every node.
+    return (
+        isinstance(value, str)
+        and re.fullmatch(r"[0-9a-f]{40}", value) is not None
+        and value != "0" * 40
+    )
+
+
+def _task_branch(value: Any) -> bool:
+    """Conservative short Git branch syntax, excluding integration refs."""
+    if not _nonempty(value) or value == "@" or value.startswith("-"):
+        return False
+    if ".." in value or "@{" in value or value.endswith("."):
+        return False
+    if any(ord(c) < 33 or ord(c) == 127 or c in "~^:?*[\\" for c in value):
+        return False
+    parts = value.split("/")
+    if any(not part or part.startswith(".") or part.endswith(".lock") for part in parts):
+        return False
+    # Main, master, HEAD and fully qualified ref aliases are not worker refs.
+    return parts[0].casefold() not in {"main", "master", "head", "refs"}
+
+
+def _branch_conflicts(workers: list[dict[str, Any]]) -> set[str]:
+    # Include all valid claims, including offline/otherwise denied workers.
+    # Exact duplication and ancestor/descendant ref names cannot coexist.
+    branches = [w["branch"] for w in workers if _task_branch(w.get("branch"))]
+    conflicts: set[str] = set()
+    for i, left in enumerate(branches):
+        for right in branches[i + 1:]:
+            if left == right or left.startswith(right + "/") or right.startswith(left + "/"):
+                conflicts.update((left, right))
+    return conflicts
 
 
 def _percent(value: Any) -> bool:
@@ -79,6 +117,8 @@ def _hub_reasons(hub: dict[str, Any], policy: dict[str, Any]) -> list[str]:
         reasons.append("hub_workspace_not_clean")
     if not _nonempty(hub.get("git_main_sha")):
         reasons.append("hub_git_main_sha_missing")
+    elif not _full_commit_sha(hub.get("git_main_sha")):
+        reasons.append("hub_git_main_sha_invalid")
     return reasons
 
 
@@ -120,6 +160,8 @@ def _worker_reasons(
         reasons.append("worker_workspace_not_clean")
     if not _nonempty(worker.get("branch")):
         reasons.append("worker_branch_missing")
+    elif not _task_branch(worker.get("branch")):
+        reasons.append("worker_branch_invalid_or_reserved")
     if policy.get("require_git_base_match", True):
         if worker.get("git_base_sha") != hub.get("git_main_sha"):
             reasons.append("worker_git_base_mismatch")
@@ -200,6 +242,7 @@ def evaluate_manifest(manifest: dict[str, Any], minimum_workers: int = 1) -> dic
     nodes = [hub, *workers]
     device_counts = Counter(node["device_id"] for node in nodes if _nonempty(node.get("device_id")))
     private_ip_counts = Counter(node["private_ip"] for node in nodes if _private_vpc_ipv4(node.get("private_ip")))
+    conflicting_branches = _branch_conflicts(workers)
     for worker in workers:
         slot = str(worker["slot"])
         reasons = list(hub_reasons)
@@ -211,6 +254,8 @@ def evaluate_manifest(manifest: dict[str, Any], minimum_workers: int = 1) -> dic
             private_ip = worker.get("private_ip")
             if _private_vpc_ipv4(private_ip) and private_ip_counts[private_ip] > 1:
                 reasons.append("worker_private_ip_duplicate")
+            if _task_branch(worker.get("branch")) and worker["branch"] in conflicting_branches:
+                reasons.append("worker_branch_conflict")
         else:
             reasons.append("hub_not_admitted")
         if reasons:

@@ -77,3 +77,16 @@ The example manifest is deliberately unconfigured. No private IP, VPC ID, device
 ## Strict policy schema
 
 The admission validator rejects booleans, strings, complex values, non-finite values, and fractional values where JSON integers are required. Resource percentages must be finite numeric values within the conservative configured caps; the worker concurrency limit remains exactly one, heartbeat TTL and task runtime are bounded, and private-VPC, same-VPC, clean-workspace, and pinned-Git-base requirements cannot be disabled by manifest flags. Public-IP fallback must be explicitly false. Missing or malformed policy fields raise a validation error before any worker can be admitted.
+
+## Git isolation preflight
+
+The hub base must be a full nonzero 40-character lowercase Git SHA-1 object ID.
+Workers must match that exact ID, not a matching abbreviated or fabricated-format
+placeholder. This is syntax/equality validation only; the trusted hub still
+verifies actual Git object identity. Output branches must be valid short branch
+names outside main/master/HEAD/refs. Exact duplicate branch claims and
+ancestor/descendant ref collisions (for example research/a and research/a/child)
+deny every claimant, including otherwise unhealthy or offline claimants.
+The entire roster is checked independently of input order. These checks prevent
+ambiguous task destinations at preflight; they do not establish task ownership,
+a fenced lease, a private route, or any authority to dispatch.
