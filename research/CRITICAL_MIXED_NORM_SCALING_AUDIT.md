@@ -39,7 +39,7 @@ For \(p>3\), the borderline is
 \]
 Thus the scale-invariant Serrin line is precisely the logarithmic-divergence threshold for a nonzero discretely self-similar profile with uniformly nondegenerate \(L^p\) norm. For \(p=3\), \(a_p=0\), so the profile produces a bounded \(L^\infty_tL^3_x\) norm rather than a time-power divergence. This is the endpoint relevant to the Escauriaza–Seregin–Šverák criterion. For \(p<3\), the similarity prefactor does not blow up in \(L^p\); no conclusion about other norms follows.
 
-The statement is conditional: if \(W(s)\notin L^p\), the calculation does not apply. In particular, a far-field decay of order \(|y|^{-1}\) is not in \(L^p(\mathbb R^3)\) for \(p\le3\). Do not silently use an \(L^p\) profile bound at or below this threshold.
+The statement is conditional: if \(W(s)\notin L^p\), the calculation does not apply. A two-sided far-field asymptotic comparable to \(|y|^{-1}\) is not in \(L^p(\mathbb R^3)\) for \(p\le3\), but the one-sided upper bound \(|W(s,y)|\le C(1+|y|)^{-1}\) alone does **not** imply non-integrability there: faster decay may still place \(W(s)\) in \(L^p\). The stated upper bound does imply tail integrability for \(p>3\). Do not infer membership or non-membership at or below the threshold without a matching lower bound or a sharper decay estimate.
 
 ## 3. Gradient and energy cross-checks
 
