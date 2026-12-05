@@ -47,3 +47,5 @@ cell-layer statements and to the library proofs that depend on them: the weight 
 $(|m|+\tfrac12)^2$ in place of $m^2+\tfrac14$, one constant of a cell may be zero, and the set of the harmonics
 of the model in a cell is restricted to those that do not vanish there. Appendix B of the paper states the
 conditions in this patched form. The patched package was not rebuilt when this repository was assembled.
+
+- `moana/moana/fleet_admission_gate.py` provides a fail-closed dispatch-boundary adapter that revalidates all four pinned runtime identities before each dispatch, then applies the selected worker's role, route, Kūkülü, CPU, memory, scratch, I/O-pressure, D-state, and (for builds) serial-MauiMake checks. `moana/moana/resource_probe.py` collects local Linux resource telemetry but does not assert external admission. Tests are in `moana/tests/`; production scheduler integration and authenticated evidence providers remain follow-up work. See `docs/MOANA_DISPATCH_ADMISSION_GATE.md`.
