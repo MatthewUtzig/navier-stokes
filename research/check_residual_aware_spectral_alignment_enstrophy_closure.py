@@ -47,6 +47,9 @@ def check_pointwise():
                 if gap > 0:
                     assert gap * gap <= 4 * E * (C + E)
             count += 1
+    # Sharpness: S=diag(2,0,-2), Omega=e2 saturates I <= C + D_-.
+    n2, T, D, C, I, Dm, E = point_terms((2, 0, -2), (0, 1, 0))
+    assert D > 0 and I == C + Dm
     return count
 
 

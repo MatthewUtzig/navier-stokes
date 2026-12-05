@@ -109,6 +109,8 @@ I(s)\le C(s)+D_-(s).
 \]
 Combining the lower and upper bounds proves the theorem and the residual-floor formulation.
 
+The coefficient \(-\lambda_3\) is sharp as a uniform trace-free spectral bound. For \(S=\operatorname{diag}(2,0,-2)\) and \(\Omega=e_2\), one has \(d=2\), \(|S\Omega|^2=0\), and \(\lambda_1^2|\Omega|^2=4=(-\lambda_3)d\). The older coefficient \(2\lambda_1\) would give the looser value 8 in this example.
+
 ## 3. Integrated and cap-free alternatives
 
 For any finite similarity-time interval \(J\), define
