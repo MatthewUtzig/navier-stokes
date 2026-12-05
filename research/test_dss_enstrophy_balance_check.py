@@ -44,6 +44,18 @@ class EnstrophyBalanceTests(unittest.TestCase):
         self.assertEqual(report["status"], "CERTIFIED_WITHIN_FLUX_BUDGET")
         self.assertEqual(report["residual"], "[0, 0]")
 
+    def test_interval_scalar_multiplication_is_exact_and_outward(self):
+        data = {
+            "schema": "dss-enstrophy-balance-real-v1",
+            "nu": "2",
+            "enstrophy": "[4, 8]",
+            "dissipation": "[1, 3]",
+            "stretching": "[4, 8]",
+            "cutoff_error_upper": "0",
+        }
+        report = verify_payload(data)
+        self.assertEqual(report["required_stretching"], "[3, 8]")
+
     def test_enstrophy_must_be_nonnegative(self):
         data = payload()
         data["enstrophy"] = "[-1, 2]"
