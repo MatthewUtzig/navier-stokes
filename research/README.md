@@ -167,3 +167,8 @@ Run the regression with:
 - [Finite-radius enclosure for the DSS critical-tail coefficient](FINITE_RADIUS_CRITICAL_TAIL_COEFFICIENT_ENCLOSURE_20261205.md)
 - Exact-rational checker: `check_finite_radius_critical_tail_coefficient_enclosure.py` (validates interval arithmetic only; it does not certify profile data or quadrature)
 - Example input: `examples/finite_radius_critical_tail_coefficient.example.json`
+
+
+## Explicit local-enstrophy radius
+- [Explicit DSS local-enstrophy radius](DSS_EXPLICIT_LOCAL_ENSTROPHY_RADIUS.md) turns a certified positive period-minimum enstrophy and uniform `|curl W| <= C r^-2` tail into an explicit integer ball radius and gradient lower bound.
+- `check_dss_explicit_local_enstrophy_radius.py` checks the rational radius, tail budget, and outward dyadic square-root bound. It does not validate the input profile bounds.
