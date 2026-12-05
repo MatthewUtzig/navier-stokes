@@ -16,6 +16,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Sequence
 
 
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
+_POLICY_SCHEMA_VERSION = "moana-admission-policy-v5"
 _EXPECTED_WORKERS = 4
 _ROSTER_FIELDS = (
     "role",
@@ -23,7 +24,9 @@ _ROSTER_FIELDS = (
     "instance_type",
     "architecture",
     "vpc_id",
+    "region",
     "availability_zone",
+    "availability_zone_id",
 )
 _MAX_PARALLEL_JOBS = 2
 _MAX_COORDINATOR_JOBS = 1
@@ -174,6 +177,11 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> Adm
     """Evaluate one normalized worker receipt. Missing evidence always fails closed."""
     if not isinstance(worker, Mapping) or not isinstance(policy, Mapping):
         return AdmissionDecision("unidentified", False, ("invalid_worker_or_policy_record",))
+    if policy.get("schema_version") != _POLICY_SCHEMA_VERSION:
+        worker_id = worker.get("worker_id")
+        if not isinstance(worker_id, str) or not worker_id.strip():
+            worker_id = "unidentified"
+        return AdmissionDecision(worker_id, False, ("unsupported_policy_schema",))
 
     reasons = []
     worker_id = worker.get("worker_id")
@@ -224,7 +232,7 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> Adm
         if not isinstance(instance_type, str) or not instance_type.endswith(required_instance_suffix):
             reasons.append("worker_instance_type_size_not_allowed")
 
-    for field in ("instance_id", "vpc_id", "availability_zone"):
+    for field in ("instance_id", "vpc_id", "region", "availability_zone", "availability_zone_id"):
         value = worker.get(field)
         if not isinstance(value, str) or not value.strip():
             reasons.append("missing_identity_field:" + field)
@@ -361,14 +369,25 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> Adm
     if policy.get("require_same_availability_zone") is not True:
         reasons.append("same_availability_zone_requirement_not_enabled")
     else:
-        coordinator_az = coordinator.get("availability_zone")
-        worker_az = worker.get("availability_zone")
-        if not isinstance(coordinator_az, str) or not coordinator_az.strip():
-            reasons.append("missing_coordinator_availability_zone")
-        elif not isinstance(worker_az, str) or not worker_az.strip():
-            reasons.append("missing_worker_availability_zone")
-        elif coordinator_az != worker_az:
-            reasons.append("cross_availability_zone_path_not_allowed")
+        # AZ names are account-relative. Compare AWS AZ IDs, and also require
+        # an exact region match, before admitting cross-VPC same-AZ traffic.
+        coordinator_region = coordinator.get("region")
+        worker_region = worker.get("region")
+        if not isinstance(coordinator_region, str) or not coordinator_region.strip():
+            reasons.append("missing_coordinator_region")
+        elif not isinstance(worker_region, str) or not worker_region.strip():
+            reasons.append("missing_worker_region")
+        elif coordinator_region != worker_region:
+            reasons.append("cross_region_path_not_allowed")
+
+        coordinator_az_id = coordinator.get("availability_zone_id")
+        worker_az_id = worker.get("availability_zone_id")
+        if not isinstance(coordinator_az_id, str) or not coordinator_az_id.strip():
+            reasons.append("missing_coordinator_availability_zone_id")
+        elif not isinstance(worker_az_id, str) or not worker_az_id.strip():
+            reasons.append("missing_worker_availability_zone_id")
+        elif coordinator_az_id != worker_az_id:
+            reasons.append("cross_availability_zone_id_not_allowed")
 
     metric_limits = (
         ("load1_per_vcpu", "max_load1_per_vcpu", "max"),
@@ -439,6 +458,8 @@ def plan_dispatch(
     """Plan at most two jobs, only after all four registered x24 workers pass."""
     if not isinstance(policy, Mapping):
         return _plan_result(False, "invalid_policy", [], [])
+    if policy.get("schema_version") != _POLICY_SCHEMA_VERSION:
+        return _plan_result(False, "unsupported_policy_schema", [], [])
 
     if policy.get("dispatch_enabled") is not True:
         return _plan_result(False, "dispatch_disabled", [], [])
@@ -448,7 +469,7 @@ def plan_dispatch(
     coordinator = policy.get("coordinator")
     if not isinstance(coordinator, Mapping) or coordinator.get("role") != "x48-coordinator":
         return _plan_result(False, "coordinator_role_not_verified", [], [])
-    for field in ("instance_id", "vpc_id", "availability_zone"):
+    for field in ("instance_id", "vpc_id", "region", "availability_zone", "availability_zone_id"):
         value = coordinator.get(field)
         if not isinstance(value, str) or not value.strip():
             return _plan_result(False, "coordinator_identity_incomplete", [], [])

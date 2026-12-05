@@ -1,5 +1,5 @@
 {
-  "schema_version": "moana-admission-policy-v4",
+  "schema_version": "moana-admission-policy-v5",
   "dispatch_enabled": false,
   "operator_approval": false,
   "required_worker_role": "x24-compute",
@@ -49,7 +49,9 @@
     "role": "x48-coordinator",
     "instance_id": "REPLACE_WITH_VERIFIED_X48_INSTANCE_ID",
     "vpc_id": "REPLACE_WITH_VERIFIED_X48_VPC_ID",
-    "availability_zone": "REPLACE_WITH_VERIFIED_X48_AZ",
+    "region": "REPLACE_WITH_VERIFIED_AWS_REGION",
+    "availability_zone": "REPLACE_WITH_VERIFIED_X48_AZ_NAME",
+    "availability_zone_id": "REPLACE_WITH_VERIFIED_X48_AZ_ID",
     "identity_attested": false,
     "identity_attestation_sha256": "",
     "telemetry_snapshot_sha256": "",

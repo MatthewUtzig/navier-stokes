@@ -16,7 +16,9 @@ TEST_ROSTER = {
         "instance_type": "i8g.24xlarge",
         "architecture": "aarch64",
         "vpc_id": "vpc-a",
+        "region": "us-east-2",
         "availability_zone": "us-east-2b",
+        "availability_zone_id": "use2-az2",
     }
     for index in range(1, 5)
 }
@@ -28,7 +30,9 @@ def make_coordinator(**overrides):
         "role": "x48-coordinator",
         "instance_id": "i-x48-coordinator",
         "vpc_id": "vpc-a",
+        "region": "us-east-2",
         "availability_zone": "us-east-2b",
+        "availability_zone_id": "use2-az2",
         "identity_attested": True,
         "identity_attestation_sha256": HASH_A,
         "telemetry_snapshot_sha256": HASH_C,
@@ -53,6 +57,7 @@ def make_coordinator(**overrides):
 
 def make_policy(**overrides):
     policy = {
+        "schema_version": "moana-admission-policy-v5",
         "dispatch_enabled": True,
         "operator_approval": True,
         "required_worker_role": "x24-compute",
@@ -408,13 +413,64 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(decision.admitted)
         self.assertIn("cross_vpc_transfer_cost_not_approved", decision.reasons)
 
-    def test_cross_availability_zone_is_rejected(self):
+    def test_cross_availability_zone_id_is_rejected(self):
         decision = evaluate_worker(
-            make_worker("x24-01", availability_zone="us-east-2a"),
+            make_worker("x24-01", availability_zone_id="use2-az1"),
             make_policy(),
         )
         self.assertFalse(decision.admitted)
-        self.assertIn("cross_availability_zone_path_not_allowed", decision.reasons)
+        self.assertIn("cross_availability_zone_id_not_allowed", decision.reasons)
+
+    def test_account_local_az_names_may_differ_when_az_id_matches(self):
+        roster = {worker_id: dict(entry) for worker_id, entry in TEST_ROSTER.items()}
+        roster["x24-01"]["availability_zone"] = "us-east-2a"
+        roster_hash = canonical_worker_roster_sha256(roster)
+        policy = make_policy(
+            worker_roster=roster,
+            worker_roster_sha256=roster_hash,
+        )
+        worker = make_worker(
+            "x24-01",
+            availability_zone="us-east-2a",
+            worker_roster_sha256=roster_hash,
+        )
+        decision = evaluate_worker(worker, policy)
+        self.assertTrue(decision.admitted)
+        self.assertEqual(decision.reasons, ())
+
+    def test_region_mismatch_is_rejected_even_when_az_id_matches(self):
+        roster = {worker_id: dict(entry) for worker_id, entry in TEST_ROSTER.items()}
+        roster["x24-01"]["region"] = "us-east-1"
+        roster_hash = canonical_worker_roster_sha256(roster)
+        policy = make_policy(
+            worker_roster=roster,
+            worker_roster_sha256=roster_hash,
+        )
+        worker = make_worker(
+            "x24-01",
+            region="us-east-1",
+            worker_roster_sha256=roster_hash,
+        )
+        decision = evaluate_worker(worker, policy)
+        self.assertFalse(decision.admitted)
+        self.assertIn("cross_region_path_not_allowed", decision.reasons)
+
+    def test_missing_az_id_fails_closed(self):
+        worker = make_worker("x24-01")
+        del worker["availability_zone_id"]
+        decision = evaluate_worker(worker, make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("missing_identity_field:availability_zone_id", decision.reasons)
+        self.assertIn("missing_worker_availability_zone_id", decision.reasons)
+
+    def test_old_policy_schema_fails_closed(self):
+        policy = make_policy(schema_version="moana-admission-policy-v4")
+        worker_decision = evaluate_worker(make_worker("x24-01"), policy)
+        self.assertFalse(worker_decision.admitted)
+        self.assertIn("unsupported_policy_schema", worker_decision.reasons)
+        dispatch = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(dispatch["dispatch_allowed"])
+        self.assertEqual(dispatch["reason"], "unsupported_policy_schema")
 
     def test_policy_cannot_disable_same_az_requirement(self):
         decision = evaluate_worker(
@@ -475,6 +531,13 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(result["dispatch_allowed"])
         self.assertEqual(result["reason"], "coordinator_identity_not_attested")
 
+    def test_coordinator_region_and_az_id_are_required(self):
+        policy = make_policy()
+        del policy["coordinator"]["availability_zone_id"]
+        result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "coordinator_identity_incomplete")
+
     def test_coordinator_io_pressure_blocks_dispatch(self):
         policy = make_policy()
         policy["coordinator"]["io_psi_some_avg10_pct"] = 8
@@ -486,6 +549,7 @@ class MoanaAdmissionTests(unittest.TestCase):
         policy_path = Path(__file__).with_name("moana-kernel-policy.example.json")
         with policy_path.open("r", encoding="utf-8") as handle:
             policy = json.load(handle)
+        self.assertEqual(policy["schema_version"], "moana-admission-policy-v5")
         self.assertFalse(policy["dispatch_enabled"])
         self.assertFalse(policy["operator_approval"])
         self.assertEqual(policy["required_worker_count"], 4)
@@ -496,6 +560,8 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertEqual(policy["allowed_cross_vpc_private_path_kinds"], ["vpc_peering", "transit_gateway"])
         self.assertEqual(set(policy["allowed_network_path_kinds"]), {"same_vpc", "vpc_peering", "transit_gateway"})
         self.assertTrue(policy["require_same_availability_zone"])
+        self.assertIn("region", policy["coordinator"])
+        self.assertIn("availability_zone_id", policy["coordinator"])
         self.assertFalse(policy["worker_roster_attested"])
         self.assertEqual(policy["worker_roster"], {})
         self.assertEqual(policy["worker_roster_sha256"], "")

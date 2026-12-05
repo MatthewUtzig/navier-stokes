@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import pathlib
 import shutil
 import socket
@@ -31,6 +32,61 @@ def aws_json(args: list[str], timeout: int = 30) -> tuple[Any | None, str | None
         return json.loads(run.stdout), None
     except json.JSONDecodeError:
         return None, "aws_invalid_json"
+
+
+def configured_region() -> str | None:
+    """Return the region used by the AWS CLI query, or None if unknown."""
+    # AWS_DEFAULT_REGION is the AWS CLI override; AWS_REGION is a fallback
+    # used by some SDK/container environments.
+    for key in ("AWS_DEFAULT_REGION", "AWS_REGION"):
+        value = os.environ.get(key)
+        if value and value.strip():
+            return value.strip()
+    if shutil.which("aws") is None:
+        return None
+    command = ["aws", "configure", "get", "region"]
+    profile = os.environ.get("AWS_PROFILE")
+    if profile and profile.strip():
+        command.extend(["--profile", profile.strip()])
+    try:
+        run = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+    except (subprocess.TimeoutExpired, OSError):
+        return None
+    value = run.stdout.strip()
+    return value if run.returncode == 0 and value else None
+
+
+def summarize_host_identity(
+    label: str,
+    item: dict[str, Any],
+    row: dict[str, Any],
+    query_region: str | None,
+) -> dict[str, Any]:
+    placement = row.get("Placement", {}) if isinstance(row, dict) else {}
+    if not isinstance(placement, dict):
+        placement = {}
+    state = row.get("State", {}) if isinstance(row, dict) else {}
+    if not isinstance(state, dict):
+        state = {}
+    return {
+        "label": label,
+        "inventory_instance_type": item.get("instance_type"),
+        "actual_instance_type": row.get("InstanceType") if row else None,
+        "state": state.get("Name") if row else "not_verified",
+        "region": row.get("Region") or item.get("region") or query_region,
+        "availability_zone": placement.get("AvailabilityZone") or item.get("availability_zone"),
+        "availability_zone_id": placement.get("AvailabilityZoneId") or item.get("availability_zone_id"),
+        "vpc_id_present": bool(row.get("VpcId") or item.get("vpc_id")),
+        "private_tcp22_from_hub": "hub" if label == "X48" else probe_tcp(
+            row.get("PrivateIpAddress") or item.get("private_ip")
+        ),
+    }
 
 
 def probe_tcp(host: str | None, port: int = 22, timeout: float = 2.0) -> str:
@@ -88,6 +144,7 @@ def main() -> int:
                     sg_set.add(str(value))
     sg_ids = sorted(sg_set)
 
+    query_region = configured_region()
     identity, identity_error = aws_json(["sts", "get-caller-identity"])
     instances, instances_error = aws_json(
         ["ec2", "describe-instances", "--instance-ids", *ids]
@@ -123,19 +180,7 @@ def main() -> int:
     for label, item in entries:
         instance_id = str(item.get("instance_id") or item.get("InstanceId") or item.get("instanceId") or item.get("id") or "")
         row = actual.get(instance_id, {})
-        private_ip = (
-            row.get("PrivateIpAddress")
-            or item.get("private_ip")
-        )
-        host_summaries.append({
-            "label": label,
-            "inventory_instance_type": item.get("instance_type"),
-            "actual_instance_type": row.get("InstanceType"),
-            "state": row.get("State", {}).get("Name") if row else "not_verified",
-            "availability_zone": row.get("Placement", {}).get("AvailabilityZone") if row else item.get("availability_zone"),
-            "vpc_id_present": bool(row.get("VpcId") or item.get("vpc_id")),
-            "private_tcp22_from_hub": "hub" if label == "X48" else probe_tcp(private_ip),
-        })
+        host_summaries.append(summarize_host_identity(label, item, row, query_region))
 
     vpc_summaries = []
     for vpc in vpcs:
