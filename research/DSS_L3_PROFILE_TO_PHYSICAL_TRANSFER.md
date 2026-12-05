@@ -1,7 +1,7 @@
 # Transfer of the DSS logarithmic L3 tail to the physical solution
 
-**Date:** 2026-12-05  
-**Status:** conditional transfer lemma; not a profile construction or a blow-up theorem.  
+**Date:** 2026-12-05
+**Status:** conditional transfer lemma; not a profile construction or a blow-up theorem.
 **Parent:** \`research/DSS_CRITICAL_L3_LOGARITHMIC_LOWER_BOUND.md\` and \`research/LOCAL_DSS_FULL_SERRIN_RAY.md\`.
 
 ## 1. Purpose
