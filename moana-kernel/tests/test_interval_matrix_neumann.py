@@ -220,5 +220,28 @@ class IntervalMatrixNeumannTests(unittest.TestCase):
         self.assertEqual(product.hi, Fraction(6))
 
 
+    def test_supplied_positive_weights_are_used(self):
+        cert = VERIFIER.example_certificate()
+        cert["weights"] = ["1", "2"]
+        report = VERIFIER.verify_certificate(cert)
+        self.assertTrue(report["weights_supplied"])
+        self.assertEqual(report["weight_vector"], ["1", "2"])
+        self.assertEqual(report["weight_condition_ratio"], "2")
+        self.assertEqual(report["right_weighted_residual_norm_inf_upper"], "1/125")
+        self.assertEqual(report["left_weighted_residual_norm_inf_upper"], "3/500")
+
+    def test_wrong_length_weights_are_rejected(self):
+        cert = VERIFIER.example_certificate()
+        cert["weights"] = ["1"]
+        with self.assertRaises(ValueError):
+            VERIFIER.verify_certificate(cert)
+
+    def test_nonpositive_weights_are_rejected(self):
+        cert = VERIFIER.example_certificate()
+        cert["weights"] = ["1", "0"]
+        with self.assertRaises(ValueError):
+            VERIFIER.verify_certificate(cert)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
