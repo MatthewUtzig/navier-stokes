@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "canonical_repository": "MatthewUtzig/navier-stokes",
+  "integration_branch": "main",
+  "tasks": [
+    {
+      "id": "NS-01",
+      "priority": "P0",
+      "title": "Obtain and verify Appendix B certificate artifact",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-02",
+      "priority": "P0",
+      "title": "Complete independent interval-verifier soundness and predicate coverage",
+      "status": "in_progress_review"
+    },
+    {
+      "id": "NS-03",
+      "priority": "P0",
+      "title": "Audit Lean theorem correspondence, axioms, and reproducibility",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-04",
+      "priority": "P0",
+      "title": "Construct or independently certify a nonzero exact DSS profile",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-05",
+      "priority": "P1",
+      "title": "Prove D19 nonlinear convergence and solvability",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-06",
+      "priority": "P0",
+      "title": "Certify Floquet spectrum and stable-manifold construction",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-07",
+      "priority": "P0",
+      "title": "Complete smooth finite-energy initial-data reconstruction",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-08",
+      "priority": "P0",
+      "title": "Close DSS zero-trace ESS exclusion with consistent time coordinate",
+      "status": "in_progress_review",
+      "pr": 491
+    },
+    {
+      "id": "NS-09",
+      "priority": "P1",
+      "title": "Close Q2 pressure and strain feedback on an actual PDE trajectory",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-10",
+      "priority": "P1",
+      "title": "Close Q4 localized vortex-compression feedback",
+      "status": "unclaimed"
+    },
+    {
+      "id": "NS-11",
+      "priority": "P1",
+      "title": "Close Q5 moving-core mass, pressure, and Riccati/Fisher feedback",
+      "status": "in_progress_model_side",
+      "notes": "Sharp anisotropic, affine-covariant, and covariance-ellipsoid localized moment floors staged; PDE feedback remains open."
+    },
+    {
+      "id": "NS-12",
+      "priority": "P0",
+      "title": "Reconcile Moana roles, route, leases, resource gates, and task manifests",
+      "status": "in_progress_review"
+    },
+    {
+      "id": "NS-13",
+      "priority": "P0",
+      "title": "Add exact rational interval semantics reference for certificate verifier audits",
+      "status": "staged_unpublished"
+    },
+    {
+      "id": "NS-14",
+      "priority": "P0",
+      "title": "Publish canonical master instructions, task ledger, and proof dependency graph",
+      "status": "staged_unpublished"
+    }
+  ],
+  "evidence_levels": [
+    "R0",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit"
+}

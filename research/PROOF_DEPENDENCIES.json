@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "objective": "Rigorous finite-time breakdown for an actual smooth, divergence-free, finite-energy solution of the unforced 3D incompressible Navier-Stokes equations.",
+  "note": "Alternative proof routes are shown separately. No route is complete at this checkpoint.",
+  "routes": [
+    {
+      "id": "AB-certificate",
+      "priority": "P0",
+      "nodes": [
+        {
+          "id": "certificate_artifact",
+          "status": "missing_external_artifact"
+        },
+        {
+          "id": "interval_verifier_soundness",
+          "status": "partial"
+        },
+        {
+          "id": "appendix_B_predicate_coverage",
+          "status": "partial"
+        },
+        {
+          "id": "formal_theorem_hypothesis_match",
+          "status": "partial"
+        },
+        {
+          "id": "independent_certificate_reproduction",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "certificate_artifact",
+          "interval_verifier_soundness"
+        ],
+        [
+          "interval_verifier_soundness",
+          "appendix_B_predicate_coverage"
+        ],
+        [
+          "appendix_B_predicate_coverage",
+          "formal_theorem_hypothesis_match"
+        ],
+        [
+          "formal_theorem_hypothesis_match",
+          "independent_certificate_reproduction"
+        ]
+      ]
+    },
+    {
+      "id": "DSS-profile",
+      "priority": "P0",
+      "nodes": [
+        {
+          "id": "nonzero_exact_profile_existence",
+          "status": "conditional"
+        },
+        {
+          "id": "pressure_reconstruction",
+          "status": "partial"
+        },
+        {
+          "id": "Floquet_spectrum",
+          "status": "partial"
+        },
+        {
+          "id": "stable_manifold",
+          "status": "unproved"
+        },
+        {
+          "id": "smooth_finite_energy_initial_data",
+          "status": "partial"
+        },
+        {
+          "id": "actual_solution_reconstruction",
+          "status": "unproved"
+        },
+        {
+          "id": "finite_time_breakdown",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "nonzero_exact_profile_existence",
+          "pressure_reconstruction"
+        ],
+        [
+          "pressure_reconstruction",
+          "Floquet_spectrum"
+        ],
+        [
+          "Floquet_spectrum",
+          "stable_manifold"
+        ],
+        [
+          "stable_manifold",
+          "smooth_finite_energy_initial_data"
+        ],
+        [
+          "smooth_finite_energy_initial_data",
+          "actual_solution_reconstruction"
+        ],
+        [
+          "actual_solution_reconstruction",
+          "finite_time_breakdown"
+        ]
+      ]
+    },
+    {
+      "id": "Q5-dynamic",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "positive_core_mass",
+          "status": "conditional"
+        },
+        {
+          "id": "radial_axial_moment_control",
+          "status": "partial"
+        },
+        {
+          "id": "pressure_sign_closure",
+          "status": "unproved"
+        },
+        {
+          "id": "coupled_Riccati_Fisher_feedback",
+          "status": "partial"
+        },
+        {
+          "id": "actual_PDE_blowup",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "positive_core_mass",
+          "radial_axial_moment_control"
+        ],
+        [
+          "radial_axial_moment_control",
+          "pressure_sign_closure"
+        ],
+        [
+          "pressure_sign_closure",
+          "coupled_Riccati_Fisher_feedback"
+        ],
+        [
+          "coupled_Riccati_Fisher_feedback",
+          "actual_PDE_blowup"
+        ]
+      ]
+    }
+  ],
+  "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."
+}
