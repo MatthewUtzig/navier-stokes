@@ -4,7 +4,7 @@
 
 ## Continuity supplied by the orbit definition
 
-No additional continuity hypothesis is needed when `w` satisfies `MildFramework.IsOrbit`. In `lean/Breakdown/Base/Framework.lean`, the structure has the field `cont : Continuous w`. The realized field-reading map is the continuous linear map `Freq.velocity : X →L[ℝ] L6R` (`lean/Breakdown/FreqTr/Basic.lean`, definition `velocity`). Restriction from global L6 to L6(B_R) is bounded, so the composition F(s) = ||V(w(s))||_{L6(B_R)} is continuous. Thus the phase-window step below follows directly from the orbit hypothesis. The remaining transfer estimate and profile/solution hypotheses remain conditional.
+No additional continuity hypothesis is needed when `w` satisfies `MildFramework.IsOrbit`. In `lean/Breakdown/Base/Framework.lean`, the structure has the field `cont : Continuous w`. The realized field-reading map is the continuous linear map `Freq.velocity : X →L[ℝ] L6R` (`lean/Breakdown/FreqTr/Basic.lean`, definition `velocity`). Restriction from global L6 to L6(B_r) is bounded, so the composition F(s) = ||V(w(s))||_{L6(B_r)} is continuous. Thus the phase-window step below follows directly from the orbit hypothesis. The recurrence passes through this map by the checked VelocityRotate identity, exposed in lean/Breakdown/FreqTr/Realization.lean as velocityCov_holds.1. The physical rescaling passes through it by the checked VelocityDilate identity, velocityCov_holds.2. The theorem embeddedProfileOrbit_holds supplies the corresponding profile embedding identity. Thus continuity, rotation covariance, and dilation covariance are available in the concrete realization. The remaining transfer estimate and profile/solution hypotheses remain conditional.
 
 ## Phase-window argument
 
@@ -18,17 +18,23 @@ Assume `w : ℝ → X` is an `IsOrbit` with period `P` and orthogonal spatial ac
 for constants `C, κ > 0`. Continuity of the orbit and boundedness of the field-reading map give the continuous function
 
 \[
-F(s)=\|V(w(s))\|_{L^6(B_R)}
+F(s)=\|V(w(s))\|_{L^6(B_r)}
 \]
 
-Choose \(s_0\) and \(R>0\) with \(F(s_0)=N>0\). Shrink \(\delta>0\), if necessary, so that \(\delta<P/2\) and
+The nonzero phase is supplied by the profile hypothesis `hne`: `embeddedOrbitOfParts_holds` in `lean/Breakdown/Profile/OrbitParts.lean` uses `Rlz.embed_ne_zero` to obtain a nonzero embedded orbit field. `Freq.velocityDecay_holds` identifies the velocity of an embedded decay profile with the profile itself. Since the balls \(B_r\) exhaust \(\mathbb R^3\), some finite radius captures positive local \(L^6\) mass. Choose \(s_0\) and \(r>0\) with \(F(s_0)=N>0\). Shrink \(\delta>0\), if necessary, so that \(\delta<P/2\) and
 
 \[
 F(s_0+\tau)\ge 3N/4
 \quad\text{for every }|\tau|\le\delta.
 \]
 
-The DSS relation with an orthogonal rotation preserves the centered ball, hence
+For the concrete frequency realization, the profile recurrence must also be passed through the field-reading map. The Lean proof Breakdown.Freq.velocityCov_holds.1 supplies
+\[
+\operatorname{velocity}(\operatorname{rotX}(Q)x)
+= \operatorname{pushForward}(Q,\operatorname{velocity}(x))
+\quad\text{a.e.},
+\]
+and embeddedProfileOrbit_holds uses Realization.embed_rot to identify the profile recurrence. The induced action preserves \(B_r\), Lebesgue measure, and vector norms. Therefore the local \(L^6(B_r)\) norm is invariant under one DSS period, and
 
 \[
 F(s_0+nP+\tau)=F(s_0+\tau)
@@ -47,10 +53,10 @@ s\in[s_n-\delta,s_n+\delta],
 the transfer error is bounded by \(\|V\|C e^{-\kappa(s_n-\delta)}\), which tends to zero uniformly in the band. For all sufficiently large \(n\), it is at most \(N/4\). Thus
 
 \[
-\|V(D_\mu u(t))\|_{L^6(B_R)}\ge N/2.
+\|V(D_\mu u(t))\|_{L^6(B_r)}\ge N/2.
 \]
 
-Using the exact dilation identity gives, throughout each sufficiently late band,
+Using the exact dilation identity (VelocityDilate, velocityCov_holds.2) gives, throughout each sufficiently late band,
 
 \[
 \|u(t)\|_{L^6(B_{R\sqrt{1-t}})}
@@ -61,7 +67,7 @@ The finite-volume inequality then gives
 
 \[
 \|u(t)\|_{L^\infty(B_{R\sqrt{1-t}})}
-\ge \frac{N}{2|B_R|^{1/6}}(1-t)^{-1/2}.
+\ge \frac{N}{2|B_r|^{1/6}}(1-t)^{-1/2}.
 \]
 
 These are interval-wise bounds, not merely bounds at one selected time per period.
@@ -95,7 +101,7 @@ and
 \[
 \int_{J_n}\|u(t)\|_{L^\infty}^2\,dt
 \ge
-2\delta\left(\frac{N}{2|B_R|^{1/6}}\right)^2.
+2\delta\left(\frac{N}{2|B_r|^{1/6}}\right)^2.
 \]
 
 Summing over disjoint bands yields
@@ -114,8 +120,8 @@ The repository already records periodic critical-norm divergence by integrating 
 
 ## Formalization gate
 
-1. **Checked in source:** `MildFramework.IsOrbit.cont` in `lean/Breakdown/Base/Framework.lean` is `Continuous w`, i.e. norm-topology (strong) continuity in X. `Freq.velocity : X →L[ℝ] L6R` in `lean/Breakdown/FreqTr/Basic.lean` is a bounded linear field-reading map. Thus the orbit-continuity premise is not an additional hypothesis.
-2. Formalize the restriction map from global L6 to L6(B_R) and the composition estimate for F(s); this is a bounded restriction, not a new PDE estimate.
+1. **Checked in source:** `MildFramework.IsOrbit.cont` in `lean/Breakdown/Base/Framework.lean` is `Continuous w`, i.e. norm-topology (strong) continuity in X. `Freq.velocity : X →L[ℝ] L6R` in `lean/Breakdown/FreqTr/Basic.lean` is a bounded linear field-reading map. VelocityRotate and VelocityDilate are both proved in `lean/Breakdown/FreqTr/Realization.lean` as `velocityCov_holds.1` and `.2`; `embeddedProfileOrbit_holds` supplies the corresponding embedding identity. Thus the orbit-continuity, rotation-covariance, and dilation-covariance premises are available in the concrete realization.
+2. Formalize the restriction map from global L6 to L6(B_r) and the composition estimate for F(s); this is a bounded restriction, not a new PDE estimate.
 3. Formalize the uniform transfer-error estimate on each compact phase window.
 4. Prove the disjoint-band integral lower bounds by the change of variables \(t=1-e^{-s}\).
 5. Compare the resulting critical Serrin divergence with the existing periodic mixed-norm argument to avoid duplicate claims.

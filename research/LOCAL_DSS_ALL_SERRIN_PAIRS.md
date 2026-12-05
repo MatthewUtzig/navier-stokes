@@ -1,7 +1,7 @@
 # Local DSS concentration forces divergence of an entire Serrin ray
 
 **Date:** 2026-12-05  
-**Status:** conditional corollary from the interval-wise local L6 bound; exact exponent calculation, not a new profile or blow-up construction.
+**Status:** conditional corollary from the interval-wise local L6 bound; exact exponent calculation, not a new profile or blow-up construction. The newer `LOCAL_DSS_FULL_SERRIN_RAY.md` extends this (p\ge6) critical-line subcase to the full Serrin-admissible region (3<p\le\infty), including all (q\) above the critical line; the (p=3,q=\infty) endpoint remains open to that argument.
 
 ## 1. Input hypothesis
 

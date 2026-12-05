@@ -478,3 +478,4 @@ Run the regression with:
 ## External numerical-certificate verifier audit
 
 - [External Arb verifier interval-semantics audit](EXTERNAL_ARB_VERIFIER_INTERVAL_SEMANTICS_AUDIT_20261205.md) records the binary64 equality defect in the inspected verifier main branch, the user's open upstream fix PR, its pending CI approval state, and the mathematical checks still missing before any certificate result is trustworthy.
+- [Serrin-admissible-region obstruction](LOCAL_DSS_FULL_SERRIN_RAY.md) — conditional divergence for every Serrin-admissible pair with 3<p≤∞, using strong orbit continuity, rotation/dilation covariance, and the transfer estimate; the p=3 endpoint remains open to this argument.
