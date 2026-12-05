@@ -1,9 +1,8 @@
 # Near-saturation rigidity for the peak dissipation/enstrophy ratio
 
-**Date:** 2026-12-05  
-**Status:** exact scalar consequence of the stronger Betchov–Sobolev peak estimate; a certificate consistency test, not a blow-up theorem.  
-**Target:** the smooth unforced periodic similarity-profile class in
-\`research/EXPLICIT_SOBOLEV_STRAIN_PROFILE_THRESHOLD.md\`.
+**Date:** 2026-12-05
+**Status:** exact scalar consequence of the stronger Betchov–Sobolev peak estimate; a certificate consistency test, not a blow-up theorem.
+**Target:** the smooth unforced periodic similarity-profile class in research/EXPLICIT_SOBOLEV_STRAIN_PROFILE_THRESHOLD.md.
 
 ## 1. Strong peak inequality in dimensionless form
 
@@ -88,7 +87,7 @@ ratio must satisfy
 \]
 
 For a peak within one percent of the strong floor
-(\(\varepsilon=1/100\)), this becomes
+(with \(\varepsilon=1/100\)), this becomes
 \[
 \frac{3}{4\nu}\left(\frac{10}{11}\right)^4
 \le \frac{D_*}{G_*}\le
@@ -105,7 +104,7 @@ The ratio must be evaluated at a phase attaining the full-period maximum of
   the corresponding \(X_*,D_*,G_*\) with outward rounding; do not combine
   values sampled at different phases.
 - This is a corollary of the Betchov–Sobolev estimate in
-  \`EXPLICIT_SOBOLEV_STRAIN_PROFILE_THRESHOLD.md\`, not an independent
+  research/EXPLICIT_SOBOLEV_STRAIN_PROFILE_THRESHOLD.md, not an independent
   existence theorem.
 - It does not construct a profile, establish stability or dynamical
   accessibility, verify the missing Alpöge–Buckmaster numerical certificate,
