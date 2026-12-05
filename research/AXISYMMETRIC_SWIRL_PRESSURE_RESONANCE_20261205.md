@@ -284,3 +284,18 @@ From the repository root, run:
     python3 -B research/test_axisymmetric_swirl_pressure_resonance.py
 
 The checker uses only Python's standard library and exact fractions. It checks 240 parameter tuples; the unit suite contains 17 tests. These are algebraic regression checks for the displayed asymptotic calculation, not verification of a numerical profile or of the blow-up theorem.
+
+
+## 2026-12-05 exact first-correction audit
+
+The first viscous correction has now been derived directly from the backward self-similar profile equation. With \(K=3\alpha^2/4-\sigma^2\) and \(A=\nu\alpha-\beta\),
+\[
+F_1=2Ac-2KP_2(c),\qquad G_1=A-Kc,\qquad J_1=\sigma(2\nu-\alpha c).
+\]
+Using the full cross-convective radial/polar coefficients gives the order-one pressure source's \(P_3\) coefficient
+\[
+\frac{2\alpha}{5}\left(45\sigma^2-\frac{93}{4}\alpha^2\right).
+\]
+For \(\alpha\ne0\), the first \(l=3\) resonance cancellation is therefore \(\sigma^2=31\alpha^2/60\). This coefficient is independent of \(\nu\) and the free \(P_1\) pressure parameter \(\beta\).
+
+Important: \(J_1\) contains the even term \(2\nu\sigma\), so the previously considered alternating-parity class is not satisfied for nonzero viscosity and nonzero swirl. The conditional parity filter cannot be used to discard the actual rank-five \(P_5\) global moment. See `DSS_FIRST_CORRECTION_L3_RESONANCE_AUDIT_20261205.md` and its exact-rational checker. This correction supersedes any earlier first-resonance coefficient or unconditional parity interpretation in this note.

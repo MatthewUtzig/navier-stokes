@@ -62,7 +62,9 @@ With \(m=2n-3\), the free harmonic coefficient has the natural scale
 \]
 This is the same radial divergence obtained directly from a \(1/r\) tail: the absolute radial integrand is \(r^{m}|u|^2r^2\sim r^m\). Angular STF cancellation can make the coefficient smaller or zero, but that is a separate property of the actual profile and cutoff.
 
-The local selection rule that excludes forced logarithms therefore does not eliminate the free harmonic modes. Each is a global stress-moment datum, and a formal \(1/r\) profile tail alone does not give a cutoff-independent value.
+The local selection rule that excludes forced logarithms therefore does not eliminate every free harmonic mode. Each is a global stress-moment datum, and a formal \(1/r\) profile tail alone does not give a cutoff-independent value.
+
+There is an additional axisymmetric parity filter. In the generated coefficient class, the pressure source at order \(k\) has parity \((-1)^k\), while \(P_{2n-1}\) is odd and corresponds to pressure order \(k=n-1\). Therefore the free \(r^{-2n}P_{2n-1}\) mode is parity-compatible only when \(n\) is even. The rank-three \(r^{-4}P_3\) mode (\(n=2\)) may survive global matching; the rank-five \(r^{-6}P_5\) mode (\(n=3\)) is excluded within this parity class; the rank-seven \(r^{-8}P_7\) mode (\(n=4\)) may survive. This does not apply if the actual profile admits homogeneous corrections outside the stated parity class. More importantly, the explicit viscous first correction for the nonzero-swirl ansatz has \(J_1=2\nu\sigma-\alpha\sigma c\), so the stated alternating parity is not satisfied when \(\nu\sigma\ne0\). The rank-five vanishing is therefore not established for the actual viscous swirl profile; see DSS_FIRST_CORRECTION_L3_RESONANCE_AUDIT_20261205.md.
 
 ## 4. Scope
 
