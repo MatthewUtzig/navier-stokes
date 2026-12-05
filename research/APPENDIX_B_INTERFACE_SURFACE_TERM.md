@@ -1,4 +1,4 @@
-# Explicit surface-term coefficient for the Appendix B.1 interface objection
+# Surface-term coefficient for a non-C1 cusp excluded by Appendix B.1
 
 **Date:** 2026-12-05
 **Scope:** independent calculation of the plane contribution described in upstream issue #3. This does not independently verify the complete inequality (B.20).
@@ -70,9 +70,9 @@ so the plane contribution is rigorously \(\pi I\varepsilon+O(\varepsilon^2)\) wi
 
 ## 3. What this does and does not establish
 
-This independently verifies the positive order-\(\varepsilon\) surface term for one explicit even \(C^5\) bump. It is consistent with the scaling described in upstream issue #3.
+This independently verifies the positive order-\(\varepsilon\) surface term for one explicit even \(C^5\) bump. However, the cusp weight \(D=1/2+|z|/(4|y|)\) is not C1 across z=0 and is outside the official paper's stated C2 class for D_l/Z_l in Appendix B.1. This calculation is therefore a negative test for any certificate/schema that admits such a non-C1 join; it is **not** a counterexample to (B.20) under the paper's printed hypotheses.
 
-It does **not** verify the complete bulk expression in (B.20), its sign, or the claimed \(O(\varepsilon^2)\) bulk remainder. Those require the exact integrand and all hypotheses of Proposition B.1 from the paper. The result is therefore a strengthened component of the counterexample audit, not a standalone disproof of Proposition B.1.
+It does **not** verify the complete bulk expression in (B.20), its sign, or the claimed \(O(\varepsilon^2)\) bulk remainder. Those require the exact integrand and all hypotheses of Proposition B.1 from the paper.
 
 ## 4. Reproduction
 
