@@ -25,6 +25,12 @@ def check_case(nu, g_inf, c_g, c_r, limit):
                     trace = (
                         energy + 4 * nu * gradient_energy - remainder
                     ) / r
+                    # Retain +4*nu*G_inf in the finite-part decomposition.
+                    trace_from_decomposition = limit + (
+                        energy - limit * r + 4 * nu * g_inf
+                        + 4 * nu * (gradient_energy - g_inf) - remainder
+                    ) / r
+                    assert trace == trace_from_decomposition
 
                     exact_error = (eta - 4 * nu * gamma - rho) / r**2
                     assert trace - limit == exact_error
