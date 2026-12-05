@@ -113,3 +113,10 @@ This continuation did not run for a full hour. No claim of one-hour execution is
 4. Restore authorized Moana worker enrollment and prove the pinned x24 identities before any distributed work.
 
 This continuation did not run for a full hour. No claim of one-hour execution is made. No unattended research process was left running.
+
+
+### Post-merge continuation — 2026-12-05 08:20 UTC
+
+- PR #22 merged as `52685c3`; the gradient-cap bridge is now in fork main.
+- A concurrent PR #24 was merged as `c7ca593`, adding the logarithmic homogeneous-tail endpoint audit. Its exact-rational regression `research/check_logarithmic_tail_endpoint.py` passed for dimensions 1–4 and the annular coefficient check.
+- The session log itself was pushed to fork main in commit `a7dadeb`. Latest fork main at this check: `a7dadeb`.
