@@ -332,3 +332,8 @@ Run the regression with:
 ## Exact periodic shear-flow obstruction to energy-only uniform integrability
 - [Exact periodic Navier–Stokes obstruction to energy-only cubic-H1 uniform integrability](DSS_L3_PERIODIC_SHEAR_ENERGY_UI_OBSTRUCTION.md) constructs smooth unforced shear solutions on `T^3` with vanishing `L^2_t L^2_x`, bounded energy-class `L^2_t H^1_x`, but diverging cubic `H^1` moments and tails. This blocks deriving the endpoint UI hypothesis from the energy inequality alone; it is not a blow-up example or a counterexample to stronger similarity-time stability.
 - Exact-rational bound checker: `check_dss_l3_periodic_shear_energy_ui_obstruction.py`.
+
+
+## Pressure Mellin multipoles
+
+- [Mellin filters and core multipoles for all DSS pressure harmonics](DSS_PRESSURE_MELLIN_MULTIPOLE_FILTERS.md) — gives the two-sided exponential filters for all \(\ell\ge2\), isolates the unique \(\ell=1,k=0\) persistent dipole resonance, and records the \(\ell=0\) global monopole compatibility.
