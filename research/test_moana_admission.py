@@ -10,7 +10,7 @@ POLICY_PATH = Path(__file__).with_name("moana-kernel-policy.example.json")
 POLICY = json.loads(POLICY_PATH.read_text())
 
 
-def ready_worker(worker_id="w1", load=0.25):
+def ready_worker(worker_id="x24-01", load=0.25):
     return {
         "worker_id": worker_id,
         "registered": True,
@@ -187,6 +187,19 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(decision["admitted"])
         self.assertIn("worker_identity_missing", decision["blockers"])
 
+    def test_unrecognized_host_alias_is_not_an_enrolled_worker(self):
+        worker = ready_worker("ip-10-74-16-24")
+        decision = evaluate_worker(worker, self.policy_enabled())
+        self.assertFalse(decision["admitted"])
+        self.assertIn("worker_identity_not_allowlisted", decision["blockers"])
+
+    def test_malformed_worker_allowlist_fails_closed(self):
+        policy = self.policy_enabled()
+        policy["worker_pool"]["allowed_worker_ids"] = "x24-01"
+        decision = evaluate_worker(ready_worker(), policy)
+        self.assertFalse(decision["admitted"])
+        self.assertIn("invalid_policy:allowed_worker_ids", decision["blockers"])
+
     def test_negative_active_jobs_are_rejected(self):
         worker = ready_worker()
         worker["active_jobs"] = -1
@@ -195,30 +208,30 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertIn("active_job_count_missing_or_invalid", decision["blockers"])
 
     def test_dispatch_disabled_returns_no_assignments(self):
-        workers = [ready_worker("w1"), ready_worker("w2")]
+        workers = [ready_worker("x24-01"), ready_worker("x24-02")]
         plan = plan_dispatch(workers, POLICY)
         self.assertEqual(plan["assignments"], [])
         self.assertEqual(plan["reason"], "dispatch_disabled")
 
     def test_initial_parallel_cap_is_respected(self):
         policy = self.policy_enabled()
-        workers = [ready_worker(f"w{i}", load=i / 10) for i in range(1, 5)]
+        workers = [ready_worker(worker_id, load=i / 10) for i, worker_id in enumerate(("x24-01", "x24-02", "x24-i8g", "x24-coordinator-compute"), start=1)]
         plan = plan_dispatch(workers, policy)
-        self.assertEqual(plan["assignments"], ["w1", "w2"])
+        self.assertEqual(plan["assignments"], ["x24-01", "x24-02"])
         self.assertEqual(plan["parallel_cap"], 2)
 
     def test_running_jobs_reduce_available_slots(self):
         policy = self.policy_enabled()
-        workers = [ready_worker(f"w{i}", load=i / 10) for i in range(1, 5)]
+        workers = [ready_worker(worker_id, load=i / 10) for i, worker_id in enumerate(("x24-01", "x24-02", "x24-i8g", "x24-coordinator-compute"), start=1)]
         plan = plan_dispatch(workers, policy, current_running_jobs=1)
-        self.assertEqual(plan["assignments"], ["w1"])
+        self.assertEqual(plan["assignments"], ["x24-01"])
 
     def test_four_worker_scale_up_requires_explicit_policy_change(self):
         policy = self.policy_enabled()
         policy["control_plane"]["max_parallel_workers_active"] = 4
-        workers = [ready_worker(f"w{i}", load=i / 10) for i in range(1, 5)]
+        workers = [ready_worker(worker_id, load=i / 10) for i, worker_id in enumerate(("x24-01", "x24-02", "x24-i8g", "x24-coordinator-compute"), start=1)]
         plan = plan_dispatch(workers, policy)
-        self.assertEqual(plan["assignments"], ["w1", "w2", "w3", "w4"])
+        self.assertEqual(plan["assignments"], ["x24-01", "x24-02", "x24-i8g", "x24-coordinator-compute"])
         self.assertEqual(plan["parallel_cap"], 4)
 
     def test_dispatch_requires_operator_approval(self):
@@ -244,7 +257,7 @@ class MoanaAdmissionTests(unittest.TestCase):
                 self.assertEqual(plan["reason"], "invalid_worker_list")
 
     def test_duplicate_worker_ids_fail_closed(self):
-        workers = [ready_worker("w1"), ready_worker("w1")]
+        workers = [ready_worker("x24-01"), ready_worker("x24-01")]
         plan = plan_dispatch(workers, self.policy_enabled())
         self.assertEqual(plan["assignments"], [])
         self.assertEqual(plan["eligible"], [])

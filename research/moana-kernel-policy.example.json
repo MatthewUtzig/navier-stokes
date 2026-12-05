@@ -31,7 +31,13 @@
     "require_identity_attestation": true,
     "require_signed_heartbeat": true,
     "max_jobs_per_worker": 1,
-    "max_cpu_slots_per_worker": 1
+    "max_cpu_slots_per_worker": 1,
+    "allowed_worker_ids": [
+      "x24-01",
+      "x24-02",
+      "x24-i8g",
+      "x24-coordinator-compute"
+    ]
   },
   "control_plane": {
     "max_parallel_workers_initial": 2,

@@ -43,7 +43,7 @@ A successful numerical experiment is never promoted automatically to a theorem. 
 
 ## Admission and resource policy
 
-The planner in `moana_admission.py` is a pure function: it does not contact hosts, launch jobs, transfer artifacts, or acquire leases. It fails closed when dispatch is disabled, operator approval is absent, identity attestation or a signed heartbeat is missing, the private route/handshake/transfer-cost path is unverified, telemetry is missing/stale/non-finite/over limits, persistent scratch is unavailable, a worker is busy, worker IDs are duplicated, or the kernel ABI/digest is unverified.
+The planner in `moana_admission.py` is a pure function: it does not contact hosts, launch jobs, transfer artifacts, or acquire leases. It fails closed when dispatch is disabled, operator approval is absent, identity attestation or a signed heartbeat is missing, the private route/handshake/transfer-cost path is unverified, telemetry is missing/stale/non-finite/over limits, persistent scratch is unavailable, a worker is busy, worker IDs are duplicated or not in the coordinator's exact canonical allowlist, or the kernel ABI/digest is unverified. The example allowlist is the four logical identities `x24-01`, `x24-02`, `x24-i8g`, and `x24-coordinator-compute`; a reachable IP or Desktop Commander device label is not an enrolled identity.
 
 The admission function consumes attestation booleans that must be produced by the authenticated control plane after cryptographic verification. It does not itself verify signatures and must never trust booleans copied from an untrusted worker payload. Until the approved Kūkülü wrapper and signed worker configuration are restored, these fields remain unavailable and no worker can be admitted.
 
