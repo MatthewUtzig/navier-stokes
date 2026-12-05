@@ -8,10 +8,12 @@ This is a fail-closed preflight gate for the requested topology:
 - no public bulk-data egress;
 - one CPU thread and one concurrent job per worker.
 
-The module is deliberately a **validator, not a dispatcher**. It does not SSH,
-copy files, launch processes, or make network requests. A dispatcher must call
-`validate_fleet(roster, probe)` and refuse to start unless
-`dispatch_ready == true`.
+The module is deliberately a **static preflight validator, not a dispatcher**.
+It does not SSH, copy files, launch processes, authenticate identities, verify
+live private routes, acquire leases, or make network requests. A dispatcher
+must require preflight success AND separately authenticated roster, route,
+operator approval and a fenced worker lease with enforced resource limits.
+No output of this module alone can authorize dispatch.
 
 ## Admission policy
 
@@ -77,9 +79,18 @@ pricing before large transfers.
 The current Moana deployment remains observation-only until the real canonical
 roster and live probes pass this gate.
 
-### All-or-nothing eligibility invariant
+### Result v2: preflight is not authenticated admission
 
-The result's `eligible_worker_ids` is empty whenever fleet admission is
-rejected, even if some individual nodes pass their local checks. Inspect
-`node_reports` for diagnostics, not a partial dispatch set. A successful
-preflight still does not replace authenticated admission or a fenced lease.
+The `moana-x24-fleet-preflight-result-v2` report exposes `preflight_passed`
+and `preflight_eligible_worker_ids` for diagnostics only. The latter is empty
+whenever any global or local condition fails. All legacy authorization fields
+(`admitted`, `dispatch_ready`, `dispatch_started`, `eligible_worker_ids`)
+are permanently false/empty, including for a syntactically perfect roster and
+fresh healthy probe. `roster_authenticated`, `private_route_authenticated`
+and `fenced_lease_verified` are also permanently false. Existing consumers
+must not interpret `private_vpc_only`, `same_vpc`, or `same_availability_zone`
+as observed routing facts: those fields describe supplied declarations only.
+The CLI returns zero for preflight success, not dispatch authority, and two
+for rejection. A dispatcher must never use its exit code as a lease token.
+This intentionally changes the v1 result semantics to agree with the separate
+moana/fleet preflight boundary. No actual fleet configuration is changed.

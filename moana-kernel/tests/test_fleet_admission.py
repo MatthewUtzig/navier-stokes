@@ -93,16 +93,45 @@ class FleetAdmissionTests(unittest.TestCase):
         probe = probe or make_probe(roster)
         return ADMISSION.validate_fleet(roster, probe, now=NOW)
 
-    def test_valid_five_node_fleet_is_admitted_but_not_dispatched(self):
+    def test_valid_five_node_fleet_passes_preflight_only(self):
         report = self.validate()
-        self.assertTrue(report["admitted"])
-        self.assertTrue(report["dispatch_ready"])
+        self.assertTrue(report["preflight_passed"])
+        self.assertEqual(report["status"], "preflight-passed")
+        self.assertEqual(report["schema_version"], "moana-x24-fleet-preflight-result-v2")
+        self.assertFalse(report["admitted"])
+        self.assertFalse(report["dispatch_ready"])
         self.assertFalse(report["dispatch_started"])
+        self.assertFalse(report["roster_authenticated"])
+        self.assertFalse(report["private_route_authenticated"])
+        self.assertFalse(report["fenced_lease_verified"])
         self.assertEqual(report["worker_count"], 4)
-        self.assertEqual(len(report["eligible_worker_ids"]), 4)
+        self.assertEqual(report["eligible_worker_ids"], [])
+        self.assertEqual(len(report["preflight_eligible_worker_ids"]), 4)
         self.assertTrue(report["private_vpc_only"])
         self.assertTrue(report["same_vpc"])
         self.assertTrue(report["same_availability_zone"])
+
+    def test_cli_preflight_success_never_authorizes_dispatch(self):
+        from contextlib import redirect_stdout
+        from tempfile import TemporaryDirectory
+        from io import StringIO
+        roster=make_roster()
+        probe=make_probe(roster)
+        probe["timestamp_utc"]=datetime.now(timezone.utc).isoformat()
+        with TemporaryDirectory() as directory:
+            r,p=Path(directory)/"roster.json",Path(directory)/"probe.json"
+            r.write_text(json.dumps(roster))
+            p.write_text(json.dumps(probe))
+            out=StringIO()
+            with redirect_stdout(out):
+                code=ADMISSION.main([str(r),str(p)])
+        self.assertEqual(code,0)
+        report=json.loads(out.getvalue())
+        self.assertTrue(report["preflight_passed"])
+        self.assertFalse(report["admitted"])
+        self.assertFalse(report["dispatch_ready"])
+        self.assertEqual(report["eligible_worker_ids"],[])
+        self.assertEqual(len(report["preflight_eligible_worker_ids"]),4)
 
     def test_unapproved_canonical_roster_is_rejected(self):
         roster = make_roster()
@@ -213,10 +242,12 @@ class FleetAdmissionTests(unittest.TestCase):
         self.assertIn("policy_too_permissive:max_cpu_psi_avg10", report["reason_codes"])
 
     def assert_global_rejection(self, report):
+        self.assertFalse(report["preflight_passed"])
         self.assertFalse(report["admitted"])
         self.assertFalse(report["dispatch_ready"])
         self.assertFalse(report["dispatch_started"])
         self.assertEqual(report["eligible_worker_ids"], [])
+        self.assertEqual(report["preflight_eligible_worker_ids"], [])
 
     def test_no_eligible_workers_when_roster_unapproved(self):
         roster = make_roster()

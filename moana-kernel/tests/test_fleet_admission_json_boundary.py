@@ -50,7 +50,12 @@ class StrictJsonBoundaryTests(unittest.TestCase):
                 result = module.main([str(path), str(path)])
             self.assertEqual(result, 2)
             report = json.loads(out.getvalue())
+            self.assertFalse(report["preflight_passed"])
+            self.assertFalse(report["admitted"])
             self.assertFalse(report["dispatch_ready"])
+            self.assertFalse(report["fenced_lease_verified"])
+            self.assertEqual(report["eligible_worker_ids"], [])
+            self.assertEqual(report["preflight_eligible_worker_ids"], [])
             self.assertIn("duplicate JSON object key", report["error"])
 
 
