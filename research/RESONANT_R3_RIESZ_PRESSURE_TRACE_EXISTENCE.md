@@ -150,7 +150,7 @@ Equation (4.3) gives the discrete increment estimate
 \lesssim r^{-1}.
 \tag{4.4}
 ]
-Fix (\rho) in a fundamental annulus and define the expanding radii (r_n=\lambda^{-n}\rho), so (r_n\to\infty). Applying (4.4) at (r_n) gives
+Fix (\rho) in a fundamental annulus and define the expanding radii (r_n=\lambda^n\rho), so (r_n\to\infty). Applying (4.4) at (r_n) gives
 [
 |F(r_{n-1},\theta)-F(r_n,\theta)|
 \lesssim r_n^{-1}=\rho^{-1}\lambda^n.
@@ -218,3 +218,8 @@ python3 research/check_resonant_r3_riesz_pressure_trace.py
 ```
 
 The checker verifies the exact power counting, (L^1) tail threshold, near/middle/far Riesz-kernel exponents, and geometric-series error factor. It is a regression aid; the kernel estimates and discrete-dilation argument above are the analytic proof.
+
+
+## Erratum (2026-12-05): outward dilation direction
+
+The sequence \(r_n=\lambda^{-n}\rho\) written in the preceding trace-limit argument is incorrect for the convention \(\lambda=e^L>1\): it tends to zero, not infinity. Its reciprocal increments therefore do not give the claimed summable far-field tail. The corrected outward sequence is \(r_n=\lambda^n\rho\). The uniform Cauchy argument, periodicity, and \(O(r^{-1})\) trace error are given in **RESONANT_R3_RIESZ_PRESSURE_TRACE_OUTWARD_LIMIT_CORRECTION.md**. Equations in the earlier inward iteration are superseded by that correction.
