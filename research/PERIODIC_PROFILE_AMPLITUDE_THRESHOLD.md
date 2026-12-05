@@ -44,21 +44,20 @@ In particular, this pointwise identity is justified under the polynomial tails a
 
 ## 2. Stretching estimate with the sharp Sobolev constant
 
-Write \(A=\nabla W\) as a \(3\times3\) matrix field with Frobenius norm. Pointwise,
+Use the row-velocity convention \(A_{ik}=\partial_k W_i\) for the \(3\times3\) matrix field \(A=\nabla W\). Pointwise, the cubic integrand is
 \[
-N\text{'s integrand}
-=\langle A,A^{\mathsf T}A\rangle_F.
+\partial_jW_k\,\partial_kW_i\,\partial_jW_i
+=\sum_{j,k} A_{kj}(A^{\mathsf T}A)_{jk}
+=\langle A^{\mathsf T},A^{\mathsf T}A\rangle_F.
 \]
-Since
+Therefore, by Cauchy--Schwarz and submultiplicativity,
 \[
-\|A^{\mathsf T}A\|_F
-\le \|A\|_{\mathrm{op}}\|A\|_F
-\le \|A\|_F^2,
+|\langle A^{\mathsf T},A^{\mathsf T}A\rangle_F|
+\le \|A\|_F\|A^{\mathsf T}A\|_F
+\le \|A\|_F\|A\|_{\mathrm{op}}\|A\|_F
+\le \|A\|_F^3.
 \]
-we have
-\[
-|N(W)|\le \int_{\mathbb R^3}|A|^3\,dy=\|A\|_3^3.
-\]
+Integrating gives \(|N(W)|\le\int_{\mathbb R^3}|A|^3\,dy=\|A\|_3^3\).
 
 The sharp scalar Sobolev inequality in \(\mathbb R^3\) is
 \[
