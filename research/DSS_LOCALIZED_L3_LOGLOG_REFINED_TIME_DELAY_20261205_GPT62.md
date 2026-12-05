@@ -231,7 +231,60 @@ Therefore every sufficiently late physical-time slab contains a good-time subset
 \]
 The lower density is uniform in \(k\), not merely along a sparse subsequence of windows.
 
-## 7. Interpretation and scope
+## 7. Pointwise concentration consequence
+
+The same good-time sets yield a pointwise blow-up lower bound. From (4.3),
+\[
+n_k=2\kappa kP+\frac23\log n_k-2\kappa C_0.
+\]
+Since \(kP\le s<(k+1)P\), the relation first gives \(n_k=O(s)\), and then
+\[
+n_k\le 2\kappa s+\frac23\log s+C_2
+\tag{7.1}
+\]
+for a constant \(C_2\). The physical annulus
+\[
+\widetilde A_k(t)=x_0+\sqrt{T-t}\,A_{n_k}
+\]
+therefore satisfies
+\[
+|\widetilde A_k(t)|
+=(T-t)^{3/2}|A_{n_k}|
+\le C e^{-3s/2}e^{3n_k}
+\le C s^2e^{-3(1/2-2\kappa)s}.
+\tag{7.2}
+\]
+On \(G_k\), (4.5) and \(n_k\ge\kappa s\) give
+\[
+\int_{\widetilde A_k(t)}|u(t,x)|^3\,dx
+\ge c s.
+\tag{7.3}
+\]
+Combining (7.2) and (7.3),
+\[
+\boxed{
+\|u(t)\|_{L^\infty(\mathbb R^3)}
+\ge c\,s^{-1/3}e^{(1/2-2\kappa)s}
+=
+c\left(\log\frac{T}{T-t}\right)^{-1/3}
+\left(\frac{T}{T-t}\right)^{1/2-2\kappa},
+\quad s\in G_k.
+}
+\tag{7.4}
+\]
+Because \(\kappa<1/4\), the power \(1/2-2\kappa\) is positive. Thus the conditional construction forces an explicit \(L^\infty\) divergence on a positive fraction of every sufficiently late physical-time slab \(J_k\).
+
+More generally, for every \(3\le q\le\infty\), Hölder on the same annulus gives
+\[
+\|u(t)\|_{L^q(\widetilde A_k(t))}
+\ge c_q\,s^{2/q-1/3}
+e^{(1/2-2\kappa)(1-3/q)s},
+\qquad s\in G_k,
+\tag{7.5}
+\]
+with the usual \(q=\infty\) interpretation. These are localized norm lower bounds; the global \(L^q\) norm is at least as large whenever defined.
+
+## 8. Interpretation and scope
 
 This refinement preserves the leading \(b_3/2\) coefficient available from the improved positive-measure transfer, adds a secondary positive \(\log\log(T/(T-t))\) term, and places the lower bound on a positive fraction of **every sufficiently late logarithmic-time period**.
 
