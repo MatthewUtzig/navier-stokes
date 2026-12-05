@@ -402,3 +402,9 @@ Run the regression with:
 ## Exact divergence-free Hodge sharpening for DSS-to-BKM transfer
 - The global tracking-to-BKM estimate uses the homogeneous Hodge identity to obtain `||curl E||_2 = ||grad E||_2` for divergence-free tracking error, replacing the previous coarse `sqrt(2)`/`3/2` constant by `1`.
 - The exact-rational checker bounds the per-period curl-error integral from the tracking constant, period and exponential-decay envelope; regression tests verify the improved `2/3` error-budget factor.
+
+
+## DSS gradient blow-up phase audit
+
+- [DSS_GRADIENT_BLOWUP_PHASE_LOWER_BOUND_20261205.md](DSS_GRADIENT_BLOWUP_PHASE_LOWER_BOUND_20261205.md) — distinguishes a positive period-averaged profile gradient from a strict positive all-phase minimum; the former gives a repeated phase-window/subsequence lower bound, the latter a full-time two-sided rate; includes the reverse-triangle perturbation step for vanishing \\dot H^1 profile error.
+- [check_dss_gradient_blowup_phase_lower_bound.py](check_dss_gradient_blowup_phase_lower_bound.py) — synthetic rational regression for the logical distinction. It does not evaluate trigonometric functions or verify a PDE profile.
