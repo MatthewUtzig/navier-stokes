@@ -14,12 +14,11 @@ from typing import Any, Mapping, Sequence
 
 
 def _is_finite_nonnegative(value: Any) -> bool:
-    return (
-        isinstance(value, (int, float))
-        and not isinstance(value, bool)
-        and math.isfinite(float(value))
-        and value >= 0
-    )
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, int):
+        return value >= 0
+    return isinstance(value, float) and math.isfinite(value) and value >= 0
 
 
 def _section(policy: Mapping[str, Any], key: str, blockers: list[str]) -> Mapping[str, Any]:
@@ -57,12 +56,12 @@ def _policy_limit(
     blockers: list[str],
     *,
     strictly_positive: bool = False,
-) -> float | None:
+) -> int | float | None:
     value = section.get(key)
     if not _is_finite_nonnegative(value) or (strictly_positive and value <= 0):
         blockers.append(f"invalid_policy:{key}")
         return None
-    return float(value)
+    return value
 
 
 def _check_metric(
@@ -174,6 +173,24 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> dic
             missing_code="io_pressure_telemetry_missing",
             over_code="io_pressure_over_limit",
         )
+    if _policy_bool(admission, "require_io_full_pressure_telemetry", True, blockers):
+        io_full_limit = _policy_limit(
+            admission, "max_io_full_psi_avg10_percent", blockers
+        )
+        _check_metric(
+            worker, "io_psi_full_avg10_percent", io_full_limit, blockers,
+            missing_code="io_full_pressure_telemetry_missing",
+            over_code="io_full_pressure_over_limit",
+        )
+
+    d_state_limit = admission.get("max_d_state_processes")
+    if not _nonnegative_int(d_state_limit):
+        blockers.append("invalid_policy:max_d_state_processes")
+    d_state_processes = worker.get("d_state_processes")
+    if not _nonnegative_int(d_state_processes):
+        blockers.append("d_state_telemetry_missing_or_invalid")
+    elif _nonnegative_int(d_state_limit) and d_state_processes > d_state_limit:
+        blockers.append("d_state_processes_over_limit")
 
     telemetry_age_limit = _policy_limit(
         admission, "max_telemetry_age_seconds", blockers, strictly_positive=True
@@ -277,7 +294,7 @@ def plan_dispatch(
     eligible = [decision for decision in decisions if decision["admitted"]]
     eligible.sort(
         key=lambda decision: (
-            float(by_id[decision["worker_id"]]["load1_per_vcpu"]),
+            by_id[decision["worker_id"]]["load1_per_vcpu"],
             decision["worker_id"],
         )
     )
