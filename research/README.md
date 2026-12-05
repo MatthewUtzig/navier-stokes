@@ -369,6 +369,9 @@ Run the regression with:
 - Exact-rational/Pell companion: **check_moving_lattice_dual_annihilator.py**; unit tests: **test_moving_lattice_dual_annihilator.py**. These check rational residue-class kernels and small-period witnesses, not the double-annihilator theorem or any PDE statement.
 
 
+## Log-periodic pressure oscillation controlled by the Hodge defect
+- **DSS_LOG_PERIODIC_PRESSURE_OSCILLATION_HODGE_BOUND.md** derives the exact flux decomposition \(H=S'-T\) and bounds the nonzero log-frequency degree-one pressure coefficient by the Floquet–Hodge defect in the untwisted periodic case \(Q=I\). The zero-frequency harmonic dipole remains a separate global pressure-matching problem.
+- Algebraic regression: **check_dss_log_periodic_pressure_hodge_bound.py**; unit tests: **test_dss_log_periodic_pressure_hodge_bound.py**. These verify Fourier-multiplier inequalities and the manufactured-example norm ratio, not the PDE estimate itself.
 ## First higher pressure resonance in an axisymmetric DSS tail
 
 - [First higher pressure resonance](DSS_PRESSURE_L3_LOG_RESONANCE_20261205.md) computes the first \(r^{-6}\) cross-interaction pressure source for the normalized axisymmetric non-tangential \(r^{-1}\) tail \(A_r=\alpha\cos\theta\), \(A_\theta=-\alpha\sin\theta/2\). Its \(l=3\) coefficient is \(-93\alpha^3/10\), independent of viscosity, and resonates with the \(r^{-4}P_3\) Laplacian kernel.
