@@ -91,3 +91,9 @@ Small source-control updates to GitHub are separate from inter-instance artifact
 7. Start with a two-worker active cap and expand only after all four identities and resource envelopes are verified.
 
 **Bottom line:** the Moana policy is now stricter about actual X24/ARM identity, but the connected fleet currently exposes only two physical X24 candidates. Dispatch remains disabled until the remaining identities and all network/security/resource gates are independently verified.
+
+
+
+## 20:10 UTC policy-topology update
+
+The fail-closed example policy now supports the requested X48/X24 split-VPC topology without permitting public or NAT fallback: same-VPC paths remain allowed, and cross-VPC paths are limited to VPC peering or Transit Gateway with private-route, private application-handshake, no-NAT/IGW, public-route-disabled, same-AZ, and explicit transfer-cost evidence. The example still has dispatch and operator approval disabled, an empty unattested worker roster, and no kernel digest. No route receipt was verified and no worker was admitted.

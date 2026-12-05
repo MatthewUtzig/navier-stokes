@@ -1,69 +1,54 @@
-# Canonical X24 identity roster and enrollment gate
+# Canonical X24 identity roster and enrollment gate — current status
 
-**Date:** 2026-12-05  
-**Status:** user-confirmed logical roster; physical endpoint mapping and worker enrollment remain unverified; dispatch disabled.
+**Updated:** 2026-12-05 20:10 UTC
+**Status:** four logical X24 slots requested; only two physical X24 candidates identified; no worker admitted; dispatch disabled.
 
-## Canonical logical compute roster
+## 1. Required logical compute roster
 
-The current user-confirmed four-worker roster is:
-- `x24-01` — compute candidate;
-- `x24-02` — compute candidate;
-- `x24-i8g` — compute candidate;
-- `lanai2` — fourth compute candidate.
+The current research policy requires exactly four unique logical worker IDs:
 
-The original `sparking-x24-spares` registration is a separate control-plane/registration alias, not a compute worker. The stale `x24-coordinator-compute` and `x24-original` worker identities are not part of the current compute roster.
+- `x24-01`
+- `x24-02`
+- `x24-03`
+- `x24-04`
 
-These are logical identities, not assertions that any currently reachable Desktop Commander device has been cryptographically matched to them. In particular, the currently reachable lanai2 endpoint reports x86_64; its runtime ABI and task compatibility must be independently attested before it can run any task.
+Each must be independently enrolled as role `x24-compute`, architecture `aarch64`, and an EC2 instance type ending in `.24xlarge`. Each identity must be pinned to a signed canonical roster revision. These four names are required slots, not evidence that four physical workers are connected.
 
-## Observed state
+The older candidate roster containing `x24-i8g`, `lanai2`, or observer/control-plane aliases is superseded. Do not map those labels into the four compute slots.
 
-The connected inventory exposes endpoints `ip-10-74-16-24`, `ip-10-74-16-123`, `ip-10-74-16-152`, and `lanai2`, but no authenticated mapping from those endpoint labels to the four canonical logical identities has been established.
+## 2. Reconciled physical inventory
 
-- `ip-10-74-16-24`: low load, 96 logical CPUs, about 662 GiB free on `/srv/x24-3`; no Kūkülü worker config or signed enrollment.
-- `ip-10-74-16-123`: low load, but no Kūkülü worker config or signed enrollment; persistent worker scratch not verified.
-- `ip-10-74-16-152`: Kūkülü coordinator CA material only, no worker config/token; high load and almost-full scratch.
-- `lanai2`: x86_64 endpoint with no worker config; architecture-specific ABI validation is required.
-- `gary-i8g48`: canonical X48 coordinator; high I/O pressure and many D-state processes in the latest observation. No new large workload was started there.
+The read-only identity refresh identified:
+- two physical `m8gd.24xlarge` X24 candidates;
+- one `r8gd.16xlarge` host, not an X24;
+- one `i4g.16xlarge` host, not an X24;
+- one `m7i.4xlarge` x86_64 host, not an X24;
+- one `i8g.48xlarge` X48 coordinator.
 
-The separate `ip-10-75-48-125` endpoint is not substituted for X48 or for a canonical X24 identity.
+Only the two m8gd.24xlarge endpoints qualify by observed instance type and architecture. Neither is yet cryptographically bound to a canonical worker ID by signed enrollment. Two additional physical X24 instances remain to be identified or provisioned.
 
-Hostnames, IP addresses, architecture, and local telemetry are not substitutes for pinned identities, signed heartbeats, private VPC routes, or transfer-cost attestation.
+## 3. Private network policy
 
-## Admission policy
+The X48 coordinator and the two confirmed X24 candidates are in separate VPCs. The example policy is configured to support:
+- same-VPC private paths; or
+- cross-VPC VPC peering or Transit Gateway paths, only with explicit evidence and transfer-cost approval.
 
-`moana_admission.evaluate_worker` uses a role-aware `worker_pool.worker_roster` mapping. The mapping contains exactly the four logical compute identities above, each with role `compute`. Admission still requires exact worker ID and signed role, authenticated registration, identity attestation, signed heartbeat, private route, private application handshake, transfer-cost verification, fresh telemetry, persistent scratch, resource limits, compatible ABI, verified kernel digest, and operator approval.
+Every cross-VPC worker receipt must prove a private route, private application handshake, no NAT/IGW data path, public route disabled, same-AZ placement, and explicit transfer-cost approval. The policy evaluator rejects any other cross-VPC path. No current route or cost receipt has been verified, so no worker is admitted.
 
-The example policy retains:
-- dispatch disabled and operator approval false;
-- two-worker initial/active parallel cap;
-- four-worker absolute cap;
-- one job and one CPU slot per worker;
-- CPU, I/O PSI, memory, D-state, scratch, heartbeat, and telemetry freshness gates;
-- public worker-hub traffic disabled.
+## 4. Fail-closed admission settings
 
-The logical roster does not enroll a worker, authenticate a physical endpoint, establish a VPC route, or enable dispatch.
+The checked-in example remains `dispatch_enabled=false` and `operator_approval=false`. It requires all four workers, pins `aarch64` and `.24xlarge`, caps the fleet at two concurrent jobs and one job per worker, and requires fresh signed heartbeat, identity/roster attestation, persistent scratch, ABI/kernel digests, and resource telemetry.
 
-## Next deployment steps
+`moana_admission.py` is a pure policy evaluator. It does not contact machines, verify cryptographic signatures, enroll workers, acquire leases, transfer artifacts, or launch jobs. Trusted control-plane receipts are still required.
 
-1. Match each physical endpoint to one canonical identity using the authenticated control plane.
-2. Install the approved Kūkülü wrapper and signed worker configuration through the supported enrollment process.
-3. Verify coordinator-pinned identity, signed heartbeat, private application handshake, and transfer-cost path.
-4. Verify persistent scratch and fresh CPU/I/O PSI, load, memory, and D-state telemetry.
-5. Validate the ARM64/x86_64 plugin ABI for each worker and task.
-6. Run a single-worker smoke test only after all gates and operator approval pass.
-7. Increase the active parallel cap only after independent admission receipts exist for each dispatched worker.
+## 5. Deployment blockers
 
-**Decision:** the four logical compute identities are configured, but no physical worker is admitted and remote dispatch remains disabled.
+1. Restore access to the authoritative x24-coordinator board.
+2. Identify or provision the two missing physical X24 instances.
+3. Enroll all four with signed configurations, pinned identity and fresh heartbeats.
+4. Verify private VPC routes, security controls, application handshakes and transfer costs.
+5. Verify persistent scratch, current telemetry, plugin ABI and kernel digest.
+6. Obtain operator approval and independent admission receipts.
+7. Start with one bounded smoke test; expand only within the two-job cap.
 
-
-## Roster reconciliation blocker
-This logical roster conflicts with the role map in research/moana-kernel-policy.example.json and older role-aware documentation, which assign x24-02 and x24-i8g observer roles and use x24-original as a control-plane witness. The canonical x24-coordinator board must resolve this discrepancy before any role is inferred or dispatch is enabled. See [MOANA_ROLE_ROSTER_CONFLICT_20261205.md](MOANA_ROLE_ROSTER_CONFLICT_20261205.md). Until then, this file is an inventory claim only, not a worker admission or dispatch authorization.
-
-
-## Superseding instruction — four physical X24 workers (2026-12-05 19:03 UTC)
-
-The latest user instruction for the Navier–Stokes research fleet explicitly requests four X24 instances. For this programme, the Moana policy now requires four logical slots x24-01 through x24-04, each with architecture aarch64 and an instance type ending in .24xlarge. This supersedes the earlier candidate interpretation that included x24-i8g and lanai2 as interchangeable compute candidates.
-
-Do not silently map the earlier candidates into the new four-X24 roster. Read-only IMDSv2 observations at approximately 19:15 UTC positively identified only two connected physical .24xlarge hosts (both m8gd.24xlarge). The other connected candidates were r8gd.16xlarge, i4g.16xlarge, and m7i.4xlarge; none qualifies as an X24 under the new policy. The two m8gd.24xlarge endpoints are not yet bound to canonical worker IDs by signed enrollment.
-
-The policy example remains dispatch-disabled and now pins required_worker_architecture=aarch64 and required_worker_instance_type_suffix=.24xlarge. See MOANA_X24_FOUR_WORKER_IDENTITY_REFRESH_20261205T1920Z.md for the complete identity, VPC, resource, and dispatch audit.
+**Decision:** retain the four-slot policy, but dispatch remains disabled. No host is promoted based on hostname, IP address, architecture alone, or a stale roster.

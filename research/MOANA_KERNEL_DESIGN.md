@@ -99,7 +99,7 @@ A numerical plot or ordinary floating-point residual is exploratory evidence onl
 8. Add Python reference kernels; profile before adding Zig; profile again before ARM64 assembly.
 9. Add other math/physics domain packs only after the Navier–Stokes proof pipeline is reproducible.
 
-## 9. Live fleet snapshot for this session
+## 9. Historical fleet snapshot (superseded by the 19:20 identity refresh)
 
 The connected X48 coordinator is gary-i8g48 (OS hostname ip-10-75-48-74), ARM64/aarch64, 192 vCPUs, and approximately 1.5 TiB RAM. At inspection, load average was about 81.10; I/O pressure reported avg10 about 7.37 for some and 6.55 for full. Keep it to coordination and one-core low-priority diagnostics; do not launch large simulations while competing Git and process activity remains.
 
@@ -130,3 +130,11 @@ The reference admission planner now enforces the operational constraints below. 
 The current fleet has not produced a complete four-worker attested roster and the x48-to-x24 private data path has not been approved by the admission evidence. Therefore this change does not authorize dispatch. It hardens the planner so that incomplete registration, pressure, stale telemetry, or unverified VPC routing cannot silently become a job assignment.
 
 The planner coordinates deterministic compute-task manifests; it does not expose an LLM subagent-spawn API. No subagent or worker job is claimed to have been launched by this documentation or code change.
+
+
+
+## 10. Current identity and route correction — 2026-12-05 20:10 UTC
+
+The later read-only identity refresh supersedes the earlier three-candidate count in section 9: only two connected physical m8gd.24xlarge ARM64 X24 candidates were identified. The other connected ARM64 hosts are r8gd.16xlarge and i4g.16xlarge; the x86 host is m7i.4xlarge. Four logical X24 slots remain the requested policy, not the observed fleet size. No signed enrollment maps the two physical candidates to canonical worker IDs.
+
+The current example policy supports same-VPC transport or cross-VPC VPC peering/Transit Gateway only with private route, private application handshake, no NAT/IGW data path, public route disabled, same-AZ, and explicit transfer-cost evidence. Dispatch and operator approval remain false. The X48-to-X24 private route is still unverified; no worker task or bulk transfer is authorized.

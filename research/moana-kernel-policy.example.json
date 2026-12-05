@@ -34,8 +34,8 @@
   "max_root_disk_used_pct": 85.0,
   "max_telemetry_age_seconds": 15.0,
   "require_same_availability_zone": true,
-  "require_same_vpc": true,
-  "allow_cross_vpc_private_sync": false,
+  "require_same_vpc": false,
+  "allow_cross_vpc_private_sync": true,
   "allowed_network_path_kinds": [
     "same_vpc",
     "vpc_peering",

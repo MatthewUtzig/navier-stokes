@@ -1,40 +1,59 @@
-# Moana X24 roster conflict — dispatch blocker
+# Moana X24 roster conflict — reconciled status
 
-**Date:** 2026-12-05  
-**Status:** unresolved; canonical x24-coordinator board not accessible during this review. Dispatch must remain disabled.
+**Updated:** 2026-12-05 20:10 UTC
+**Status:** dispatch disabled; no worker is admitted.
 
-## Conflicting repository snapshots
+This note supersedes the earlier inventory interpretation in this file. The older statement that three connected ARM64-looking endpoints were X24 candidates was incorrect: architecture alone does not establish the instance family or size.
 
-1. research/MOANA_CANONICAL_X24_ALLOWLIST_20261205.md calls the current user-confirmed logical roster:
-   - x24-01 — compute candidate
-   - x24-02 — compute candidate
-   - x24-i8g — compute candidate
-   - lanai2 — fourth compute candidate
+## 1. Reconciled physical inventory
 
-   It says the original sparking-x24-spares registration is a separate control-plane/registration alias and explicitly excludes x24-coordinator-compute and x24-original.
+The read-only identity refresh records:
+- X48 coordinator: one i8g.48xlarge host.
+- Confirmed X24 compute candidates: two m8gd.24xlarge hosts.
+- Other connected ARM64 hosts: one r8gd.16xlarge and one i4g.16xlarge; neither is an X24.
+- Additional connected x86 host: one m7i.4xlarge; not an X24 and not an ARM worker.
 
-2. research/moana-kernel-policy.example.json and older role-aware documentation use a different roster:
-   - x24-01 — compute
-   - x24-02 — observer
-   - x24-i8g — repository observer
-   - x24-original — control-plane witness
+Thus the four logical slots requested by the user (x24-01 through x24-04) are a desired roster, not proof that four physical X24 workers are connected. Two physical X24 endpoints remain unidentified/unavailable.
 
-3. The machine inventory exposes three ARM64-looking X24 endpoints (ip-10-74-16-24, ip-10-74-16-123, ip-10-74-16-152) plus lanai2 (x86_64). None is cryptographically mapped to the canonical logical identity. lanai2 is not a fourth ARM64 X24 spare.
+## 2. Canonical roster and identity
 
-## Why this blocks dispatch
+The canonical x24-coordinator board was not accessible through the current connected tool surface. No signed enrollment binds the two physical X24 candidates to canonical worker IDs. Hostname, private address, architecture, and instance metadata are not substitutes for a signed worker identity.
 
-- The project workflow identifies the canonical x24-coordinator board as authority for task selection, ownership, and status. That board was not reachable through the connected tool surface.
-- The conflicting role maps affect which hosts may execute compute, not merely display labels.
-- All observed endpoints lacked the required complete signed worker enrollment and verified Kūkülü configuration.
-- The policy example keeps dispatch disabled and operator approval false.
-- The M1 Moana Kernel is preflight-only; it cannot execute packs or dispatch remote work.
+The policy must continue to require exactly four unique workers, each with:
+- role x24-compute;
+- architecture aarch64;
+- instance type ending in .24xlarge;
+- a pinned canonical worker identity and revision;
+- signed registration and fresh heartbeat.
 
-## Required resolution
+The older logical roster that included lanai2, x24-i8g, or an observer/control-plane witness must not be used as a compute roster without a fresh authoritative board decision.
 
-1. Read the canonical x24-coordinator board and confirm the current logical roster and each role.
-2. Update the policy example, allowlist note, README, and admission tests together from that authoritative roster.
-3. Match each physical endpoint to its canonical identity with signed enrollment and heartbeat.
-4. Validate private route, application handshake, transfer-cost path, persistent scratch, fresh telemetry, ABI and kernel digest.
-5. Obtain explicit operator approval and perform a one-worker smoke test before raising any parallel cap.
+## 3. Network and resource admission
 
-**Decision:** no worker role is inferred from IP, hostname, architecture, or a stale local policy snapshot. No ownership claim, board update, worker dispatch, cross-VPC transfer, or compile was performed.
+The X48 coordinator and the two confirmed X24 candidates are in separate VPCs. Same-AZ placement does not prove a private route. No current route-table, peering/Transit Gateway, security-group, NACL, private application-handshake, no-NAT/no-IGW data-path, or transfer-cost receipt was verified.
+
+The X48 host has many existing long-running sessions. Its last trustworthy telemetry snapshot recorded high load and I/O pressure above the admission threshold; current remote inspection calls timed out. The two X24 candidates also have existing sessions and point-in-time workloads. These are not signed Moana telemetry receipts.
+
+No direct SSH, ad-hoc wrapper, public/NAT transfer, or ungoverned worker dispatch is permitted as a substitute for Moana admission.
+
+## 4. Current policy
+
+The merged policy hardening requires aarch64 and a .24xlarge instance suffix independently of the signed roster. The example remains dispatch-disabled and approval-disabled, but supports the requested topology: same-VPC traffic is allowed, and cross-VPC traffic is allowed only over VPC peering or Transit Gateway with verified private route, private application handshake, no NAT/IGW data path, public route disabled, same-AZ evidence, and explicit transfer-cost approval. The route has not been verified, so this configuration does not admit any current worker.
+
+The policy evaluator is pure: it does not contact hosts, enroll workers, create leases, or launch tasks. Passing its unit tests does not mean any real worker has been admitted.
+
+## 5. Subagents and Moana Kernel
+
+The current Desktop Commander tool surface exposes no subagent-spawn endpoint. No subagent was spawned or claimed. The Zig Moana Kernel is not installed on the current development host; no runtime was deployed. Keep the kernel as a user-space, versioned, capability-checked plugin runtime until the ABI, digest verification, safe-point swap, rollback, and worker admission paths are implemented and tested.
+
+## 6. Required next steps
+
+1. Restore access to the authoritative x24-coordinator board.
+2. Identify or provision the two missing physical X24 instances.
+3. Enroll all four with signed worker configurations and fresh heartbeats.
+4. Verify same-VPC or approved private inter-VPC routes, no NAT/IGW data path, and transfer cost.
+5. Verify scratch mounts, resource telemetry, D-state counts, plugin ABI and kernel digest.
+6. Obtain operator approval.
+7. Admit one bounded smoke-test task; only expand to two concurrent jobs after successful receipts.
+
+**Decision:** keep dispatch disabled. Continue local mathematical work and source-control updates only. Do not describe the four logical slots as four connected X24 instances.

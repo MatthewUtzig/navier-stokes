@@ -52,20 +52,19 @@ verify numerical certificates or paper-to-formalization correspondence.
 
 ## Admission and resource policy
 
-The planner in `moana_admission.py` is a pure function: it does not contact hosts, launch jobs, transfer artifacts, or acquire leases. It fails closed when dispatch is disabled, operator approval is absent, identity attestation or a signed heartbeat is missing, the private route/handshake/transfer-cost path is unverified, telemetry is missing/stale/non-finite/over limits, persistent scratch is unavailable, a worker is busy, worker IDs are duplicated or their signed roles do not match the coordinator's exact canonical roster, or the kernel ABI/digest is unverified. The user-confirmed logical compute roster is `x24-01`, `x24-02`, `x24-i8g`, and `lanai2`; the separate `sparking-x24-spares` registration is a control-plane alias, not a compute worker. Each logical worker still requires an exact signed role match and independent physical identity, route, heartbeat, scratch, telemetry, and ABI attestations. The currently reachable lanai2 endpoint is x86_64, so its task ABI must be checked separately. A reachable IP or Desktop Commander device label is not an enrolled identity.
+The planner in `moana_admission.py` is a pure function: it does not contact hosts, launch jobs, transfer artifacts, or acquire leases. It fails closed when dispatch is disabled, operator approval is absent, identity attestation or a signed heartbeat is missing, the private route/handshake/transfer-cost path is unverified, telemetry is missing/stale/non-finite/over limits, persistent scratch is unavailable, a worker is busy, worker IDs are duplicated or their signed roles do not match the coordinator's exact canonical roster, or the kernel ABI/digest is unverified. The current requested logical compute roster is `x24-01` through `x24-04`; this is a four-slot requirement, not evidence of four connected workers. The latest read-only identity refresh found only two physical `.24xlarge` ARM64 candidates; the other connected hosts are not X24s. The older roster containing `x24-i8g` and `lanai2` is superseded. A reachable IP or Desktop Commander device label is not an enrolled identity.
 
 The admission function consumes attestation booleans that must be produced by the authenticated control plane after cryptographic verification. It does not itself verify signatures and must never trust booleans copied from an untrusted worker payload. Until the approved Kūkülü wrapper and signed worker configuration are restored, these fields remain unavailable and no worker can be admitted.
 
 Default example policy:
-- dispatch disabled and operator approval false;
-- authenticated identity attestation and signed heartbeat required;
-- private route, private application handshake, and verified transfer-cost path required; public routes forbidden;
-- fresh telemetry and heartbeat no older than 30 seconds;
-- load per vCPU at most 0.75; at least 16 GiB available memory;
-- CPU and I/O PSI some-avg10 each at most 10%, full I/O PSI avg10 at most 5%, and at most two D-state processes;
-- a verified persistent scratch mount with at least 32 GiB free;
-- maximum one job and one CPU slot per worker;
-- initial parallel cap two, absolute cap four;
+- dispatch disabled and operator approval false; all four logical X24 slots must be present and attested;
+- architecture `aarch64` and instance type suffix `.24xlarge` are independently enforced;
+- same-VPC paths are permitted; cross-VPC paths are limited to VPC peering or Transit Gateway and require private-route, private-application-handshake, no-NAT/IGW, public-route-disabled, same-AZ, and transfer-cost evidence;
+- fresh signed heartbeat and telemetry no older than 15 seconds;
+- load per vCPU at most 0.5; at least 64 GiB available memory; at least 32 GiB persistent scratch;
+- CPU PSI some-avg10 and I/O PSI some/full-avg10 each at most 5%, zero D-state processes, root-disk use at most 85%;
+- maximum one job and two CPU slots per worker;
+- fleet parallel cap two; coordinator limited to one control slot and an 8 GiB job-memory budget;
 - no implicit scale-up.
 
 Each worker also needs independent CPU, I/O, memory, scratch, wall-time, and output quotas. Coordinator policy and worker policy must both pass. Invalid booleans, malformed thresholds, NaN/infinite telemetry, negative counters, stale heartbeats, and duplicate worker identities are rejected.
