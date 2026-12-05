@@ -61,6 +61,23 @@ class KernelRegistryTests(unittest.TestCase):
             self.assertFalse(report["manifest_valid"])
             self.assertFalse(report["dispatch_authorized"])
 
+    def test_duplicate_manifest_keys_fail_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            pack = self.copy_pack(Path(temp))
+            manifest_path = pack / "manifest.json"
+            raw = manifest_path.read_text()
+            needle = '"pack_id": "navier-stokes.finite-window-enstrophy",'
+            self.assertIn(needle, raw)
+            manifest_path.write_text(raw.replace(
+                needle,
+                needle + '\n  "pack_id": "navier-stokes.finite-window-enstrophy",',
+                1,
+            ))
+            report = validate_pack(pack)
+            self.assertFalse(report["manifest_valid"])
+            self.assertFalse(report["execution_allowed"])
+            self.assertTrue(any("duplicate JSON key" in error for error in report["errors"]))
+
     def test_runtime_execution_flag_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             pack = self.copy_pack(Path(temp))
