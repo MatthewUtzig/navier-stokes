@@ -607,3 +607,5 @@ These are coefficient-level ODE and finite-dimensional evolution lemmas. Their a
 - The canonical substitution changes the audited two-mode P3 coefficient to g3 = -a1*(279*a1^2 + 247*a2^2 - 1296*nu*a2)/30. It fixes the pressure dipole rather than treating it as a free harmonic coefficient, but still admits algebraic cancellation branches.
 - Exact-rational checker: check_dss_canonical_pressure_dipole_modes.py. It compares the boundary-flux formula with the global stress-moment formula, checks every degree pair through ten and multi-mode sums through degree twelve, and substitutes the canonical dipole into the previously audited two-mode resonance.
 - Scope: this is a conditional far-field compatibility identity, not a profile construction, certificate validation, or blow-up theorem.
+
+- [Cutoff renormalized DSS profile energy](DSS_PROFILE_CUTOFF_RENORMALIZED_ENERGY_20261205.md) derives the exact cutoff boundary identity, isolates the (1/r) drift cancellation, and states the stronger tail/pressure hypotheses needed for a finite part. Checker: `check_dss_cutoff_energy_cancellation.py`.
