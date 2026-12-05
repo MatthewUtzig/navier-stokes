@@ -252,3 +252,26 @@ This audit is explicitly static and does not refute the blow-up theorem. Reprodu
 - Córdoba–Martínez-Zoroa–Zheng (2026): https://doi.org/10.1007/s00205-026-02198-0
 
 **Bottom line:** the immediate high-value task is not to assume the unforced claim is true or false. It is to complete the end-to-end certificate → profile → exact solution → blow-up audit, while maintaining an independent construction and regularity track.
+
+
+## 8. Internal repository audit and research progress (5 December 2026, 13:15 UTC)
+
+A proof audit corrected a sign error in the repository's period-averaged radial energy identity. The correct finite-radius law is
+\[
+E(R)-4\nu G(R)=R E'(R)+\mathcal R(R),
+\]
+which implies
+\[
+E(R)=LR+4\nu G_\infty+O(R^{-1}),\qquad L\ge0,
+\]
+not a negative finite part and not automatic positivity of L. The case L=0 is compatible with G_infty>0 at the level of this identity. Consequently all critical-L3 tail lower bounds that require L>0 are now explicitly conditional on an independent positive-trace argument.
+
+The corrected trace estimate is S(R)=L+O(R^-2). The conditional anisotropic phase-interpolation/Kato route now uses this stronger decay and obtains |RW|=O(R^-2/9), |W|=O(R^-11/9), with an integrable radial L3 tail O(R^-5/3). Its six solution-class and regularity gates remain to be verified; it does not yet establish L>0 unconditionally.
+
+The finite-radius coefficient enclosure, its exact-rational verifier, and its example data were corrected. The verifier now tests both a positive-L enclosure and an algebraically admissible L=0, G_infty>0 case. Additional exact-rational checks passed for the spherical trace, finite-radius enclosure, anisotropic interpolation, critical-L3 estimate under L>0, and period-averaged Lp transition.
+
+Three independent cutoff estimates were also merged: interior pressure defect O(R^-2), pressure-gradient defect O(R^-3), a moving-cutoff similarity-time derivative budget, and a C1 dilation-family bound for the fixed-annulus Bogovskii correction. They are conditional estimates, not a solution of the PDE.
+
+GitHub merges: PR #358 (bad3335), #359 (793be8b), #360 (af603c4), and #368 (59d7be4). See the master prompt's dated session-correction section for the complete merge SHAs and assumptions.
+
+The Moana fleet audit remains fail-closed: four logical worker identities are recorded, but no complete signed worker enrollment, canonical endpoint mapping, persistent scratch attestation, or private VPC path has been verified. No worker or subagent was dispatched. The x48 coordinator had high load and I/O pressure during inspection. The one-hour work target was not completed in this chat block; continue the research cycle rather than treating this session as a completed hour.

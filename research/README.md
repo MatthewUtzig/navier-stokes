@@ -17,6 +17,11 @@ This directory contains independent reference checks and analytical audits suppo
 
 The B.39 diagonal-dominance condition is sufficient, not necessary. A failed sufficient witness is inconclusive. The bundle deliberately does not assume the B.41 global \(N\) matrix equals a sum of node \(N_\xi\) matrices until the exact theorem/certificate mapping establishes that identity.
 
+## Master baseline and state survey
+
+- [Master research prompt](MASTER_PROMPT.md) — governing branch instructions, including the 5 December radial-energy sign correction and Moana fleet admission gates.
+- [State of research survey](STATE_OF_RESEARCH_2026-12-05.md) — public research landscape plus the internal 13:15 UTC proof-audit update.
+
 ## DSS analytical audits
 
 - [Finite-radius critical-tail coefficient enclosure](FINITE_RADIUS_CRITICAL_TAIL_COEFFICIENT_ENCLOSURE_20261205.md) — corrected sign; lower/upper L bounds use E-4 nu G and explicitly retain the zero-trace branch when the certified lower endpoint is zero.
