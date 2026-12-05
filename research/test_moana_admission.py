@@ -482,6 +482,15 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(result["dispatch_allowed"])
         self.assertEqual(result["reason"], "coordinator_resource_envelope_not_admitted")
 
+    def test_coordinator_high_load_per_vcpu_blocks_dispatch(self):
+        policy = make_policy()
+        # Mirrors the live X48 load-per-vCPU admission signal: an overloaded
+        # coordinator must remain a control/review hub, not accept compute.
+        policy["coordinator"]["load1_per_vcpu"] = 1.01
+        result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "coordinator_resource_envelope_not_admitted")
+
     def test_policy_template_is_disabled_and_fails_closed(self):
         policy_path = Path(__file__).with_name("moana-kernel-policy.example.json")
         with policy_path.open("r", encoding="utf-8") as handle:
