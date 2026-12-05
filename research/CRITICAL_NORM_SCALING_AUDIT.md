@@ -43,15 +43,15 @@ The claimed dot-H^1 rate tau^(-1/4) is therefore dimensionally consistent with a
 Assume, only as a tail model, that
 
 \[
-|W(y)|\sim \frac{|c|}{|y|}
-\quad\text{for }1\ll |y|\ll R.
+W(r,\omega)=r^{-1}A(\omega)+O(r^{-1-\epsilon})
+\quad\text{for }1\ll r\ll R,
 \]
 
-In three dimensions,
+with nonzero angular profile A. Set \(C_p=\int_{S^2}|A(\omega)|^p\,d\omega\). In three dimensions,
 
 \[
 \int_{1<|y|<R}|W(y)|^p\,dy
-\sim 4\pi |c|^p\int_1^R r^{2-p}\,dr.
+\sim C_p\int_1^R r^{2-p}\,dr.
 \]
 
 Consequently:
@@ -79,8 +79,8 @@ R(\tau)\sim L/\sqrt{\tau}.
 Under this conditional matched-tail model, the physical kinetic-energy contribution behaves as
 
 \[
-\tau^{1/2}\int_1^{R(\tau)}r^2\frac{|c|^2}{r^2}\,dr
-\sim |c|^2\tau^{1/2}R(\tau)
+\tau^{1/2}\int_1^{R(\tau)}r^2\frac{|A(\omega)|^2}{r^2}\,dr\,d\omega
+\sim C_2\tau^{1/2}R(\tau)
 =O(1).
 \]
 
@@ -88,8 +88,8 @@ The critical L^3 quantity behaves differently:
 
 \[
 \|u(t)\|_3^3
-\sim 4\pi |c|^3\log R(\tau)
-=2\pi |c|^3\log(1/\tau)+O(1).
+\sim C_3\log R(\tau)
+=\frac{C_3}{2}\log(1/\tau)+O(1).
 \]
 
 Hence the model predicts only logarithmic growth of the critical L^3 norm:
@@ -145,7 +145,7 @@ The implementation uses fractions.Fraction for all scaling exponents. It does no
 
 ## 7. Critical homogeneous H^(1/2) tail check
 
-The same non-cancelling scalar 1/r tail has a borderline Fourier signature. In three dimensions, its low-frequency Fourier transform behaves like |W_hat(rho)| approximately rho^(-2) over the frequency band R^(-1) << rho << 1. The radial homogeneous H^(1/2) integral then has the model form
+A nonzero homogeneous degree -1 vector tail has a borderline Fourier signature. In three dimensions, homogeneity gives a Fourier transform of degree -2; write its nonzero angular coefficient as W_hat(rho,omega)=rho^(-2)B(omega) over the frequency band R^(-1) << rho << 1. The radial homogeneous H^(1/2) integral then has the model form
 
 \[
 \int_{1/R}^{1}\rho^{2}\rho^{1}\rho^{-4}\,d\rho
@@ -155,6 +155,59 @@ The same non-cancelling scalar 1/r tail has a borderline Fourier signature. In t
 
 Thus the truncated squared dot-H^(1/2) norm grows like log R, and the norm grows like sqrt(log R). With R=L/sqrt(tau), this becomes sqrt(log(1/tau)) up to constants.
 
-This is a conditional Fourier-tail calculation, not a statement about the actual vector profile. Angular cancellation in the leading vector tail may change the low-frequency singularity; the actual angular Fourier coefficient must be computed. The exact self-similar scaling exponent for dot-H^(1/2) is zero, so a uniformly bounded critical norm would be a continuation obstruction under the applicable Fujita-Kato hypotheses. The candidate construction must therefore explain its critical-norm growth and verify that no endpoint continuation theorem applies.
+This is a conditional Fourier-tail calculation, not a statement about the actual candidate profile. The leading homogeneous vector component must be nonzero, and its angular Fourier coefficient must be computed from the actual divergence-free profile. The exact self-similar scaling exponent for dot-H^(1/2) is zero, so a uniformly bounded critical norm would be a continuation obstruction under the applicable Fujita-Kato hypotheses. The candidate construction must therefore explain its critical-norm growth and verify that no endpoint continuation theorem applies.
 
 The extended script reports the Fourier radial exponent and tests the logarithmic borderline with exact rational arithmetic. This remains a model diagnostic, not a proof of the candidate's asymptotics.
+
+
+## 8. Discrete-scale signature
+
+For a discretely self-similar scaling factor lambda>1, successive times satisfy tau_(k+1)=lambda^(-2) tau_k and the rescaled outer radius satisfies R_(k+1)=lambda R_k. Therefore log R increases by exactly log(lambda) per scale step.
+
+For the 1/r tail model, this predicts:
+
+- The truncated L^3 cubed contribution increases by approximately C_3*log(lambda) per scale step, where C_3 is the angular L^3 coefficient of A.
+- The truncated dot-H^(1/2) squared contribution increases by approximately C_B*log(lambda) per scale step, where C_B is the squared angular Fourier coefficient of B.
+
+This gives a falsifiable diagnostic for any proposed DSS profile and its interval certificate: inspect the tail-shell contributions across successive scales. A uniformly bounded critical norm would conflict with the corresponding continuation criterion; a claimed logarithmic drift must be visible in the certified shell estimates.
+
+
+## 9. Divergence-free angular structure of a 1/r tail
+
+A magnitude estimate alone is not enough: the leading tail must also satisfy incompressibility. Write a homogeneous degree -1 vector field in spherical components as
+
+\[
+W(r,\omega)=r^{-1}\big(A_r(\omega)\,\omega+A_T(\omega)\big),
+\qquad A_T(\omega)\cdot\omega=0.
+\]
+
+The spherical divergence formula gives
+
+\[
+\nabla\cdot W
+=r^{-2}\big(A_r+\operatorname{div}_{S^2}A_T\big).
+\]
+
+Thus a divergence-free leading tail must satisfy
+
+\[
+A_r+\operatorname{div}_{S^2}A_T=0
+\]
+
+on the sphere. A purely radial nonzero 1/r vector field is not admissible.
+
+A concrete divergence-free model tail is
+
+\[
+W_\infty(x)=\frac{a\times x}{|x|^2},
+\]
+
+for a fixed vector a. It is tangential, homogeneous of degree -1, and divergence-free away from the origin. Smooth inner and outer cutoffs are needed for a finite-energy test field; the annular 1/r scaling remains the model.
+
+For any nonzero homogeneous degree -1 vector distribution whose Fourier angular coefficient B is nonzero, homogeneity gives
+
+\[
+\widehat W(\rho,\omega)=\rho^{-2}B(\omega),
+\]
+
+and the dot-H^(1/2) radial integral has the logarithmic factor derived above. The actual profile audit must compute B, verify the spherical divergence constraint, and rule out a vanishing leading coefficient before applying this conclusion.

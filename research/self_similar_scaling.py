@@ -5,8 +5,8 @@ For tau=T-t and u(t,x)=tau^(-1/2) W(x/sqrt(tau)):
   ||u||_Lp = tau^(3/(2p)-1/2) ||W||_Lp,
   ||u||_{dot H^s} = tau^(1/4-s/2) ||W||_{dot H^s}.
 
-The tail calculations model |W(y)| ~ |c|/|y| on an expanding inner region
-1 << |y| << R(tau), with a physical outer cutoff R(tau)=L/sqrt(tau).
+The tail calculations model W(r,omega) ~ r^(-1) A(omega) on an expanding
+inner region 1 << r << R(tau), with physical outer cutoff R(tau)=L/sqrt(tau).
 They are exact exponent and integral-class calculations, not a PDE solution.
 """
 from fractions import Fraction
@@ -111,7 +111,7 @@ def build_report():
             "rescaled_outer_radius": "R(tau)=L/sqrt(tau)",
             "kinetic_energy_tail_tau_power": str(energy_outer_power),
             "kinetic_energy_tail_interpretation": "bounded order-one contribution for a 1/r velocity tail",
-            "critical_L3_cube_growth": "2*pi*|c|^3*log(1/tau) + O(1)",
+            "critical_L3_cube_growth": "(C_3/2)*log(1/tau) + O(1), C_3=integral_S2 |A(omega)|^3 d omega",
             "critical_L3_norm_growth": "constant*(log(1/tau))^(1/3)",
         },
         "dissipation_model": {
@@ -121,12 +121,12 @@ def build_report():
             "integral_model": "integral_0^epsilon tau^(-1/2) d tau = 2*sqrt(epsilon)",
         },
         "critical_H12_tail_model": {
-            "assumed_fourier_tail": "W_hat(rho) ~ rho^(-2) for R^(-1) << rho << 1",
+            "assumed_fourier_tail": "nonzero homogeneous degree -1 vector tail: W_hat(rho,omega)=rho^(-2) B(omega) on R^(-1)<<rho<<1",
             "radial_integrand_exponent": str(fourier_tail_radial_exponent(2, Fraction(1, 2))),
             "truncated_norm_squared_growth": "log R",
             "truncated_norm_growth": "sqrt(log R)",
             "with_R_L_over_sqrt_tau": "sqrt(log(1/tau))",
-            "caveat": "non-cancelling scalar tail model; compute the actual vector profile angular Fourier coefficient",
+            "caveat": "the actual vector tail must have a nonzero homogeneous Fourier angular coefficient; verify its divergence-free angular structure",
         },
         "regularity_obstruction": {
             "strong_L3_criterion": "a uniform L^infinity_t L^3_x bound implies regularity under the Escauriaza-Seregin-Sverak hypotheses",
