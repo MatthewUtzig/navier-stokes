@@ -79,6 +79,16 @@ and the angular equation (1) is solvable. In particular, the leading
 homogeneous source does not force an \(r^{-2}\log r\) pressure
 resonance.
 
+As a sign check, take the smooth toroidal angular field
+\(A=\sin\theta\,e_\phi\), so
+\(a=(-y/r^2,x/r^2,0)\). Direct differentiation gives
+\[
+S_A=2(\sin^2\theta-\cos^2\theta),
+\qquad \Pi(\theta)=-\cos^2\theta,
+\]
+and \(-\Delta(r^{-2}\Pi)=r^{-4}S_A\). The source is even under
+\(\theta\mapsto-\theta\), so its three \(l=1\) projections vanish.
+
 ## 3. The remaining pressure ambiguity is a dipole mode
 
 Although (1) is solvable, it does not determine \(\Pi\) uniquely.
@@ -166,16 +176,65 @@ of the forced \(r^{-3}\) correction must:
 1. solve the angular pressure equation on the orthogonal complement
    of \(l=1\);
 2. verify the automatic \(l=1\) compatibility identity;
-3. determine the dipole coefficient using the global pressure
+3. check the degree-\(-3\) correction divergence as an implementation
+   consistency check; it is not an independent obstruction once the
+   pressure Poisson equation is satisfied;
+4. determine the dipole coefficient using the global pressure
    normalization/matching, or certify an equivalent boundary-flux
    formula;
-4. include its gradient in \(F_A\) before comparing with the measured
+5. include its gradient in \(F_A\) before comparing with the measured
    \(r^{-3}\) velocity coefficient.
 
 This separates a local angular elliptic calculation from the global
 pressure information needed by the profile residual.
 
-## 6. Scope and limitations
+## 6. Divergence constraint for the \(r^{-3}\) correction is automatic
+
+Let \(a\) be divergence-free and let \(q_0\) satisfy the leading pressure
+Poisson equation
+\[
+-\Delta q_0=\partial_i a_j\,\partial_j a_i.
+\]
+For the stationary coefficient
+\[
+C_*=(a\cdot\nabla)a+\nabla q_0-\nu\Delta a,
+\]
+the divergence identity is
+\[
+\begin{aligned}
+\nabla\cdot C_*
+&=\partial_i(a_j\partial_j a_i)+\Delta q_0
+  -\nu\Delta(\nabla\cdot a)\\
+&=\partial_i a_j\,\partial_j a_i
+  +\Delta q_0=0.
+\end{aligned}
+\]
+Thus the degree-\(-3\) angular condition
+\[
+\operatorname{div}_{\mathbb S^2}(C_*)_T-(C_*)_r=0
+\]
+is automatic once the leading velocity is divergence-free and the
+pressure Poisson equation has the correct sign. It is a useful
+implementation consistency check, but not a second independent
+Fredholm obstruction.
+
+The same conclusion holds for a discretely self-similar coefficient
+\(C(s,\theta)\) satisfying
+\[
+\partial_s C-C+(a\cdot\nabla)a+\nabla q_0-\nu\Delta a=0,
+\]
+with time-independent \(a,q_0\). Applying the degree-\(-3\) angular
+divergence operator gives \(\partial_s d-d=0\), where
+\(d=\operatorname{div}_{\mathbb S^2}C_T-C_r\). Discrete
+self-similarity up to an orthogonal rotation preserves
+\(\|d(s,\cdot)\|_{L^2(\mathbb S^2)}\), whereas the ODE would multiply
+that norm by \(e^P\) over one period. Hence \(d=0\).
+
+This also provides a sensitive sign check: if the pressure equation is
+given the opposite sign, then \(\nabla\cdot C_*\) contains twice the
+leading pressure source rather than cancelling.
+
+## 7. Scope and limitations
 
 - The \(l=1\) compatibility identity follows from homogeneity of the
   stress tensor and does not require a classification of \(A\).

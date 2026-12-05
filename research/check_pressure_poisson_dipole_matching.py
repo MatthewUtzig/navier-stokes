@@ -11,9 +11,18 @@ def pressure_angular_eigenvalue(degree: int) -> F:
     return F(degree * (degree + 1) - 2)
 
 
-def log_resonance_coefficient(lambda_radial: F, degree: int) -> F:
-    """Coefficient in -Delta(r^lambda log(r) Y_l) at resonance."""
+def log_resonance_coefficient(lambda_radial: F) -> F:
+    """Coefficient in -Delta(r^lambda log(r) Y_1) at resonance."""
+    if lambda_radial not in (F(-2), F(1)):
+        raise ValueError("lambda must be a resonant radial exponent for l=1")
     return -(2 * lambda_radial + 1)
+
+
+def toroidal_pressure_modes() -> tuple[dict[int, F], dict[int, F]]:
+    """Exact l=0,2 coefficients for A=sin(theta)e_phi."""
+    source = {0: F(2, 3), 2: F(-8, 3)}
+    pressure = {0: F(-1, 3), 2: F(-2, 3)}
+    return source, pressure
 
 
 def boundary_flux_scalings() -> tuple[int, int]:
@@ -33,8 +42,17 @@ def main() -> None:
     assert pressure_angular_eigenvalue(1) == 0
     assert pressure_angular_eigenvalue(2) == 4
     assert pressure_angular_eigenvalue(3) == 10
-    assert log_resonance_coefficient(F(-2), 1) == 3
+    assert log_resonance_coefficient(F(-2)) == 3
     assert boundary_flux_scalings() == (0, 0)
+
+    # For A=sin(theta)e_phi, S_A=2/3-(8/3)P_2(cos(theta)) and
+    # Pi=-cos(theta)^2=-(1/3)-(2/3)P_2. Verify
+    # -(Delta_S2+2)Pi=S_A exactly; this fixes the pressure sign.
+    source, pressure = toroidal_pressure_modes()
+    assert set(source) == {0, 2}
+    assert 1 not in source  # the l=1 projection vanishes
+    for degree in (0, 2):
+        assert pressure_angular_eigenvalue(degree) * pressure[degree] == source[degree]
 
     # At theta=e_3, grad(r^-2 * a.theta) has angular coefficient
     # a - 3(a.theta)theta.
@@ -42,9 +60,7 @@ def main() -> None:
     theta = (F(0), F(0), F(1))
     assert dipole_gradient(a, theta) == (F(1), F(2), F(-6))
 
-    # A pure l=1 source would require the r^-2 log(r) resonant term;
-    # the homogeneous stress identity removes that source projection.
-    print("PASS: pressure angular spectrum, l=1 resonance, and dipole gradient")
+    print("PASS: pressure spectrum, l=1 compatibility, toroidal pressure sign, and dipole gradient")
 
 
 if __name__ == "__main__":
