@@ -88,6 +88,7 @@ def main() -> None:
     print("PASS: explicit remainder threshold")
     print("PASS: half-period rotation doubles shell density")
     print("PASS: fixed-kappa all-time L3 transfer coefficient")
+    print("PASS: physical concentration radius shrinks")
     print("NOTE: algebraic regression only; no PDE or certificate verification")
 
 

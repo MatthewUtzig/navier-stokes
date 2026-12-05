@@ -194,6 +194,19 @@ Consequently,
 \geq \frac{8\kappa m_0}{S}>0.
 }
 \]
+More precisely, set \(s=\log(T/(T-t))\), \(n(s)=\lfloor2\kappa s-\gamma\log(2+s)\rfloor\), and
+\[
+\rho(t)=\sqrt{T-t}\,R_0e^{n(s)}.
+\]
+Because the physical ball \(|x|<\rho(t)\) contains the rescaled annulus \(A_{n(s)}\),
+\[
+\boxed{
+\liminf_{t\uparrow T}
+\frac{1}{\log(T/(T-t))}
+\int_{|x|<\rho(t)}|u(t,x)|^3\,dx
+\geq \frac{8\kappa m_0}{S}>0.
+}
+\]
 This is an all-time lower bound, not merely a subsequence or positive-measure-in-time statement. It shows that the constructed smooth solution's critical \(L^3\) norm diverges at least logarithmically in its cube. The outer physical radius of the selected annulus is
 \[
 \sqrt{T-t}\,R_0e^{n(s)}
@@ -216,3 +229,4 @@ This is a conditional quantitative corollary, not an independent proof of the Al
 The numerical certificate and 128-bit interval computation remain separate verification gates. The result does not claim that the certificate has been released or independently checked.
 
 **Mathematical improvement:** use the profile's exact half-period screw symmetry, rather than only its full identity period, to halve the log-radius shell spacing and double the explicit critical-\(L^3\) lower-bound coefficient.
+ical improvement:** use the profile's exact half-period screw symmetry, rather than only its full identity period, to halve the log-radius shell spacing and double the explicit critical-\(L^3\) lower-bound coefficient.
