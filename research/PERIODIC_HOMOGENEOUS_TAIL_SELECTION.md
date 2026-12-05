@@ -164,12 +164,47 @@ LOG_ENDPOINT_REMAINDER_OBSTRUCTION.md excludes the \(\alpha=3/2\) tail using a l
 
 **Research value:** this is a certificate-ready far-field selection rule. A proposed exact DSS profile with a nonzero \(r^{-1}\) tail must have a similarity-time-independent leading coefficient; a proposed \(r^{-3/2}\) homogeneous tail is impossible under the stated assumptions.
 
-## 9. Reproduction
+## 9. Approximate-profile residual criterion
 
-Run **python3 -B research/check_periodic_homogeneous_tail_selection.py**. The exact-rational checker validates the dilation coefficient, the \(\alpha=3/2\) harmonic obstruction, and the discrete exceptional harmonic-potential exponents. It checks algebraic bookkeeping only; the weak-PDE argument above is the mathematical proof.
+The same conclusion extends to an approximate profile only when its residual vanishes at the annular scale used in the proof. Suppose a smooth divergence-free \(W\), with the same exact orthogonal period closure and uniform homogeneous tail, satisfies
+\[
+\partial_s W-\nu\Delta W+(W\cdot\nabla)W
++\tfrac12(y\cdot\nabla)W+\tfrac12W+\nabla q=\mathcal R.
+\]
+Set
+\[
+\mathcal R_R(s,z):=R^\alpha\mathcal R(s,Rz).
+\]
+The normalized weak identity (1) acquires precisely the additional pairing
+\[
+\int_0^S\!\int_K \eta(s)\,\mathcal R_R(s,z)\cdot
+(\nabla_z\times\Psi(z))\,dz\,ds.
+\]
+Thus the minimal residual hypothesis for this argument is that this pairing tends to zero for every compactly supported smooth \(\eta\) and \(\Psi\) on every compact annulus \(K\Subset\mathbb R^3\setminus\{0\}\). Equivalently, \(\nabla_z\times\mathcal R_R\to0\) in distributions on the annular space-time region. Gradient components of the residual are invisible to these tests and can be absorbed into the pressure.
+
+A convenient sufficient condition, for any \(1\le p\le\infty\) (with \(3/p:=0\) when \(p=\infty\)), is
+\[
+R^{\alpha-3/p}
+\|\mathcal R\|_{L^p((0,S)\times RK)}\longrightarrow0.
+\tag{6}
+\]
+Indeed, change of variables gives
+\[
+\|\mathcal R_R\|_{L^p((0,S)\times K)}
+=R^{\alpha-3/p}
+\|\mathcal R\|_{L^p((0,S)\times RK)}.
+\]
+In particular, a uniform pointwise tail bound
+\( |\mathcal R(s,y)|\le C|y|^{-\beta}\) on large annuli, with \(\beta>\alpha\), gives a residual margin of order \(R^{\alpha-\beta}\). At \(\beta=\alpha\), this estimate gives no decay; for \(\beta<\alpha\), it grows. A residual norm on a fixed bounded set does not certify the required far-field limit.
+
+Under the displayed residual condition, the limiting curl equation (3), the DSS selection rule, and the \(\alpha=3/2\) exclusion follow unchanged. This is a route for auditing approximate numerical profiles, not a claim that any currently published approximate profile satisfies (6). A finite-radius residual bound alone is insufficient: the decay or distributional convergence must be certified as \(R\to\infty\).
+
+## 10. Reproduction
+
+Run **python3 -B research/check_periodic_homogeneous_tail_selection.py**. The exact-rational checker validates the weak-annular rescaling powers, the approximate-profile residual scaling, the \(\alpha=3/2\) harmonic obstruction, and the discrete exceptional harmonic-potential exponents. It checks algebraic bookkeeping only; the weak-PDE argument above is the mathematical proof.
 
 
-## 10. Suggested formal lemma decomposition
+## 11. Suggested formal lemma decomposition
 
 A Lean development can separate the argument into small declarations:
 1. A scaling lemma for the annular test field and the \(R^{-2}\), \(R^{-1-\alpha}\) remainder powers.

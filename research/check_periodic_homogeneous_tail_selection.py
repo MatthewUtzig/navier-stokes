@@ -23,6 +23,13 @@ def weak_remainder_powers(alpha: F) -> tuple[F, F]:
     return diffusion_power - leading_power, convection_power - leading_power
 
 
+def normalized_residual_power(
+    alpha: F, reciprocal_p: F, annular_norm_power: F
+) -> F:
+    """Power of R in R^(alpha-3/p) ||residual||_Lp(R K)."""
+    return alpha - 3 * reciprocal_p + annular_norm_power
+
+
 def main() -> None:
     # The profile-PDE drift coefficient vanishes only at the critical alpha=1.
     assert drift_coefficient(F(1)) == 0
@@ -33,6 +40,27 @@ def main() -> None:
     # is R^-2 and convection is R^(-1-alpha), both vanishing for alpha>0.
     for alpha in (F(1, 4), F(1), F(3, 2), F(2), F(4)):
         assert weak_remainder_powers(alpha) == (F(-2), F(-1) - alpha)
+
+    # A pointwise residual O(r^-beta) has annular L^p norm power 3/p-beta.
+    # After the R^(alpha-3/p) normalization, its power is alpha-beta,
+    # independently of p.  reciprocal_p=0 represents p=infinity.
+    for alpha in (F(1, 4), F(1), F(3, 2), F(2), F(4)):
+        for reciprocal_p in (F(1), F(1, 2), F(1, 3), F(0)):
+            beta = alpha + F(1, 4)
+            annular_power = 3 * reciprocal_p - beta
+            assert normalized_residual_power(
+                alpha, reciprocal_p, annular_power
+            ) == F(-1, 4)
+            beta = alpha
+            annular_power = 3 * reciprocal_p - beta
+            assert normalized_residual_power(
+                alpha, reciprocal_p, annular_power
+            ) == 0
+            beta = alpha - F(1, 4)
+            annular_power = 3 * reciprocal_p - beta
+            assert normalized_residual_power(
+                alpha, reciprocal_p, annular_power
+            ) == F(1, 4)
 
     # At the 3D logarithmic energy endpoint, k=1-alpha=-1/2 and
     # k(k+1)=-1/4, which cannot be an eigenvalue of -Delta_{S^2}.
@@ -68,6 +96,7 @@ def main() -> None:
     assert spherical_harmonic_eigenvalue(F(-1)) == 0
 
     print("PASS: weak annular rescaling powers")
+    print("PASS: approximate-profile residual scaling")
     print("PASS: exact DSS tail-selection coefficients and harmonic exceptions")
 
 
