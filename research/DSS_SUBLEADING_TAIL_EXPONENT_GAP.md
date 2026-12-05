@@ -1,7 +1,7 @@
 # Subleading-tail exponent gap for relative-periodic Navier–Stokes profiles
 
-**Date:** 2026-12-05  
-**Status:** conditional asymptotic theorem for a differentiable two-term expansion; not a profile-existence or blow-up theorem.  
+**Date:** 2026-12-05
+**Status:** conditional asymptotic theorem for a differentiable two-term expansion; not a profile-existence or blow-up theorem.
 **Depends on:** HOMOGENEOUS_DSS_TAIL_RIGIDITY.md.
 
 ## 1. Setup

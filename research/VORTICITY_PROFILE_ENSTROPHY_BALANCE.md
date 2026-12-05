@@ -1,109 +1,105 @@
-# Vorticity-form enstrophy balance for a periodic self-similar profile
+# Vorticity profile equation and periodic enstrophy balance
 
-**Date:** 2026-12-05  
-**Status:** exact conditional identity; independent formulation of the gradient-enstrophy balance, not a blow-up theorem.  
-**Target:** smooth unforced 3D incompressible Navier–Stokes on R^3.
+**Correction/audit date:** 2026-12-05
 
-## 1. Profile and vorticity equations
+**Status:** exact identity for the smooth periodic-up-to-isometry strong profile.
 
-Use the backward similarity variables
+## 1. Start from the velocity profile equation
+
+In the viscosity-one backward-similarity normalization, the velocity profile satisfies
 \[
-\tau=T-t,\quad s=-\log\tau,\quad y=x/\sqrt{\tau},
-\quad u(t,x)=\tau^{-1/2}W(s,y),\quad p(t,x)=\tau^{-1}q(s,y).
-\]
-The profile equation is
-\[
-\partial_s W-\nu\Delta W+(W\cdot\nabla)W
-+\tfrac12(y\cdot\nabla)W+\tfrac12W+\nabla q=0,
+\partial_s W+\frac12W+\frac12(y\cdot\nabla)W
+ +(W\cdot\nabla)W+\nabla q=\Delta W,
 \qquad \nabla\cdot W=0.
 \]
-Set \(\Omega=\nabla\times W\). The curl of the transport term is
-\[
-\nabla\times((W\cdot\nabla)W)
-=(W\cdot\nabla)\Omega-(\Omega\cdot\nabla)W.
-\]
-Also,
-\[
-\nabla\times((y\cdot\nabla)W)
-=(y\cdot\nabla)\Omega+\Omega.
-\]
-The latter identity contains an additional \(\Omega\) from differentiating the explicit coordinate factor \(y\). Including the separate \(W/2\) term, the vorticity equation becomes
-\[
-\partial_s\Omega-\nu\Delta\Omega+(W\cdot\nabla)\Omega
--(\Omega\cdot\nabla)W+\tfrac12(y\cdot\nabla)\Omega+\Omega=0.
-\]
+Set \(\omega=\nabla\times W\).
 
-## 2. Vorticity enstrophy identity
-
-Assume \(W,\Omega\) are smooth, periodic in \(s\) with period \(S\), and decay sufficiently rapidly in space, uniformly over one period, so all integrations by parts are justified and boundary terms vanish. Pair the vorticity equation with \(\Omega\).
-
-The time and viscous terms are
+The curl of the dilation field is
 \[
-\int \partial_s\Omega\cdot\Omega=\tfrac12\frac{d}{ds}\|\Omega\|_2^2,
-\qquad
--\nu\int\Delta\Omega\cdot\Omega=\nu\|\nabla\Omega\|_2^2.
+\nabla\times\big((y\cdot\nabla)W\big)
+=(y\cdot\nabla)\omega+\omega.
 \]
-The transport term vanishes by incompressibility:
+The additional \(\omega\) term is essential: it comes from differentiating the factor \(y\). Also, for divergence-free \(W\),
 \[
-\int (W\cdot\nabla)\Omega\cdot\Omega
-=\tfrac12\int W\cdot\nabla|\Omega|^2=0.
+\nabla\times\big((W\cdot\nabla)W\big)
+=(W\cdot\nabla)\omega-(\omega\cdot\nabla)W.
+\]
+Therefore the correct vorticity profile equation is
+\[
+\boxed{
+\partial_s\omega+\omega+\frac12(y\cdot\nabla)\omega
+ +(W\cdot\nabla)\omega
+=(\omega\cdot\nabla)W+\Delta\omega.}
+\]
+A formula with only \(\frac12\omega\) in front of the vorticity is missing the commutator contribution from \(\nabla\times((y\cdot\nabla)W)\).
+
+## 2. Periodic-up-to-isometry enstrophy identity
+
+Assume
+\[
+W(s+P,y)=U W(s,U^{-1}y),\qquad U^\mathsf TU=I,
+\]
+and the strong-profile decay
+\[
+|\omega(s,y)|\le C(1+|y|)^{-2},\qquad
+|\nabla\omega(s,y)|\le C(1+|y|)^{-3}.
+\]
+Let
+\[
+S=\frac12(\nabla W+\nabla W^\mathsf T).
+\]
+Pair the vorticity equation with \(\omega\) and integrate over \([0,P]\times B_R\).
+
+The time endpoint term vanishes because \(U\) is orthogonal and maps \(B_R\) onto itself. The zero-order and dilation terms combine to
+\[
+\begin{aligned}
+&\int_{B_R}\left(|\omega|^2+
+\frac12(y\cdot\nabla\omega)\cdot\omega\right)dy\\
+&\qquad=\frac14\int_{B_R}|\omega|^2dy
++\frac R4\int_{\partial B_R}|\omega|^2dS.
+\end{aligned}
+\]
+The transport term is
+\[
+\int_{B_R}(W\cdot\nabla)\omega\cdot\omega\,dy
+=\frac12\int_{\partial B_R}|\omega|^2W\cdot n\,dS.
 \]
 The stretching term is
 \[
--\int ((\Omega\cdot\nabla)W)\cdot\Omega
-=-\int \Omega_i\Omega_j\partial_j W_i.
+(\omega\cdot\nabla)W\cdot\omega
+=\omega^\mathsf TS\omega,
 \]
-In three dimensions the similarity drift contributes
+because the antisymmetric part of \(\nabla W\) has zero quadratic form. Finally,
 \[
-\tfrac12\int(y\cdot\nabla\Omega)\cdot\Omega
-=-\tfrac34\|\Omega\|_2^2,
+\int_{B_R}\Delta\omega\cdot\omega\,dy
+=-\int_{B_R}|\nabla\omega|^2dy
++\int_{\partial B_R}\omega\cdot\partial_n\omega\,dS.
 \]
-while the final \(+\Omega\) term contributes \(+\|\Omega\|_2^2\). Thus
+
+The boundary terms vanish as \(R\to\infty\):
 \[
-\boxed{\tfrac12\frac{d}{ds}\|\Omega\|_2^2
-+\nu\|\nabla\Omega\|_2^2
--\int\Omega_i\Omega_j\partial_jW_i
-+\tfrac14\|\Omega\|_2^2=0.}
+R\int_{\partial B_R}|\omega|^2=O(R^{-1}),\quad
+\int_{\partial B_R}|\omega|^2|W|=O(R^{-3}),\quad
+\int_{\partial B_R}|\omega||\nabla\omega|=O(R^{-3}).
 \]
-
-Averaging over one similarity period gives the necessary condition
+Consequently
 \[
-\boxed{\operatorname{avg}_s\int\Omega_i\Omega_j\partial_jW_i
-=\nu\operatorname{avg}_s\|\nabla\Omega\|_2^2
-+\tfrac14\operatorname{avg}_s\|\Omega\|_2^2.}
+\boxed{
+\int_0^P\int_{\mathbb R^3}\omega^\mathsf TS\omega\,dy\,ds
+=\frac14\int_0^P\int_{\mathbb R^3}|\omega|^2\,dy\,ds
++\int_0^P\int_{\mathbb R^3}|\nabla\omega|^2\,dy\,ds.}
 \]
-Consequently, any nontrivial profile in this class must have strictly positive period-averaged vortex stretching. This is a signed requirement, not a contradiction: vortex stretching can be positive.
 
-## 3. Cross-check against the gradient formulation
+## 3. General viscosity normalization
 
-For divergence-free smooth fields with the stated decay,
+If the Laplacian in the velocity profile equation is \(\nu\Delta W\), the vorticity diffusion term is \(\nu\Delta\omega\), and the last term in the identity becomes
 \[
-\|\nabla\Omega\|_2^2=\|\Delta W\|_2^2,
-\qquad
-\|\Omega\|_2^2=\|\nabla W\|_2^2.
+\nu\int_0^P\int_{\mathbb R^3}|\nabla\omega|^2.
 \]
-The cubic identity is
-\[
-\int (W\cdot\nabla)W\cdot(-\Delta W)
-=-\int\Omega_i\Omega_j\partial_jW_i.
-\]
-Therefore the period-averaged vorticity identity is exactly equivalent to the gradient-enstrophy identity
-\[
-\operatorname{avg}_s N(W)
-=-\nu\operatorname{avg}_s\|\Delta W\|_2^2
--\tfrac14\operatorname{avg}_s\|\nabla W\|_2^2.
-\]
-This gives two independently implementable evaluations of the same nonlinear balance: a gradient-cubic contraction and a vorticity-stretching contraction. Their agreement is a useful diagnostic for any candidate profile code.
+The Alpöge–Buckmaster profile theorem and the associated research notes use the normalized coefficient \(\nu=1\).
 
-## 4. Research implications
+## 4. Consequences and audit scope
 
-1. A candidate profile must exhibit positive mean stretching large enough to pay both viscous dissipation and the positive similarity-drift cost.
-2. The stretching contraction must be evaluated with the full strain tensor; pointwise vorticity magnitude alone does not determine its sign.
-3. Numerical work should compute the stretching term in both the vorticity and gradient formulations and report a rigorous error enclosure for their difference.
-4. Period closure of \(\|\Omega\|_2^2\) is essential; a transient positive stretching burst is not enough.
-5. The exact identity supplies a necessary filter for candidate profiles and can reject a profile if a rigorous upper bound on mean stretching is smaller than the required right-hand side.
+This correction changes the displayed vorticity equation but **does not change** the enstrophy identity used in the Hardy-enhanced strain bound: the correct curl equation has coefficient \(1\) on \(\omega\), which combines with the dilation term to produce the positive \(\frac14\|\omega\|_2^2\) term.
 
-## 5. Scope limitations
-
-The hypotheses (smoothness, spatial decay, and similarity-time periodicity) are assumptions, not established properties of the Alpöge–Buckmaster profile. The identity neither constructs a profile nor verifies its certificate, stability, or matching to smooth finite-energy initial data. It proves neither blow-up nor global regularity for the original equation.
-
+The identity is conditional on the smooth strong-profile decay and periodic-up-to-isometry assumptions. It does not apply directly to the weak profile before its regularity/decay upgrade, does not verify the external numerical certificate, and does not prove profile existence or finite-time blow-up.
