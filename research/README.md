@@ -30,6 +30,8 @@ The B.39 diagonal-dominance condition is sufficient, not necessary. A failed suf
 ## DSS analytical audits
 
 - [DSS_VANISHING_PROFILE_DEFECT_SUBLINEAR_ACCUMULATION_20261205.md](DSS_VANISHING_PROFILE_DEFECT_SUBLINEAR_ACCUMULATION_20261205.md) — proves that blockwise L^a_s convergence of the profile defect to zero preserves positive periodic critical-observable mass with cumulative error o(N), even with nonsummable global error and growing temporal spikes; gives algebraic-rate bounds and an exact-rational checker. This is conditional and does not construct a Navier–Stokes profile.
+- [DSS_PROFILE_DECAY_CRITICAL_PERIOD_MASSES_20261205.md](DSS_PROFILE_DECAY_CRITICAL_PERIOD_MASSES_20261205.md) — derives finite, strictly positive period masses for three critical observables (u in L^8_s L^4_y, gradient in L^2_s L^3_y, Hessian in L^2_s L^{3/2}_y) from the formal DSS profile's decay, smoothness, nontriviality, and isometric relative periodicity; isolates solution-to-profile convergence as the remaining bridge.
+- [check_dss_profile_decay_critical_period_masses.py](check_dss_profile_decay_critical_period_masses.py) — exact-rational checks for critical scaling pairs, radial integral coefficients, and the p>3 spatial integrability threshold.
 
 - [BETCHOV_PEAK_TO_PERIOD_ENSTROPHY_FLOOR.md](BETCHOV_PEAK_TO_PERIOD_ENSTROPHY_FLOOR.md) — valid peak-persistence argument converting the pointwise enstrophy peak into a profile-constant-dependent period-integrated floor, without the invalid time-Hölder step.
 
