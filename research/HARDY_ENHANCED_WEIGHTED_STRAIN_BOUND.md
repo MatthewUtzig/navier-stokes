@@ -31,7 +31,7 @@ For a nonzero profile, \(A,B>0\).
 
 The vorticity equation is
 \[
-\partial_s\omega+\frac12\omega+\frac12(y\cdot\nabla)\omega
+\partial_s\omega+\omega+\frac12(y\cdot\nabla)\omega
  +(W\cdot\nabla)\omega
 =(\omega\cdot\nabla)W+\Delta\omega.
 \]
@@ -224,3 +224,16 @@ Using \(x\ge1/(16a)\), a joint necessary lower bound is
 \right\}.}
 \]
 These are certificate-ready only when \(A,B,\overline\Lambda,M,N,Q,C_\omega\) are rigorously enclosed. They compare different strain observables and do not establish profile existence.
+
+
+## 9. Curl-equation audit correction
+
+The vorticity equation associated with the velocity profile equation in Section 1 must have coefficient \(1\), not \(1/2\), on the zero-order \(\omega\) term:
+\[
+\partial_s\omega+\omega+\frac12(y\cdot\nabla)\omega
+ +(W\cdot\nabla)\omega
+=(\omega\cdot\nabla)W+\Delta\omega.
+\]
+The extra \(\frac12\omega\) comes from
+\(\nabla\times((y\cdot\nabla)W)=(y\cdot\nabla)\omega+\omega\).
+The enstrophy identity used in this note remains correct; its derivation is written out in VORTICITY_PROFILE_ENSTROPHY_BALANCE.md.
