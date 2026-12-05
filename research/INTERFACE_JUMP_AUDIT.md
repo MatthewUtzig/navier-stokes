@@ -54,7 +54,7 @@ A piecewise formula is safe only if the interface measure is included explicitly
     J2 = integral |z| chi chi'' dz,
     J1 + J2 = chi(0)^2 = 1,
 
-and hence the weighted volume integral equals the interface contribution `2 integral |partial_x phi|^2 dx dy`. The three runs produce `J1=(8/7,12/11,16/15)` and `J2=(-1/7,-1/11,-1/15)`, respectively. All arithmetic is rational; no floating-point tolerance is used. The `m=8` witness is compactly supported and `C^7`, sufficient for the classical derivatives in this calculation.
+and hence the weighted volume integral equals the interface contribution `2 integral |partial_x phi|^2 dx dy`. The three runs produce `J1=(8/7,12/11,16/15)` and `J2=(-1/7,-1/11,-1/15)`, respectively. All arithmetic is rational; no floating-point tolerance is used. The scalar bump `g_8` and potential `A` are `C^7`, but the velocity `v=curl A` is `C^6` (in general, `v` is `C^{m-2}`). The least-regular `m=4` case already gives `v` in `C_c^2`, which is sufficient for the integration-by-parts identity. If the test class is required to be `C_c^\infty`, convolve `v` with a standard compactly supported smooth mollifier. This preserves divergence-free and compact support (with support enlarged by the mollifier radius), and `v_ε` converges to `v` in `C^1`; hence both the weighted volume integral and the interface trace converge. Since the limiting interface contribution is strictly positive, the mollified smooth test fields also have a nonzero interface contribution for all sufficiently small `ε`.
 
 Run with:
 
