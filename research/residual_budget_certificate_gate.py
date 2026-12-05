@@ -42,6 +42,14 @@ def fourth_root_lower(x: F, bits: int) -> F:
     return F(isqrt(isqrt(integer)), scale)
 
 
+def _exact_fraction(value: F | int, name: str) -> F:
+    # Float-to-Fraction conversion preserves a binary approximation, not an
+    # independently certified outward endpoint. Reject it at this boundary.
+    if isinstance(value, bool) or not isinstance(value, (int, F)):
+        raise TypeError(f"{name} must be an exact int or Fraction")
+    return F(value)
+
+
 def certify_residual_floor(
     nu_lower: F,
     residual_l2_upper: F,
@@ -55,13 +63,13 @@ def certify_residual_floor(
     R2^2 < nu*B. For the lower bound, use monotonicity of the optimized
     expression in nu and eta, and outward dyadic root enclosures.
     """
-    nu_lower = F(nu_lower)
-    residual_l2_upper = F(residual_l2_upper)
-    strain_rms_sq_lower = F(strain_rms_sq_lower)
+    nu_lower = _exact_fraction(nu_lower, "nu_lower")
+    residual_l2_upper = _exact_fraction(residual_l2_upper, "residual_l2_upper")
+    strain_rms_sq_lower = _exact_fraction(strain_rms_sq_lower, "strain_rms_sq_lower")
     if nu_lower <= 0 or strain_rms_sq_lower <= 0 or residual_l2_upper < 0:
         raise ValueError("require nu_lower>0, B_lower>0, R2_upper>=0")
-    if bits < 16:
-        raise ValueError("at least 16 root-enclosure bits are required")
+    if type(bits) is not int or bits < 16:
+        raise ValueError("bits must be an integer of at least 16")
 
     rho = residual_l2_upper**2 / (nu_lower * strain_rms_sq_lower)
     if rho >= 1:
@@ -97,6 +105,27 @@ def main() -> None:
     assert good.positive_floor_certified
     assert good.peak_strain_lower is not None and good.peak_strain_lower > 0
     assert good.q_upper is not None and good.q_upper < 1
+
+    # Approximate floating inputs and booleans are rejected: callers must
+    # supply exact rational outward endpoints from a validated certificate.
+    for invalid_args in (
+        (1.0, F(0), F(1)),
+        (F(1), 0.1, F(1)),
+        (F(1), F(0), True),
+        (True, F(0), F(1)),
+    ):
+        try:
+            certify_residual_floor(*invalid_args)
+        except TypeError:
+            pass
+        else:
+            raise AssertionError("inexact or boolean enclosure input accepted")
+    try:
+        certify_residual_floor(F(1), F(0), F(1), bits=True)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("boolean precision accepted")
 
     # Boundary and supercritical residual budgets cannot certify a positive floor.
     edge = certify_residual_floor(F(1), F(1), F(1))
