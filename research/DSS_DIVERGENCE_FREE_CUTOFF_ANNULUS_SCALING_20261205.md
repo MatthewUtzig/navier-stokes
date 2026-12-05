@@ -52,7 +52,7 @@ and the rank-five kernel is proportional to
 K_5/r^3=\frac{21}{4}u_z^2c^3-\frac{21}{4}u_zu_rc^2-\frac78|u|^2c^3
 +\frac34u_zu_r+\frac38|u|^2c+\frac34u_r^2c.
 \]
-Both are odd in \(c\), so their angular integrals vanish exactly for every radial cutoff \(\chi\). Thus the leading field alone contributes zero rank-three and rank-five STF stress moments. Nonzero free \(P_3\) or \(P_7\) matching data, if present, must come from cross terms with higher profile corrections or from a different parity class; the rank-five \(P_5\) mode is additionally excluded by the alternating parity result.
+Both are odd in \(c\), so their angular integrals vanish exactly for every radial cutoff \(\chi\). Thus the leading field alone contributes zero rank-three and rank-five STF stress moments. Nonzero free \(P_3\) or \(P_7\) matching data, if present, must come from cross terms with higher profile corrections or from a different parity class; the rank-five \(P_5\) mode is excluded only within the conditional alternating parity class. The actual viscous first correction violates that class for \(\nu\sigma\ne0\), so the rank-five global moment remains open for the swirl profile.
 
 ## 3. General vector-potential cutoff identity
 

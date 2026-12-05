@@ -685,7 +685,7 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [Fixed-physical-radius cutoff identity](DSS_FIXED_PHYSICAL_CUTOFF_SIMILARITY_RESIDUAL_20261205.md) shows that the time-dependent similarity cutoff cancels the drift term exactly. Local annular diffusion/nonlinearity defects are O(R^-3) (L2 size O(R^-3/2)); nonlocal pressure matching remains the principal unresolved residual.
 - Exact exponent companion: `check_dss_divergence_free_cutoff_scaling.py`; tests: `test_dss_divergence_free_cutoff_scaling.py`.
 
-- [Alternating axisymmetric parity of free pressure modes](DSS_AXISYMMETRIC_ALTERNATING_PARITY_PRESSURE_MODES_20261205.md) shows that, within the generated parity class, the free odd resonant harmonic is excluded at even pressure orders (including the r^-6 P5 mode); odd-order free modes remain compatible but are not forced.
+- [Alternating axisymmetric parity of free pressure modes](DSS_AXISYMMETRIC_ALTERNATING_PARITY_PRESSURE_MODES_20261205.md) is a conditional invariant-subspace result only. The explicit viscous first correction has J1=2 nu sigma-alpha sigma c, so the assumed parity class fails for nonzero nu*sigma; the r^-6 P5 coefficient is not thereby excluded for the actual swirl profile. See the [first-correction audit](DSS_FIRST_CORRECTION_L3_RESONANCE_AUDIT_20261205.md).
 - Exact-rational companion: `check_dss_axisymmetric_alternating_parity.py`; tests: `test_dss_axisymmetric_alternating_parity.py`.
 
 ## Next-order axisymmetric pressure selection rule
