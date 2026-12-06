@@ -138,3 +138,11 @@ The next target is a same-trajectory, critical-scale estimate for the actual lif
 ### Fleet admission status
 
 X48 is the coordinator. The four connected X24 hosts were inspected read-only. At the check time, X24-1 had severe I/O pressure and a nearly full home filesystem; X24-2 and X24-3 had exhausted root/shared-memory capacity; X24-4 had active CPU-intensive research. Existing jobs were left untouched. Current Moana PR review also records different VPC identifiers for the X48 and X24 groups and lacks a signed private-route attestation. No worker job or cross-host artifact transfer was dispatched. Moana admission remains fail-closed pending signed worker identity, role, fenced lease, private-route attestation, and fresh mount-specific resource telemetry.
+
+## 2026-12-06 15:02 UTC — NS-10-S10 mainline publication
+
+- Reconciled the S10 checkpoint onto fresh canonical main `89cec206559694371a638bc6f4315a3e28ea7d07` in isolated worktree `ns10-s10-mainline-20261206`, preserving newer D19 and NS-07 entries.
+- PR #1072: https://github.com/MatthewUtzig/navier-stokes/pull/1072
+- Initial exact head: `90488d4128e1250dd291d7ddf5162b71d99e40d7`; task ledger records the PR and R1 evidence level.
+- Seven exact-rational scaling tests pass in normal, `-O`, and `-OO` Python modes; JSON validation and `git diff --check` pass. GitHub reported no configured checks and no reviews at this snapshot.
+- Result remains R1: exact scaling and initial-acceleration identity only. The first-order impulse is not a full-trajectory drift estimate and no blow-up theorem follows.

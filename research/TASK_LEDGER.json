@@ -593,7 +593,7 @@
       "parent": "NS-10",
       "priority": "P1",
       "title": "Critical scaling and induced meridional drift for concentrated swirl data",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "research/NS-10-S10-mainline-20261206",
       "base_sha": "89cec206559694371a638bc6f4315a3e28ea7d07",
       "evidence_level": "R1",
@@ -604,7 +604,10 @@
       ],
       "artifact": "research/NS-10-S10-critical-scaling-drift-onset-20261206.md",
       "checker": "research/check_ns10_s10_critical_scaling_drift_onset.py",
-      "notes": "Exact scaling classification for xi_epsilon=epsilon^(-alpha) Phi(x/epsilon), exact initial meridional acceleration P(r xi^2 e_r), and diffusive-time impulse scaling. The alpha=3/2 S6 family is subcritical and small-L3 globally regular for small epsilon; alpha=2 is Navier-Stokes-critical and has no concentration small parameter. No full-trajectory drift estimate or blow-up theorem is claimed. Mainline continuation cherry-picked from local S10 checkpoint 8d3a5e897882db0c904782cc04fbddab825faef6 and revalidated on 89cec206559694371a638bc6f4315a3e28ea7d07."
+      "notes": "Exact scaling classification for xi_epsilon=epsilon^(-alpha) Phi(x/epsilon), exact initial meridional acceleration P(r xi^2 e_r), and diffusive-time impulse scaling. The alpha=3/2 S6 family is subcritical and small-L3 globally regular for small epsilon; alpha=2 is Navier-Stokes-critical and has no concentration small parameter. No full-trajectory drift estimate or blow-up theorem is claimed. Mainline continuation cherry-picked from local S10 checkpoint 8d3a5e897882db0c904782cc04fbddab825faef6 and revalidated on 89cec206559694371a638bc6f4315a3e28ea7d07.",
+      "pr": 1072,
+      "head_sha": "90488d4128e1250dd291d7ddf5162b71d99e40d7",
+      "integration_note": "PR #1072 opened against current main; exact head 90488d4128e1250dd291d7ddf5162b71d99e40d7."
     }
   ],
   "evidence_levels": [
@@ -616,5 +619,5 @@
     "R5"
   ],
   "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
-  "last_updated": "2026-12-06T14:56:00Z"
+  "last_updated": "2026-12-06T15:02:00Z"
 }
