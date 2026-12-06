@@ -291,6 +291,22 @@
         791
       ],
       "notes": "PR #791 excludes the direct finite-energy use of a global exact DSS profile when its averaged 1/R-energy trace is positive. Build a uniform-in-time localized-core/outer-tail construction controlling the cutoff commutator, pressure, and nonlinear flux up to T. No worker task has been claimed yet."
+    },
+    {
+      "id": "NS-28",
+      "priority": "P1",
+      "title": "Distribution-weighted DSS Betchov fourth-moment gap",
+      "status": "in_progress",
+      "description": "Derive the exact eigenvalue-ratio envelope kappa(r), integrate it against positive-Betchov strain mass, and obtain a profile-dependent fourth-moment necessary condition for DSS profile screening.",
+      "dependencies": [
+        "NS-04",
+        "NS-16"
+      ],
+      "owner": "master-chat",
+      "branch": "research/NS-28-dss-betchov-distribution-weighted-20261206",
+      "base_sha": "9d0a11f0a81ea484b4158685a7e4896a23a67216",
+      "created_utc": "2026-12-06T01:11:54Z",
+      "notes": "R1 conditional analytic result. The global corollary is M4 >= (39/4) Q^2/B; the new profile-dependent form retains K. Exact rational algebra checks are included. Does not construct a nonzero DSS profile or prove finite-time blow-up."
     }
   ],
   "evidence_levels": [
