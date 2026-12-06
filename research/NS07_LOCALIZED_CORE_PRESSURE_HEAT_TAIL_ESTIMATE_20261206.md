@@ -21,6 +21,7 @@ Set \(u^R=\chi_Ru\) and
 \[
 F_R=u\otimes u-u^R\otimes u^R=(1-\chi_R^2)u\otimes u.
 \]
+Note that \(u^R\) is generally **not divergence-free**. For the kernel comparison below, define the quadratic pressure functional \(\Pi[v]=R_iR_j(v_i v_j)\) for any vector field \(v\). The quantity \(\Pi[u^R]\) is a comparison functional, not asserted to be the actual Navier–Stokes pressure of a truncated solution.
 Then \(F_R\) is supported in \(\{|y|\ge R\}\) and
 \[
 |F_R(t,y)|\le C_0^2(1+|y|)^{-2}.
@@ -35,7 +36,7 @@ Use the canonical pressure
 \[
 p[u]=R_iR_j(u_i u_j),
 \]
-and the same normalization for \(p[u^R]\). The pressure kernel consists of a local distributional term plus a principal-value kernel \(K_{ij}\) satisfying
+and compare it with the quadratic functional \(\Pi[u^R]\). The pressure kernel consists of a local distributional term plus a principal-value kernel \(K_{ij}\) satisfying
 \[
 |K(z)|\le C|z|^{-3},\qquad
 |\nabla K(z)|\le C|z|^{-4}\quad(z\ne0).
@@ -87,7 +88,7 @@ Thus the *linear* influence of the omitted initial tail on the inner core is exp
 
 ## 4. What this contributes to finite-energy gluing
 
-For every finite \(R\), \(u^R(0)\) is compactly supported and has finite kinetic energy. The estimates above show:
+For every finite \(R\), \(u^R(0)\) is compactly supported and has finite kinetic energy, but it is not generally solenoidal and therefore is not yet admissible Navier–Stokes initial data. The estimates above show:
 
 1. the instantaneous pressure difference on \(B_{R/2}\) is \(O(R^{-2})\);
 2. the pressure-gradient difference is \(O(R^{-3})\);
@@ -102,6 +103,7 @@ To turn this into a gluing theorem one still needs a stability estimate for the 
 - the nonlinear transport terms involving \(u\cdot\nabla w\) and \(w\cdot\nabla u^R_{\mathrm{evolved}}\);
 - the pressure difference after the two flows evolve, not merely at the initial time;
 - the boundary flux and cutoff commutator in the localized energy inequality;
+- a divergence-free cutoff construction (for example, a Bogovskii correction on the annulus solving \(\nabla\cdot b_R=\nabla\cdot(\chi_Ru)\)), together with quantitative bounds on that correction and its pressure contribution.
 - the continuation norm needed to keep the candidate core close to the DSS dynamics up to the proposed singular time.
 
 The uniform envelope (1.1) for the evolved full and cutoff solutions is itself a conditional hypothesis, not something proved by these kernel estimates. A successful proof must derive it from a closed stability/bootstrap argument or replace it with weaker integrable exterior controls.
