@@ -37,6 +37,9 @@ _RFC1918_NETWORKS = (
     ipaddress.ip_network("192.168.0.0/16"),
 )
 
+EXPECTED_X24_INSTANCE_TYPES = frozenset({"m8gd.24xlarge", "r8gd.24xlarge"})
+EXPECTED_X24_CPU_CORES = 96
+
 
 def _private_ip(value: Any) -> bool:
     """Accept only RFC1918 IPv4 addresses suitable for the configured VPC."""
@@ -99,6 +102,12 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         errors.append("network_policy.require_transfer_cost_attestation must be true")
     if network_policy.get("required_architecture") != "aarch64":
         errors.append("network_policy.required_architecture must be aarch64")
+    if network_policy.get("artifact_sync_mode") != "github-branch":
+        errors.append("network_policy.artifact_sync_mode must be github-branch")
+    if type(network_policy.get("cross_vpc_payload_bytes")) is not int or network_policy.get("cross_vpc_payload_bytes") != 0:
+        errors.append("network_policy.cross_vpc_payload_bytes must be integer 0")
+    if network_policy.get("allow_direct_cross_vpc_payload") is not False:
+        errors.append("network_policy.allow_direct_cross_vpc_payload must be false")
 
     if not isinstance(policy, dict):
         errors.append("resource_policy object is missing")
@@ -112,11 +121,22 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         "per_job_memory_gib": 8,
         "coordinator_max_jobs": 1,
         "coordinator_cpu_slots": 1,
-        "worker_min_cpu_cores": 64,
+        "worker_exact_cpu_cores": EXPECTED_X24_CPU_CORES,
     }
     for key, expected in required_policy.items():
         if type(policy.get(key)) is not int or policy.get(key) != expected:
             errors.append(f"resource_policy.{key} must equal integer {expected}")
+    allowed_worker_types = policy.get("allowed_worker_instance_types")
+    if (
+        not isinstance(allowed_worker_types, list)
+        or len(allowed_worker_types) != len(EXPECTED_X24_INSTANCE_TYPES)
+        or any(not _nonempty(value) for value in allowed_worker_types)
+        or set(allowed_worker_types) != EXPECTED_X24_INSTANCE_TYPES
+    ):
+        errors.append(
+            "resource_policy.allowed_worker_instance_types must list exactly "
+            "m8gd.24xlarge and r8gd.24xlarge"
+        )
 
     ttl = policy.get("heartbeat_ttl_seconds")
     if not _number(ttl) or ttl <= 0:
@@ -203,6 +223,9 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
             errors.append(f"{label}: compute_role must be x24")
         if worker.get("architecture") != network_policy.get("required_architecture"):
             errors.append(f"{label}: architecture must match the required aarch64 worker architecture")
+        instance_type = worker.get("instance_type")
+        if not _nonempty(instance_type) or instance_type not in EXPECTED_X24_INSTANCE_TYPES:
+            errors.append(f"{label}: instance_type must be m8gd.24xlarge or r8gd.24xlarge")
         if not _nonempty(worker.get("region")) or worker.get("region") != coordinator.get("region"):
             errors.append(f"{label}: region must be configured and match the coordinator region")
 
@@ -294,11 +317,8 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         if not _number(heartbeat) or heartbeat < 0 or heartbeat > ttl:
             errors.append(f"{label}: heartbeat is missing, invalid, or stale")
 
-        min_cpu = policy.get("worker_min_cpu_cores", 24)
-        if not _number(min_cpu):
-            min_cpu = 24
-        if type(worker.get("cpu_cores")) is not int or worker["cpu_cores"] < min_cpu:
-            errors.append(f"{label}: worker must expose at least {min_cpu} integer CPU cores")
+        if type(worker.get("cpu_cores")) is not int or worker["cpu_cores"] != EXPECTED_X24_CPU_CORES:
+            errors.append(f"{label}: worker must expose exactly {EXPECTED_X24_CPU_CORES} integer CPU cores")
         per_job_memory = policy.get("per_job_memory_gib", 8)
         if not _number(per_job_memory):
             per_job_memory = 8

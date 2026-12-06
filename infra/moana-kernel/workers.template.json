@@ -25,7 +25,10 @@
     "require_private_route_verified": true,
     "require_same_region": true,
     "require_transfer_cost_attestation": true,
-    "required_architecture": "aarch64"
+    "required_architecture": "aarch64",
+    "artifact_sync_mode": "github-branch",
+    "cross_vpc_payload_bytes": 0,
+    "allow_direct_cross_vpc_payload": false
   },
   "resource_policy": {
     "min_ready_workers": 4,
@@ -36,7 +39,11 @@
     "coordinator_cpu_slots": 1,
     "per_job_memory_gib": 8,
     "per_job_scratch_gib": 8,
-    "worker_min_cpu_cores": 64,
+    "worker_exact_cpu_cores": 96,
+    "allowed_worker_instance_types": [
+      "m8gd.24xlarge",
+      "r8gd.24xlarge"
+    ],
     "max_cpu_utilization_pct": 70,
     "max_load1_per_core": 0.75,
     "min_free_memory_gib": 32,

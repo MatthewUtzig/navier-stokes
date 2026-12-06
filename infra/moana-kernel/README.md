@@ -1,6 +1,6 @@
 # Moana Kernal: four-x24 worker admission and runtime design
 
-This directory contains a conservative admission-gate prototype for coordinating four heterogeneous X24 worker instances from an X48 coordinator. The manifest records their actual 64- or 96-core allocations. The preflight and resource governor are read-only safeguards, deliberately separate from the installed Moana/Kukulu release until its live worker schema and enrollment process are confirmed.
+This directory contains a conservative admission-gate prototype for coordinating four X24 research workers from an X48 coordinator. The research roster is pinned to `m8gd.24xlarge` and `r8gd.24xlarge` instances with exactly 96 vCPUs each; 64-vCPU X16 staging machines and foreign-VPC instances do not count toward the four-worker roster. The preflight and resource governor are read-only safeguards, deliberately separate from the installed Moana/Kukulu release until its live worker schema and enrollment process are confirmed.
 
 ## Current operational finding
 
@@ -17,14 +17,16 @@ The template is expected to report BLOCKED. That is the safe result until all fo
 The initial policy mirrors the observed four-host candidate policy:
 
 - Require all four x24 workers to be registered and ready before enabling the fleet.
+- Pin each worker to `m8gd.24xlarge` or `r8gd.24xlarge` and exactly 96 vCPUs; a 64-vCPU host cannot fill an X24 slot.
 - Allow at most two active workers concurrently, not four, until resource telemetry justifies raising the limit.
 - Limit each worker task to two CPU slots, one I/O slot, and 8 GiB RAM.
 - Keep x48 coordinator work to one job and one CPU slot; use it for scheduling, provenance, tests, and Git integration rather than heavy numerical work.
-- Refuse public-network egress. Accept either same-VPC private addressing or an explicitly verified private VPC-peering / transit-gateway route.
+- Refuse public-network egress. Accept either same-VPC private addressing or an explicitly verified private VPC-peering / transit-gateway route for control-plane and heartbeat traffic only.
+- Require research artifacts to synchronize through versioned GitHub branches with content hashes. Direct X24-to-X48 cross-VPC artifact payload is forbidden (`cross_vpc_payload_bytes = 0`); a private route is not permission to transfer bulk payloads.
 - Require unique worker IDs, private IPs, fresh heartbeats, and secret references. Never put tokens or private keys in the manifest or repository.
 - Gate dispatch on CPU PSI, I/O-some PSI, full-I/O PSI, D-state process count, and available memory on both coordinator and every worker. Missing or malformed worker observations fail closed; the example policy caps full-I/O PSI avg10 at 5% and D-state processes at two.
 
-The PSI thresholds in workers.template.json are conservative starting values and must be reconciled with the installed Moana policy before live dispatch. The preflight is an additional guard, not a replacement for the fleet scheduler.
+The PSI thresholds in workers.template.json are conservative starting values and must be reconciled with the installed Moana policy before live dispatch. The preflight is an additional guard, not a replacement for the fleet scheduler. Its GitHub-branch/zero-payload fields validate the declared policy only; the installed scheduler and worker runtime must independently enforce that transfer rule. This read-only preflight is not a network firewall or egress-control mechanism.
 
 The preflight rejects non-finite or negative numeric telemetry and policy values (including NaN and infinities), rejects booleans where numeric values are expected, and requires exact integer types for schema/count fields. D-state counts are mandatory for the coordinator and every worker; an unreadable or partial local /proc process table also blocks the coordinator preflight. Its private-path allowlist must contain exactly the supported private route kinds. These checks prevent malformed telemetry from passing comparisons such as NaN > limit, which is false in IEEE-754 arithmetic.
 
@@ -37,7 +39,7 @@ These are suggested research roles, not active assignments:
 3. x24-3: log-periodic tail and numerical exploration.
 4. x24-4: independent proof audit and regularity-obstruction search.
 
-Moana should schedule at most two roles concurrently, with small, content-addressed artifacts exchanged over the private VPC path. The x48 host remains the control plane and integration point.
+Moana should schedule at most two roles concurrently. Research artifacts are content-addressed and synchronized through versioned GitHub branches; the X24 and X48 VPCs exchange zero direct artifact-payload bytes. The x48 host remains the control plane and integration point.
 
 ## Moana Kernal architecture
 
@@ -46,7 +48,7 @@ Treat the Moana Kernal as a research orchestration kernel, not a custom Linux ke
 - **Task registry:** typed task manifests with domain, objective, dependencies, input hashes, runtime, resource request, and proof-status label.
 - **Admission controller:** worker identity, VPC path, CPU/I/O PSI, memory, heartbeat, and concurrency checks before a lease is issued.
 - **Worker lease manager:** short-lived signed leases, cancellation, bounded runtime, and heartbeat expiry.
-- **Artifact store:** content-addressed inputs/outputs, SHA-256 hashes, immutable run manifests, and private-network transfer.
+- **Artifact store:** content-addressed inputs/outputs, SHA-256 hashes, immutable run manifests, and versioned GitHub-branch synchronization; direct cross-VPC artifact payload is prohibited.
 - **Plugin registry:** versioned solver modules for Navier–Stokes, mathematics, physics, and future domains.
 - **Provenance ledger:** source commit, toolchain, parameters, random seeds, numerical precision, certificate hashes, and reviewer status.
 - **Review gate:** separate computational evidence from mathematical proof; only independently checked claims can be promoted.
@@ -66,7 +68,7 @@ This allows the same orchestration kernel to host later math/physics domains wit
 
 1. Obtain the exact installed Moana/Kukulu worker schema and supported enrollment command.
 2. Register all four x24 identities and populate a local-only manifest with private addresses and secret references.
-3. Verify same-VPC or private-peering routes in both directions; verify public egress is disabled for worker traffic.
+3. Verify same-VPC or private-peering control-plane routes in both directions; verify public egress is disabled for worker traffic and direct cross-VPC artifact payload remains zero.
 4. Run this preflight and the installed fleet health check.
 5. Start with two low-cost smoke-test jobs, one CPU slot each; verify heartbeat, artifact hashes, cancellation, and no public egress.
 6. Raise to the configured two-CPU-slot task only after telemetry is clean.

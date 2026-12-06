@@ -35,7 +35,8 @@ def ready_manifest():
             "vpc_id": "vpc-test",
             "compute_role": "x24",
             "architecture": "aarch64",
-            "cpu_cores": 64,
+            "instance_type": "m8gd.24xlarge",
+            "cpu_cores": 96,
             "region": "us-east-2",
             "auth_ref": f"secrets://moana/test-worker-{i}",
             "heartbeat_age_seconds": 5,
@@ -75,6 +76,38 @@ class MoanaPreflightTests(unittest.TestCase):
     def test_four_ready_private_workers_pass(self):
         self.assertEqual(validate_manifest(ready_manifest(), GOOD_METRICS), [])
 
+    def test_only_pinned_96_vcpu_x24_instance_types_are_admitted(self):
+        manifest = ready_manifest()
+        manifest["workers"][0]["instance_type"] = "r8gd.24xlarge"
+        self.assertEqual(validate_manifest(manifest, GOOD_METRICS), [])
+
+        for instance_type, cpu_cores in (("r8gd.16xlarge", 64), ("i4g.16xlarge", 64)):
+            with self.subTest(instance_type=instance_type):
+                manifest = ready_manifest()
+                manifest["workers"][0]["instance_type"] = instance_type
+                manifest["workers"][0]["cpu_cores"] = cpu_cores
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(any("instance_type must be" in error for error in errors), errors)
+                self.assertTrue(any("exactly 96 integer CPU cores" in error for error in errors), errors)
+
+        manifest = ready_manifest()
+        manifest["workers"][0]["instance_type"] = []
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("instance_type must be" in error for error in errors), errors)
+
+    def test_worker_type_and_cpu_policy_cannot_be_weakened(self):
+        manifest = ready_manifest()
+        manifest["resource_policy"]["worker_exact_cpu_cores"] = 64
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("worker_exact_cpu_cores must equal integer 96" in error for error in errors))
+
+        manifest = ready_manifest()
+        manifest["resource_policy"]["allowed_worker_instance_types"] = [
+            "m8gd.24xlarge", "r8gd.16xlarge"
+        ]
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("allowed_worker_instance_types must list exactly" in error for error in errors))
+
     def test_vpc_mismatch_is_rejected(self):
         manifest = ready_manifest()
         manifest["workers"][0]["vpc_id"] = "vpc-other"
@@ -86,6 +119,22 @@ class MoanaPreflightTests(unittest.TestCase):
         manifest["workers"][0]["network_path"]["public_egress"] = True
         errors = validate_manifest(manifest, GOOD_METRICS)
         self.assertTrue(any("public egress" in error for error in errors))
+
+    def test_artifact_sync_requires_github_branch_and_zero_cross_vpc_payload(self):
+        manifest = ready_manifest()
+        manifest["network_policy"]["artifact_sync_mode"] = "private-vpc-copy"
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("artifact_sync_mode must be github-branch" in error for error in errors))
+
+        manifest = ready_manifest()
+        manifest["network_policy"]["cross_vpc_payload_bytes"] = 1
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("cross_vpc_payload_bytes must be integer 0" in error for error in errors))
+
+        manifest = ready_manifest()
+        manifest["network_policy"]["allow_direct_cross_vpc_payload"] = True
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("allow_direct_cross_vpc_payload must be false" in error for error in errors))
 
     def test_missing_route_verification_is_rejected(self):
         manifest = ready_manifest()
@@ -365,7 +414,7 @@ class MoanaPreflightTests(unittest.TestCase):
     def test_malformed_policy_fails_closed_without_crashing(self):
         manifest = ready_manifest()
         manifest["resource_policy"]["per_job_memory_gib"] = "eight"
-        manifest["resource_policy"]["worker_min_cpu_cores"] = None
+        manifest["resource_policy"]["worker_exact_cpu_cores"] = None
         manifest["network_policy"]["allowed_path_kinds"] = None
         manifest["workers"][0]["network_path"]["kind"] = []
         errors = validate_manifest(manifest, GOOD_METRICS)

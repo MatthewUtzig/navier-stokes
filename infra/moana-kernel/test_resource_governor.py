@@ -21,7 +21,8 @@ def policy():
         "per_job_cpu_slots": 2,
         "per_job_memory_gib": 8,
         "per_job_scratch_gib": 8,
-        "worker_min_cpu_cores": 64,
+        "worker_exact_cpu_cores": 96,
+        "allowed_worker_instance_types": ["m8gd.24xlarge", "r8gd.24xlarge"],
         "max_cpu_utilization_pct": 70,
         "max_load1_per_core": 0.75,
         "min_free_memory_gib": 32,
@@ -46,7 +47,7 @@ def policy():
     }
 
 
-def snapshot(cores=64, now=1000.0):
+def snapshot(cores=96, now=1000.0):
     return {
         "captured_at_epoch": now,
         "hostname": "test-worker",
@@ -117,7 +118,7 @@ class CpuUtilizationTests(unittest.TestCase):
 
 class ResourceAssessmentTests(unittest.TestCase):
     def test_healthy_snapshot_is_eligible(self):
-        result = assess_snapshot(snapshot(), policy(), expected_cores=64)
+        result = assess_snapshot(snapshot(), policy(), expected_cores=96)
         self.assertTrue(result["eligible"])
         self.assertEqual(result["recommended_job_cpu_slots"], 2)
         self.assertGreaterEqual(result["available_cpu_slots"], 2)
@@ -126,7 +127,7 @@ class ResourceAssessmentTests(unittest.TestCase):
         sample = snapshot()
         sample["cpu_utilization_pct"] = 78.0
         sample["load1_per_core"] = 0.9
-        result = assess_snapshot(sample, policy(), expected_cores=64)
+        result = assess_snapshot(sample, policy(), expected_cores=96)
         self.assertFalse(result["eligible"])
         self.assertTrue(any("CPU utilization" in reason for reason in result["reasons"]))
         self.assertTrue(any("load/core" in reason for reason in result["reasons"]))
@@ -135,7 +136,7 @@ class ResourceAssessmentTests(unittest.TestCase):
         sample = snapshot()
         sample["scratch_free_gib"] = 104.0
         sample["scratch_is_separate_device"] = False
-        result = assess_snapshot(sample, policy(), expected_cores=64)
+        result = assess_snapshot(sample, policy(), expected_cores=96)
         self.assertFalse(result["eligible"])
         self.assertTrue(any("scratch" in reason for reason in result["reasons"]))
 
@@ -145,7 +146,7 @@ class ResourceAssessmentTests(unittest.TestCase):
         sample["root_free_bytes"] = 29 * (1 << 30)
         sample["root_total_gib"] = 30.0
         sample["root_free_gib"] = 29.0
-        result = assess_snapshot(sample, policy(), expected_cores=64)
+        result = assess_snapshot(sample, policy(), expected_cores=96)
         self.assertFalse(result["eligible"])
         self.assertTrue(any("root capacity" in reason for reason in result["reasons"]))
 
@@ -153,7 +154,7 @@ class ResourceAssessmentTests(unittest.TestCase):
         sample = snapshot()
         sample["root_free_bytes"] = 20 * (1 << 30)
         sample["root_free_gib"] = 20.0
-        result = assess_snapshot(sample, policy(), expected_cores=64)
+        result = assess_snapshot(sample, policy(), expected_cores=96)
         self.assertFalse(result["eligible"])
         self.assertTrue(any("root free space" in reason for reason in result["reasons"]))
 
@@ -162,40 +163,40 @@ class ResourceAssessmentTests(unittest.TestCase):
         sample["shm_free_bytes"] = 0
         sample["shm_free_gib"] = 0.0
         sample["shm_free_pct"] = 0.0
-        result = assess_snapshot(sample, policy(), expected_cores=64)
+        result = assess_snapshot(sample, policy(), expected_cores=96)
         self.assertFalse(result["eligible"])
         self.assertTrue(any("shared-memory free" in reason for reason in result["reasons"]))
 
     def test_missing_or_inconsistent_shared_memory_receipt_fails_closed(self):
         sample = snapshot()
         del sample["shm_free_bytes"]
-        result = assess_snapshot(sample, policy(), expected_cores=64)
+        result = assess_snapshot(sample, policy(), expected_cores=96)
         self.assertFalse(result["eligible"])
         self.assertTrue(any("shm_free_bytes" in reason for reason in result["reasons"]))
 
         sample = snapshot()
         sample["shm_free_pct"] = 100.0
-        result = assess_snapshot(sample, policy(), expected_cores=64)
+        result = assess_snapshot(sample, policy(), expected_cores=96)
         self.assertFalse(result["eligible"])
         self.assertTrue(any("inconsistent" in reason for reason in result["reasons"]))
 
     def test_missing_root_receipt_fails_closed(self):
         sample = snapshot()
         del sample["root_total_bytes"]
-        result = assess_snapshot(sample, policy(), expected_cores=64)
+        result = assess_snapshot(sample, policy(), expected_cores=96)
         self.assertFalse(result["eligible"])
         self.assertTrue(any("root_total_bytes" in reason for reason in result["reasons"]))
 
     def test_free_byte_counts_cannot_exceed_capacity(self):
         sample = snapshot()
         sample["root_free_bytes"] = sample["root_total_bytes"] + 1
-        result = assess_snapshot(sample, policy(), expected_cores=64)
+        result = assess_snapshot(sample, policy(), expected_cores=96)
         self.assertFalse(result["eligible"])
         self.assertTrue(any("root free space exceeds" in reason for reason in result["reasons"]))
 
         sample = snapshot()
         sample["shm_free_bytes"] = sample["shm_total_bytes"] + 1
-        result = assess_snapshot(sample, policy(), expected_cores=64)
+        result = assess_snapshot(sample, policy(), expected_cores=96)
         self.assertFalse(result["eligible"])
         self.assertTrue(any("shared-memory free space exceeds" in reason for reason in result["reasons"]))
 
@@ -209,14 +210,14 @@ class ResourceAssessmentTests(unittest.TestCase):
         sample = snapshot()
         sample["shm_mount_type"] = "ext4"
         sample["shm_is_tmpfs"] = False
-        result = assess_snapshot(sample, policy(), expected_cores=64)
+        result = assess_snapshot(sample, policy(), expected_cores=96)
         self.assertFalse(result["eligible"])
         self.assertTrue(any("verified as tmpfs" in reason for reason in result["reasons"]))
 
     def test_nonseparate_shared_memory_device_holds_worker(self):
         sample = snapshot()
         sample["shm_is_separate_device"] = False
-        result = assess_snapshot(sample, policy(), expected_cores=64)
+        result = assess_snapshot(sample, policy(), expected_cores=96)
         self.assertFalse(result["eligible"])
         self.assertTrue(any("shared memory must be on a device" in reason for reason in result["reasons"]))
 
@@ -240,7 +241,7 @@ class ResourceAssessmentTests(unittest.TestCase):
                 patch("resource_governor._count_d_state_processes", return_value=0),
                 patch("resource_governor._read_avg10", return_value=0.5),
                 patch("resource_governor.shutil.disk_usage", side_effect=samples),
-                patch("resource_governor.os.cpu_count", return_value=64),
+                patch("resource_governor.os.cpu_count", return_value=96),
             ):
                 result = collect_local_snapshot(
                     scratch, data, sample_interval_s=0.2, sleep=lambda _: None
@@ -265,13 +266,13 @@ class ResourceAssessmentTests(unittest.TestCase):
         sample = snapshot()
         sample["memory_available_gib"] = 20.0
         sample["d_state_processes"] = 3
-        result = assess_snapshot(sample, policy(), expected_cores=64)
+        result = assess_snapshot(sample, policy(), expected_cores=96)
         self.assertFalse(result["eligible"])
         self.assertTrue(any("memory" in reason for reason in result["reasons"]))
         self.assertTrue(any("D-state" in reason for reason in result["reasons"]))
 
     def test_snapshot_cpu_count_must_match_manifest(self):
-        result = assess_snapshot(snapshot(cores=96), policy(), expected_cores=64)
+        result = assess_snapshot(snapshot(cores=64), policy(), expected_cores=96)
         self.assertFalse(result["eligible"])
         self.assertTrue(any("does not match manifest" in reason for reason in result["reasons"]))
 
