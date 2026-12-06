@@ -141,7 +141,7 @@
       "priority": "P0",
       "title": "Reconcile Moana roles, route, leases, resource gates, and task manifests",
       "status": "blocked_admission",
-      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, K\u016bk\u00fcl\u00fc lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
+      "notes": "Latest Moana update: PR #929 merged a pure fail-closed mount/cgroup-v2 resource gate (mountpoint identity and bytes/inodes; cpuset/quota intersection; memory/PID headroom; task/boot-bound ordered snapshots with monotonic freshness). It is not yet wired to a signed collector, scheduler, or dispatch authorization. Admission remains blocked: signed device-to-logical-role crosswalk, valid reservation/lease, private-VPC route attestation, shared tracker, and authenticated subagent executor are still absent. Direct fleet survey 2026-12-06 08:00 UTC: X24-123 root 100% full, X24-24 root 96% full, X24-152 /home full, X48 root 95% full. No artifact transfer or worker dispatch was attempted; preserve all existing worktrees."
     },
     {
       "id": "NS-13",
@@ -450,20 +450,28 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Derive the exact similarity-generator residual for the radial-homotopy moving cutoff",
-      "status": "in_review",
+      "status": "merged_R1",
       "branch": "research/NS-07-S6-homotopy-similarity-generator-20261206",
       "evidence_level": "R1",
-      "notes": "New conditional commutation result: for H[F](y)=integral_0^1 t F(ty) cross y dt, D H[W]=H[LW] with D=partial_s+(1/2)y dot grad and L=D+1/2. The expanding radial cutoff R_s/R=1/2 satisfies D chi_R=0, so L W_R-LW=(chi_R-1)LW+grad chi_R cross H[LW]. Under the NS-07-S4/S5 pointwise profile and canonical pressure-gradient tails plus a uniform core bound on LW, H[LW]=O(r^-1) and the full generator residual is O(R^-1/2) in L2. Exact-rational checker passes in normal/-O/-OO and the four static radial-homotopy regression tests pass. This closes a distinct moving-generator estimate for the homotopy cutoff only; full nonlinear stability, gluing, finite-energy data and blow-up remain open."
+      "notes": "New conditional commutation result: for H[F](y)=integral_0^1 t F(ty) cross y dt, D H[W]=H[LW] with D=partial_s+(1/2)y dot grad and L=D+1/2. The expanding radial cutoff R_s/R=1/2 satisfies D chi_R=0, so L W_R-LW=(chi_R-1)LW+grad chi_R cross H[LW]. Under the NS-07-S4/S5 pointwise profile and canonical pressure-gradient tails plus a uniform core bound on LW, H[LW]=O(r^-1) and the full generator residual is O(R^-1/2) in L2. Exact-rational checker passes in normal/-O/-OO and the four static radial-homotopy regression tests pass. This closes a distinct moving-generator estimate for the homotopy cutoff only; full nonlinear stability, gluing, finite-energy data and blow-up remain open.",
+      "pr": 936,
+      "merge_sha": "70aad5f82007ebd153c7aeea68f3f16f4b9264da",
+      "submitted_head_sha": "05800966cd7cf607989afd0aa130288c3d8f6b89",
+      "merged_at": "2026-12-06T08:16:08Z"
     },
     {
       "id": "NS-07-S8",
       "parent": "NS-07",
       "priority": "P0",
       "title": "Integrate the moving homotopy-cutoff generator residual in similarity time",
-      "status": "in_review",
+      "status": "merged_R1",
       "branch": "research/NS-07-S8-integrated-homotopy-generator-residual-20261206",
       "evidence_level": "R1",
-      "notes": "Exact corollary of NS-07-S7: for R(s)=R_p exp(s/2), the pointwise generator residual bound integrates to explicit L1_s L2_y and L2_s L2_y budgets. The dominant shell term contributes 4 B R_p^-1/2 in L1 and sqrt(2) B R_p^-1/2 in L2; the logarithmic tail term has exact Laplace-moment coefficients. This makes the generator forcing time-integrable only. It does not establish that the complete nonlinear, viscous and pressure-projected perturbation lies in the required evolution norm, nor profile existence or blow-up."
+      "notes": "Exact corollary of NS-07-S7: for R(s)=R_p exp(s/2), the pointwise generator residual bound integrates to explicit L1_s L2_y and L2_s L2_y budgets. The dominant shell term contributes 4 B R_p^-1/2 in L1 and sqrt(2) B R_p^-1/2 in L2; the logarithmic tail term has exact Laplace-moment coefficients. This makes the generator forcing time-integrable only. It does not establish that the complete nonlinear, viscous and pressure-projected perturbation lies in the required evolution norm, nor profile existence or blow-up.",
+      "pr": 937,
+      "merge_sha": "4c1579bbe920324fdfdf6b374b15936af214bb76",
+      "submitted_head_sha": "ab368fc4a9768edf015ca638404f8becd72f2f90",
+      "merged_at": "2026-12-06T08:18:04Z"
     }
   ],
   "evidence_levels": [
