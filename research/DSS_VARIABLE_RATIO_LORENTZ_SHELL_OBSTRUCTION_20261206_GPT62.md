@@ -55,6 +55,20 @@ This proves the claim. No positive lower bound on the ratio (Q_k) is needed; bou
 
 The earlier geometric-shell argument assumes one fixed ratio (Q>1). The present statement permits arbitrary nondecreasing shell volumes, including ratios (Q_k\downarrow1), provided (Q_k\le Q_*) and (V_k\to\infty). It therefore covers nonuniformly spaced similarity shells without requiring a uniform multiplicative gap.
 
+## Independent finite-energy obstruction
+
+The same hypotheses imply a stronger (L^2) exclusion that does not require the ratio bound:
+\[
+\int_{E_k}|W|^2\,dx\ge A^2 V_k^{-2/3}|E_k|
+=A^2V_k^{1/3}.
+\]
+Since (V_k\ge V_0>0), summing over infinitely many pairwise disjoint (E_k) gives
+\[
+\int_{\mathbb R^3}|W|^2\,dx
+\ge A^2\sum_{k=1}^\infty V_k^{1/3}=\infty.
+\]
+Thus a persistent critical-amplitude lower bound on disjoint expanding-volume regions cannot itself be a finite-energy velocity field. A finite-energy reconstruction must terminate, weaken, or otherwise alter the profile tail before the corresponding regions extend indefinitely. This is a necessary matching condition, not an obstruction to local similarity profiles.
+
 ## Navier–Stokes interpretation and limitations
 
 If a candidate DSS or asymptotically DSS profile supplies disjoint regions whose measures grow without bound at a uniformly bounded multiplicative rate, together with a critical-amplitude lower bound (A V_k^{-1/3}), then it cannot belong to any finite (L^{3,q}) space. The profile may still be weak-(L^3); the lemma does not rule out weak-(L^3) tails.

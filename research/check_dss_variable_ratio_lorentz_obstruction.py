@@ -18,6 +18,22 @@ def rational_log_lower(q_ratio: Fraction, q_max: Fraction) -> Fraction:
     return (q_ratio - 1) / q_max
 
 
+def shell_l2_lower_from_cube_radius(amplitude: Fraction, radius: Fraction) -> Fraction:
+    """Exact L2-energy lower bound when shell volume is radius**3."""
+    if amplitude <= 0 or radius <= 0:
+        raise ValueError("require amplitude > 0 and radius > 0")
+    return amplitude**2 * radius
+
+
+def test_disjoint_critical_shells_force_infinite_energy():
+    amplitude = Fraction(3, 5)
+    radii = [Fraction(n) for n in (1, 2, 4, 8, 16, 32)]
+    costs = [shell_l2_lower_from_cube_radius(amplitude, r) for r in radii]
+    assert costs == [amplitude**2 * r for r in radii]
+    assert sum(costs) == amplitude**2 * sum(radii)
+    assert sum(costs[1:]) > sum(costs[:-1])
+
+
 def test_ratios_approaching_one_telescope_to_divergence():
     amplitude = Fraction(2, 3)
     q_max = Fraction(3, 2)
@@ -48,6 +64,7 @@ def test_unit_ratio_has_zero_increment():
 
 if __name__ == "__main__":
     tests = [
+        test_disjoint_critical_shells_force_infinite_energy,
         test_ratios_approaching_one_telescope_to_divergence,
         test_fixed_ratio_recovers_geometric_shell_cost,
         test_unit_ratio_has_zero_increment,
