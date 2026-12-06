@@ -16,13 +16,8 @@
       "priority": "P0",
       "status": "unassigned",
       "goal": "Derive or refute uniform |Delta W| + |grad q| <= C r^-3 from the actual DSS profile hypotheses, without assuming the desired conclusion.",
-      "depends_on": [
-        "NS07-S6"
-      ],
-      "acceptance": [
-        "Complete PDE/elliptic-regularity proof with all far-field pressure terms controlled",
-        "Or a concrete counterexample showing the stated assumptions are insufficient"
-      ],
+      "depends_on": ["NS07-S6"],
+      "acceptance": ["Complete PDE/elliptic-regularity proof with all far-field pressure terms controlled", "Or a concrete counterexample showing the stated assumptions are insufficient"],
       "why": "This is the key missing hypothesis for the log-radial tail limit F and its O(r^-3) remainder."
     },
     {
@@ -30,14 +25,9 @@
       "title": "Prove differentiated log-radial tail convergence and solenoidality",
       "priority": "P0",
       "status": "unassigned",
-      "depends_on": [
-        "NS07-S10"
-      ],
+      "depends_on": ["NS07-S10"],
       "goal": "Establish a C1 or distributionally sufficient remainder estimate and verify (1+partial_xi)F_r + div_S F_tan = 0.",
-      "acceptance": [
-        "A rigorous trace-space convergence theorem",
-        "A valid solenoidal leading-tail corrector with quantified cutoff defect"
-      ]
+      "acceptance": ["A rigorous trace-space convergence theorem", "A valid solenoidal leading-tail corrector with quantified cutoff defect"]
     },
     {
       "id": "NS07-S12",
@@ -45,16 +35,8 @@
       "priority": "P0",
       "status": "unassigned",
       "goal": "Use enstrophy gap, divergence-free structure, and log-radial modulation to bound the nonlinear transport/pressure coefficient in the corrected full PDE energy pairing with gap 6479/57600.",
-      "depends_on": [
-        "NS07-S7",
-        "NS07-S8",
-        "NS07-S9",
-        "NS07-S16"
-      ],
-      "acceptance": [
-        "A closed stability estimate with explicit coefficient and lifespan",
-        "Or a rigorous instability obstruction for the candidate profile"
-      ]
+      "depends_on": ["NS07-S7", "NS07-S8", "NS07-S9", "NS07-S16"],
+      "acceptance": ["A closed stability estimate with explicit coefficient and lifespan", "Or a rigorous instability obstruction for the candidate profile"]
     },
     {
       "id": "NS07-S13",
@@ -63,11 +45,7 @@
       "status": "unassigned",
       "goal": "Locate the exact certificate inputs, verify hashes/provenance, reproduce the interval verifier, and audit every interval inclusion.",
       "depends_on": [],
-      "acceptance": [
-        "Original certificate and verifier identified",
-        "Independent interval verification with reproducible receipts",
-        "All assumptions mapped to the profile equations"
-      ]
+      "acceptance": ["Original certificate and verifier identified", "Independent interval verification with reproducible receipts", "All assumptions mapped to the profile equations"]
     },
     {
       "id": "NS07-S14",
@@ -75,15 +53,8 @@
       "priority": "P1",
       "status": "unassigned",
       "goal": "Use Fourier modes in xi and vector spherical harmonics for F, enforce DSS/solenoidal constraints, and search truncated profile residuals.",
-      "depends_on": [
-        "NS07-S6",
-        "NS07-S11"
-      ],
-      "acceptance": [
-        "Reproducible candidate coefficients and residual bounds",
-        "Independent interval/Newton-Kantorovich validation plan",
-        "No claim of exact profile until validated"
-      ]
+      "depends_on": ["NS07-S6", "NS07-S11"],
+      "acceptance": ["Reproducible candidate coefficients and residual bounds", "Independent interval/Newton-Kantorovich validation plan", "No claim of exact profile until validated"]
     },
     {
       "id": "NS07-S15",
@@ -91,18 +62,8 @@
       "priority": "P0",
       "status": "unassigned",
       "goal": "Close the nonlinear localized stability estimate for the Bogovskii solenoidal cutoff sequence up to the candidate singular time.",
-      "depends_on": [
-        "NS07-S2",
-        "NS07-S7",
-        "NS07-S10",
-        "NS07-S11",
-        "NS07-S12"
-      ],
-      "acceptance": [
-        "Uniform-in-cutoff control up to singular time",
-        "A finite-energy divergence-free initial datum",
-        "A rigorous proof its solution loses regularity"
-      ]
+      "depends_on": ["NS07-S2", "NS07-S7", "NS07-S10", "NS07-S11", "NS07-S12"],
+      "acceptance": ["Uniform-in-cutoff control up to singular time", "A finite-energy divergence-free initial datum", "A rigorous proof its solution loses regularity"]
     },
     {
       "id": "MOANA-01",
@@ -111,12 +72,7 @@
       "status": "blocked_pending_tests",
       "pr": 802,
       "goal": "Run the targeted worker-probe and admission suites on a freshly admitted validation host, then deploy only after identity/route/disk checks pass.",
-      "acceptance": [
-        "Worker probe tests pass",
-        "Admission tests pass",
-        "Home/root metrics mapped by trusted collector",
-        "No held/unidentified/routed-failed host is dispatched"
-      ]
+      "acceptance": ["Worker probe tests pass", "Admission tests pass", "Home/root metrics mapped by trusted collector", "No held/unidentified/routed-failed host is dispatched"]
     },
     {
       "id": "PNP-01",
@@ -124,14 +80,8 @@
       "priority": "P2",
       "status": "design_only",
       "goal": "Encode finite-dimensional Galerkin constraints for candidate discovery; keep P=NP claims separate from analytic PDE proof.",
-      "depends_on": [
-        "NS07-S14"
-      ],
-      "acceptance": [
-        "Explicit finite encoding and size bounds",
-        "Search witness reproducible",
-        "Interval proof obligation documented"
-      ]
+      "depends_on": ["NS07-S14"],
+      "acceptance": ["Explicit finite encoding and size bounds", "Search witness reproducible", "Interval proof obligation documented"]
     },
     {
       "id": "NS07-S16",
@@ -139,20 +89,11 @@
       "priority": "P0",
       "status": "in_review",
       "branch": "research/NS-07-S16-weighted-energy-pairing-20261206",
-      "depends_on": [
-        "NS07-S7",
-        "NS07-S9"
-      ],
-      "goal": "Include the diffusion-weight term -1/2 int Delta(rho)|W|^2 in the PDE pairing and prove the corrected full-form coercivity.",
-      "acceptance": [
-        "Exact derivation of the diffusion cross-term and full weighted form",
-        "Ground-state proof with the rational gap 6479/57600",
-        "Updated period-average identity and non-smallness estimate",
-        "Exact-rational checker passes",
-        "Limitations and weighted form-domain hypotheses stated"
-      ],
       "pr": 826,
-      "head_sha": "ee41507"
+      "head_sha": "ee41507",
+      "depends_on": ["NS07-S7", "NS07-S9"],
+      "goal": "Include the diffusion-weight term -1/2 int Delta(rho)|W|^2 in the PDE pairing and prove the corrected full-form coercivity.",
+      "acceptance": ["Exact derivation of the diffusion cross-term and full weighted form", "Ground-state proof with the rational gap 6479/57600", "Updated period-average identity and non-smallness estimate", "Exact-rational checker passes", "Limitations and weighted form-domain hypotheses stated"]
     }
   ],
   "current_mathematical_baseline": {
