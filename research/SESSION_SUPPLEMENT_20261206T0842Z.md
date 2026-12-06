@@ -56,3 +56,10 @@ The fixed-cell DSS exclusion remains restricted to spatially periodic profiles. 
   ]
   where d_T is the normalized weighted viscous dissipation. This is a useful negative filter for approximate spatially periodic DSS candidates; it does not apply to the whole-space decaying profile or localized/glued solutions without adding residual/interface terms.
 - The exact formula's floating-point sanity checker passed 36 parameter checks on X24-152. The analytic proof is in DSS_APPROXIMATE_RECURRENCE_DEFECT_GAP_20261206.md.
+
+
+## Additional mathematical results after the 08:42 supplement
+
+- PR #970: exact quantitative recurrence-defect lower bound for the spatially periodic fixed-cell ansatz, including a PDE-residual budget. For nonzero q, the relative recurrence defect must be at least (1-e^{-T/2}) for an exact unforced profile, with a stronger dissipation-aware bound. This is a negative filter for approximate periodic candidates, not a whole-space obstruction.
+- PR #972: conditional transfer of a nonzero (1/r) profile tail through the local H1 tracking estimate. On similarity balls with (R=\tau^{-\alpha}), (0<\alpha<\min(1/2,2\kappa)), the L3 tracking error is (O(\tau^{\kappa-\alpha/2})). If a uniform nonzero leading angular tail is independently established, the actual torus solution has a lower bound of order ((\log(1/\tau))^{1/3}) for its critical L3 norm. The paper's upper decay bound alone does not prove the required tail nonvanishing.
+- Both small parameter checkers passed on X24-152: 36 recurrence-defect checks and 27 critical-L3 scaling checks. These validate formula arithmetic only, not the analytical hypotheses or the certificate.
