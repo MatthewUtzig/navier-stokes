@@ -106,3 +106,9 @@
 
 - `DSS_PHYSICAL_SLOW_TIME_CONTRACTION_20261206.md` removes the artificial similarity damping by setting `r=exp(s/2)q` and `theta=1-exp(-s)`. The mean-free spectral-gap gain is exactly ordinary viscous Poincare decay over the shrinking physical slow-time interval; the universal `exp(-T/2)` factor cancels. This is a coordinate/energy identity, not a blow-up result.
 - Regression: `check_dss_physical_slow_time_contraction.py` checks slow-time increments and exponent cancellation with exact rational arithmetic.
+
+
+### 2026-12-06 critical L3 versus energy gap
+
+- `CRITICAL_L3_ENERGY_GAP_SCALING_20261206.md` derives the exact physical L3-to-renormalized L3 identity and gives a smooth divergence-free concentration sequence with fixed L2, growing L3, and growing H1 seminorm. It proves only that energy control alone cannot yield a uniform critical L3 bound; the sequence is not a Navier–Stokes trajectory.
+- Regression: `check_critical_l3_energy_gap_scaling.py` verifies the scaling exponents with exact rational arithmetic.
