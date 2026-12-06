@@ -52,7 +52,9 @@
       "status": "in_progress",
       "branch": "research/NS-06-residual-degree-correction-20261205-gpt62",
       "base_sha": "7065fc04db503b798f2f1114f7b0ae0392ed9e72",
-      "related_prs": [126],
+      "related_prs": [
+        126
+      ],
       "notes": "Master-chat subtask: strengthen the finite-dimensional stable-slice degree correction with an additive coercivity residual and an exact limiting root-radius bound. This is a conditional topological lemma; the paper-specific obstruction-map coercivity, Floquet data, and full stable-manifold construction remain unverified."
     },
     {
@@ -210,12 +212,24 @@
       "pr": 775
     },
     {
+      "id": "NS-26",
+      "priority": "P1",
+      "title": "Derive effective-rank Fisher absorption for the Q5 q^4 covariance determinant clock",
+      "status": "in_progress_review",
+      "pr": 778,
+      "branch": "research/NS-26-q5-covariance-fisher-20261205",
+      "base_sha": "7c51cfb867adbb444b07e741a5ec0e86ae4ab966",
+      "parent_task": "NS-11",
+      "notes": "Derived the exact 5D axisymmetric-swirl q^4 conservative source identity and covariance-weighted Fisher lower bound J_S >= M(tr S^{-1/2})^2. This yields the sufficient effective-rank threshold r_eff >= 8/3 for nonpositive diffusion-plus-gradient contribution to the log-det covariance clock. Exact-rational threshold tests, Gaussian mass-identity check, and the prior affine covariance regression pass. Remaining A q^4 source, non-affine transport covariance, and effective-rank persistence are open; no blow-up theorem is claimed."
+    },
+    {
       "id": "NS-27",
       "priority": "P1",
       "title": "Generalize DSS zero-trace phase-sphere interpolation to anisotropic Holder regularity",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "research/NS-27-anisotropic-trace-interpolation-20261206",
       "base_sha": "22e44b1e466b6fba99272362ccde552797d01bff",
+      "pr": 777,
       "parent_task": "NS-08",
       "notes": "Derives an explicit two-scale phase-time/spherical Holder L2-to-Linfinity estimate with c0=4^(-1/min(alpha,beta)), sharp power D=2+1/alpha+2/beta, and a conditional uniform L3 tail from zero-trace spherical mass decay. Exact-rational checker covers exponent homogeneity and tail integrability. Uniform positive phase-time/angular Holder moduli and the zero-trace trace law remain hypotheses; this does not construct a profile or prove blow-up."
     }

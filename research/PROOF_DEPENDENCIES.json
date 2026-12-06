@@ -222,6 +222,14 @@
         {
           "id": "actual_PDE_blowup",
           "status": "unproved"
+        },
+        {
+          "id": "exact_axisymmetric_q4_lift_identity",
+          "status": "derived_R1"
+        },
+        {
+          "id": "covariance_weighted_Fisher_effective_rank",
+          "status": "derived_R1"
         }
       ],
       "edges": [
@@ -244,6 +252,18 @@
         [
           "coupled_Riccati_Fisher_feedback",
           "actual_PDE_blowup"
+        ],
+        [
+          "exact_axisymmetric_q4_lift_identity",
+          "covariance_determinant_clock"
+        ],
+        [
+          "covariance_determinant_clock",
+          "covariance_weighted_Fisher_effective_rank"
+        ],
+        [
+          "covariance_weighted_Fisher_effective_rank",
+          "coupled_Riccati_Fisher_feedback"
         ]
       ]
     },
