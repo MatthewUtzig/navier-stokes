@@ -1,75 +1,87 @@
-# Moana Kernal: four-x24 worker admission and runtime design
+# Moana Kernel: fail-closed four-X24 admission and research runtime design
 
-This directory contains a conservative admission-gate prototype for coordinating four 24-vCPU x24 workers from an x48 coordinator. It is deliberately separate from the installed Moana/Kukulu release until its live worker schema and enrollment process are confirmed.
+This directory contains an admission-only prototype. It is separate from the installed Moana/Kukulu runtime and cannot register workers, claim leases, transfer artifacts, or dispatch jobs.
 
-## Current operational finding
+## Current fleet finding (December 6, 2026)
 
-The x48-side Moana/Kukulu fleet health check previously failed because the expected worker configuration was missing. The four x24 candidates therefore must not be treated as registered or schedulable. The template below contains placeholders only; it does not invent worker IDs, private addresses, VPC IDs, credentials, or heartbeat data.
+The latest read-only inventory does **not** establish four eligible X24 workers:
 
-Run the preflight with:
+- Two observed candidates are `m8gd.24xlarge` (96 vCPU).
+- Two other connected machines are 16xlarge auxiliary instances, not X24 workers.
+- The X48 coordinator and the two true X24 candidates are in different VPCs.
+- No AWS route-table evidence establishes a same-VPC local route between the coordinator and those candidates.
+- Coordinator and worker identities are not authenticated to the current Moana fleet; dispatch and worker-claim authorization are disabled.
+
+No private IPs, VPC IDs, instance IDs, credentials, or secret values belong in this public template. The template is intentionally unconfigured and must report BLOCKED. Do not relabel a 16xlarge auxiliary instance as an X24 worker merely because it has more than 24 logical CPUs.
+
+## Admission policy v2
+
+The prototype now matches the strictest currently observed policy:
+
+- Require exactly four authenticated `m8gd.24xlarge` workers, each exposing exactly 96 logical CPUs.
+- Require the X48 coordinator identity and the Moana policy receipt to be authenticated and explicitly authorized for worker claims and dispatch.
+- Require all four workers and the coordinator to share the same VPC and AZ ID.
+- Allow only a verified VPC-local route (`same_vpc`, route target `local`). VPC peering and transit gateways are not accepted by this zero-cross-VPC-transfer profile.
+- Require three fresh signed telemetry samples, fresh signed heartbeats, empty queues, and no active jobs before admission.
+- Require at most one worker at a time, one CPU slot, one I/O slot, and 8 GiB per job.
+- Require CPU/I/O PSI, load per CPU, D-state process count, memory reserve, and scratch mount/free-space checks.
+- Require at least 32 GiB free scratch space on each worker and coordinator.
+- Reject malformed, negative, non-finite, or boolean-as-number telemetry.
+
+Run the local coordinator check with:
 
     python3 preflight.py --manifest workers.template.json
 
-The template is expected to report BLOCKED. That is the safe result until all four workers have authenticated identities, private network paths, fresh heartbeats, and resource samples. This tool never submits or dispatches jobs.
+Or supply an authenticated coordinator metrics snapshot:
 
-## Admission policy
+    python3 preflight.py --manifest workers.template.json --metrics-json /path/to/private-metrics.json
 
-The initial policy mirrors the observed four-host candidate policy:
+The metrics file and populated worker manifest are operationally sensitive and must remain outside Git. The public template contains placeholders only.
 
-- Require all four x24 workers to be registered and ready before enabling the fleet.
-- Allow at most two active workers concurrently, not four, until resource telemetry justifies raising the limit.
-- Limit each worker task to two CPU slots, one I/O slot, and 8 GiB RAM.
-- Keep x48 coordinator work to one job and one CPU slot; use it for scheduling, provenance, tests, and Git integration rather than heavy numerical work.
-- Refuse public-network egress. Accept either same-VPC private addressing or an explicitly verified private VPC-peering / transit-gateway route.
-- Require unique worker IDs, private IPs, fresh heartbeats, and secret references. Never put tokens or private keys in the manifest or repository.
-- Gate dispatch on CPU and I/O PSI plus available memory on both coordinator and workers.
+The preflight checks shape and values supplied by the trusted Moana scheduler; it does not cryptographically verify the scheduler's signature itself. The `policy_signature_verified`, worker identity, heartbeat, and telemetry flags must come from the authenticated scheduler/verifier, not from hand-edited user input. The tool is an additional guard, not a replacement for the scheduler's lease/admission logic.
 
-The PSI thresholds in workers.template.json are conservative starting values and must be reconciled with the installed Moana policy before live dispatch. The preflight is an additional guard, not a replacement for the fleet scheduler.
-
-The preflight rejects non-finite or negative numeric telemetry and policy values (including NaN and infinities), rejects booleans where numeric values are expected, and requires exact integer types for schema/count fields. Its private-path allowlist must contain exactly the supported private route kinds. These checks prevent malformed telemetry from passing comparisons such as NaN > limit, which is false in IEEE-754 arithmetic.
-
-## Proposed role split
-
-These are suggested research roles, not active assignments:
+## Suggested task roles (not active assignments)
 
 1. x24-1: profile PDE, spherical harmonics, and pressure operators.
 2. x24-2: interval arithmetic and certificate reproduction.
 3. x24-3: log-periodic tail and numerical exploration.
 4. x24-4: independent proof audit and regularity-obstruction search.
 
-Moana should schedule at most two roles concurrently, with small, content-addressed artifacts exchanged over the private VPC path. The x48 host remains the control plane and integration point.
+The scheduler may admit only one role at a time under the current policy. A future signed policy may raise concurrency after resource telemetry and network admission are verified.
 
-## Moana Kernal architecture
+## Moana Kernel architecture
 
-Treat the Moana Kernal as a research orchestration kernel, not a custom Linux kernel module. Its core services should be:
+The following is a target design, not an implemented runtime: this directory does not yet contain a C ABI plugin loader, Zig backend, worker lease service, or live module-swap implementation. Treat the Moana Kernel as a **user-space research orchestration kernel**, not a custom Linux kernel module. Its core services should be:
 
-- **Task registry:** typed task manifests with domain, objective, dependencies, input hashes, runtime, resource request, and proof-status label.
-- **Admission controller:** worker identity, VPC path, CPU/I/O PSI, memory, heartbeat, and concurrency checks before a lease is issued.
+- **Task registry:** typed manifests with domain, objective, dependencies, input hashes, runtime, resource request, and proof-status label.
+- **Admission controller:** worker identity, same-VPC/AZ route, CPU/I/O PSI, memory, scratch, heartbeat, and queue checks.
 - **Worker lease manager:** short-lived signed leases, cancellation, bounded runtime, and heartbeat expiry.
-- **Artifact store:** content-addressed inputs/outputs, SHA-256 hashes, immutable run manifests, and private-network transfer.
+- **Artifact store:** content-addressed inputs/outputs, SHA-256 hashes, immutable run manifests, and verified private-network transfer.
 - **Plugin registry:** versioned solver modules for Navier–Stokes, mathematics, physics, and future domains.
 - **Provenance ledger:** source commit, toolchain, parameters, random seeds, numerical precision, certificate hashes, and reviewer status.
-- **Review gate:** separate computational evidence from mathematical proof; only independently checked claims can be promoted.
+- **Review gate:** distinguish numerical evidence from mathematical proof; only independently checked claims can be promoted.
+
+Moana compute workers are not LLM subagents. No LLM-subagent spawn interface is implemented by this prototype; any separate agent orchestration must be explicitly authorized and separately budgeted.
 
 ## Python, Zig, and Graviton policy
 
 1. Explore and validate algorithms in Python first.
-2. Profile the actual workload. Port only a demonstrated CPU-hot loop to Zig; do not rewrite exploratory mathematics prematurely.
-3. Use Zig's C ABI for Python interop, with pinned Zig/Python versions and differential tests comparing outputs.
-4. Cross-compile for the actual ARM64 Graviton target and run the same regression corpus on an x24 before deployment.
-5. Add custom assembly only after a benchmark demonstrates a material bottleneck and a reference implementation remains available.
-6. Swap versioned plugins at task boundaries. Do not hot-patch kernel memory or replace a running process's code.
+2. Profile actual workloads. Port only a demonstrated CPU-hot loop to Zig; do not rewrite exploratory mathematics prematurely.
+3. Use Zig's C ABI for Python interop, with pinned Zig/Python versions and differential tests against the reference implementation.
+4. Cross-compile for the actual ARM64 Graviton target and run the same regression corpus on an admitted X24 before deployment.
+5. Add custom assembly only after benchmarks demonstrate a material bottleneck and a reference implementation remains available.
+6. Swap signed, versioned plugins only at task boundaries or quiescent checkpoints. Never hot-patch a running process's code or kernel memory.
 
-This allows the same orchestration kernel to host later math/physics domains without coupling those domains to the operating-system kernel.
+This permits later mathematics and physics modules without coupling domain solvers to the operating-system kernel.
 
 ## Deployment sequence
 
-1. Obtain the exact installed Moana/Kukulu worker schema and supported enrollment command.
-2. Register all four x24 identities and populate a local-only manifest with private addresses and secret references.
-3. Verify same-VPC or private-peering routes in both directions; verify public egress is disabled for worker traffic.
-4. Run this preflight and the installed fleet health check.
-5. Start with two low-cost smoke-test jobs, one CPU slot each; verify heartbeat, artifact hashes, cancellation, and no public egress.
-6. Raise to the configured two-CPU-slot task only after telemetry is clean.
-7. Only then assign the certificate, pressure, log-periodic-tail, and independent-review research slices.
+1. Obtain the exact installed Moana/Kukulu schema and supported enrollment command.
+2. Provision four actual `m8gd.24xlarge` instances or formally revise the resource policy.
+3. Establish the coordinator and workers in one VPC and AZ, with verified VPC-local route-table targets and no public worker egress.
+4. Register and authenticate identities; obtain signed policy, heartbeat, and three-sample telemetry receipts.
+5. Run this preflight and the installed scheduler's health check.
+6. Start with one one-CPU-slot smoke test; verify hashes, cancellation, queue cleanup, and no cross-VPC transfer.
+7. Increase concurrency only after an explicit signed policy revision and clean telemetry.
 
-Until steps 1–4 pass, no x24 compute is dispatched. This avoids bypassing Moana's scheduler or guessing at worker credentials and network topology.
+Until all admission conditions pass, no X24 compute is dispatched. This avoids guessing worker credentials, misclassifying auxiliary instances, or bypassing the installed scheduler.
