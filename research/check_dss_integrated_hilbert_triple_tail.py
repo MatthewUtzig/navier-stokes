@@ -16,7 +16,7 @@ def main():
     ]
     for a,m,k,n in cases:
         assert energy_forced(a,m,n)==a**4/(256*m*m)
-        assert a*a<=16*m*energy_forced(a,m,n)**Fraction(1,2)
+        assert a**4<=Fraction(256)*m*m*energy_forced(a,m,n)
         long_interval=Fraction(1,2)*n*n*(a/4)**2
         assert long_interval==n*n*a*a/32
     # Exact dyadic frequency sum bound: sum_{j>=J} N_j^-2 <= 4/(3 N_J^2).
