@@ -29,6 +29,8 @@ class GovernorPolicy:
     memory_hard_floor_pct: float = 20.0
     scratch_soft_floor_gib: float = 20.0
     scratch_hard_floor_gib: float = 10.0
+    shm_soft_floor_gib: float = 8.0
+    shm_hard_floor_gib: float = 2.0
     root_disk_soft_ceiling_pct: float = 85.0
     root_disk_hard_ceiling_pct: float = 90.0
     max_d_state_processes: int = 0
@@ -55,7 +57,7 @@ _REQUIRED_METRICS = (
     "sample_age_seconds", "cpu_count", "load1",
     "cpu_psi_some_avg10_pct", "cpu_psi_full_avg10_pct",
     "io_psi_some_avg10_pct", "io_psi_full_avg10_pct",
-    "memory_available_pct", "scratch_free_gib", "root_disk_used_pct",
+    "memory_available_pct", "scratch_free_gib", "shm_free_gib", "root_disk_used_pct",
     "d_state_processes", "active_cpu_jobs", "active_io_jobs",
 )
 
@@ -130,7 +132,7 @@ def recommend_budget(
     for key in bounded:
         if not 0 <= values[key] <= 100:
             reasons.append("out_of_range_metric:" + key)
-    for key in ("sample_age_seconds", "load1", "scratch_free_gib"):
+    for key in ("sample_age_seconds", "load1", "scratch_free_gib", "shm_free_gib"):
         if values[key] < 0:
             reasons.append("negative_metric:" + key)
     if ints["cpu_count"] <= 0:
@@ -151,6 +153,8 @@ def recommend_budget(
         "memory_hard_floor_pct": policy.memory_hard_floor_pct,
         "scratch_soft_floor_gib": policy.scratch_soft_floor_gib,
         "scratch_hard_floor_gib": policy.scratch_hard_floor_gib,
+        "shm_soft_floor_gib": policy.shm_soft_floor_gib,
+        "shm_hard_floor_gib": policy.shm_hard_floor_gib,
         "root_disk_soft_ceiling_pct": policy.root_disk_soft_ceiling_pct,
         "root_disk_hard_ceiling_pct": policy.root_disk_hard_ceiling_pct,
         "max_sample_age_seconds": policy.max_sample_age_seconds,
@@ -183,6 +187,8 @@ def recommend_budget(
         return _paused(["inconsistent_memory_thresholds"], prior_state)
     if policy.scratch_hard_floor_gib > policy.scratch_soft_floor_gib:
         return _paused(["inconsistent_scratch_thresholds"], prior_state)
+    if policy.shm_hard_floor_gib > policy.shm_soft_floor_gib:
+        return _paused(["inconsistent_shm_thresholds"], prior_state)
     if policy.root_disk_hard_ceiling_pct < policy.root_disk_soft_ceiling_pct:
         return _paused(["inconsistent_disk_thresholds"], prior_state)
 
@@ -202,6 +208,8 @@ def recommend_budget(
         hard.append("critical_memory_pressure")
     if values["scratch_free_gib"] < policy.scratch_hard_floor_gib:
         hard.append("critical_scratch_pressure")
+    if values["shm_free_gib"] < policy.shm_hard_floor_gib:
+        hard.append("critical_shared_memory_pressure")
     if values["root_disk_used_pct"] > policy.root_disk_hard_ceiling_pct:
         hard.append("critical_root_disk_pressure")
     if hard:
@@ -223,6 +231,8 @@ def recommend_budget(
         soft.append("memory_pressure")
     if values["scratch_free_gib"] < policy.scratch_soft_floor_gib:
         soft.append("scratch_pressure")
+    if values["shm_free_gib"] < policy.shm_soft_floor_gib:
+        soft.append("shared_memory_pressure")
     if values["root_disk_used_pct"] > policy.root_disk_soft_ceiling_pct:
         soft.append("root_disk_pressure")
 

@@ -14,6 +14,8 @@
   "memory_hard_floor_pct": 20.0,
   "scratch_soft_floor_gib": 20.0,
   "scratch_hard_floor_gib": 10.0,
+  "shm_soft_floor_gib": 8.0,
+  "shm_hard_floor_gib": 2.0,
   "root_disk_soft_ceiling_pct": 85.0,
   "root_disk_hard_ceiling_pct": 90.0,
   "max_d_state_processes": 0,
