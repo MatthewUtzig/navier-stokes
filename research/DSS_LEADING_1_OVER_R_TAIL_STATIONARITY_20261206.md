@@ -31,3 +31,37 @@ e^{imalpha}=1.
 
 For a rotation of order (k), only (min kmathbb Z) modes survive. If (alpha/(2pi)) is irrational, continuity and density of the generated subgroup leave only axisymmetric modes. These constraints provide additional checks for a numerical far-field certificate.
 
+## 8. A sufficient pressure-decay condition from the Poisson equation
+
+The explicit (q_0(s,	heta)) expansion above can be replaced by a more concrete sufficient condition. From the divergence equation,
+
+[
+Delta q=f,qquad f(s,y)=-partial_iW_j,partial_jW_i.
+]
+
+The derivative bound (
+abla W=O(r^{-2})) gives (f=O(r^{-4})). If (W) is smooth in the core, then (fin L^1(mathbb R^3)). In the standard decaying pressure gauge, take (q) to be the Newtonian potential of (f), with no added non-decaying harmonic pressure component.
+
+For (r=|x|) large, split the Newtonian representation for (
+abla q(x)) into (|y|le r/2), (r/2<|y|<2r), and (|y|ge2r). The first region is bounded by (Cr^{-2}|f|_1). In the middle region, (f(y)=O(r^{-4})) and
+
+[
+int_{|x-y|le3r}|x-y|^{-2},dy=O(r),
+]
+
+giving (O(r^{-3})). The far region is bounded by
+
+[
+Cint_{2r}^{infty}ho^2ho^{-4}ho^{-2},dho
+=O(r^{-3}).
+]
+
+Hence
+
+[
+
+abla q(x)=O(r^{-2})=o(r^{-1}).
+]
+
+This is sufficient for the leading-tail stationarity argument: no pressure term survives after multiplying the profile equation by (r) and taking (r	oinfty). It avoids assuming a nonconstant order-one angular pressure term and makes explicit the pressure-gauge condition needed for the estimate.
+
