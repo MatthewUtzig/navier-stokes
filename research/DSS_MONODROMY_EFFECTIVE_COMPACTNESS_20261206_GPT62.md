@@ -61,10 +61,12 @@ Let \(C_K\) be the constant in
 \[
 \|K(\tau)(f,g)\|_X\leq C_K\tau^{-3/4}\|f\|_X\|g\|_X,
 \]
-and let \(C_O\) satisfy
+and let \(C_O\) be a constant for the full tensor-kernel estimate
 \[
-\|\nabla^2O_\tau\|_{L^2(\mathbb R^3)}\leq C_O\tau^{-7/4}.
+\|\widetilde K_\tau(u,\cdot)\|_{\mathfrak S_2(L^2(B_R),X)}
+\leq C_O\|u\|_2\tau^{-7/4}
 \]
+for every smooth \(u\) supported in \(B_R\). Here \(\widetilde K_\tau\) is the extension of the Oseen-kernel formula to arbitrary \(L^2(B_R)\) second inputs; on divergence-free inputs it agrees with \(K(\tau)\). The bound follows from \(\|\nabla^2O_\tau\|_2=\tau^{-7/4}\|\nabla^2O_1\|_2\), with the fixed tensor-component factors absorbed into \(C_O\).
 Set \(C_{\rm loc}=|B_1|^{1/3}C_S\). Then there are constants, depending only on the profile, cutoff and kernel normalization, such that
 \[
 \|\mathcal C-\mathcal C_{R,\varepsilon}\|_{X\to X}
@@ -90,7 +92,12 @@ Consequently, for every integer \(N\geq0\), there is an operator \(G_N\) of rank
 +C_3R^{3/2}\varepsilon^{-3/4}(N+1)^{-1/2}.}
 \tag{C}
 \]
-The constants \(C_i\) are explicit in the constants above.
+One may take
+\[
+C_1=8C_K\lambda^{1/4}U_*C_{\rm cut}t_1^{1/4},\quad
+C_2=8C_K\lambda^{1/4}U_*M_X,\quad
+C_3=\tfrac83 C_OC_{\rm loc}C_{\rm cut}\lambda^{1/4}U_*.
+\]
 
 ## 4. Proof
 
@@ -117,14 +124,15 @@ This proves (A).
 J_R:X\to L^2(B_R),\qquad
 \|J_R\|\leq |B_R|^{1/3}C_S=C_{\rm loc}R.
 \]
-For fixed \(\tau>0\) and time \(t'\), extend the kernel formula for \(K(\tau)(u_R(t'),\cdot)\) from divergence-free inputs to arbitrary inputs in \(L^2(B_R)\). Taking the output gradient differentiates \(\nabla O_\tau\) once more. Its integral kernel on \(\mathbb R^3\times B_R\) is therefore bounded in Hilbert–Schmidt norm by
+For fixed \(\tau>0\) and time \(t'\), the extended kernel operator satisfies
 \[
-C\|u_R(t')\|_2\|\nabla^2O_\tau\|_2
-\leq CC_{\rm cut}R^{1/2}C_O\tau^{-7/4}.
+\|\widetilde K_\tau(u_R(t'),\cdot)\|_{\mathfrak S_2(L^2(B_R),X)}
+\leq C_O\|u_R(t')\|_2\tau^{-7/4}
+\leq C_OC_{\rm cut}R^{1/2}\tau^{-7/4}.
 \]
 Composing with \(J_RH(t')\), whose norm is at most \(C_{\rm loc}RU_*\), gives an \(\mathfrak S_2(X)\) integrand bounded by
 \[
-CC_OC_{\rm loc}C_{\rm cut}U_*R^{3/2}\tau^{-7/4}.
+C_OC_{\rm loc}C_{\rm cut}U_*R^{3/2}\tau^{-7/4}.
 \]
 The scaling \(O_\tau(x)=\tau^{-3/2}O_1(x/\sqrt\tau)\) gives
 \(\|\nabla^2O_\tau\|_2=\tau^{-7/4}\|\nabla^2O_1\|_2\). Integrating over \(\varepsilon\leq\tau\leq t_1\) uses
