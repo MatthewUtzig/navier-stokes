@@ -4,8 +4,10 @@ import unittest
 from fractions import Fraction as F
 
 from residual_betchov_interval_gate import (
+    appendix_b_profile_bounds,
     atan_bounds,
     certificate_residual_upper,
+    evaluate_appendix_b_gate,
     evaluate_certificate_gate,
     evaluate_gate,
     pi_bounds,
@@ -101,6 +103,25 @@ class RationalIntervalGateTests(unittest.TestCase):
                 result.threshold_squared_upper,
             )
 
+
+    def test_appendix_b_bounds_from_scalar_certificate_constants(self):
+        enstrophy, peak = appendix_b_profile_bounds(F(1), F(1), F(10))
+        self.assertEqual(enstrophy[0], F(4))
+        self.assertLess(enstrophy[0], enstrophy[1])
+        self.assertLessEqual(peak[0] ** 2, enstrophy[0])
+        self.assertGreaterEqual(peak[1] ** 2, enstrophy[1])
+
+    def test_appendix_b_gate_can_reject_inconsistent_scalar_bounds(self):
+        result = evaluate_appendix_b_gate(
+            nu=(F(1), F(1)),
+            delta=F(1, 10),
+            b_star=F(1),
+            beta_norm=F(1, 10),
+            epsilon=F(1),
+            w_star=F(1),
+            C_a=F(10),
+        )
+        self.assertEqual(result.status, "CERTIFIED_REJECT")
 
     def test_certificate_residual_bound_includes_forcing_fields(self):
         upper = certificate_residual_upper(F(1, 100), F(2), F(1, 50))
