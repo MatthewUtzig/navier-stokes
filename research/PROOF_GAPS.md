@@ -63,3 +63,15 @@ Remaining obligations are unchanged: recover all actual profile coefficient fiel
 The uniform degree-37 partner shift cannot be reduced to 36 using only the Hessian selection rule, D19/Floquet symmetry, and divergence-free constraints. An exact poloidal witness at radial orders 9 and 10 has a nonzero high-tail degree-40-by-degree-3 interaction at cutoff \(N=39\); the degree-40-by-degree-1 term vanishes. The complete four-term vector contraction is also nonzero, and the entire high tail paired with the second full field equals the nonzero degree-40-by-degree-3 term.
 
 This is a model sharpness result, not an actual-profile coefficient. The actual coefficient, profile enclosures, complete finite sum, and released/reproducible certificate remain outstanding. See DSS_D19_DIVERGENCE_FREE_ANGULAR_BAND_SHARPNESS_20261206.md and its exact-rational checker.
+
+
+## Q4 — critical-scale full-drift closure after NS-10-S10
+
+The S6 heat-only response is small for the subcritical alpha=3/2 family, which is itself small in physical L3 and globally regular for sufficiently small concentration scale. At the Navier-Stokes-critical alpha=2 scaling, the heat-only response is scale-invariant and the exact initial meridional acceleration has a nonvanishing diffusive-time impulse scale. The following remain open:
+
+1. Prove a time-integrated bound for the actual lifted drift V on the same critical unforced trajectory; the initial-acceleration diagnostic is not a trajectory estimate.
+2. Control (partial_z V) dot grad_5(xi^2) with viscous damping, a PDE-specific cancellation, or a scale-critical strain estimate. Divergence-only pointwise control is ruled out by NS-10-S9.
+3. Close the source-to-meridional-velocity feedback without assuming the critical norm one is trying to control.
+4. Identify a large-data critical profile outside the known small-data regime and prove that its exact unforced evolution develops a singularity.
+
+No blow-up conclusion follows from the scaling classification.

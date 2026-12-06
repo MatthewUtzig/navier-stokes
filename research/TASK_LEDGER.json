@@ -587,6 +587,24 @@
         956
       ],
       "notes": "Conditional relative-energy refinement: exact one-sided compressive strain, sharp trace-free factor sqrt(2/3), and finite-q receiver C_q nu^(-3/(2q-3)) ||sigma_-||_q^(2q/(2q-3)) for q>3/2. q=2 uses finite enstrophy; q=3/2 requires critical smallness. Physical energy/dissipation include T^(1/2), and zero initial error is explicit. Exact-rational tests pass in normal, -O, and -OO. No profile-specific compression budget, infinite-time shadowing, or blow-up is proved."
+    },
+    {
+      "id": "NS-10-S10",
+      "parent": "NS-10",
+      "priority": "P1",
+      "title": "Critical scaling and induced meridional drift for concentrated swirl data",
+      "status": "in_progress",
+      "branch": "research/NS-10-S10-mainline-20261206",
+      "base_sha": "89cec206559694371a638bc6f4315a3e28ea7d07",
+      "evidence_level": "R1",
+      "depends_on": [
+        "NS-10-S6",
+        "NS-10-S6-G",
+        "NS-10-S9"
+      ],
+      "artifact": "research/NS-10-S10-critical-scaling-drift-onset-20261206.md",
+      "checker": "research/check_ns10_s10_critical_scaling_drift_onset.py",
+      "notes": "Exact scaling classification for xi_epsilon=epsilon^(-alpha) Phi(x/epsilon), exact initial meridional acceleration P(r xi^2 e_r), and diffusive-time impulse scaling. The alpha=3/2 S6 family is subcritical and small-L3 globally regular for small epsilon; alpha=2 is Navier-Stokes-critical and has no concentration small parameter. No full-trajectory drift estimate or blow-up theorem is claimed. Mainline continuation cherry-picked from local S10 checkpoint 8d3a5e897882db0c904782cc04fbddab825faef6 and revalidated on 89cec206559694371a638bc6f4315a3e28ea7d07."
     }
   ],
   "evidence_levels": [
@@ -597,5 +615,6 @@
     "R4",
     "R5"
   ],
-  "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit"
+  "merge_policy": "PR only; validate exact head SHA; never merge an alternate fork without audit",
+  "last_updated": "2026-12-06T14:56:00Z"
 }
