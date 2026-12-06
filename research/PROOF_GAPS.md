@@ -56,3 +56,10 @@ The Hessian kernel in the order-19 stress-multipole formula is symmetric. Theref
 The twenty ordered radial splits reduce to ten independent unordered contractions. This does not remove any of the twenty coefficient fields, angular/time modes, or P-P/T-T/P-T/T-P sectors. Use symmetric Fourier cutoffs. The real-source spherical-harmonic conjugacy also makes the \(M=-38\) target the conjugate of \(M=38\), so only one target sign needs an independent nonvanishing certificate.
 
 Remaining obligations are unchanged: recover all actual profile coefficient fields, evaluate the complete ten-pair sum with all allowed modes and pressure/constraint corrections, certify the spectral tails, and determine whether the exact coefficient is nonzero. See DSS_D19_RADIAL_SPLIT_SYMMETRY_REDUCTION_20261206.md and check_dss_d19_radial_split_symmetry.py.
+
+
+## 2026-12-06 — D19 divergence-free angular-tail sharpness
+
+The uniform degree-37 partner shift cannot be reduced to 36 using only the Hessian selection rule, D19/Floquet symmetry, and divergence-free constraints. An exact poloidal witness at radial orders 9 and 10 has a nonzero high-tail degree-40-by-degree-3 interaction at cutoff \(N=39\); the degree-40-by-degree-1 term vanishes. The complete four-term vector contraction is also nonzero, and the entire high tail paired with the second full field equals the nonzero degree-40-by-degree-3 term.
+
+This is a model sharpness result, not an actual-profile coefficient. The actual coefficient, profile enclosures, complete finite sum, and released/reproducible certificate remain outstanding. See DSS_D19_DIVERGENCE_FREE_ANGULAR_BAND_SHARPNESS_20261206.md and its exact-rational checker.
