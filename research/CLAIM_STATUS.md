@@ -27,3 +27,10 @@ Companion files: `DSS_D19_RESONANT_PRESSURE_STRESS_MULTIPOLE_IDENTITY_20261205.m
 **Classification:** rigorous analytic truncation bounds conditional on certified Sobolev norms. The exact profile norms and finite truncated coefficient have not been recovered from the missing certificate; no actual-profile nonvanishing or blow-up conclusion follows.
 
 Companion files: \`DSS_D19_STRESS_MULTIPOLE_SPECTRAL_TAIL_BOUND_20261205.md\` and \`check_dss_d19_stress_multipole_tail_bound.py\`.
+
+
+## 2026-12-06 — D19 bilinear high-high spectral-tail refinement
+
+**Established conditional estimate:** because each stress-kernel component is a degree-37 spherical harmonic, the Gaunt triangle rule forces the two angular factors to lie within 37 degrees. The angular truncation error therefore has a two-sided tail with decay \(O(N^{-2\alpha})\) when both coefficient factors have \(H^\alpha_\omega\) regularity. The stationary stress coefficient pairs opposite Fourier frequencies, so its omitted Fourier tail has decay \(O(M^{-2\alpha})\) when both paired factors have \(H^\alpha_s\) regularity. The exact sharp Hessian constant \(C_H^\sharp=76\sqrt{37}(37/38)^{18}<287\) is retained.
+
+**Classification:** rigorous conditional truncation refinement. It improves the certificate error budget but does not determine the actual order-19 coefficient because the exact profile norms and finite interval sum remain unavailable. No blow-up conclusion follows.
