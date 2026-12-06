@@ -367,7 +367,9 @@
       "branch": "research/NS-07-S16-weighted-energy-pairing-20261206",
       "base_sha": "7ae7da645631ff9a86cde653dc61474c9a94863c",
       "evidence_level": "R1",
-      "notes": "The PDE pairing of -Delta W with rho W contains -1/2 int Delta(rho)|W|^2. This correction supersedes the use of the drift-only 11/144 form in NS-07-S8/NS-07-S9. The complete form has the exact rational gap 6479/57600 via phi0=(1+r^2)^(-7/16). Exact-rational algebra checker included. This is a conditional necessary identity, not profile existence or blow-up."
+      "notes": "The PDE pairing of -Delta W with rho W contains -1/2 int Delta(rho)|W|^2. This correction supersedes the use of the drift-only 11/144 form in NS-07-S8/NS-07-S9. The complete form has the exact rational gap 6479/57600 via phi0=(1+r^2)^(-7/16). Exact-rational algebra checker included. This is a conditional necessary identity, not profile existence or blow-up.",
+      "pr": 826,
+      "head_sha": "ee41507"
     }
   ],
   "evidence_levels": [
