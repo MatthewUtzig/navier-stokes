@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "NS-BLOWUP",
-  "observed_at_utc": "2026-12-06T08:46:45Z",
+  "observed_at_utc": "2026-12-06T08:49:01Z",
   "primary_objective": "Rigorous progress toward finite-time blow-up for smooth finite-energy data in unforced classical 3D incompressible Navier-Stokes.",
   "coordination": {
     "hub": "X48",
@@ -15,7 +15,8 @@
       "X24-123 has less than 0.3 GiB free on /home and about 0.11 GiB on root.",
       "X24-24 has severe I/O PSI pressure (69.04% avg10 some/full) and one D-state process.",
       "X24-152 has /home at 0 bytes free; root has about 8.52 GiB free, below the 10 GiB floor.",
-      "X48 and X24 are in different VPCs; the observed route uses a gateway and lacks signed route/cost attestation."
+      "X48 and X24 are in different VPCs; the observed route uses a gateway and lacks signed route/cost attestation.",
+      "X48 coordinator /home filesystem has only 84 KiB free and /dev/shm is full; repository writes and heavy builds are paused."
     ],
     "subagent_delegation_status": "not_dispatched_no_authenticated_worker_admission"
   },
@@ -41,11 +42,15 @@
       "registration": "ip-10-75-48-125",
       "role": "X48 coordinator",
       "load_average_1m": 24.43,
-      "root_free_gib_approx": 31.0,
+      "root_free_gib_approx": 31,
       "root_used_percent": 95,
-      "memory_available_gib_approx": 176.0,
+      "memory_available_gib_approx": 176,
       "moana_service": "inactive",
-      "identity_status": "hostname_observation_only"
+      "identity_status": "hostname_observation_only",
+      "home_free_gib_approx": 0.000078,
+      "home_used_percent": 100,
+      "shm_free_gib_approx": 0,
+      "admission": "coordinator_storage_blocked_no_further_repo_writes"
     },
     {
       "registration": "ip-10-74-16-123",
@@ -54,8 +59,8 @@
       "root_free_gib_approx": 0.11,
       "home_free_gib_approx": 0.27,
       "tmp_free_gib_approx": 0.11,
-      "io_psi_some_avg10": 0.0,
-      "io_psi_full_avg10": 0.0,
+      "io_psi_some_avg10": 0,
+      "io_psi_full_avg10": 0,
       "d_state_processes": 0,
       "cgroup_cpu_quota": "not_observed_at_v2_path",
       "admission": "blocked_storage_and_missing_cgroup_cpu_receipt",
@@ -80,10 +85,10 @@
       "role": "X24 candidate",
       "load_average_1m": 1.05,
       "root_free_gib_approx": 8.52,
-      "home_free_gib_approx": 0.0,
+      "home_free_gib_approx": 0,
       "tmp_free_gib_approx": 8.52,
-      "io_psi_some_avg10": 0.0,
-      "io_psi_full_avg10": 0.0,
+      "io_psi_some_avg10": 0,
+      "io_psi_full_avg10": 0,
       "d_state_processes": 0,
       "cgroup_cpu_quota": "not_observed_at_v2_path",
       "admission": "blocked_home_storage_and_root_below_10_gib",
@@ -103,7 +108,10 @@
     "convert_python_to_zig_only_after_profiling_shows_cpu_saturation": true
   },
   "route_policy": {
-    "allowed_paths": ["same-vpc-local", "active-vpc-peering"],
+    "allowed_paths": [
+      "same-vpc-local",
+      "active-vpc-peering"
+    ],
     "require_fresh_signed_private_route_attestation": true,
     "require_no_nat_or_internet_gateway_egress": true,
     "require_zero_cross_az_bytes": true,
