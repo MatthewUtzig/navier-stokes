@@ -1,7 +1,7 @@
 # Endpoint-criterion constraint on the tail of a proposed DSS blowup profile
 
-**Date:** 2026-12-06  
-**Status:** Conditional necessary-condition lemma; not a blowup construction.  
+**Date:** 2026-12-06
+**Status:** Conditional necessary-condition lemma; not a blowup construction.
 **Connection:** Complements `DSS_CRITICAL_TAIL_NORM_TRICHOTOMY_20261206.md` and `DSS_LEADING_1_OVER_R_TAIL_STATIONARITY_20261206.md`.
 
 ## 1. Uniform (H^1) localization error forces profile-tail non-integrability
@@ -57,19 +57,22 @@ where (L(r)>0) is slowly varying. Then
 [
 int_{R_0le |y|le R}|W(s,y)|^3,dy
 asymp
-int_{R_0}^{R}rac{L(r)^3}{r},dr.
+int_{R_0}^{R}
+rac{L(r)^3}{r},dr.
 ]
 
 Thus the necessary endpoint-criterion escape is controlled by the one-dimensional tail integral
 
 [
-oxed{int^infty L(r)^3,rac{dr}{r}=infty.}
+oxed{int^infty L(r)^3,
+rac{dr}{r}=infty.}
 ]
 
 For the illustrative family (L(r)=(log r)^{-alpha}),
 
 [
-int^{R}rac{dr}{r(log r)^{3alpha}}
+int^{R}
+rac{dr}{r(log r)^{3alpha}}
 ]
 
 diverges precisely when (3alphale1). In particular:
@@ -83,8 +86,10 @@ diverges precisely when (3alphale1). In particular:
 If a proposed profile has a uniform power-improved tail
 
 [
-|W(s,y)|le C(1+|y|)^{-1-arepsilon},
-qquad arepsilon>0,
+|W(s,y)|le C(1+|y|)^{-1-
+arepsilon},
+qquad
+arepsilon>0,
 ]
 
 and is locally bounded, then (Win L^3(mathbb R^3)) uniformly in (s). If the exact solution differs from its localized profile by a uniformly bounded physical (H^1) error, then (uin L^infty_tL^3_x), contradicting the endpoint criterion for finite-time blowup.

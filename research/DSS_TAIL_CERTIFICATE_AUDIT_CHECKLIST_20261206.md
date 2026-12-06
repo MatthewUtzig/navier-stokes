@@ -1,7 +1,7 @@
 # DSS profile tail — certificate and proof-audit checklist
 
-**Date:** 2026-12-06  
-**Parent analysis:** [DSS tail audit index](DSS_TAIL_AUDIT_INDEX_20261206.md)  
+**Date:** 2026-12-06
+**Parent analysis:** [DSS tail audit index](DSS_TAIL_AUDIT_INDEX_20261206.md)
 **Status:** Open; all items below are proof obligations, not assumed facts.
 
 ## A. Profile asymptotics

@@ -52,7 +52,11 @@ int_{|x-y|le3r}|x-y|^{-2},dy=O(r),
 giving (O(r^{-3})). The far region is bounded by
 
 [
-Cint_{2r}^{infty}ho^2ho^{-4}ho^{-2},dho
+Cint_{2r}^{infty}
+ho^2
+ho^{-4}
+ho^{-2},d
+ho
 =O(r^{-3}).
 ]
 
@@ -71,8 +75,12 @@ For a fixed nonzero vector (ainmathbb R^3), set
 
 [
 A(	heta)=a	imes	heta,qquad
-W_{mathrm{tail}}(y)=rac{a	imes y}{|y|^2}
-=rac1{|y|}A!left(rac{y}{|y|}ight).
+W_{mathrm{tail}}(y)=
+rac{a	imes y}{|y|^2}
+=
+rac1{|y|}A!left(
+rac{y}{|y|}
+ight).
 ]
 
 This field is divergence-free because (
@@ -84,4 +92,3 @@ int_{S^2}|A(	heta)|^3,d	heta>0.
 ]
 
 Thus the kinematic constraints derived above are compatible with a nonzero (1/r) tail and the logarithmic (L^3) signature. This is only a far-field model: it is not asserted to solve the full DSS profile equation or the Navier–Stokes equations.
-

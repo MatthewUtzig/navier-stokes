@@ -1,6 +1,6 @@
 # DSS far-field tail audit — research index
 
-**Date:** 2026-12-06  
+**Date:** 2026-12-06
 **Scope:** Conditional analysis of the far-field tail of a backward discretely self-similar 3D Navier–Stokes profile.
 
 ## Results in this branch

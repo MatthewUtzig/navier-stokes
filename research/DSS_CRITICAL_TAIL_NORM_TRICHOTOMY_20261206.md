@@ -1,7 +1,7 @@
 # Discretely self-similar (1/r) tail: critical-norm trichotomy
 
-**Date:** 2026-12-06  
-**Status:** Conditional analytic lemma; not a blowup construction or certificate.  
+**Date:** 2026-12-06
+**Status:** Conditional analytic lemma; not a blowup construction or certificate.
 **Target:** Audit the proposed backward discretely self-similar profile used in the unforced 3D Navier–Stokes blowup programme.
 
 ## 1. Setup and hypotheses
@@ -44,23 +44,30 @@ le 4pi C_0^2int_{R_0}^{R}1,dr
 int_{R_0le |y|le R}|
 abla W|^2,dy
 le 4pi C_1^2int_{R_0}^{R}r^{-2},dr
-=4pi C_1^2left(rac1{R_0}-rac1Right),
+=4pi C_1^2left(
+rac1{R_0}-
+rac1R
+ight),
 ]
 
 and
 
 [
 int_{R_0le |y|le R}|W|^3,dy
-le 4pi C_0^3int_{R_0}^{R}rac{dr}{r}
-=4pi C_0^3lograc{R}{R_0}.
+le 4pi C_0^3int_{R_0}^{R}
+rac{dr}{r}
+=4pi C_0^3log
+rac{R}{R_0}.
 ]
 
 The angular lower bound yields
 
 [
 int_{R_0le |y|le R}|W|^3,dy
-ge c_0^3m_0int_{R_0}^{R}rac{dr}{r}
-=c_0^3m_0lograc{R}{R_0}.
+ge c_0^3m_0int_{R_0}^{R}
+rac{dr}{r}
+=c_0^3m_0log
+rac{R}{R_0}.
 ]
 
 Thus the velocity tail is (L^2)-integrable on bounded physical annuli, while its (L^3) integral is exactly borderline and grows logarithmically when the similarity radius expands.
@@ -71,7 +78,8 @@ Consider the physical annulus
 
 [
 A_	au={x:R_0sqrt{	au}le |x|ledelta},
-qquad R=rac{delta}{sqrt{	au}}.
+qquad R=
+rac{delta}{sqrt{	au}}.
 ]
 
 Since (dx=	au^{3/2}dy), (
@@ -92,7 +100,8 @@ Likewise,
 abla u(t)|_{L^2(A_	au)}^2
 =	au^{-1/2}|
 abla W(s)|_{L^2(R_0le |y|le R)}^2
-le rac{4pi C_1^2}{R_0}	au^{-1/2}.
+le
+rac{4pi C_1^2}{R_0}	au^{-1/2}.
 ]
 
 Consequently (|
@@ -120,9 +129,11 @@ For the critical norm, the scaling cancels exactly:
 Therefore the angular lower bound and the (1/r) upper bound imply
 
 [
-c_0^3m_0lograc{delta}{R_0sqrt{	au}}
+c_0^3m_0log
+rac{delta}{R_0sqrt{	au}}
 le |u(t)|_{L^3(A_	au)}^3
-le 4pi C_0^3lograc{delta}{R_0sqrt{	au}}.
+le 4pi C_0^3log
+rac{delta}{R_0sqrt{	au}}.
 ]
 
 In particular,
