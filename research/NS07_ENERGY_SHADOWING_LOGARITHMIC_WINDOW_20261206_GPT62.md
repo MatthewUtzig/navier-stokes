@@ -13,7 +13,14 @@ v(s,y)=\sqrt{\tau}\,[u(t,x)-u_p(t,x)],
 \]
 Then \(v(0)=0\) and \(\nabla\cdot v=0\).
 
-Assume the standard relative-energy inequality is valid for the smooth comparison field \(u_p\), and that the static homotopy estimates give a cutoff-uniform similarity-gradient bound
+Assume the standard relative-energy inequality is valid for the smooth comparison field \(u_p\). The cutoff-uniform gradient bound in (1) follows from the static homotopy estimates: on \(r\le R_p(s)\), \(\nabla W_p=\nabla W\); on \(R_p(s)\le r\le2R_p(s)\),
+\[
+|\nabla W_p|
+\le |\nabla W|+|\nabla\chi_R||W|
++|\nabla^2\chi_R||A|+|\nabla\chi_R||\nabla A|
+\le \frac{C_1+c_1C_0+c_2C_0+c_1(C_0+C_1)}{R_p(s)^2}.
+\]
+Outside \(2R_p(s)\), \(W_p=0\). Smoothness and periodicity/relative periodicity of \(W\) bound its global gradient, so
 \[
 K:=\sup_{p,s\ge0}\|\nabla_yW_p(s)\|_{L^\infty_y}<\infty.
 \tag{1}

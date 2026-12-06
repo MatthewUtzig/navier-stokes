@@ -536,7 +536,7 @@
       "status": "in_review",
       "branch": "research/NS-07-S14-energy-shadowing-window-20261206",
       "evidence_level": "R1",
-      "notes": "Conditional relative-energy estimate for any Leray-Hopf solution from the same smooth cutoff initial data. Assuming a cutoff-uniform similarity gradient bound K and the standard forced relative-energy inequality, the perturbation satisfies y\u2032+nu||grad v||2^2 <= lambda y+g_p, lambda=1/2+2K+2epsilon, with integrated forcing G_p=O(R_p^-1). Thus y(s)<=G_p exp(lambda s), and the exact weak solution shadows the approximate DSS core on S_p=(1/lambda-delta)log(R_p/r0), with energy error O((R_p/r0)^(-lambda delta)). The window approaches but does not reach the terminal time; spectral/stable-mode control remains necessary. The relative-energy inequality and uniform gradient bound are explicit hypotheses."
+      "notes": "Conditional relative-energy estimate for any Leray-Hopf solution from the same smooth cutoff initial data. The cutoff-uniform similarity gradient bound K follows from the static homotopy derivative estimates; assuming the standard forced relative-energy inequality, the perturbation satisfies y\u2032+nu||grad v||2^2 <= lambda y+g_p, lambda=1/2+2K+2epsilon, with integrated forcing G_p=O(R_p^-1). Thus y(s)<=G_p exp(lambda s), and the exact weak solution shadows the approximate DSS core on S_p=(1/lambda-delta)log(R_p/r0), with energy error O((R_p/r0)^(-lambda delta)). The window approaches but does not reach the terminal time; spectral/stable-mode control remains necessary. The relative-energy inequality and uniform gradient bound are explicit hypotheses."
     }
   ],
   "evidence_levels": [
