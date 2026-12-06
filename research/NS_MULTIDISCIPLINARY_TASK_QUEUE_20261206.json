@@ -1,4 +1,4 @@
-<escape>{
+{
   "schema": "navier-stokes-multidisciplinary-task-queue.v1",
   "updated_utc": "2026-12-06T01:44:00Z",
   "primary_objective": "Establish a rigorous finite-time blow-up construction for 3D incompressible Navier-Stokes, or identify a decisive obstruction to the current DSS route.",
@@ -93,4 +93,4 @@
     "finite_energy_cutoff": "Bogovskii correction yields compactly supported divergence-free finite-energy truncations with O(R^-1/2) homogeneous-H1 error, conditional on r^-1 and r^-2 envelopes.",
     "blowup_status": "No nonzero profile has been independently constructed/verified in this session, and no finite-energy finite-time blow-up theorem is established."
   }
-}</escape>
+}
