@@ -38,8 +38,10 @@ def main() -> None:
           Fraction(10), Fraction(100), Fraction(7, 2)]
     for p in ps:
         assert_eventually_decreasing_quadratic(p)
-        # Verify strict negative quadratic dominance on a long exact tail.
-        for n in (100, 1000, 10000):
+        # Once n exceeds A=3p/2-3, the exponent -n^2+A*n is negative.
+        A = Fraction(3, 2) * p - 3
+        first_negative_n = max(1, A.numerator // A.denominator + 1)
+        for n in (first_negative_n, first_negative_n + 1, first_negative_n + 100):
             assert lp_exponent(n, p) < 0
 
     # Peak Lp tail exponent is n*(3p/2-3): zero at p=2, positive for p>2.
