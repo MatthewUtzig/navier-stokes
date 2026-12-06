@@ -38,6 +38,63 @@ def rigorous_nonzero(interval: FloatEqualityInterval) -> bool:
     return interval > zero or interval < zero
 
 
+class RationalBall:
+    """Exact-rational model of an Arb ball with strict-separation ordering."""
+    def __init__(self, lo: F, hi: F | None = None):
+        self.lo = F(lo)
+        self.hi = F(lo if hi is None else hi)
+        if self.lo > self.hi:
+            raise ValueError("invalid ball")
+
+    def __lt__(self, other: "RationalBall") -> bool:
+        return self.hi < other.lo
+
+    def __gt__(self, other: "RationalBall") -> bool:
+        return self.lo > other.hi
+
+    def __mul__(self, other: "RationalBall") -> "RationalBall":
+        products = (
+            self.lo * other.lo, self.lo * other.hi,
+            self.hi * other.lo, self.hi * other.hi,
+        )
+        return RationalBall(min(products), max(products))
+
+
+class MinMaxInterval:
+    """Mirror Iv.__mul__: min/max over four interval-valued endpoint products."""
+    def __init__(self, lo: RationalBall, hi: RationalBall):
+        self.lo = lo
+        self.hi = hi
+
+    def __mul__(self, other: "MinMaxInterval") -> "MinMaxInterval":
+        candidates = (
+            self.lo * other.lo, self.lo * other.hi,
+            self.hi * other.lo, self.hi * other.hi,
+        )
+        return MinMaxInterval(min(candidates), max(candidates))
+
+
+def test_min_max_can_under_enclose_overlapping_product_balls() -> None:
+    # Both input intervals have rigorously ordered endpoint balls.
+    x = MinMaxInterval(
+        RationalBall(F(1), F(101, 100)),
+        RationalBall(F(102, 100), F(103, 100)),
+    )
+    y = MinMaxInterval(
+        RationalBall(F(-103, 100), F(-102, 100)),
+        RationalBall(F(-101, 100), F(-1)),
+    )
+    assert x.lo.hi < x.hi.lo
+    assert y.lo.hi < y.hi.lo
+
+    # The exact product hull is [-1.0609, -1.0]. The verifier's Python
+    # max() sees overlapping candidates and silently keeps the first one.
+    result = x * y
+    assert result.lo.lo == F(-10609, 10000)
+    assert result.hi.hi == F(-102, 100)
+    assert result.hi.hi < F(-1)
+
+
 def main() -> None:
     zero = FloatEqualityInterval(F(0))
     crossing = FloatEqualityInterval(F(-1), F(1))
@@ -61,7 +118,10 @@ def main() -> None:
     # The published float-based equality therefore returns a false positive.
     assert one == near_one
 
+    test_min_max_can_under_enclose_overlapping_product_balls()
+
     print("PASS: reproduced zero-crossing false acceptance and binary64 equality alias")
+    print("PASS: reproduced min/max under-enclosure for overlapping product balls")
     print("AUDIT: current Iv.__ne__ is not a valid interval nonzero test")
 
 
