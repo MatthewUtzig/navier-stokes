@@ -1,0 +1,96 @@
+<escape>{
+  "schema": "navier-stokes-multidisciplinary-task-queue.v1",
+  "updated_utc": "2026-12-06T01:44:00Z",
+  "primary_objective": "Establish a rigorous finite-time blow-up construction for 3D incompressible Navier-Stokes, or identify a decisive obstruction to the current DSS route.",
+  "coordination_policy": {
+    "source_of_truth": "This file and the linked research notes on main",
+    "assignment": "Do not assign until Moana reports a fresh admitted worker identity, route, disk headroom, CPU/memory headroom, and matching kernel/plugin digests.",
+    "duplicate_prevention": "Claim a task by PR/branch before editing; independent verification must use a separate worktree or host.",
+    "resource_safety": "No heavy compute on X48 while I/O pressure is elevated; no X24 dispatch while home/root occupancy exceeds policy; do not transfer bulk data over public AWS egress.",
+    "evidence": "Keep analytic assumptions, numerical evidence, interval proofs, and finite-energy blow-up claims separate."
+  },
+  "tasks": [
+    {
+      "id": "NS07-S10",
+      "title": "Derive the second-derivative and pressure-gradient tail envelopes",
+      "priority": "P0",
+      "status": "unassigned",
+      "goal": "Derive or refute uniform |Delta W| + |grad q| <= C r^-3 from the actual DSS profile hypotheses, without assuming the desired conclusion.",
+      "depends_on": ["NS07-S6"],
+      "acceptance": ["Complete PDE/elliptic-regularity proof with all far-field pressure terms controlled", "Or a concrete counterexample showing the stated assumptions are insufficient"],
+      "why": "This is the key missing hypothesis for the log-radial tail limit F and its O(r^-3) remainder."
+    },
+    {
+      "id": "NS07-S11",
+      "title": "Prove differentiated log-radial tail convergence and solenoidality",
+      "priority": "P0",
+      "status": "unassigned",
+      "depends_on": ["NS07-S10"],
+      "goal": "Establish a C1 or distributionally sufficient remainder estimate and verify (1+partial_xi)F_r + div_S F_tan = 0.",
+      "acceptance": ["A rigorous trace-space convergence theorem", "A valid solenoidal leading-tail corrector with quantified cutoff defect"]
+    },
+    {
+      "id": "NS07-S12",
+      "title": "Sharpen nonlinear stability against the 11/144 spectral gap",
+      "priority": "P0",
+      "status": "unassigned",
+      "goal": "Use enstrophy gap, divergence-free structure, and log-radial modulation to bound the nonlinear transport/pressure coefficient in the weighted difference estimate.",
+      "depends_on": ["NS07-S7", "NS07-S8", "NS07-S9"],
+      "acceptance": ["A closed stability estimate with explicit coefficient and lifespan", "Or a rigorous instability obstruction for the candidate profile"]
+    },
+    {
+      "id": "NS07-S13",
+      "title": "Recover and independently validate the external Appendix B certificate",
+      "priority": "P0",
+      "status": "unassigned",
+      "goal": "Locate the exact certificate inputs, verify hashes/provenance, reproduce the interval verifier, and audit every interval inclusion.",
+      "depends_on": [],
+      "acceptance": ["Original certificate and verifier identified", "Independent interval verification with reproducible receipts", "All assumptions mapped to the profile equations"]
+    },
+    {
+      "id": "NS07-S14",
+      "title": "Build log-periodic Galerkin candidate search",
+      "priority": "P1",
+      "status": "unassigned",
+      "goal": "Use Fourier modes in xi and vector spherical harmonics for F, enforce DSS/solenoidal constraints, and search truncated profile residuals.",
+      "depends_on": ["NS07-S6", "NS07-S11"],
+      "acceptance": ["Reproducible candidate coefficients and residual bounds", "Independent interval/Newton-Kantorovich validation plan", "No claim of exact profile until validated"]
+    },
+    {
+      "id": "NS07-S15",
+      "title": "Finite-energy transfer and blow-up-time persistence",
+      "priority": "P0",
+      "status": "unassigned",
+      "goal": "Close the nonlinear localized stability estimate for the Bogovskii solenoidal cutoff sequence up to the candidate singular time.",
+      "depends_on": ["NS07-S2", "NS07-S7", "NS07-S10", "NS07-S11", "NS07-S12"],
+      "acceptance": ["Uniform-in-cutoff control up to singular time", "A finite-energy divergence-free initial datum", "A rigorous proof its solution loses regularity"]
+    },
+    {
+      "id": "MOANA-01",
+      "title": "Validate root/home headroom probe and fail-closed admission policy",
+      "priority": "P0",
+      "status": "blocked_pending_tests",
+      "pr": 802,
+      "goal": "Run the targeted worker-probe and admission suites on a freshly admitted validation host, then deploy only after identity/route/disk checks pass.",
+      "acceptance": ["Worker probe tests pass", "Admission tests pass", "Home/root metrics mapped by trusted collector", "No held/unidentified/routed-failed host is dispatched"]
+    },
+    {
+      "id": "PNP-01",
+      "title": "SAT/SMT candidate-search interface",
+      "priority": "P2",
+      "status": "design_only",
+      "goal": "Encode finite-dimensional Galerkin constraints for candidate discovery; keep P=NP claims separate from analytic PDE proof.",
+      "depends_on": ["NS07-S14"],
+      "acceptance": ["Explicit finite encoding and size bounds", "Search witness reproducible", "Interval proof obligation documented"]
+    }
+  ],
+  "current_mathematical_baseline": {
+    "positive_trace_lp_obstruction": "Conditional on positive DSS trace and Type-I envelope, positive-measure phase sets have infinite spatial Lp norm for each fixed 1<=p<=3.",
+    "log_radial_tail": "Conditional on |Delta W|+|grad q|=O(r^-3), Z=rW obeys a transport law and has a log-periodic leading tail F(log r-s/2,theta) with O(r^-3) remainder.",
+    "weighted_linear_gap": "For rho=(1+|y|^2)^-1, diffusion plus backward similarity drift has weighted L2 spectral gap 11/144.",
+    "non_smallness": "Every nonzero bounded DSS profile satisfying the weighted hypotheses exceeds a positive L-infinity threshold determined by the weighted CZ norm.",
+    "energy_transfer": "The period-averaged weighted nonlinear transport-plus-pressure transfer is strictly negative with magnitude at least 11/144 times the period-averaged weighted kinetic energy.",
+    "finite_energy_cutoff": "Bogovskii correction yields compactly supported divergence-free finite-energy truncations with O(R^-1/2) homogeneous-H1 error, conditional on r^-1 and r^-2 envelopes.",
+    "blowup_status": "No nonzero profile has been independently constructed/verified in this session, and no finite-energy finite-time blow-up theorem is established."
+  }
+}</escape>
