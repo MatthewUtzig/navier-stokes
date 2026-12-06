@@ -1,37 +1,39 @@
-# Critical-exponent classification for log-periodic homogeneous tails
+# Two-sided critical-exponent classification for log-periodic homogeneous tails
 
 **Date:** 2026-12-06 UTC  
-**Status:** rigorous conditional lemma; generalizes the shellwise-`L^3` remainder obstruction to every finite exponent `p`. This is not a Navier–Stokes profile-existence or blow-up theorem.
+**Status:** rigorous conditional shell theorem. Gives a full exterior integrability dichotomy for finite p under a relative shellwise-small remainder. This is not a Navier–Stokes profile-existence or blow-up theorem.
 
 ## Theorem
 
-Let `L>0`, `sigma in R`, `1 <= p < infinity`, and let `G` be measurable and `L`-periodic on `R x S^2`, with
+Let L>0, sigma in R, 1 <= p < infinity, and let G be measurable and L-periodic on R x S^2, with
 \[
-B_p:=\int_0^L\int_{S^2}e^{(3-p)s}|G(s-\sigma,\omega)|^p\,d\omega\,ds>0.
+0<B_p:=\int_0^L\int_{S^2}e^{(3-p)s}|G(s-\sigma,\omega)|^p\,d\omega\,ds<\infty.
 \]
-For `r>=1` define
+For r>=1 define
 \[
-a(r\omega)=r^{-1}G(\log r-\sigma,\omega),
-\qquad W=a+E.
+a(r\omega)=r^{-1}G(\log r-\sigma,\omega),\qquad W=a+E.
 \]
-Let `S_k={e^{kL}<=|x|<e^{(k+1)L}}`. Suppose
+Let S_k={e^{kL}<=|x|<e^{(k+1)L}} for integers k>=0. Suppose E is in L^p(S_k) for every k and
 \[
 \frac{\|E\|_{L^p(S_k)}}{\|a\|_{L^p(S_k)}}\longrightarrow0.
 \]
-Then for every fixed `0<theta<1` and all sufficiently large `k`,
+Then for every fixed 0<theta<1 and all sufficiently large k,
 \[
-\int_{S_k}|W|^p\,dx\ge(1-\theta)^p B_p e^{(3-p)kL}.
+(1-\theta)^p B_p e^{(3-p)kL}
+\le \int_{S_k}|W|^p\,dx
+\le (1+\theta)^p B_p e^{(3-p)kL}.
 \]
-Consequently:
-- If `1<=p<3`, the shell integrals grow at least geometrically; in particular `W` is not in exterior `L^p`.
-- If `p=3`, every sufficiently large shell contributes at least `(1-theta)^3 B_3`, so `W` is not in exterior `L^3`.
-- If `p>3`, this argument gives no integrability obstruction: the leading-tail shell masses decay geometrically.
 
-Thus `p=3` is the sharp integrability threshold for a nonzero `r^-1` log-periodic tail under a relative shellwise-small remainder hypothesis.
+Consequently:
+- If 1<=p<3, the shell masses grow at least geometrically, so W is not in exterior L^p.
+- If p=3, every sufficiently large shell contributes a fixed positive amount, so W is not in exterior L^3.
+- If p>3, the upper bound is summable geometrically. Thus W is in L^p outside a sufficiently large ball. With local L^p integrability on the remaining finite annulus, W is exterior L^p.
+
+Thus p=3 is the sharp integrability threshold for a nonzero r^-1 log-periodic leading tail under a relative shellwise-small remainder hypothesis. The theorem gives a two-sided shell comparison, not merely a lower-bound obstruction.
 
 ## Proof
 
-Write `eta=log r=kL+s` on `S_k`, with `0<=s<L`. Polar coordinates give
+Write eta=log r=kL+s on S_k, with 0<=s<L. Polar coordinates give
 \[
 \begin{aligned}
 \|a\|_{L^p(S_k)}^p
@@ -42,17 +44,22 @@ Write `eta=log r=kL+s` on `S_k`, with `0<=s<L`. Polar coordinates give
 &=e^{(3-p)kL}B_p,
 \end{aligned}
 \]
-where periodicity removes `kL`. By the assumed relative remainder convergence, for every `theta in (0,1)`, eventually `||E||_Lp(S_k)<=theta||a||_Lp(S_k)`. Reverse Minkowski therefore yields
+where periodicity removes kL. By relative remainder convergence, for every theta in (0,1), eventually
 \[
-\|W\|_{L^p(S_k)}\ge\|a\|_{L^p(S_k)}-\|E\|_{L^p(S_k)}
-\ge(1-\theta)\|a\|_{L^p(S_k)}.
+\|E\|_{L^p(S_k)}\le\theta\|a\|_{L^p(S_k)}.
 \]
-Raise to `p` and substitute the exact shell identity. For `p<3` the lower bound grows; for `p=3` it is a positive constant on infinitely many disjoint shells. Both force divergence of the exterior `L^p` integral. For `p>3` the geometric series of leading shell masses converges, so this lower-bound argument alone cannot exclude `L^p`.
+The reverse and ordinary triangle inequalities give
+\[
+(1-\theta)\|a\|_{L^p(S_k)}
+\le\|W\|_{L^p(S_k)}
+\le(1+\theta)\|a\|_{L^p(S_k)}.
+\]
+Raise to p and substitute the exact shell identity. For p<3 the lower bound grows; for p=3 it is a positive constant on infinitely many disjoint shells. For p>3, the upper bound is a constant multiple of e^{-(p-3)kL}, whose sum over k converges. This proves the stated exterior L^p dichotomy.
 
 ## Interpretation and limits
 
-The result isolates the criticality of the velocity scaling `u~r^-1` without invoking any PDE estimate. It extends the `p=3` result from an absolute shellwise-small error to a relative shellwise-small error for all finite `p`. It does **not** show that an actual DSS Navier–Stokes profile has such a remainder, nor that any candidate blow-up profile satisfies the hypotheses.
+The result isolates the criticality of velocity scaling u~r^-1 without invoking any PDE estimate. It extends the p=3 obstruction to every finite exponent and also proves supercritical tail integrability under the same relative-error hypothesis.
 
-For `p=3`, the earlier stronger assumption `||E||_L3(S_k)->0` is a special case because `||a||_L3(S_k)=B_3^(1/3)` is constant. For `p<3`, the relative formulation is essential because the leading shell norm grows.
+It does not show that an actual DSS Navier–Stokes profile has such a remainder, nor that any candidate blow-up profile satisfies the hypotheses. In particular, this is not a proof of profile existence, finite-energy matching, or blow-up.
 
-The `p>3` case is intentionally classified as inconclusive rather than asserted integrable: cancellation, additional decay, or a different remainder estimate may change the outcome.
+The p>3 conclusion uses the upper triangle inequality as well as the lower reverse-Minkowski inequality. Omitting that upper bound leaves the integrability classification incomplete.
