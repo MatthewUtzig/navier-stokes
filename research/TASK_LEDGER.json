@@ -198,11 +198,12 @@
       "id": "NS-25",
       "priority": "P1",
       "title": "Sharpen the DSS peak-enstrophy supremum bound via periodic total variation",
-      "status": "in_progress",
+      "status": "in_progress_review",
       "branch": "research/NS-25-periodic-enstrophy-variation-20261205-gpt62",
       "base_sha": "85a045ea62636b95a8a523124b95e4629bfaf426",
       "parent_task": "NS-04",
-      "notes": "Derive and independently validate the sharp periodic estimate B_* - B <= (1/2) integral |b'| and its improved Sobolev enstrophy-ODE closure. Conditional necessary profile constraint only; it does not construct a profile or prove blow-up."
+      "notes": "PR 775 adds the sharp periodic half-total-variation supremum bound and the improved Sobolev enstrophy-ODE closure. Five exact-rational scalar/algebraic regression tests pass. Conditional necessary profile estimate only; no DSS profile existence or blow-up proof.",
+      "pr": 775
     }
   ],
   "evidence_levels": [
