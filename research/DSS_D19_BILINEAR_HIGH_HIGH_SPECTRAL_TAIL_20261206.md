@@ -203,3 +203,16 @@ PYTHONPATH=research python3 -B -W error -m unittest -v research.test_dss_d19_bil
 \`\`\`
 
 The standard-library checker uses exact integer and rational arithmetic for the degree-37 cutoff shift, the sharp boundary index, Sobolev tail weights, opposite-frequency pairing, weighted Cauchy factors, and the old/new decay ratios. The Gaunt selection rule and the analytic inequalities are proved above; the checker is a regression check, not a substitute for those proofs.
+
+
+## 2026-12-06 correction: full divergence-free sharpness witness
+
+The degree-37 shift cannot be uniformly narrowed to 36 even after imposing the full divergence-free poloidal structure. The exact D19/Floquet-compatible pair at radial orders 9 and 10 has component degrees (40,38) and (3,1). The degree-40-by-degree-1 contraction is zero, while the degree-40-by-degree-3 contraction is exactly
+\[
+-\frac{27276388805055070754308096}{564596096773992203997019125}\ne0.
+\]
+The complete four-term vector contraction is also nonzero:
+\[
+-\frac{27276388805055070754308096}{13272602636639961395951625}.
+\]
+More importantly, the entire high-degree tail of the first field paired with the full second field equals the nonzero degree-40-by-degree-3 term. Thus the partner degree 3 is genuinely required at \(N=39\). See DSS_D19_DIVERGENCE_FREE_ANGULAR_BAND_SHARPNESS_20261206.md and its checker. This remains a model angular witness, not an actual-profile coefficient evaluation.
