@@ -1,78 +1,67 @@
-# Uniform high-frequency tail bound from an H^-1 time modulus and integrated H1 energy
+# Uniform spectral-tail bound from an H^-1 time modulus and integrated H1 energy
 
 Date: 2026-12-06  
 Status: exact abstract Hilbert-scale lemma; conditional PDE application only.
 
-## Theorem (periodic phase interval)
+## Theorem (dyadic spectral bands)
 
-Let H be a Hilbert space with a nonnegative self-adjoint frequency operator A, and let Q_N be its spectral projection onto frequencies lambda>=N, N>=1. Assume the spectral norms satisfy
+Let f be periodic in phase with period P, valued in a Hilbert space with frequency operator A>=0. For N>=1, let Q_[N,2N] be the spectral projection onto frequencies lambda in [N,2N]. Assume
 [
-||Q_N g||_2 le N^{-1}||A^{-1/2}Q_Ng||_2,
-qquad
-||A^{1/2}Q_Ng||_2ge N||Q_Ng||_2.
-]
-For Fourier analysis on the flat torus or R^d, take A=1-Delta with the corresponding inhomogeneous frequency convention (or use homogeneous frequencies away from zero).
-
-Let f be periodic in phase with period P, with
-[
-fin L^infty(0,P;L^2)cap L^2(0,P;D(A^{1/2})),
-qquad
-partial_s fin L^infty(0,P;D(A^{-1/2})).
+f\in L^\infty(0,P;L^2)\cap L^2(0,P;D(A^{1/2})),\qquad
+\partial_s f\in L^\infty(0,P;D(A^{-1/2})).
 ]
 Write
 [
-B=||f||_{L^infty_sL^2},quad
-K=int_0^P||A^{1/2}f(s)||_2^2,ds,quad
-M=||partial_s f||_{L^infty_sD(A^{-1/2})}.
+B=\|f\|_{L^\infty_sL^2},\quad
+K=\int_0^P\|A^{1/2}f(s)\|_2^2ds,\quad
+M=\|\partial_s f\|_{L^\infty_sD(A^{-1/2})}.
 ]
-Then for every sufficiently large N (for example N>=2B/(MP), when M>0),
+For M>0 and N0>=max(1,B/(2MP)), the high-frequency tail obeys
 [
-oxed{
-operatorname*{ess,sup}_{sin(0,P)}||Q_N f(s)||_2
-le left(rac{8MK}{N}ight)^{1/3}.
+\boxed{
+\operatorname*{ess\,sup}_{s\in(0,P)}
+\|1_{[N_0,\infty)}(A)f(s)\|_2
+\le 64^{1/3}(4/3)^{1/6}
+\left(\frac{MK}{N_0}\right)^{1/3}.
 }
 ]
-Thus the high-frequency L2 tails are uniformly tight even though only an integrated H1-type bound is assumed, rather than a uniform-in-phase H1 bound.
+Thus uniform spectral-tail tightness follows from a uniform H^-1 time derivative and an *integrated* H1 bound; no uniform-in-phase H1 bound is assumed.
 
-For M=0, f is constant as a D(A^-1/2)-valued function; the same conclusion follows directly from K and the spectral lower bound.
+For M=0, f is constant as a D(A^-1/2)-valued function and the direct estimate
+[
+\|1_{[N_0,\infty)}(A)f\|_2\le (K/(P N_0))^{1/2}
+]
+holds (up to the chosen homogeneous/inhomogeneous frequency convention).
 
 ## Proof
 
-Fix a Lebesgue phase s0 and put a=||Q_N f(s0)||2. The H^-1 spectral inequality gives
+Use dyadic bands Q_j=1_[N_j,2N_j](A), N_j=2^jN0, and set a_j=||Q_jf(s0)||2 at a Lebesgue phase s0. On this band,
 [
-||A^{-1/2}Q_Nf(s0)||_2ge a/N.
+\|A^{-1/2}Q_jf(s0)\|_2\ge a_j/(2N_j).
 ]
-The derivative bound gives an absolutely continuous D(A^-1/2)-valued representative and
+The H^-1 derivative bound gives
 [
-||A^{-1/2}Q_N(f(s)-f(s0))||_2le M|s-s0|.
+\|A^{-1/2}Q_j(f(s)-f(s0))\|_2\le M|s-s0|.
 ]
-Set delta=a/(2MN). For |s-s0|<=delta, the triangle inequality yields
+Set delta_j=a_j/(4MN_j). For |s-s0|<=delta_j, the H^-1 norm of Q_jf(s) is at least a_j/(4N_j). Since the band has frequencies at least N_j, its H^-1 norm is at most its L2 norm divided by N_j; hence ||Q_jf(s)||2>=a_j/4. Also ||A^{1/2}Q_jf(s)||2>=N_j||Q_jf(s)||2. Periodicity supplies a one-sided interval of length delta_j. The condition on N0 and a_j<=B ensures delta_j<=P/2. Therefore
 [
-||A^{-1/2}Q_Nf(s)||_2ge a/(2N).
+K_j:=\int_0^P\|A^{1/2}Q_jf(s)\|_2^2ds
+\ge \delta_j N_j^2(a_j/4)^2
+=\frac{N_j a_j^3}{64M}.
 ]
-The other spectral inequality therefore gives ||Q_Nf(s)||2>=a/2 throughout that interval. Periodicity lets us take a one-sided phase interval of length delta, including when s0 is near an endpoint. Hence
+Thus a_j^2 <= (64 M K_j/N_j)^(2/3). Sum over j and use Holder:
 [
-Kgeint ||A^{1/2}Q_Nf(s)||_2^2ds
-ge delta N^2(a/2)^2
-=rac{Na^3}{8M}.
+\sum_{j\ge0}a_j^2
+\le (64M)^{2/3}
+\left(\sum_jK_j\right)^{2/3}
+\left(\sum_jN_j^{-2}\right)^{1/3}.
 ]
-Rearranging gives a^3<=8MK/N. Taking the essential supremum over s0 proves the claim. The large-N condition ensures delta<=P/2 using a<=B; if a=0 the estimate is immediate.
+Orthogonality gives sum K_j<=K, while sum N_j^-2=(4/3)N0^-2. Taking square roots yields the displayed bound. Apply this estimate to almost every s0 and use the continuous H^-1 representative plus the phase-periodic identification to obtain the essential supremum.
 
-## Why this is useful
+## Why this matters and what it does not prove
 
-The earlier Hilbert-triple route obtained a time modulus from a uniform H1 bound on vorticity. This lemma isolates a different endpoint: if a PDE argument can provide a uniform H^-1 time derivative while only the *time-integrated* H1 norm is controlled, then uniform high-frequency L2 tightness still follows, with explicit N^-1/3 decay.
+The bound weakens the *spatial regularity-in-phase* input needed by the previous Hilbert-triple route: integrated enstrophy suffices once a uniform H^-1 time modulus is independently available. It does not derive that modulus for Navier–Stokes. In the vorticity equation, diffusion contributes Delta Omega, whose H^-1 norm is controlled by ||grad Omega||2; an L-infinity-in-time derivative estimate therefore still appears to require stronger control than the energy inequality provides. The exact PDE must supply M without assuming the missing regularity.
 
-It does not itself derive the H^-1 time derivative for Navier–Stokes. In the vorticity equation, the diffusion term Delta Omega is bounded in H^-1 by ||grad Omega||2, so an L-infinity-in-time H^-1 derivative estimate still appears to require stronger control than the energy inequality supplies. Any application must derive M from the exact PDE without silently assuming the missing regularity.
+For DSS profiles with orthogonal spatial monodromy, use rotationally invariant spectral bands; the projection commutes with the orthogonal action and the phase norms are preserved.
 
-For a DSS profile with orthogonal spatial monodromy, the Fourier/spectral projection commutes with rotations and the phase norms are invariant, so the periodic argument applies after the corresponding unitary identification.
-
-## Limitations
-
-- This is a conditional compactness lemma, not a regularity theorem or blow-up construction.
-- The frequency operator, domain, zero mode and monodromy action must be specified in an application.
-- The PDE-derived value of M is a separate proof obligation.
-- It controls high-frequency tails, not physical-space spatial tails.
-
-## Research consequence
-
-This gives a quantitative bridge from a uniform negative-Sobolev time modulus plus integrated enstrophy to uniform spectral-tail tightness. The next question is whether the exact similarity-vorticity equation supplies the required H^-1 time modulus through a cancellation or compensated formulation using only energy-class quantities.
+This is a conditional compactness lemma, not a regularity theorem, profile construction, certificate validation, or blow-up result. It controls high-frequency tails, not physical-space spatial tails.
