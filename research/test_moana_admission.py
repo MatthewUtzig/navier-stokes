@@ -1,3 +1,4 @@
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -7,14 +8,34 @@ from moana_admission import evaluate_worker, plan_dispatch
 
 POLICY_PATH = Path(__file__).with_name("moana-kernel-policy.example.json")
 POLICY = json.loads(POLICY_PATH.read_text())
+DEFAULT_ROLE_MAP = {f"w{i}": "conditional_compute" for i in range(1, 5)}
 
 
-def ready_worker(worker_id="w1", load=0.25):
+def role_map_digest(role_map):
+    canonical = json.dumps(role_map, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+DEFAULT_ROLE_MAP_DIGEST = role_map_digest(DEFAULT_ROLE_MAP)
+
+
+def ready_worker(
+    worker_id="w1",
+    load=0.25,
+    role="conditional_compute",
+    role_digest=DEFAULT_ROLE_MAP_DIGEST,
+):
     return {
         "worker_id": worker_id,
         "registered": True,
         "worker_key_fingerprint_sha256": "a" * 64,
         "worker_key_pinned": True,
+        "role": role,
+        "role_attestation_signature_valid": True,
+        "role_attestation_worker_id": worker_id,
+        "role_attestation_role": role,
+        "role_attestation_key_fingerprint_sha256": "a" * 64,
+        "role_map_digest_sha256": role_digest,
         "revoked": False,
         "heartbeat_signature_valid": True,
         "heartbeat_worker_id": worker_id,
@@ -23,6 +44,7 @@ def ready_worker(worker_id="w1", load=0.25):
         "private_application_handshake": True,
         "transfer_cost_path_verified": True,
         "same_availability_zone": True,
+        "availability_zone": "us-east-2b",
         "public_route_used": False,
         "vpc_id": "vpc-test",
         "instance_type": "m8gd.24xlarge",
@@ -46,12 +68,22 @@ def ready_worker(worker_id="w1", load=0.25):
 
 
 class MoanaAdmissionTests(unittest.TestCase):
-    def policy_enabled(self):
+    def policy_enabled(self, worker_roles=None, complete_roster=False):
         policy = json.loads(json.dumps(POLICY))
         policy["deployment_state"]["dispatch_enabled"] = True
         policy["deployment_state"]["operator_approval"] = True
         policy["transport"]["hub_vpc_id"] = "vpc-test"
+        policy["transport"]["hub_availability_zone"] = "us-east-2b"
+        policy["worker_pool"]["pinned_worker_roles"] = dict(
+            DEFAULT_ROLE_MAP if worker_roles is None else worker_roles
+        )
+        policy["worker_pool"]["require_complete_role_roster"] = complete_roster
         return policy
+
+    def test_empty_example_role_map_fails_closed(self):
+        decision = evaluate_worker(ready_worker(), POLICY)
+        self.assertFalse(decision["admitted"])
+        self.assertIn("pinned_worker_role_map_missing_or_invalid", decision["blockers"])
 
     def test_ready_worker_is_admitted(self):
         decision = evaluate_worker(ready_worker(), self.policy_enabled())
@@ -342,6 +374,139 @@ class MoanaAdmissionTests(unittest.TestCase):
         decision = evaluate_worker(worker, self.policy_enabled())
         self.assertFalse(decision["admitted"])
         self.assertIn("worker_key_fingerprint_missing_or_invalid", decision["blockers"])
+
+    def test_role_attestation_and_role_map_digest_are_required(self):
+        worker = ready_worker()
+        worker["role_attestation_signature_valid"] = False
+        decision = evaluate_worker(worker, self.policy_enabled())
+        self.assertFalse(decision["admitted"])
+        self.assertIn("worker_role_attestation_not_verified", decision["blockers"])
+
+        worker = ready_worker()
+        worker["role_map_digest_sha256"] = "0" * 64
+        decision = evaluate_worker(worker, self.policy_enabled())
+        self.assertFalse(decision["admitted"])
+        self.assertIn("worker_role_map_digest_mismatch", decision["blockers"])
+
+    def test_worker_id_must_be_in_pinned_role_map(self):
+        role_map = {"w1": "conditional_compute"}
+        worker = ready_worker("w2", role_digest=role_map_digest(role_map))
+        decision = evaluate_worker(worker, self.policy_enabled(role_map))
+        self.assertFalse(decision["admitted"])
+        self.assertIn("worker_id_not_in_pinned_role_map", decision["blockers"])
+
+    def test_incomplete_or_duplicated_four_role_roster_fails_closed(self):
+        incomplete = {"x24-01": "conditional_compute"}
+        incomplete_policy = self.policy_enabled(
+            incomplete, complete_roster=True
+        )
+        digest = role_map_digest(incomplete)
+        worker = ready_worker(
+            "x24-01", role="conditional_compute", role_digest=digest
+        )
+        plan = plan_dispatch([worker], incomplete_policy, task_class="compute")
+        self.assertEqual(plan["assignments"], [])
+        self.assertEqual(plan["reason"], "pinned_role_roster_incomplete_or_duplicated")
+
+        duplicated = {
+            "x24-01": "conditional_compute",
+            "x24-02": "conditional_compute",
+            "x24-i8g": "repository_observation",
+            "x24-original": "control_plane_witness",
+        }
+        duplicated_policy = self.policy_enabled(
+            duplicated, complete_roster=True
+        )
+        duplicate_digest = role_map_digest(duplicated)
+        duplicate_workers = [
+            ready_worker(worker_id, role=role, role_digest=duplicate_digest)
+            for worker_id, role in duplicated.items()
+        ]
+        plan = plan_dispatch(
+            duplicate_workers, duplicated_policy, task_class="compute"
+        )
+        self.assertEqual(plan["assignments"], [])
+        self.assertEqual(plan["reason"], "pinned_role_roster_incomplete_or_duplicated")
+
+    def test_role_scoped_dispatch_respects_pinned_four_x24_roster(self):
+        role_map = {
+            "x24-01": "conditional_compute",
+            "x24-02": "observer_only",
+            "x24-i8g": "repository_observation",
+            "x24-original": "control_plane_witness",
+        }
+        digest = role_map_digest(role_map)
+        policy = self.policy_enabled(role_map, complete_roster=True)
+        workers = [
+            ready_worker(worker_id, role=role, role_digest=digest)
+            for worker_id, role in role_map.items()
+        ]
+
+        compute = plan_dispatch(workers, policy, task_class="compute")
+        self.assertEqual(compute["assignments"], ["x24-01"])
+
+        observer = plan_dispatch(workers, policy, task_class="observe")
+        self.assertEqual(observer["assignments"], ["x24-02"])
+
+        repository = plan_dispatch(workers, policy, task_class="repository_observation")
+        self.assertEqual(repository["assignments"], ["x24-i8g"])
+
+        witness = plan_dispatch(workers, policy, task_class="control_plane_witness")
+        self.assertEqual(witness["assignments"], ["x24-original"])
+
+    def test_availability_zone_identity_must_match(self):
+        policy = self.policy_enabled()
+        worker = ready_worker()
+        worker["availability_zone"] = "us-east-2a"
+        decision = evaluate_worker(worker, policy)
+        self.assertFalse(decision["admitted"])
+        self.assertIn("availability_zone_mismatch", decision["blockers"])
+
+        policy = self.policy_enabled()
+        policy["transport"]["hub_availability_zone"] = None
+        decision = evaluate_worker(ready_worker(), policy)
+        self.assertFalse(decision["admitted"])
+        self.assertIn("hub_availability_zone_missing", decision["blockers"])
+
+        worker = ready_worker()
+        worker.pop("availability_zone")
+        decision = evaluate_worker(worker, self.policy_enabled())
+        self.assertFalse(decision["admitted"])
+        self.assertIn("worker_availability_zone_missing", decision["blockers"])
+
+    def test_exact_live_worker_roster_fails_closed_on_missing_or_extra_worker(self):
+        role_map = {
+            "x24-01": "conditional_compute",
+            "x24-02": "observer_only",
+            "x24-i8g": "repository_observation",
+            "x24-original": "control_plane_witness",
+        }
+        digest = role_map_digest(role_map)
+        policy = self.policy_enabled(role_map, complete_roster=True)
+        workers = [
+            ready_worker(worker_id, role=role, role_digest=digest)
+            for worker_id, role in role_map.items()
+        ]
+
+        missing = plan_dispatch(workers[:-1], policy, task_class="compute")
+        self.assertEqual(missing["assignments"], [])
+        self.assertEqual(missing["reason"], "live_worker_roster_incomplete_or_mismatch")
+        self.assertEqual(missing["missing_worker_ids"], ["x24-original"])
+
+        extra_workers = workers + [
+            ready_worker("x24-rogue", role="conditional_compute", role_digest=digest)
+        ]
+        extra = plan_dispatch(extra_workers, policy, task_class="compute")
+        self.assertEqual(extra["assignments"], [])
+        self.assertEqual(extra["reason"], "live_worker_roster_incomplete_or_mismatch")
+        self.assertEqual(extra["unexpected_worker_ids"], ["x24-rogue"])
+
+    def test_unknown_task_class_fails_closed(self):
+        plan = plan_dispatch(
+            [ready_worker()], self.policy_enabled(), task_class="unrecognized"
+        )
+        self.assertEqual(plan["assignments"], [])
+        self.assertEqual(plan["reason"], "task_role_not_supported")
 
 
 if __name__ == "__main__":

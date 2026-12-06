@@ -5,6 +5,8 @@ processes, transfer artifacts, or perform Git operations.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import re
 from typing import Any, Mapping, Sequence
@@ -49,6 +51,52 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> dic
     if pool.get("reject_revoked_workers", True) and worker.get("revoked") is not False:
         blockers.append("worker_revocation_state_unverified_or_revoked")
 
+    # The coordinator pins the exact worker_id -> role map. A verifier must
+    # validate the signed role attestation and bind it to the pinned worker key
+    # and this canonical map digest before the pure planner can admit the role.
+    if pool.get("require_pinned_worker_role_map", True):
+        role_map = pool.get("pinned_worker_roles")
+        role_map_valid = (
+            isinstance(role_map, Mapping)
+            and bool(role_map)
+            and all(
+                isinstance(mapped_id, str)
+                and bool(mapped_id.strip())
+                and isinstance(mapped_role, str)
+                and bool(mapped_role.strip())
+                for mapped_id, mapped_role in role_map.items()
+            )
+        )
+        if not role_map_valid:
+            blockers.append("pinned_worker_role_map_missing_or_invalid")
+        else:
+            role_map_digest = hashlib.sha256(
+                json.dumps(
+                    dict(role_map), sort_keys=True, separators=(",", ":")
+                ).encode("utf-8")
+            ).hexdigest()
+            role = worker.get("role")
+            expected_role = role_map.get(worker_id)
+            if not isinstance(expected_role, str) or not expected_role.strip():
+                blockers.append("worker_id_not_in_pinned_role_map")
+            if not isinstance(role, str) or not role.strip():
+                blockers.append("worker_role_missing_or_invalid")
+            elif isinstance(expected_role, str) and role != expected_role:
+                blockers.append("worker_role_mismatch")
+
+            if worker.get("role_attestation_signature_valid") is not True:
+                blockers.append("worker_role_attestation_not_verified")
+            if worker.get("role_attestation_worker_id") != worker_id:
+                blockers.append("worker_role_attestation_identity_mismatch")
+            if worker.get("role_attestation_role") != role:
+                blockers.append("worker_role_attestation_role_mismatch")
+            role_key = worker.get("role_attestation_key_fingerprint_sha256")
+            worker_key = worker.get("worker_key_fingerprint_sha256")
+            if not isinstance(role_key, str) or role_key != worker_key:
+                blockers.append("worker_role_attestation_key_mismatch")
+            if worker.get("role_map_digest_sha256") != role_map_digest:
+                blockers.append("worker_role_map_digest_mismatch")
+
     if admission.get("require_signed_worker_heartbeat", True):
         if worker.get("heartbeat_signature_valid") is not True:
             blockers.append("worker_heartbeat_signature_not_verified")
@@ -71,8 +119,17 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> dic
         blockers.append("private_application_handshake_not_verified")
     if admission.get("require_verified_transfer_cost_path", True) and worker.get("transfer_cost_path_verified") is not True:
         blockers.append("transfer_cost_path_not_verified")
-    if admission.get("require_same_availability_zone", False) and worker.get("same_availability_zone") is not True:
-        blockers.append("availability_zone_policy_not_met")
+    if admission.get("require_same_availability_zone", False):
+        hub_zone = transport.get("hub_availability_zone")
+        worker_zone = worker.get("availability_zone")
+        if not isinstance(hub_zone, str) or not hub_zone.strip():
+            blockers.append("hub_availability_zone_missing")
+        if not isinstance(worker_zone, str) or not worker_zone.strip():
+            blockers.append("worker_availability_zone_missing")
+        elif isinstance(hub_zone, str) and hub_zone.strip() and worker_zone != hub_zone:
+            blockers.append("availability_zone_mismatch")
+        if worker.get("same_availability_zone") is not True:
+            blockers.append("availability_zone_policy_not_met")
     if not transport.get("allow_public_worker_hub_traffic", False) and worker.get("public_route_used") is not False:
         blockers.append("public_route_not_excluded")
 
@@ -234,6 +291,7 @@ def plan_dispatch(
     workers: Sequence[Mapping[str, Any]],
     policy: Mapping[str, Any],
     current_running_jobs: int = 0,
+    task_class: str = "compute",
 ) -> dict[str, Any]:
     """Return a bounded dispatch plan; never starts or contacts a worker."""
     control = policy.get("control_plane", {})
@@ -251,7 +309,109 @@ def plan_dispatch(
 
     decisions = [evaluate_worker(worker, policy) for worker in workers]
     by_id = {str(worker.get("worker_id", "unidentified")): worker for worker in workers}
-    eligible = [d for d in decisions if d["admitted"]]
+    if len(by_id) != len(workers):
+        return {
+            "assignments": [],
+            "eligible": [],
+            "decisions": decisions,
+            "reason": "duplicate_worker_ids",
+        }
+
+    pool = policy.get("worker_pool", {})
+    task_role_requirements = pool.get("task_role_requirements", {})
+    if not isinstance(task_class, str) or not task_class.strip() or not isinstance(task_role_requirements, Mapping):
+        return {
+            "assignments": [],
+            "eligible": [],
+            "decisions": decisions,
+            "reason": "task_role_policy_invalid",
+        }
+    required_roles = task_role_requirements.get(task_class)
+    if (
+        not isinstance(required_roles, (list, tuple))
+        or not required_roles
+        or any(not isinstance(role, str) or not role.strip() for role in required_roles)
+    ):
+        return {
+            "assignments": [],
+            "eligible": [],
+            "decisions": decisions,
+            "reason": "task_role_not_supported",
+        }
+    pinned_roles = pool.get("pinned_worker_roles")
+    if not isinstance(pinned_roles, Mapping) or not pinned_roles:
+        return {
+            "assignments": [],
+            "eligible": [],
+            "decisions": decisions,
+            "reason": "pinned_worker_role_map_missing_or_invalid",
+        }
+
+    if pool.get("require_complete_role_roster", True):
+        required_roster = pool.get("required_worker_roles")
+        if (
+            not isinstance(required_roster, (list, tuple))
+            or not required_roster
+            or any(not isinstance(role, str) or not role.strip() for role in required_roster)
+            or len(set(required_roster)) != len(required_roster)
+        ):
+            return {
+                "assignments": [],
+                "eligible": [],
+                "decisions": decisions,
+                "reason": "required_worker_role_policy_invalid",
+            }
+        pinned_role_values = list(pinned_roles.values())
+        if (
+            any(not isinstance(role, str) or not role.strip() for role in pinned_role_values)
+            or len(pinned_role_values) != len(required_roster)
+            or set(pinned_role_values) != set(required_roster)
+        ):
+            return {
+                "assignments": [],
+                "eligible": [],
+                "decisions": decisions,
+                "reason": "pinned_role_roster_incomplete_or_duplicated",
+            }
+
+    if pool.get("require_exact_live_worker_roster", True):
+        if any(
+            not isinstance(worker_id, str) or not worker_id.strip()
+            for worker_id in pinned_roles
+        ):
+            return {
+                "assignments": [],
+                "eligible": [],
+                "decisions": decisions,
+                "reason": "pinned_worker_ids_invalid",
+            }
+        expected_worker_ids = set(pinned_roles)
+        observed_worker_ids = set(by_id)
+        if expected_worker_ids != observed_worker_ids:
+            return {
+                "assignments": [],
+                "eligible": [],
+                "decisions": decisions,
+                "reason": "live_worker_roster_incomplete_or_mismatch",
+                "missing_worker_ids": sorted(expected_worker_ids - observed_worker_ids),
+                "unexpected_worker_ids": sorted(observed_worker_ids - expected_worker_ids),
+            }
+
+    if not set(required_roles).issubset(
+        {role for role in pinned_roles.values() if isinstance(role, str)}
+    ):
+        return {
+            "assignments": [],
+            "eligible": [],
+            "decisions": decisions,
+            "reason": "task_role_not_in_pinned_roster",
+        }
+
+    eligible = [
+        d
+        for d in decisions
+        if d["admitted"] and by_id[d["worker_id"]].get("role") in required_roles
+    ]
     eligible.sort(key=lambda d: float(by_id[d["worker_id"]]["load1_per_vcpu"]))
     assignments = [d["worker_id"] for d in eligible[:free_slots]]
 

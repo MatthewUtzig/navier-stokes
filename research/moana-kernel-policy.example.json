@@ -27,12 +27,29 @@
   "transport": {
     "allow_public_worker_hub_traffic": false,
     "require_same_vpc_id": true,
-    "hub_vpc_id": null
+    "hub_vpc_id": null,
+    "hub_availability_zone": null
   },
   "worker_pool": {
     "require_authenticated_registration": true,
     "require_pinned_worker_key": true,
     "reject_revoked_workers": true,
+    "require_pinned_worker_role_map": true,
+    "pinned_worker_roles": {},
+    "require_complete_role_roster": true,
+    "require_exact_live_worker_roster": true,
+    "required_worker_roles": [
+      "conditional_compute",
+      "observer_only",
+      "repository_observation",
+      "control_plane_witness"
+    ],
+    "task_role_requirements": {
+      "compute": ["conditional_compute"],
+      "observe": ["observer_only"],
+      "repository_observation": ["repository_observation"],
+      "control_plane_witness": ["control_plane_witness"]
+    },
     "required_instance_type_suffix": ".24xlarge",
     "required_vcpu_count": 96,
     "required_architecture": "aarch64",
