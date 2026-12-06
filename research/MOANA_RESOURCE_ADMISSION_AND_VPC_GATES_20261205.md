@@ -157,3 +157,16 @@ IMDSv2 confirms the X48 and the three worker-pool endpoints X24-1/2/3 are in dif
 - No Moana lease was issued, no subagent was dispatched, no new compute job was started, and no cross-VPC data was transferred.
 
 This section records a temporary fleet state. It does not enable dispatch or change runtime configuration.
+
+
+## 11. Admission-gate implementation audit (2026-12-06)
+
+A read-only review of the open Moana fleet-gate implementation branch found useful fail-closed policy code, but not a deployable or fully evidenced fleet admission path:
+
+- The role enum defines x24-01 (conditional compute), x24-02 (observer-only), x24-i8g (repository observation), and x24-original (control-plane witness). These are role labels, not a signed mapping to the four current EC2 identities.
+- The candidate objects receive expected identities from a caller. The tests use synthetic instance IDs, VPCs, subnets and private IPs. No signed active worker-roster manifest was found in the reviewed package.
+- The resource probe accepts one scratch path and reports one scratch-free-space number. It does not independently enumerate root, home/repository, designated scratch, /dev/shm, mount writeability, or free inodes. It therefore cannot yet detect all blockers observed in section 10.
+- The dispatch evidence contains a caller-supplied private_route_verified boolean. The reviewed package does not include a complete authenticated route-table/peering evidence provider or signature-verification path.
+- Kūkülü admission and serial-build readiness are also supplied as booleans by external providers. Production scheduler integration, lease receipt/heartbeat, signed route evidence, and artifact-transfer authorization remain separate requirements.
+
+Accordingly, the implementation branch is useful scaffolding but must remain unmerged/un-deployed until the pinned roster is signed, evidence providers are implemented and tested, the per-mount probe is expanded, and a scheduler integration test proves that missing or stale evidence never invokes the dispatcher. Do not promote the current boolean adapter into production authorization.
