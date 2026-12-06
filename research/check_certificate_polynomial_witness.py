@@ -3,9 +3,14 @@
 import unittest
 from fractions import Fraction as F
 
-from certificate_polynomial_witness import (
-    ComplexRational, RationalBox2, SparsePolynomial2,
-)
+if __package__:
+    from .certificate_polynomial_witness import (
+        ComplexRational, RationalBox2, SparsePolynomial2,
+    )
+else:
+    from certificate_polynomial_witness import (
+        ComplexRational, RationalBox2, SparsePolynomial2,
+    )
 
 
 class PolynomialWitnessTests(unittest.TestCase):
