@@ -150,7 +150,48 @@ A_p(s)\le\left(\frac12+2K_-+2\varepsilon\right)s,
 \]
 and the S14 window is recovered with \(K_-\) in place of the full-gradient bound \(K\).
 
-## 5. Sign check: why the minimum eigenvalue matters
+## 5. Physical-energy reweighting
+
+The similarity \(L^2\) norm contains a universal scaling drift. With \(\tau=T-t=e^{-s}\), \(y=x/\sqrt{\tau}\), and physical perturbation
+\[
+w(t,x)=\tau^{-1/2}v\!\left(s,\frac{x}{\sqrt{\tau}}\right),
+\]
+the physical energy and dissipation satisfy the exact identities
+\[
+\|w(t)\|_{L^2_x}^2=e^{-s/2}Y_p(s),
+\qquad
+\int_0^{t(S)}\|\nabla_x w(t)\|_{L^2_x}^2\,dt
+=\int_0^S e^{-s/2}D_p(s)\,ds.
+\]
+Set \(Z_p(s)=e^{-s/2}Y_p(s)\). Subtracting the similarity drift from (2) gives
+\[
+Z_p'(s)+\nu e^{-s/2}D_p(s)
+\le \widetilde a_p(s)Z_p(s)+e^{-s/2}g_p(s),
+\qquad
+\widetilde a_p(s)=2\Lambda_-(s)+2\varepsilon.
+\tag{9}
+\]
+Let
+\[
+\widetilde A_p(s)=\int_0^s\widetilde a_p(\sigma)\,d\sigma,
+\qquad
+\widetilde G_p=\int_0^\infty e^{-\sigma/2}g_p(\sigma)\,d\sigma
+\le G_p.
+\]
+The same integrating-factor argument yields the physical-energy estimate
+\[
+Z_p(S)+\nu\int_0^S e^{-s/2}D_p(s)\,ds
+\le e^{\widetilde A_p(S)}\widetilde G_p.
+\tag{10}
+\]
+Thus condition (7) can be replaced, for physical \(L^2\) shadowing, by
+\[
+\widetilde A_p(S_p)\le(1-\alpha)\log(R_p/r_0)+O(1).
+\tag{11}
+\]
+This removes the universal \(1/2\) similarity-drift contribution from the growth exponent. Under a uniform compressive-strain bound \(\Lambda_-\le K_-\), the physical-energy exponent is \(2K_-+2\varepsilon\), rather than \(1/2+2K_-+2\varepsilon\). The actual compressive strain remains; this reweighting does not remove instability caused by the comparison profile.
+
+## 6. Sign check: why the minimum eigenvalue matters
 
 Take
 \[
@@ -163,7 +204,7 @@ Then
 \]
 A bound using \(\lambda_{\max}(S)\) would therefore be false by a factor of two. The correct one-sided coefficient is the magnitude of the most negative strain eigenvalue. The exact-rational checker includes this witness.
 
-## 6. What this result does not prove
+## 7. What this result does not prove
 
 This is a conditional relative-energy estimate. It assumes the smooth comparison-field relative-energy inequality and the stated forcing decomposition. The estimate does not establish a profile-specific bound on the accumulated compressive strain \(A_p(S_p)\), does not control \(s\to\infty\), and does not construct an exact unforced solution with a singularity. Even with \(G_p\to0\), a linearly growing \(A_p\) yields only a finite, logarithmically expanding shadowing window.
 
