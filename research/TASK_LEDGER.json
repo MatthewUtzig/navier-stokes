@@ -520,10 +520,23 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Convert the fixed-support vanishing profile residual into physical energy-forcing norms",
-      "status": "in_review",
+      "status": "merged_R1",
       "branch": "research/NS-07-S13-physical-energy-forcing-residual-20261206",
       "evidence_level": "R1",
-      "notes": "With T_p=(L/R_p)^2, tau=T_p-t, s=-log(tau/T_p), and physical forcing f=tau^-3/2 F(s,x/sqrt(tau)), the 3D scaling gives ||f_2||_{L1_t L2_x} <= sqrt(L)[2B/R_p + D(a_p+1/2)/R_p^2] for the generator component, and ||f_-1||_{L2_t homogeneous-H^-1_x} <= C_- sqrt(L)/R_p for stress/viscosity. Both vanish as R_p grows. This is the energy-class dual forcing norm, but no nonlinear shadowing, exact solution, or blow-up is established."
+      "notes": "With T_p=(L/R_p)^2, tau=T_p-t, s=-log(tau/T_p), and physical forcing f=tau^-3/2 F(s,x/sqrt(tau)), the 3D scaling gives ||f_2||_{L1_t L2_x} <= sqrt(L)[2B/R_p + D(a_p+1/2)/R_p^2] for the generator component, and ||f_-1||_{L2_t homogeneous-H^-1_x} <= C_- sqrt(L)/R_p for stress/viscosity. Both vanish as R_p grows. This is the energy-class dual forcing norm, but no nonlinear shadowing, exact solution, or blow-up is established.",
+      "pr": 952,
+      "submitted_head_sha": "f47b1bdc92055e2af4c5efb544ce8eee8fcf7996",
+      "merged_at": "2026-12-06T08:37:00Z"
+    },
+    {
+      "id": "NS-07-S14",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Quantify the logarithmically expanding relative-energy shadowing window for exact Leray-Hopf solutions",
+      "status": "in_review",
+      "branch": "research/NS-07-S14-energy-shadowing-window-20261206",
+      "evidence_level": "R1",
+      "notes": "Conditional relative-energy estimate for any Leray-Hopf solution from the same smooth cutoff initial data. Assuming a cutoff-uniform similarity gradient bound K and the standard forced relative-energy inequality, the perturbation satisfies y\u2032+nu||grad v||2^2 <= lambda y+g_p, lambda=1/2+2K+2epsilon, with integrated forcing G_p=O(R_p^-1). Thus y(s)<=G_p exp(lambda s), and the exact weak solution shadows the approximate DSS core on S_p=(1/lambda-delta)log(R_p/r0), with energy error O((R_p/r0)^(-lambda delta)). The window approaches but does not reach the terminal time; spectral/stable-mode control remains necessary. The relative-energy inequality and uniform gradient bound are explicit hypotheses."
     }
   ],
   "evidence_levels": [
