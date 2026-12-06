@@ -143,9 +143,9 @@ T(s,r,\theta)=r^{-1}F(\log r-s/2,\theta),
 \]
 rather than assuming a fixed angular-phase tail. If the remainder has the \(O(r^{-3})\) decay in (2.4) and a matching differentiated estimate, then it has \(\delta=2\) in the tail-subtracted criterion. One may choose any \(A_2\) weight with
 \[
--\frac32<\beta<\frac12,
+\frac12<\beta<\frac32,
 \]
-and the residual weighted kinetic energy is finite while the asymptotic similarity-drift coefficient is negative.
+and the residual weighted kinetic energy is finite while the asymptotic similarity-drift coefficient is positive (hence dissipative in the energy identity).
 
 This is the key potential bridge between the positive-trace tail and a dissipative residual norm. It is conditional on (2.1), the differentiated solenoidal limit, and a suitable equation-defect estimate for \(T\).
 
