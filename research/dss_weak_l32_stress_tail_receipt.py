@@ -48,6 +48,14 @@ def verify_bounds():
     assert c_pointwise_weak_upper == Fraction(220, 147)
     assert c_pointwise_weak_upper < Fraction(11, 7)
 
+    # Rank-one velocity receipt: C_vel,pressure < 39/80 and C_vel,flux < 78/5.
+    c_vel_pressure_upper = Fraction(1, 1) / (2 * sqrt3_lower) * cube_root_upper
+    assert c_vel_pressure_upper == Fraction(39, 80)
+    assert c_vel_pressure_upper < Fraction(1, 2)
+    c_vel_flux_upper = 16 / sqrt3_lower * cube_root_upper
+    assert c_vel_flux_upper == Fraction(78, 5)
+    assert c_vel_flux_upper < 16
+
     # The new weighted-tail coefficient / (128 R^3) is
     # sqrt(6)/(2 pi sqrt(R)) < 5/12 for R >= 1.
     weighted_ratio_upper = sqrt6_upper / (2 * pi_lower)
@@ -62,6 +70,8 @@ def verify_bounds():
         "C_L_upper": c_l_upper,
         "C_weak_pressure_upper": c_weak_upper,
         "C_weak_flux_upper": c_weak_flux_upper,
+        "C_vel_pressure_upper": c_vel_pressure_upper,
+        "C_vel_flux_upper": c_vel_flux_upper,
         "C_pointwise_pressure_upper": c_pointwise_pressure_upper,
         "C_pointwise_flux_upper": c_pointwise_flux_upper,
         "pointwise_flux_ratio_R_ge_1_upper": pointwise_flux_ratio_upper,

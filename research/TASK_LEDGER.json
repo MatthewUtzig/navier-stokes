@@ -188,7 +188,7 @@
       "branch": "research/NS-24-weak-l32-pressure-tail-refinement-20261205-gpt62",
       "base_sha": "3e3e2d6c1bfb7b3e89e5d9c6e49f5e1dcb64c0c2",
       "parent_task": "NS-21",
-      "notes": "Adds exact Frobenius pressure-kernel contraction, retains the R^(5/2) volume scaling, and proves a weak-L^(3/2) stress receipt implies the time-integrated weighted tail. The conditional far-pressure flux is bounded by 8 sqrt(2) (4 pi/3)^(1/3) R^(1/2) e_n K_n,R < 19 R^(1/2) e_n K_n,R. The actual profile/trajectory weak-L^(3/2) receipt remains unproved; this does not establish profile existence or blow-up."
+      "notes": "Adds exact Frobenius pressure-kernel contraction, retains the R^(5/2) volume scaling, and proves a weak-L^(3/2) stress receipt implies the time-integrated weighted tail. For the exact rank-one difference F=U tensor U-W tensor W, the spectral kernel norm yields a sharper weak-L^3 velocity receipt with far-pressure flux coefficient 16/sqrt(3) (4 pi/3)^(1/3) < 16. The actual profile/trajectory weak-L^(3/2) or weak-L^3 receipts remain unproved; this does not establish profile existence or blow-up."
     }
   ],
   "evidence_levels": [
