@@ -100,3 +100,14 @@ This distinction does not show that the paper is wrong. It identifies exactly wh
 ## 6. Integrity statement
 
 This note is a source-level audit of the public Lean package and its README, not a reproduction of the numerical certificate. No certificate bytes, interval verifier, or independent proof of profile existence were obtained in this session.
+
+
+## 7. Proof wrappers and build reproducibility
+
+Inspection of upstream lean/Solution.lean confirms the public wrappers:
+- extended_certificate_breakdown_on_space applies breakdown_on_space_of_weak to extended_certificate_orbit;
+- extended_certificate_breakdown_on_torus applies the corresponding weak-to-torus breakdown result.
+
+The upstream README also states that the 20 November patched package was not rebuilt when the repository was assembled. The package pins Lean v4.33.1 and Mathlib and describes a roughly 2,270-file / 600,000-line library; a full build needs substantial memory and time. Thus the theorem statements and proof source are published, but a fresh successful build of the patched snapshot is not claimed by the repository README.
+
+This creates an additional reproducibility gate: obtain the exact pinned environment, rebuild the patched package, and run every comparator before treating the formal artifact as independently reproduced.
