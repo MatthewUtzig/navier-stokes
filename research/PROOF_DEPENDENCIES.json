@@ -453,7 +453,7 @@
         },
         {
           "id": "Bogovskii_corrector_time_derivative",
-          "status": "conditional_sigma_gt_1_over_2"
+          "status": "R1_derived_PR_pending"
         },
         {
           "id": "transition_annulus_nonlinear_matching",
@@ -465,11 +465,19 @@
         },
         {
           "id": "solenoidal_cutoff_nonlinear_residual_Hminus1",
-          "status": "in_review_PR823"
+          "status": "merged_R1_PR823"
         },
         {
           "id": "solenoidal_cutoff_viscous_residual_Hminus1",
-          "status": "in_review_PR823"
+          "status": "merged_R1_PR823"
+        },
+        {
+          "id": "profile_spatial_velocity_derivative_tails",
+          "status": "assumed_not_proved"
+        },
+        {
+          "id": "pressure_gradient_tail_kernel_log_bound",
+          "status": "R1_derived_PR_pending"
         }
       ],
       "edges": [
@@ -508,6 +516,18 @@
         [
           "solenoidal_cutoff_viscous_residual_Hminus1",
           "transition_annulus_nonlinear_matching"
+        ],
+        [
+          "profile_spatial_velocity_derivative_tails",
+          "pressure_gradient_tail_kernel_log_bound"
+        ],
+        [
+          "profile_spatial_velocity_derivative_tails",
+          "Bogovskii_corrector_time_derivative"
+        ],
+        [
+          "pressure_gradient_tail_kernel_log_bound",
+          "Bogovskii_corrector_time_derivative"
         ]
       ]
     }
