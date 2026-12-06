@@ -17,6 +17,7 @@ TEST_ROSTER = {
         "architecture": "aarch64",
         "vpc_id": "vpc-a",
         "availability_zone": "us-east-2b",
+        "region": "us-east-2",
     }
     for index in range(1, 5)
 }
@@ -29,6 +30,7 @@ def make_coordinator(**overrides):
         "instance_id": "i-x48-coordinator",
         "vpc_id": "vpc-a",
         "availability_zone": "us-east-2b",
+        "region": "us-east-2",
         "identity_attested": True,
         "identity_attestation_sha256": HASH_A,
         "telemetry_snapshot_sha256": HASH_C,
@@ -86,8 +88,16 @@ def make_policy(**overrides):
         "require_same_availability_zone": True,
         "require_same_vpc": True,
         "allow_cross_vpc_private_sync": False,
-        "allowed_network_path_kinds": ["same_vpc", "vpc_peering", "transit_gateway"],
-        "allowed_cross_vpc_private_path_kinds": ["vpc_peering", "transit_gateway"],
+        "allowed_network_path_kinds": ["same_vpc", "regional_s3_gateway_mailbox"],
+        "allowed_cross_vpc_private_path_kinds": [],
+        "allow_regional_s3_gateway_mailbox": False,
+        "mailbox_region": "",
+        "mailbox_bucket_arn": "",
+        "mailbox_endpoint_policy_sha256": "",
+        "mailbox_bucket_policy_sha256": "",
+        "mailbox_kms_key_policy_sha256": "",
+        "mailbox_object_prefix": "",
+        "max_mailbox_object_bytes": 0,
         "max_coordinator_load1_per_vcpu": 0.5,
         "max_coordinator_cpu_psi_some_avg10_pct": 5.0,
         "max_coordinator_io_psi_some_avg10_pct": 5.0,
@@ -399,16 +409,182 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(decision.admitted)
         self.assertIn("missing_or_invalid_registration_attestation_sha256", decision.reasons)
 
+    def test_regional_s3_mailbox_requires_full_gateway_and_cost_attestation(self):
+        policy = make_policy(
+            require_same_vpc=False,
+            allow_cross_vpc_private_sync=False,
+            allow_regional_s3_gateway_mailbox=True,
+            allowed_network_path_kinds=["same_vpc", "regional_s3_gateway_mailbox"],
+            mailbox_region="us-east-2",
+            mailbox_bucket_arn="arn:aws:s3:::moana-regional-mailbox",
+            mailbox_endpoint_policy_sha256=HASH_A,
+            mailbox_bucket_policy_sha256=HASH_B,
+            mailbox_kms_key_policy_sha256=HASH_C,
+            mailbox_object_prefix="moana/v1/",
+            max_mailbox_object_bytes=65536,
+        )
+        roster = {worker_id: dict(entry) for worker_id, entry in policy["worker_roster"].items()}
+        roster["x24-01"]["vpc_id"] = "vpc-b"
+        roster["x24-01"]["availability_zone"] = "us-east-2c"
+        policy["worker_roster"] = roster
+        policy["worker_roster_sha256"] = canonical_worker_roster_sha256(roster)
+        worker = make_worker(
+            "x24-01",
+            vpc_id="vpc-b",
+            availability_zone="us-east-2c",
+            worker_roster_sha256=policy["worker_roster_sha256"],
+            network_path_kind="regional_s3_gateway_mailbox",
+            mailbox_region="us-east-2",
+            mailbox_bucket_arn="arn:aws:s3:::moana-regional-mailbox",
+            s3_gateway_endpoint_id="vpce-s3-x24-01",
+            s3_gateway_endpoint_state="available",
+            route_table_id="rtb-x24-01",
+            s3_gateway_route_table_id="rtb-x24-01",
+            s3_gateway_route_table_association_verified=True,
+            s3_gateway_endpoint_policy_sha256=HASH_A,
+            s3_bucket_policy_sha256=HASH_B,
+            s3_kms_key_policy_sha256=HASH_C,
+            mailbox_access_verified=True,
+            mailbox_transfer_cost_path_verified=True,
+            mailbox_public_route_used=False,
+            mailbox_nat_or_igw_used=False,
+            direct_worker_hub_sync_used=False,
+            mailbox_object_key="moana/v1/task-001/manifest.json",
+            mailbox_object_sha256=HASH_A,
+            mailbox_object_bytes=32768,
+        )
+        decision = evaluate_worker(worker, policy)
+        self.assertTrue(decision.admitted, decision.reasons)
+
+    def test_regional_s3_mailbox_fails_closed_on_missing_or_unsafe_evidence(self):
+        policy = make_policy(
+            require_same_vpc=False,
+            allow_cross_vpc_private_sync=False,
+            allow_regional_s3_gateway_mailbox=True,
+            allowed_network_path_kinds=["same_vpc", "regional_s3_gateway_mailbox"],
+            mailbox_region="us-east-2",
+            mailbox_bucket_arn="arn:aws:s3:::moana-regional-mailbox",
+            mailbox_endpoint_policy_sha256=HASH_A,
+            mailbox_bucket_policy_sha256=HASH_B,
+            mailbox_kms_key_policy_sha256=HASH_C,
+            mailbox_object_prefix="moana/v1/",
+            max_mailbox_object_bytes=65536,
+        )
+        roster = {worker_id: dict(entry) for worker_id, entry in policy["worker_roster"].items()}
+        roster["x24-01"]["vpc_id"] = "vpc-b"
+        roster["x24-01"]["availability_zone"] = "us-east-2c"
+        policy["worker_roster"] = roster
+        policy["worker_roster_sha256"] = canonical_worker_roster_sha256(roster)
+        base = make_worker(
+            "x24-01",
+            vpc_id="vpc-b",
+            availability_zone="us-east-2c",
+            worker_roster_sha256=policy["worker_roster_sha256"],
+            network_path_kind="regional_s3_gateway_mailbox",
+            mailbox_region="us-east-2",
+            mailbox_bucket_arn="arn:aws:s3:::moana-regional-mailbox",
+            s3_gateway_endpoint_id="vpce-s3-x24-01",
+            s3_gateway_endpoint_state="available",
+            route_table_id="rtb-x24-01",
+            s3_gateway_route_table_id="rtb-x24-01",
+            s3_gateway_route_table_association_verified=True,
+            s3_gateway_endpoint_policy_sha256=HASH_A,
+            s3_bucket_policy_sha256=HASH_B,
+            s3_kms_key_policy_sha256=HASH_C,
+            mailbox_access_verified=True,
+            mailbox_transfer_cost_path_verified=True,
+            mailbox_public_route_used=False,
+            mailbox_nat_or_igw_used=False,
+            direct_worker_hub_sync_used=False,
+            mailbox_object_key="moana/v1/task-001/manifest.json",
+            mailbox_object_sha256=HASH_A,
+            mailbox_object_bytes=32768,
+        )
+        cases = (
+            ("s3_gateway_route_table_association_verified", False, "s3_gateway_route_table_association_not_verified"),
+            ("mailbox_transfer_cost_path_verified", False, "mailbox_transfer_cost_path_not_verified"),
+            ("mailbox_public_route_used", True, "mailbox_public_route_not_excluded"),
+            ("mailbox_nat_or_igw_used", True, "mailbox_nat_or_igw_path_not_excluded"),
+            ("direct_worker_hub_sync_used", True, "direct_worker_hub_sync_not_excluded"),
+            ("mailbox_object_bytes", 65537, "mailbox_object_size_over_limit"),
+            ("mailbox_region", "us-east-1", "worker_mailbox_region_attestation_mismatch"),
+            ("s3_bucket_policy_sha256", HASH_C, "mailbox_policy_digest_mismatch:s3_bucket_policy_sha256"),
+            ("s3_gateway_route_table_id", "rtb-wrong", "s3_gateway_route_table_association_mismatch"),
+            ("s3_gateway_endpoint_id", "not-an-endpoint", "s3_gateway_endpoint_id_missing_or_invalid"),
+            ("route_table_id", "not-a-route-table", "worker_route_table_id_missing_or_invalid"),
+            ("mailbox_object_key", "moana/v2/task-001/manifest.json", "mailbox_object_key_outside_pinned_prefix"),
+            ("mailbox_object_key", "moana/v1/../private.json", "mailbox_object_key_outside_pinned_prefix"),
+            ("mailbox_object_sha256", "bad-digest", "mailbox_object_sha256_missing_or_invalid"),
+        )
+        for field, value, expected in cases:
+            with self.subTest(field=field):
+                worker = dict(base)
+                worker[field] = value
+                decision = evaluate_worker(worker, policy)
+                self.assertFalse(decision.admitted)
+                self.assertIn(expected, decision.reasons)
+
+    def test_regional_s3_mailbox_is_disabled_without_explicit_policy_opt_in(self):
+        policy = make_policy(
+            require_same_vpc=False,
+            allow_cross_vpc_private_sync=False,
+            allow_regional_s3_gateway_mailbox=False,
+            allowed_network_path_kinds=["same_vpc", "regional_s3_gateway_mailbox"],
+        )
+        decision = evaluate_worker(
+            make_worker("x24-01", network_path_kind="regional_s3_gateway_mailbox"),
+            policy,
+        )
+        self.assertFalse(decision.admitted)
+        self.assertIn("regional_s3_gateway_mailbox_not_authorized", decision.reasons)
+
+    def test_regional_mailbox_rejects_direct_sync_policy_and_wrong_coordinator_region(self):
+        policy = make_policy(
+            require_same_vpc=False,
+            allow_cross_vpc_private_sync=True,
+            allow_regional_s3_gateway_mailbox=True,
+            allowed_network_path_kinds=["same_vpc", "regional_s3_gateway_mailbox"],
+            mailbox_region="us-east-2",
+            mailbox_bucket_arn="arn:aws:s3:::moana-regional-mailbox",
+            mailbox_endpoint_policy_sha256=HASH_A,
+            mailbox_bucket_policy_sha256=HASH_B,
+            mailbox_kms_key_policy_sha256=HASH_C,
+            mailbox_object_prefix="moana/v1/",
+            max_mailbox_object_bytes=65536,
+        )
+        decision = evaluate_worker(
+            make_worker("x24-01", network_path_kind="regional_s3_gateway_mailbox"),
+            policy,
+        )
+        self.assertFalse(decision.admitted)
+        self.assertIn("direct_cross_vpc_sync_policy_forbidden", decision.reasons)
+        self.assertIn("direct_cross_vpc_sync_must_remain_disabled_for_mailbox", decision.reasons)
+
+        policy["allow_cross_vpc_private_sync"] = False
+        policy["coordinator"]["region"] = "us-west-1"
+        decision = evaluate_worker(
+            make_worker("x24-01", network_path_kind="regional_s3_gateway_mailbox"),
+            policy,
+        )
+        self.assertFalse(decision.admitted)
+        self.assertIn("coordinator_mailbox_region_mismatch", decision.reasons)
+
     def test_cross_vpc_is_blocked_by_default(self):
         decision = evaluate_worker(
             make_worker("x24-01", vpc_id="vpc-b", network_path_kind="vpc_peering"),
             make_policy(),
         )
         self.assertFalse(decision.admitted)
-        self.assertIn("cross_vpc_sync_disabled_or_vpc_identity_missing", decision.reasons)
+        self.assertIn("direct_cross_vpc_ec2_sync_prohibited", decision.reasons)
+        self.assertIn("network_path_kind_not_allowed", decision.reasons)
 
-    def test_cross_vpc_requires_explicit_private_route_and_cost_approval(self):
-        policy = make_policy(require_same_vpc=False, allow_cross_vpc_private_sync=True)
+    def test_direct_cross_vpc_peering_is_prohibited_even_with_cost_approval(self):
+        policy = make_policy(
+            require_same_vpc=False,
+            allow_cross_vpc_private_sync=True,
+            allowed_network_path_kinds=["same_vpc", "vpc_peering"],
+            allowed_cross_vpc_private_path_kinds=["vpc_peering"],
+        )
         policy["worker_roster"]["x24-01"]["vpc_id"] = "vpc-b"
         policy["worker_roster_sha256"] = canonical_worker_roster_sha256(policy["worker_roster"])
         worker = make_worker(
@@ -418,11 +594,10 @@ class MoanaAdmissionTests(unittest.TestCase):
             network_path_kind="vpc_peering",
             cross_vpc_transfer_cost_approved=True,
         )
-        self.assertTrue(evaluate_worker(worker, policy).admitted)
-        worker["cross_vpc_transfer_cost_approved"] = False
         decision = evaluate_worker(worker, policy)
         self.assertFalse(decision.admitted)
-        self.assertIn("cross_vpc_transfer_cost_not_approved", decision.reasons)
+        self.assertIn("direct_cross_vpc_sync_policy_forbidden", decision.reasons)
+        self.assertIn("direct_cross_vpc_ec2_sync_prohibited", decision.reasons)
 
     def test_cross_availability_zone_is_rejected(self):
         decision = evaluate_worker(
@@ -518,15 +693,24 @@ class MoanaAdmissionTests(unittest.TestCase):
         policy_path = Path(__file__).with_name("moana-kernel-policy.example.json")
         with policy_path.open("r", encoding="utf-8") as handle:
             policy = json.load(handle)
+        self.assertEqual(policy["schema_version"], "moana-admission-policy-v6")
         self.assertFalse(policy["dispatch_enabled"])
         self.assertFalse(policy["operator_approval"])
         self.assertEqual(policy["required_worker_count"], 4)
         self.assertEqual(policy["required_worker_architecture"], "aarch64")
         self.assertEqual(policy["required_worker_instance_type_suffix"], ".24xlarge")
         self.assertFalse(policy["require_same_vpc"])
-        self.assertTrue(policy["allow_cross_vpc_private_sync"])
-        self.assertEqual(policy["allowed_cross_vpc_private_path_kinds"], ["vpc_peering", "transit_gateway"])
-        self.assertEqual(set(policy["allowed_network_path_kinds"]), {"same_vpc", "vpc_peering", "transit_gateway"})
+        self.assertFalse(policy["allow_cross_vpc_private_sync"])
+        self.assertEqual(policy["allowed_cross_vpc_private_path_kinds"], [])
+        self.assertFalse(policy["allow_regional_s3_gateway_mailbox"])
+        self.assertEqual(policy["mailbox_region"], "")
+        self.assertEqual(policy["mailbox_bucket_arn"], "")
+        self.assertEqual(policy["mailbox_endpoint_policy_sha256"], "")
+        self.assertEqual(policy["mailbox_bucket_policy_sha256"], "")
+        self.assertEqual(policy["mailbox_kms_key_policy_sha256"], "")
+        self.assertEqual(policy["mailbox_object_prefix"], "")
+        self.assertEqual(policy["max_mailbox_object_bytes"], 0)
+        self.assertEqual(set(policy["allowed_network_path_kinds"]), {"same_vpc", "regional_s3_gateway_mailbox"})
         self.assertTrue(policy["require_same_availability_zone"])
         self.assertFalse(policy["worker_roster_attested"])
         self.assertEqual(policy["worker_roster"], {})

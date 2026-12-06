@@ -24,6 +24,7 @@ _ROSTER_FIELDS = (
     "architecture",
     "vpc_id",
     "availability_zone",
+    "region",
 )
 _MAX_PARALLEL_JOBS = 2
 _MAX_COORDINATOR_JOBS = 1
@@ -170,6 +171,119 @@ def _check_metric(worker, policy, metric, limit_key, comparison, reasons):
         reasons.append("below_minimum:" + metric)
 
 
+def _validate_regional_s3_mailbox(worker, policy, coordinator, reasons):
+    """Validate an explicitly approved regional S3 gateway mailbox path.
+
+    This is not direct worker-to-coordinator synchronization. Both sides use
+    separately attested regional gateway endpoints; no NAT, IGW, public route,
+    or direct EC2 path is accepted. Cost treatment must be independently
+    attested rather than inferred from the endpoint type.
+    """
+    if policy.get("allow_regional_s3_gateway_mailbox") is not True:
+        reasons.append("regional_s3_gateway_mailbox_not_authorized")
+    if policy.get("require_same_vpc") is True:
+        reasons.append("regional_mailbox_conflicts_with_same_vpc_only_policy")
+    if policy.get("allow_cross_vpc_private_sync") is True:
+        reasons.append("direct_cross_vpc_sync_must_remain_disabled_for_mailbox")
+
+    region = policy.get("mailbox_region")
+    if not isinstance(region, str) or not region.strip():
+        reasons.append("mailbox_region_policy_missing")
+    else:
+        if worker.get("region") != region:
+            reasons.append("worker_mailbox_region_mismatch")
+        if coordinator.get("region") != region:
+            reasons.append("coordinator_mailbox_region_mismatch")
+        if worker.get("mailbox_region") != region:
+            reasons.append("worker_mailbox_region_attestation_mismatch")
+
+    bucket = policy.get("mailbox_bucket_arn")
+    if (
+        not isinstance(bucket, str)
+        or not bucket.startswith("arn:")
+        or ":s3:::" not in bucket
+        or "*" in bucket
+    ):
+        reasons.append("mailbox_bucket_policy_missing_or_invalid")
+    elif worker.get("mailbox_bucket_arn") != bucket:
+        reasons.append("mailbox_bucket_arn_mismatch")
+
+    endpoint_id = worker.get("s3_gateway_endpoint_id")
+    if not isinstance(endpoint_id, str) or not endpoint_id.startswith("vpce-"):
+        reasons.append("s3_gateway_endpoint_id_missing_or_invalid")
+    if worker.get("s3_gateway_endpoint_state") != "available":
+        reasons.append("s3_gateway_endpoint_not_available")
+
+    route_table = worker.get("route_table_id")
+    endpoint_route_table = worker.get("s3_gateway_route_table_id")
+    if not isinstance(route_table, str) or not route_table.startswith("rtb-"):
+        reasons.append("worker_route_table_id_missing_or_invalid")
+    if endpoint_route_table != route_table:
+        reasons.append("s3_gateway_route_table_association_mismatch")
+    if worker.get("s3_gateway_route_table_association_verified") is not True:
+        reasons.append("s3_gateway_route_table_association_not_verified")
+
+    digest_pairs = (
+        ("s3_gateway_endpoint_policy_sha256", "mailbox_endpoint_policy_sha256"),
+        ("s3_bucket_policy_sha256", "mailbox_bucket_policy_sha256"),
+        ("s3_kms_key_policy_sha256", "mailbox_kms_key_policy_sha256"),
+    )
+    for worker_field, policy_field in digest_pairs:
+        expected = policy.get(policy_field)
+        observed = worker.get(worker_field)
+        if not _valid_sha256(expected):
+            reasons.append("mailbox_policy_digest_missing:" + policy_field)
+        elif not _valid_sha256(observed) or observed.lower() != expected.lower():
+            reasons.append("mailbox_policy_digest_mismatch:" + worker_field)
+
+    for field, expected, reason in (
+        ("mailbox_access_verified", True, "mailbox_access_not_verified"),
+        ("mailbox_transfer_cost_path_verified", True, "mailbox_transfer_cost_path_not_verified"),
+        ("mailbox_public_route_used", False, "mailbox_public_route_not_excluded"),
+        ("mailbox_nat_or_igw_used", False, "mailbox_nat_or_igw_path_not_excluded"),
+        ("direct_worker_hub_sync_used", False, "direct_worker_hub_sync_not_excluded"),
+    ):
+        if worker.get(field) is not expected:
+            reasons.append(reason)
+
+    object_prefix = policy.get("mailbox_object_prefix")
+    object_key = worker.get("mailbox_object_key")
+    if (
+        not isinstance(object_prefix, str)
+        or not object_prefix
+        or not object_prefix.endswith("/")
+        or object_prefix.startswith("/")
+        or "\\" in object_prefix
+        or any(part in ("", ".", "..") for part in object_prefix.rstrip("/").split("/"))
+        or "://" in object_prefix
+    ):
+        reasons.append("mailbox_object_prefix_policy_missing_or_invalid")
+    elif (
+        not isinstance(object_key, str)
+        or not object_key.startswith(object_prefix)
+        or object_key.startswith("/")
+        or "\\" in object_key
+        or any(part in ("", ".", "..") for part in object_key.split("/"))
+        or "://" in object_key
+    ):
+        reasons.append("mailbox_object_key_outside_pinned_prefix")
+    _append_required_sha256(
+        worker,
+        "mailbox_object_sha256",
+        "mailbox_object_sha256_missing_or_invalid",
+        reasons,
+    )
+
+    object_bytes = _nonnegative_integer(worker.get("mailbox_object_bytes"))
+    max_object_bytes = _nonnegative_integer(policy.get("max_mailbox_object_bytes"))
+    if object_bytes is None:
+        reasons.append("mailbox_object_size_missing_or_invalid")
+    elif max_object_bytes is None or max_object_bytes < 1:
+        reasons.append("mailbox_object_size_policy_missing_or_invalid")
+    elif object_bytes > max_object_bytes:
+        reasons.append("mailbox_object_size_over_limit")
+
+
 def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> AdmissionDecision:
     """Evaluate one normalized worker receipt. Missing evidence always fails closed."""
     if not isinstance(worker, Mapping) or not isinstance(policy, Mapping):
@@ -224,7 +338,7 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> Adm
         if not isinstance(instance_type, str) or not instance_type.endswith(required_instance_suffix):
             reasons.append("worker_instance_type_size_not_allowed")
 
-    for field in ("instance_id", "vpc_id", "availability_zone"):
+    for field in ("instance_id", "vpc_id", "availability_zone", "region"):
         value = worker.get(field)
         if not isinstance(value, str) or not value.strip():
             reasons.append("missing_identity_field:" + field)
@@ -339,36 +453,29 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> Adm
         reasons.append("invalid_vpc_policy_flags")
     elif require_same_vpc and allow_cross_vpc:
         reasons.append("conflicting_vpc_policy_flags")
-    elif require_same_vpc:
+    if allow_cross_vpc is True:
+        reasons.append("direct_cross_vpc_sync_policy_forbidden")
+
+    if network_path_kind == "same_vpc":
         if not same_vpc:
             reasons.append("cross_vpc_sync_disabled_or_vpc_identity_missing")
-        elif network_path_kind != "same_vpc":
-            reasons.append("same_vpc_path_kind_mismatch")
-    elif same_vpc:
-        if network_path_kind != "same_vpc":
-            reasons.append("same_vpc_path_kind_mismatch")
+        if policy.get("require_same_availability_zone") is not True:
+            reasons.append("same_availability_zone_requirement_not_enabled")
+        else:
+            coordinator_az = coordinator.get("availability_zone")
+            worker_az = worker.get("availability_zone")
+            if not isinstance(coordinator_az, str) or not coordinator_az.strip():
+                reasons.append("missing_coordinator_availability_zone")
+            elif not isinstance(worker_az, str) or not worker_az.strip():
+                reasons.append("missing_worker_availability_zone")
+            elif coordinator_az != worker_az:
+                reasons.append("cross_availability_zone_path_not_allowed")
+    elif network_path_kind == "regional_s3_gateway_mailbox":
+        _validate_regional_s3_mailbox(worker, policy, coordinator, reasons)
+    elif network_path_kind in ("vpc_peering", "transit_gateway"):
+        reasons.append("direct_cross_vpc_ec2_sync_prohibited")
     else:
-        if not allow_cross_vpc:
-            reasons.append("cross_vpc_private_sync_not_approved")
-        allowed_cross_paths = policy.get(
-            "allowed_cross_vpc_private_path_kinds", ["vpc_peering", "transit_gateway"]
-        )
-        if not isinstance(allowed_cross_paths, (list, tuple)) or network_path_kind not in allowed_cross_paths:
-            reasons.append("cross_vpc_path_kind_not_allowed")
-        if worker.get("cross_vpc_transfer_cost_approved") is not True:
-            reasons.append("cross_vpc_transfer_cost_not_approved")
-
-    if policy.get("require_same_availability_zone") is not True:
-        reasons.append("same_availability_zone_requirement_not_enabled")
-    else:
-        coordinator_az = coordinator.get("availability_zone")
-        worker_az = worker.get("availability_zone")
-        if not isinstance(coordinator_az, str) or not coordinator_az.strip():
-            reasons.append("missing_coordinator_availability_zone")
-        elif not isinstance(worker_az, str) or not worker_az.strip():
-            reasons.append("missing_worker_availability_zone")
-        elif coordinator_az != worker_az:
-            reasons.append("cross_availability_zone_path_not_allowed")
+        reasons.append("unsupported_network_path_kind")
 
     metric_limits = (
         ("load1_per_vcpu", "max_load1_per_vcpu", "max"),
@@ -449,7 +556,7 @@ def plan_dispatch(
     coordinator = policy.get("coordinator")
     if not isinstance(coordinator, Mapping) or coordinator.get("role") != "x48-coordinator":
         return _plan_result(False, "coordinator_role_not_verified", [], [])
-    for field in ("instance_id", "vpc_id", "availability_zone"):
+    for field in ("instance_id", "vpc_id", "availability_zone", "region"):
         value = coordinator.get(field)
         if not isinstance(value, str) or not value.strip():
             return _plan_result(False, "coordinator_identity_incomplete", [], [])
