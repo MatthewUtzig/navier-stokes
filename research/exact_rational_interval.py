@@ -4,6 +4,13 @@ from fractions import Fraction
 from math import isqrt
 
 
+def _dyadic_to_fraction(mantissa, exponent):
+    mantissa, exponent = int(mantissa), int(exponent)
+    if exponent >= 0:
+        return Fraction(mantissa << exponent, 1)
+    return Fraction(mantissa, 1 << (-exponent))
+
+
 def _sqrt_dyadic_bounds(x: Fraction, bits: int):
     if x < 0:
         raise ValueError("square root requires a nonnegative rational")
@@ -191,3 +198,30 @@ class RationalInterval:
         lo, _ = _sqrt_dyadic_bounds(self.lo, bits)
         _, hi = _sqrt_dyadic_bounds(self.hi, bits)
         return RationalInterval(lo, hi)
+
+
+
+def arb_ball_to_interval(ball):
+    """Convert a finite python-flint Arb ball to exact rational endpoint bounds.
+
+    Arb.lower()/upper() return exact floating-point Arb values. man_exp()
+    exposes each endpoint as an exact integer mantissa times a power of two.
+    No decimal or binary64 conversion is performed.
+    """
+    try:
+        lower = ball.lower()
+        upper = ball.upper()
+        if not lower.is_exact() or not upper.is_exact():
+            raise ValueError("Arb endpoint operation did not return exact bounds")
+        lo_m, lo_e = lower.man_exp()
+        hi_m, hi_e = upper.man_exp()
+    except ValueError:
+        raise
+    except Exception as exc:
+        raise ValueError("input is not a finite Arb ball with exact bounds") from exc
+    return RationalInterval(
+        _dyadic_to_fraction(lo_m, lo_e),
+        _dyadic_to_fraction(hi_m, hi_e),
+    )
+
+[executed on device: ip-10-74-16-24 (cd32ab68-cc3e-46e0-be05-44547a6bd80d)]

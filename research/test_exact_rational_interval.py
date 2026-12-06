@@ -95,3 +95,64 @@ class RationalIntervalTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+class FakeArbEndpoint:
+    def __init__(self, mantissa, exponent, exact=True):
+        self._mantissa = mantissa
+        self._exponent = exponent
+        self._exact = exact
+
+    def is_exact(self):
+        return self._exact
+
+    def man_exp(self):
+        if not self._exact:
+            raise ValueError("inexact")
+        return self._mantissa, self._exponent
+
+
+class FakeArbBall:
+    def __init__(self, lower, upper):
+        self._lower = lower
+        self._upper = upper
+
+    def lower(self):
+        return self._lower
+
+    def upper(self):
+        return self._upper
+
+
+class ArbAdapterTests(unittest.TestCase):
+    def test_exact_dyadic_arb_bounds_convert_without_float_loss(self):
+        from exact_rational_interval import arb_ball_to_interval
+
+        lo = FakeArbEndpoint((1 << 200) + 1, -200)
+        hi = FakeArbEndpoint((1 << 201) + 3, -201)
+        result = arb_ball_to_interval(FakeArbBall(lo, hi))
+        self.assertEqual(result.lo, Fraction((1 << 200) + 1, 1 << 200))
+        self.assertEqual(result.hi, Fraction((1 << 201) + 3, 1 << 201))
+
+    def test_negative_dyadic_endpoint_converts_exactly(self):
+        from exact_rational_interval import arb_ball_to_interval
+
+        lo = FakeArbEndpoint(-7, -3)
+        hi = FakeArbEndpoint(5, -2)
+        result = arb_ball_to_interval(FakeArbBall(lo, hi))
+        self.assertEqual(result.lo, Fraction(-7, 8))
+        self.assertEqual(result.hi, Fraction(5, 4))
+
+    def test_inexact_or_invalid_arb_endpoint_rejected(self):
+        from exact_rational_interval import arb_ball_to_interval
+
+        with self.assertRaises(ValueError):
+            arb_ball_to_interval(FakeArbBall(
+                FakeArbEndpoint(1, -1, exact=False),
+                FakeArbEndpoint(2, -1),
+            ))
+        with self.assertRaises(ValueError):
+            arb_ball_to_interval(object())
+
+[executed on device: ip-10-74-16-24 (cd32ab68-cc3e-46e0-be05-44547a6bd80d)]
