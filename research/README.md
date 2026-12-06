@@ -16,6 +16,21 @@
 - `ALPOGE_BUCKMASTER_CERTIFICATE_AND_VERIFIER_AUDIT_20261206.md` records that the authors' 64-hex certificate fingerprint lacks a published algorithm/serialization/file manifest in the inspected primary sources, and audits the public third-party verifier's documented coverage gaps, trusted `V_invertible` flag, presence-only tree check, and float-based interval equality hazard. No real certificate or python-flint replay is available; this is a verifier audit, not a refutation of the theorem.
 
 
+### 2026-12-06 Appendix B.1 cross-plane join regularity gap
+
+- `ALPOGE_BUCKMASTER_APPENDIX_B1_JOIN_REGULARITY_GAP_20261206.md` audits authors' open issue #2: the written piecewise-weight description omits cross-plane joins at y3=0, while the Lean `IsJoinedScalar` / `plane_joins` and `IsWeightValues` structures require them. It derives the local distributional jump from a |y3| kink and records the reported B.20 counterexample as not independently replayed. This is a paper/Lean specification gap, not a refutation of the Lean theorem or evidence that the missing certificate violates the joins.
+
+
+### 2026-12-06 Appendix B.20 D-term axisymmetric interface test
+
+- `ALPOGE_BUCKMASTER_APPENDIX_B20_D_TERM_INTERFACE_TEST_20261206.md` records authors' open issue #3 and derives the exact normal-derivative jump 1/(2r) for the proposed D-term kink. It explains the omitted plane surface term and the reported localized axisymmetric test; the full O(epsilon) versus O(epsilon^2) comparison is not independently replayed. This is a failure of the unjoined piecewise class, not of the joined Lean hypothesis or evidence that the unpublished certificate violates it.
+
+
+### 2026-12-06 independent Lean rebuild and axiom evidence
+
+- `ALPOGE_BUCKMASTER_LEAN_REBUILD_AXIOM_EVIDENCE_20261206.md` records a third-party report from the authors' PR #4: successful 10,987-job Lean build, six comparator checks, standard axioms only for 27 theorems, and no opaque declarations in `Breakdown.*`. This materially upgrades Lean-side evidence, but the reviewer explicitly excluded the numerical Appendix B certificate; the certificate/verifier and paper-to-Lean obligations remain open.
+
+
 ### 2026-12-06 DSS solenoidal localization
 
 - `NS07_RADIAL_HOMOTOPY_SOLENOIDAL_CUTOFF_20261206_GPT62.md` gives an explicit radial Poincare-homotopy vector potential for a smooth divergence-free `1/r` DSS tail. It constructs a compactly supported solenoidal cutoff agreeing on `B_R`, with `||W_R-W||_{dot H^1}=O(R^-1/2)`, `||W_R||_2^2=O(R)`, and conditional local pressure/heat-tail bounds. This is an R1 localization lemma under pointwise profile-tail assumptions, not profile existence or blow-up.
