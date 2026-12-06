@@ -35,3 +35,7 @@
 
 - `NS07_RADIAL_HOMOTOPY_SOLENOIDAL_CUTOFF_20261206_GPT62.md` gives an explicit radial Poincare-homotopy vector potential for a smooth divergence-free `1/r` DSS tail. It constructs a compactly supported solenoidal cutoff agreeing on `B_R`, with `||W_R-W||_{dot H^1}=O(R^-1/2)`, `||W_R||_2^2=O(R)`, and conditional local pressure/heat-tail bounds. This is an R1 localization lemma under pointwise profile-tail assumptions, not profile existence or blow-up.
 - Regression: `test_ns07_radial_homotopy_cutoff_20261206.py`; four tests passed in normal, `-O`, and `-OO` modes.
+
+- [Weak-L2 annular tangent selection](WEAK_L2_ANNULAR_TANGENT_SELECTION.md) — conditional homogeneous tangent classification and period-independent H^-1 residual stability.
+- [Approximate-DSS monodromy stability](APPROXIMATE_DSS_MONODROMY_STABILITY.md) — quantitative closure-defect and profile-residual estimates.
+- [Critical DSS mode resolvent](DSS_MODE_RESOLVENT_CRITICAL_BRANCH.md) — isolates the rotationally invariant critical vorticity component and controls non-invariant modes.
