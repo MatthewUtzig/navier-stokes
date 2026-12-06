@@ -39,3 +39,8 @@
 - [Weak-L2 annular tangent selection](WEAK_L2_ANNULAR_TANGENT_SELECTION.md) — conditional homogeneous tangent classification and period-independent H^-1 residual stability.
 - [Approximate-DSS monodromy stability](APPROXIMATE_DSS_MONODROMY_STABILITY.md) — quantitative closure-defect and profile-residual estimates.
 - [Critical DSS mode resolvent](DSS_MODE_RESOLVENT_CRITICAL_BRANCH.md) — isolates the rotationally invariant critical vorticity component and controls non-invariant modes.
+
+### 2026-12-06 NS-07-S6 moving radial-homotopy generator residual
+
+- `NS07_RADIAL_HOMOTOPY_SIMILARITY_GENERATOR_RESIDUAL_20261206_GPT62.md` derives the exact intertwining identity between the degree-zero homotopy-potential generator and the backward-DSS profile generator. For the moving radius (R(s)=R_{phys}e^{s/2}), the cutoff commutator cancels exactly and the full generator residual is (O(R^{-1/2})) in (L^2), under the stated pointwise profile, pressure-gradient and core bounds. This is a new conditional moving-cutoff estimate; it does not close nonlinear stability or prove blow-up.
+- Regression: `check_ns07_homotopy_similarity_generator_residual_20261206.py`; exact-rational integral, cutoff-cancellation and scaling checks pass in normal, `-O`, and `-OO` modes. The four existing radial-homotopy regression tests also pass.
