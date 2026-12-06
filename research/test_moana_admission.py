@@ -45,6 +45,7 @@ def make_coordinator(**overrides):
         "memory_available_gib": 256,
         "scratch_free_gib": 500,
         "root_disk_used_pct": 30,
+        "home_disk_used_pct": 30,
         "telemetry_age_seconds": 3,
     }
     record.update(overrides)
@@ -79,6 +80,7 @@ def make_policy(**overrides):
         "min_available_memory_gib": 64.0,
         "min_scratch_free_gib": 32.0,
         "max_root_disk_used_pct": 85.0,
+        "max_home_disk_used_pct": 85.0,
         "max_telemetry_age_seconds": 15.0,
         "max_d_state_processes": 0,
         "require_same_availability_zone": True,
@@ -93,6 +95,7 @@ def make_policy(**overrides):
         "min_coordinator_memory_available_gib": 64.0,
         "min_coordinator_scratch_free_gib": 32.0,
         "max_coordinator_root_disk_used_pct": 85.0,
+        "max_coordinator_home_disk_used_pct": 85.0,
         "max_coordinator_telemetry_age_seconds": 15.0,
         "max_coordinator_d_state_processes": 0,
         "coordinator": make_coordinator(),
@@ -142,6 +145,7 @@ def make_worker(worker_id, **overrides):
         "memory_available_gib": 128,
         "scratch_free_gib": 200,
         "root_disk_used_pct": 40,
+        "home_disk_used_pct": 40,
         "cpu_slots_available": 2,
         "active_jobs": 0,
     }
@@ -190,6 +194,18 @@ class MoanaAdmissionTests(unittest.TestCase):
         decision = evaluate_worker(make_worker("x24-01", root_disk_used_pct=86), make_policy())
         self.assertFalse(decision.admitted)
         self.assertIn("limit_exceeded:root_disk_used_pct", decision.reasons)
+
+    def test_full_home_filesystem_is_rejected(self):
+        decision = evaluate_worker(make_worker("x24-01", home_disk_used_pct=100), make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("limit_exceeded:home_disk_used_pct", decision.reasons)
+
+    def test_missing_home_filesystem_metric_fails_closed(self):
+        worker = make_worker("x24-01")
+        del worker["home_disk_used_pct"]
+        decision = evaluate_worker(worker, make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("missing_or_invalid_metric:home_disk_used_pct", decision.reasons)
 
     def test_stale_telemetry_is_rejected(self):
         decision = evaluate_worker(make_worker("x24-01", telemetry_age_seconds=16), make_policy())
@@ -478,6 +494,13 @@ class MoanaAdmissionTests(unittest.TestCase):
     def test_coordinator_io_pressure_blocks_dispatch(self):
         policy = make_policy()
         policy["coordinator"]["io_psi_some_avg10_pct"] = 8
+        result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "coordinator_resource_envelope_not_admitted")
+
+    def test_coordinator_full_home_filesystem_blocks_dispatch(self):
+        policy = make_policy()
+        policy["coordinator"]["home_disk_used_pct"] = 100
         result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
         self.assertFalse(result["dispatch_allowed"])
         self.assertEqual(result["reason"], "coordinator_resource_envelope_not_admitted")
