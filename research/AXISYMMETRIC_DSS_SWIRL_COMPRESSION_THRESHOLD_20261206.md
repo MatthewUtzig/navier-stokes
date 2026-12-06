@@ -52,12 +52,20 @@ Evaluating the rescaled equation there yields
 (1 + 2 A(s_0,y_0)) Xi(s_0,y_0)
     = nu Delta_5 Xi(s_0,y_0) <= 0.
 ```
-Since the maximum is positive,
+Since the maximum is positive, the equation gives the sharper identity
 ```
-A(s_0,y_0) <= -1/2.
+A(s_0,y_0)
+  = -1/2 + (nu/2) * Delta_5 Xi(s_0,y_0)/Xi(s_0,y_0)
+  <= -1/2.
 ```
+At a nondegenerate maximum, `Delta_5 Xi/Xi<0`, so the inequality is
+strict. The curvature ratio quantifies the compression margin required by
+viscous diffusion; it should be recorded alongside the peak strain in any
+candidate-profile audit.
+
 In physical variables, the radial strain at the swirl maximum must satisfy
-`u^r/r <= -1/[2(T-t)]`.
+`u^r/r <= -1/[2(T-t)]`, with a stricter bound when the rescaled peak has
+strictly negative Laplacian.
 
 **Corollary:** A smooth, decaying, time-periodic backward DSS axisymmetric
 profile with nonzero swirl cannot exist if its rescaled radial strain
