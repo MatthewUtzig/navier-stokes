@@ -605,7 +605,7 @@
         },
         {
           "id": "one_sided_compressive_strain_budget",
-          "status": "conditional_NS-07-S15"
+          "status": "in_review_PR1004"
         },
         {
           "id": "infinite_similarity_time_stability_or_stable_manifold",
