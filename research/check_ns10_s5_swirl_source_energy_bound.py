@@ -101,8 +101,8 @@ def main() -> None:
             "drift/source ratio must grow with pointwise critical Q norm")
 
     # Power-weight tradeoff: dmu_alpha=r^(alpha+3)drdz.
-    alpha_energy = 0
-    alpha_transport = -2
+    alpha_energy = F(0)
+    alpha_transport = F(-2)
     div_energy = alpha_energy + 2
     div_transport = alpha_transport + 2
     source_weight_energy = alpha_energy + 1
@@ -111,6 +111,21 @@ def main() -> None:
             "5D energy weight must retain divU=2 ur/r and physical r weight")
     require(div_transport == 0 and source_weight_transport == -1,
             "physical measure removes compression but requires r^-1 source weight")
+
+    # For -1<=alpha<=0, interpolate u_theta^2 between weights r^-1 and r.
+    for alpha in (F(-1), F(-1, 2), F(0)):
+        div_coefficient = alpha + 2
+        interpolated_weight = 2 * alpha + 1
+        time_exponent = (1 + alpha) / 2
+        viscosity_exponent = (1 - alpha) / 2
+        require(F(-1) <= interpolated_weight <= F(1),
+                "intermediate source weight must lie between r^-1 and r")
+        require(F(1) <= div_coefficient <= F(2),
+                "energy-controlled weights retain at least unit compression")
+        require(time_exponent + viscosity_exponent == 1,
+                "weighted source time/viscosity exponents must sum to one")
+    require((1 + F(-1)) / 2 == 0 and (1 - F(-1)) / 2 == 1,
+            "alpha=-1 source bound should be O(E0/nu), independent of T")
 
     # Near-axis pure-swirl profile:
     # u_theta=eps^(-3/2) r psi(r/eps) chi(z/eps).
@@ -134,7 +149,7 @@ def main() -> None:
     print("PASS: Q in L2_t and D in L1_t do not control integral Q*D")
     print("PASS: parabolic energy-class source pulse and endpoint obstruction")
     print("PASS: self-generated drift/source ratio scales like pointwise Q")
-    print("PASS: weighted-measure transport/source tradeoff")
+    print("PASS: weighted-measure transport/source tradeoff and alpha interval")
     print("PASS: near-axis profile defeats physical-measure source bound")
 
 
