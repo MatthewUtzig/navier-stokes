@@ -1,6 +1,6 @@
 # Critical DSS tails: full Lorentz endpoint classification
 
-**Date:** 2026-12-06  
+**Date:** 2026-12-06
 **Status:** conditional theorem from explicit two-sided log-shell hypotheses; not a profile construction or blow-up theorem.
 
 ## Statement
