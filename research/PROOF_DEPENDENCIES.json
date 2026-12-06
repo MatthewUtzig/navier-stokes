@@ -638,6 +638,118 @@
           "actual_unforced_finite_time_blowup"
         ]
       ]
+    },
+    {
+      "id": "DSS-relative-energy-shadowing",
+      "priority": "P0",
+      "nodes": [
+        {
+          "id": "fixed_support_uniform_energy_approximants",
+          "status": "merged_R1_PR948"
+        },
+        {
+          "id": "physical_time_energy_forcing_residual",
+          "status": "merged_R1_PR952"
+        },
+        {
+          "id": "Leray_Hopf_relative_energy_shadowing_window",
+          "status": "open_PR956"
+        },
+        {
+          "id": "one_sided_compressive_strain_relative_energy_estimate",
+          "status": "open_PR1004"
+        },
+        {
+          "id": "S13_to_S15_squared_source_budget_transfer",
+          "status": "derived_R1_NS-07-S18"
+        },
+        {
+          "id": "optimized_cutoff_dependent_Young_parameter",
+          "status": "derived_R1_NS-07-S18"
+        },
+        {
+          "id": "logarithmic_window_shadowing_under_compression_budget",
+          "status": "derived_conditional_R1_NS-07-S18"
+        },
+        {
+          "id": "logarithmic_accumulated_compression_budget_kappa_lt_half",
+          "status": "unproved"
+        },
+        {
+          "id": "infinite_similarity_time_stability_or_stable_manifold",
+          "status": "unproved"
+        },
+        {
+          "id": "actual_finite_energy_solution_and_breakdown",
+          "status": "unproved"
+        },
+        {
+          "id": "DSS_linearized_energy_form",
+          "status": "merged_R1_PR1006"
+        },
+        {
+          "id": "profile_specific_Floquet_coercivity_gap",
+          "status": "unproved"
+        },
+        {
+          "id": "forced_energy_coercivity_for_S13_Hminus1_residual",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "fixed_support_uniform_energy_approximants",
+          "physical_time_energy_forcing_residual"
+        ],
+        [
+          "physical_time_energy_forcing_residual",
+          "S13_to_S15_squared_source_budget_transfer"
+        ],
+        [
+          "Leray_Hopf_relative_energy_shadowing_window",
+          "one_sided_compressive_strain_relative_energy_estimate"
+        ],
+        [
+          "S13_to_S15_squared_source_budget_transfer",
+          "logarithmic_window_shadowing_under_compression_budget"
+        ],
+        [
+          "one_sided_compressive_strain_relative_energy_estimate",
+          "logarithmic_window_shadowing_under_compression_budget"
+        ],
+        [
+          "logarithmic_accumulated_compression_budget_kappa_lt_half",
+          "logarithmic_window_shadowing_under_compression_budget"
+        ],
+        [
+          "logarithmic_window_shadowing_under_compression_budget",
+          "infinite_similarity_time_stability_or_stable_manifold"
+        ],
+        [
+          "infinite_similarity_time_stability_or_stable_manifold",
+          "actual_finite_energy_solution_and_breakdown"
+        ],
+        [
+          "DSS_linearized_energy_form",
+          "profile_specific_Floquet_coercivity_gap"
+        ],
+        [
+          "DSS_linearized_energy_form",
+          "forced_energy_coercivity_for_S13_Hminus1_residual"
+        ],
+        [
+          "physical_time_energy_forcing_residual",
+          "forced_energy_coercivity_for_S13_Hminus1_residual"
+        ],
+        [
+          "profile_specific_Floquet_coercivity_gap",
+          "forced_energy_coercivity_for_S13_Hminus1_residual"
+        ],
+        [
+          "forced_energy_coercivity_for_S13_Hminus1_residual",
+          "infinite_similarity_time_stability_or_stable_manifold"
+        ]
+      ]
     }
   ],
   "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."

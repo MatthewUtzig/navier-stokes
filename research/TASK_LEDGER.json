@@ -127,7 +127,7 @@
       "status": "in_progress",
       "branch": "research/NS-10-S6-heat-only-bilinear-lorentz-20261206",
       "base_sha": "7b77c19d472188dca38f654af437dbdaba33b313",
-      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier\u2013Stokes trajectory or a blow-up theorem."
+      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier–Stokes trajectory or a blow-up theorem."
     },
     {
       "id": "NS-10-S6-G",
@@ -537,6 +537,24 @@
       "branch": "research/NS-07-S13-physical-energy-forcing-residual-20261206",
       "evidence_level": "R1",
       "notes": "With T_p=(L/R_p)^2, tau=T_p-t, s=-log(tau/T_p), and physical forcing f=tau^-3/2 F(s,x/sqrt(tau)), the 3D scaling gives ||f_2||_{L1_t L2_x} <= sqrt(L)[2B/R_p + D(a_p+1/2)/R_p^2] for the generator component, and ||f_-1||_{L2_t homogeneous-H^-1_x} <= C_- sqrt(L)/R_p for stress/viscosity. Both vanish as R_p grows. This is the energy-class dual forcing norm, but no nonlinear shadowing, exact solution, or blow-up is established."
+    },
+    {
+      "id": "NS-07-S18",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Transfer the S13 similarity residual into an optimized S15 physical-energy shadowing budget",
+      "status": "in_review",
+      "branch": "research/NS-07-S18-s13-s15-source-budget-20261206",
+      "base_sha": "4d38c867d1c0c8fee0984428f08df7a9e20571a7",
+      "related_prs": [
+        952,
+        956,
+        1004,
+        1006
+      ],
+      "evidence_level": "R1",
+      "notes": "R1 conditional analytic transfer. Starting from merged NS-07-S13 / PR #952, exact exponential-moment integration gives the unweighted and physical-energy-weighted squared similarity-time source budgets. Choosing epsilon_R=(R/r0)^(-theta) yields a cutoff-independent K with Gtilde_R<=K (R/r0)^(theta-1). Combining the S15 one-sided compressive-strain relative-energy inequality with C_R(S)<=kappa log(R/r0)+C0 on S<=c log(R/r0), kappa<1/2, gives physical L2-energy and physical dissipation decay; balanced theta=(1-2kappa)/2 gives rate (R/r0)^(-(1-2kappa)/2). Checker passed 58 exact-rational checks in normal, -O, and -OO modes. Conditional on S13 residual hypotheses, S15 relative-energy inequality, zero initial perturbation, and the profile compression budget; the latter is not derived. No profile, stable manifold, exact solution, or blow-up is established. S14 PR #956 and S15 PR #1004 remain open; PR #1004 conflicts with current main and was not modified. PR #1006 now supplies an alternative exact unforced perturbation-energy identity and conditional Floquet/coercivity criterion; its profile-specific gap is unproved and its unforced identity does not yet absorb the S13 H-minus-one residual. A forced coercivity form retaining gradient control is a separate open obligation. Published for review as PR #1007.",
+      "pr": 1007
     }
   ],
   "evidence_levels": [

@@ -115,5 +115,11 @@
 
 ## 2026-12-06 — DSS perturbation stability
 
-- [DSS perturbation energy identity and Floquet coercivity target](DSS_LINEARIZED_ENERGY_FORM_FLOQUET_GAP_20261206.md): exact dimension-dependent (L^2) perturbation identity, a conditional coercivity/Floquet criterion, and the ( (T-t)^{-1/4} ) gradient-scaling check. The profile-specific gap remains open.
+- [DSS perturbation energy identity and Floquet coercivity target](DSS_LINEARIZED_ENERGY_FORM_FLOQUET_GAP_20261206.md): exact dimension-dependent (L^2) perturbation identity, a conditional coercivity/Floquet criterion, and the ((T-t)^{-1/4}) gradient-scaling check. The profile-specific gap remains open.
 - [Exact scaling checker](check_dss_linearized_energy_form_20261206.py): rational checks for the similarity coefficient, gradient exponent, and critical Serrin scaling.
+
+### 2026-12-06 NS-07-S18 exact S13-to-S15 source-budget transfer
+
+- `NS07_S13_S15_EXACT_SOURCE_BUDGET_20261206.md` integrates the merged S13 pointwise residual envelopes in both unweighted and physical-energy-weighted similarity time. It gives exact source-budget constants, chooses `epsilon_R=(R/r0)^(-theta)`, and proves conditional physical-energy/dissipation decay on logarithmic windows if the accumulated one-sided compressive strain is at most `kappa log(R/r0)+C0` with `kappa<1/2`. The balanced choice gives rate `(R/r0)^(-(1-2*kappa)/2)`. This does not derive the compression budget or prove blow-up.
+- Regression: `check_ns07_s13_s15_source_budget_20261206.py`; 58 exact-rational checks pass in normal, `-O`, and `-OO` modes.
+- Related alternative: merged PR #1006 derives the exact unforced DSS perturbation-energy identity and a conditional Floquet/coercivity-gap criterion. A profile-specific gap and a forced version that absorbs the S13 homogeneous-H-minus-one residual while retaining gradient control remain unproved.
