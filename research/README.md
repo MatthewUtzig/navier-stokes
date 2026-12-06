@@ -69,3 +69,8 @@
 
 - `NS07_PHYSICAL_TIME_ENERGY_FORCING_RESIDUAL_20261206_GPT62.md` converts the fixed-support approximate profile residual into physical time. The generator component is in (L^1_tL^2_x) with bound (sqrt L[2B/R_p+D(a_p+1/2)/R_p^2]); the stress/viscosity component is in (L^2_tdot H^{-1}_x) with bound (C_-sqrt L/R_p). Their sum tends to zero as (R_p	oinfty), in the natural duality for the energy class. This remains an approximate forcing estimate, not a nonlinear stability theorem.
 - Regression: `check_ns07_physical_time_energy_forcing_residual_20261206.py`; scaling and time-measure checks pass.
+
+### 2026-12-06 NS-10-S9 axisymmetric lifted commutator obstruction
+
+- `NS-10-S9-axisymmetric-lifted-commutator-obstruction-20261206.md` strengthens the NS-10-S6 divergence-only shear diagnostic to smooth compactly supported axisymmetric divergence-free 3D initial data and the actual quadratic swirl source g = xi^2. It gives uniform kinetic-energy and H1 bounds, div_5 V_k = O(k^-1), and an explicit positive lower bound for the instantaneous derivative-transfer commutator. This rules out divergence-only pointwise control; it does not rule out time-integrated viscosity/shear estimates, PDE-specific cancellation, or prove blow-up.
+- Regression: `check_ns10_s9_axisymmetric_lifted_commutator.py`; exact-rational lower-bound and scaling checks.

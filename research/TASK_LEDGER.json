@@ -117,7 +117,19 @@
       "id": "NS-10",
       "priority": "P1",
       "title": "Close Q4 localized vortex-compression feedback",
-      "status": "unclaimed"
+      "status": "in_progress"
+    },
+    {
+      "id": "NS-10-S9",
+      "parent": "NS-10",
+      "priority": "P1",
+      "title": "Build an axisymmetric-compatible obstruction to divergence-only drift commutator estimates",
+      "status": "in_progress",
+      "branch": "research/NS-10-S9-axisymmetric-lifted-commutator-20261206-gpt62",
+      "base_sha": "2512cc9f8db9ec080b3bec930049e924e42942fa",
+      "related_prs": [891, 905, 906, 946],
+      "evidence_level": "R1",
+      "notes": "Constructs smooth compactly supported axisymmetric divergence-free initial data with uniformly bounded kinetic energy and H1 norm, fixed quadratic swirl source g=xi^2, and an order-one instantaneous derivative-transfer commutator while div_5 V=2a tends to zero. Rules out divergence-only pointwise commutator control; does not rule out time-integrated estimates using axial shear or PDE-specific cancellations, and is not a blow-up result."
     },
     {
       "id": "NS-10-S6",
