@@ -32,12 +32,25 @@ def _number(value: Any) -> bool:
 
 
 def _private_ip(value: Any) -> bool:
+    """Accept only RFC 1918 IPv4 or IPv6 unique-local addresses.
+
+    ``ipaddress.is_private`` is broader than a VPC-unicast policy: it also
+    returns true for loopback, link-local, unspecified, and other special
+    ranges. Those must never satisfy a worker's private-route identity gate.
+    """
     if not _nonempty(value):
         return False
     try:
-        return ipaddress.ip_address(value).is_private
+        address = ipaddress.ip_address(value)
     except ValueError:
         return False
+    allowed = (
+        ipaddress.ip_network("10.0.0.0/8"),
+        ipaddress.ip_network("172.16.0.0/12"),
+        ipaddress.ip_network("192.168.0.0/16"),
+        ipaddress.ip_network("fc00::/7"),
+    )
+    return any(address.version == network.version and address in network for network in allowed)
 
 
 def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> list[str]:

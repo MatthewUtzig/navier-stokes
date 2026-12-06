@@ -217,6 +217,21 @@ class MoanaPreflightTests(unittest.TestCase):
         errors = validate_manifest(manifest, GOOD_METRICS)
         self.assertTrue(any("private_ip" in error for error in errors))
 
+    def test_private_ip_gate_rejects_special_use_ranges(self):
+        for address in ("127.0.0.1", "169.254.1.1", "0.0.0.0", "::1", "fe80::1", "100.64.0.1"):
+            with self.subTest(address=address):
+                manifest = ready_manifest()
+                manifest["workers"][0]["private_ip"] = address
+                errors = validate_manifest(manifest, GOOD_METRICS)
+                self.assertTrue(any("private_ip" in error for error in errors), errors)
+
+    def test_private_ip_gate_accepts_rfc1918_and_ipv6_unique_local(self):
+        for address in ("10.1.2.3", "172.16.0.1", "192.168.1.1", "fd12:3456::1"):
+            with self.subTest(address=address):
+                manifest = ready_manifest()
+                manifest["workers"][0]["private_ip"] = address
+                self.assertEqual(validate_manifest(manifest, GOOD_METRICS), [])
+
     def test_verified_private_vpc_peering_is_allowed(self):
         manifest = ready_manifest()
         worker = manifest["workers"][0]
