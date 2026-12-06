@@ -586,6 +586,50 @@
           "actual_PDE_blowup"
         ]
       ]
+    },
+    {
+      "id": "DSS-relative-energy-shadowing",
+      "priority": "P0",
+      "nodes": [
+        {
+          "id": "fixed_support_uniform_energy_approximants",
+          "status": "merged_R1_PR948"
+        },
+        {
+          "id": "physical_time_energy_forcing_residual",
+          "status": "in_review_NS-07-S13"
+        },
+        {
+          "id": "Leray_Hopf_relative_energy_shadowing_window",
+          "status": "open_PR956"
+        },
+        {
+          "id": "one_sided_compressive_strain_budget",
+          "status": "conditional_NS-07-S15"
+        },
+        {
+          "id": "infinite_similarity_time_stability_or_stable_manifold",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "fixed_support_uniform_energy_approximants",
+          "physical_time_energy_forcing_residual"
+        ],
+        [
+          "physical_time_energy_forcing_residual",
+          "Leray_Hopf_relative_energy_shadowing_window"
+        ],
+        [
+          "Leray_Hopf_relative_energy_shadowing_window",
+          "one_sided_compressive_strain_budget"
+        ],
+        [
+          "one_sided_compressive_strain_budget",
+          "infinite_similarity_time_stability_or_stable_manifold"
+        ]
+      ]
     }
   ],
   "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."

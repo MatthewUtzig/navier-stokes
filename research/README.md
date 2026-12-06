@@ -112,3 +112,8 @@
 
 - `CRITICAL_L3_ENERGY_GAP_SCALING_20261206.md` derives the exact physical L3-to-renormalized L3 identity and gives a smooth divergence-free concentration sequence with fixed L2, growing L3, and growing H1 seminorm. It proves only that energy control alone cannot yield a uniform critical L3 bound; the sequence is not a Navier–Stokes trajectory.
 - Regression: `check_critical_l3_energy_gap_scaling.py` verifies the scaling exponents with exact rational arithmetic.
+
+### 2026-12-06 NS-07-S15 one-sided compressive-strain shadowing
+
+- NS07_ONE_SIDED_COMPRESSIVE_STRAIN_SHADOWING_20261206_GPT62.md refines the Leray–Hopf relative-energy estimate by replacing the full-gradient growth bound with the exact compressive strain coefficient ess sup_y (-lambda_min(S(U_p)))_+. It derives a time-dependent integrating-factor estimate and the sharp trace-free bound -lambda_min(S) <= sqrt(2/3) ||S||_F. The sign matters: diag(-2,1,1) has compression coefficient 2, not maximum eigenvalue 1. This remains conditional; it does not control infinite similarity time or prove blow-up.
+- Regression: check_ns07_one_sided_strain_shadowing_20261206.py; 5,000 exact-rational matrix/vector samples and 40,401 rational trace-free eigenvalue triples pass. The checker validates finite-dimensional algebra only.

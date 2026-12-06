@@ -127,7 +127,7 @@
       "status": "in_progress",
       "branch": "research/NS-10-S6-heat-only-bilinear-lorentz-20261206",
       "base_sha": "7b77c19d472188dca38f654af437dbdaba33b313",
-      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier\u2013Stokes trajectory or a blow-up theorem."
+      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier–Stokes trajectory or a blow-up theorem."
     },
     {
       "id": "NS-11",
@@ -524,6 +524,19 @@
       "branch": "research/NS-07-S13-physical-energy-forcing-residual-20261206",
       "evidence_level": "R1",
       "notes": "With T_p=(L/R_p)^2, tau=T_p-t, s=-log(tau/T_p), and physical forcing f=tau^-3/2 F(s,x/sqrt(tau)), the 3D scaling gives ||f_2||_{L1_t L2_x} <= sqrt(L)[2B/R_p + D(a_p+1/2)/R_p^2] for the generator component, and ||f_-1||_{L2_t homogeneous-H^-1_x} <= C_- sqrt(L)/R_p for stress/viscosity. Both vanish as R_p grows. This is the energy-class dual forcing norm, but no nonlinear shadowing, exact solution, or blow-up is established."
+    },
+    {
+      "id": "NS-07-S15",
+      "priority": "P0",
+      "title": "Refine Leray-Hopf DSS shadowing with the exact compressive-strain budget",
+      "status": "branch_pushed_review_pending",
+      "branch": "research/NS-07-S15-one-sided-strain-shadowing-20261206",
+      "base_sha": "d36b6dae58232c427ca042513b203c7ff0e96da7",
+      "related_prs": [
+        948,
+        956
+      ],
+      "notes": "R1 conditional relative-energy refinement. Replaces the full-gradient growth coefficient by Lambda_-(s)=esssup(-lambda_min(S(U_p)))_+, derives a time-dependent integrating-factor bound, and proves the sharp trace-free estimate Lambda_- <= sqrt(2/3)||S||_F. Exact-rational regression checks skew cancellation, Frobenius contraction, 40,401 trace-free eigenvalue triples, and the sharp wrong-sign witness. Does not bound accumulated compression for the actual profile, reach infinite similarity time, or prove blow-up."
     }
   ],
   "evidence_levels": [
