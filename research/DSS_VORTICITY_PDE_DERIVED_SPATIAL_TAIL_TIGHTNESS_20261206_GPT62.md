@@ -133,11 +133,11 @@ A_R\le
 \tag{8}
 \]
 
-Thus the spatial vorticity tail is uniformly tight over the entire similarity phase, not merely small after phase integration.
+Thus the spatial vorticity tail is uniformly tight over the entire interval [0,P], not merely small after phase integration.
 
 ## Relevance to DSS profile audits
 
-For an exact smooth DSS profile, (7) is a useful sufficient criterion for ruling out phase-localized vorticity mass escaping to spatial infinity, **provided** the profile satisfies the uniform bounds (1), the cutoff family (2), and the global phase-integrability (3). It can strengthen arguments that otherwise have only phase-averaged tail control.
+For a candidate DSS profile, (7) is a useful sufficient criterion only after its exact coordinate transform has been written down and every similarity drift, dilation, rotation, and pressure term has been included in a corresponding H^{-1} estimate. The displayed estimate controls the untransformed Navier–Stokes vorticity operator; it is the nonlinear/diffusive baseline, not by itself a bound for the transformed profile equation.
 
 This lemma does not establish those hypotheses for any proposed profile. In particular:
 
