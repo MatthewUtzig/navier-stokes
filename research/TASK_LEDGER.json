@@ -156,7 +156,7 @@
       "branch": "research/NS-10-S5-swirl-source-energy-closure-20261206",
       "base_sha": "d2d571b75bbfc21754ff69edfb760c91015f190b",
       "related_prs": [828, 855],
-      "notes": "Branch pushed to origin; PR creation command returned success, but the PR number could not be independently verified in this session. R1 result: exact 5D lifted source S=partial_z(F^2), energy-class L1 and L2_t W^{-1,5/4} bounds, conditional heat-response L2_t L^{5/3} estimate, and H1_5 scaling obstruction to closing the full L2 quotient-energy source pairing. Does not close the drift-coupled Q4 trajectory bound or moving-core boundary debt."
+      "notes": "Branch pushed to origin; PR creation command returned success, but the PR number could not be independently verified in this session. R1 result: exact 5D lifted source S=partial_z(F^2), energy-class L1 and L2_t W^{-1,5/4} bounds, conditional heat-response L2_t L^{5/3} estimate, H1_5 source-pairing obstruction, and parabolic energy-class pulse showing pointwise Q can grow while L2_t Q stays bounded and the self-generated drift/source ratio grows with Q. Does not close the full drift-coupled Q4 trajectory bound or moving-core boundary debt."
     },
     {
       "id": "NS-15",

@@ -14,7 +14,7 @@ def require(condition: bool, message: str) -> None:
 
 def main() -> None:
     d = 5
-    a = F(d - 2, 2)  # H^1_5-preserving spatial amplitude, 3/2.
+    a = F(d - 2, 2)  # H^1_5-preserving spatial amplitude exponent, 3/2.
 
     # H^1_5-preserving concentration: L2 decays like lambda^-1,
     # while the gradient L2 norm is invariant.
@@ -70,11 +70,49 @@ def main() -> None:
         require(product == F(m, 1),
                 "time-spike product should grow like sqrt(n)")
 
+    # Parabolic energy-class pulse F_lambda=lambda^(5/2)F(lambda^2 t,lambda x).
+    # Both energy norms and ||F_lambda^2||_{L2_t L5/4_x} are invariant.
+    ae = F(5, 2)
+    f_linf_l2_exp = ae - F(5, 2)
+    f_grad_l2time_exp = ae + 1 - F(5, 2) - 1
+    f2_l2time_l54_exp = 2 * ae - 4 - 1
+    require(f_linf_l2_exp == 0, "parabolic F L-infinity L2 norm must be invariant")
+    require(f_grad_l2time_exp == 0, "parabolic gradient L2_t L2 norm must be invariant")
+    require(f2_l2time_l54_exp == 0, "parabolic F^2 L2_t L5/4 norm must be invariant")
+
+    # Heat response q_lambda has amplitude lambda^4. Its pointwise L5/3
+    # norm grows like lambda, while its L2_t L5/3 norm is invariant.
+    q_amp = 2 * ae - 1
+    q_l53_exp = q_amp - 3
+    q_l2time_l53_exp = q_l53_exp - 1
+    source_amp = 2 * ae + 1
+    source_l1time_l1_exp = source_amp - 5 - 2
+    require(q_amp == 4 and q_l53_exp == 1,
+            "parabolic heat response pointwise L5/3 scaling mismatch")
+    require(q_l2time_l53_exp == 0,
+            "parabolic heat response L2_t L5/3 norm must be invariant")
+    require(source_amp == 6 and source_l1time_l1_exp == -1,
+            "parabolic source L1_t L1_x scaling mismatch")
+
+    # phi=(-Delta_5)^-1 q has amplitude lambda^2; U has amplitude lambda^2.
+    # U.grad(q) has amplitude lambda^7 versus lambda^6 for q_t and source.
+    phi_amp = q_amp - 2
+    drift_amp = phi_amp + q_amp + 1
+    q_time_amp = q_amp + 2
+    drift_source_ratio = drift_amp - source_amp
+    require(phi_amp == 2 and drift_amp == 7 and q_time_amp == 6,
+            "lifted drift/source amplitude scaling mismatch")
+    require(drift_source_ratio == q_l53_exp == 1,
+            "drift/source ratio must grow with the pointwise critical Q norm")
+
     print("PASS: H1_5 concentration exponents")
     print("PASS: L(5/2) interpolation and W1,5/4 -> L(5/3)")
     print("PASS: L1 source and L2_t W^-1,5/4 source scaling")
     print("PASS: trilinear L2-source pairing scales as lambda^(1/2)")
     print("PASS: Q in L2_t and D in L1_t do not control integral Q*D")
+    print("PASS: parabolic energy-class source pulse keeps energy norms fixed")
+    print("PASS: pointwise Q grows while L2_t Q stays fixed")
+    print("PASS: self-generated drift/source ratio scales like pointwise Q")
 
 
 if __name__ == "__main__":

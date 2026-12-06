@@ -122,6 +122,53 @@ Here \(C_{\rm MR}\) includes the dimension-five Sobolev and maximal-regularity
 constants. Equation (8) controls only the heat response to the swirl source;
 it is not an estimate for the full drift-coupled \(q\).
 
+### 3.3 Endpoint scaling: energy-class source control does not give pointwise Q
+
+The time-integrated estimates above cannot be upgraded to a uniform-in-time
+bound for the linear heat response using only the same energy norms. Choose a
+nonzero smooth (F), compactly supported in ((0,1)\times\mathbb R^5) and
+radial in (y'\), and define, for (lambda\ge1),
+\[
+F_\lambda(t,y)=\lambda^{5/2}F(\lambda^2(t-t_0),\lambda y).
+\]
+Its support has duration (\lambda^{-2}\), and the energy-class norms are
+invariant:
+\[
+\|F_\lambda\|_{L^\infty_tL^2_5}=\|F\|_{L^\infty_tL^2_5},\qquad
+\|\nabla F_\lambda\|_{L^2_tL^2_5}=\|\nabla F\|_{L^2_tL^2_5},
+\]
+\[
+\|F_\lambda^2\|_{L^2_tL^{5/4}_5}=\|F^2\|_{L^2_tL^{5/4}_5}.
+\]
+If (q_{\rm src}) solves the zero-initial-data heat equation forced by
+\(\partial_z(F^2)\), then
+\[
+q_{{\rm src},\lambda}(t,y)=\lambda^4q_{\rm src}(\lambda^2(t-t_0),\lambda y)
+\]
+is the exact response to (F_\lambda). At the end of the pulse,
+\[
+\|q_{{\rm src},\lambda}(t_0+\lambda^{-2})\|_{5/3}
+=\lambda\|q_{\rm src}(1)\|_{5/3}.
+\]
+In contrast, its (L^2_tL^{5/3}_5\) norm is invariant, and
+\(\|\partial_z(F_\lambda^2)\|_{L^1_{t,x}}\) scales like \(\lambda^{-1}\).
+Thus the energy-class source norms and the maximal-regularity estimate are
+consistent with arbitrarily large instantaneous (Q_{\rm src}(t)). This is
+an endpoint obstruction for the *linear source-response map*, not a
+counterexample to the coupled Navier--Stokes system.
+
+The same scaling shows why the drift cannot be ignored in a high-(Q)
+regime. The response (q_{{\rm src},\lambda}) has amplitude \(\lambda^4\);
+its stream function \((-\Delta_5)^{-1}q_{{\rm src},\lambda}\) and lifted
+meridional drift (U_\lambda) have amplitude \(\lambda^2\). Hence
+\(U_\lambda\cdot\nabla q_{{\rm src},\lambda}\) has amplitude
+\(\lambda^7\), while both the time derivative and swirl source have
+amplitude \(\lambda^6\). For a base profile with nonzero drift term, the
+drift/source ratio therefore grows like \(\lambda\), exactly the growth
+factor of \(Q_{{\rm src},\lambda}\). High-(Q) amplification leaves the
+perturbative linear-source regime at the same scale at which the Q4
+compression threshold becomes relevant.
+
 ## 4. Why the direct \(L^2\) quotient-energy estimate does not close
 
 Multiplying (1) by \(q\) and integrating gives the exact identity
