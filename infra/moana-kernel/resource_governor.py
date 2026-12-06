@@ -102,6 +102,8 @@ def collect_local_snapshot(
         raise ValueError("could not obtain a complete D-state process count")
     scratch_usage = shutil.disk_usage(scratch_path)
     data_usage = shutil.disk_usage(data_path)
+    home_usage = shutil.disk_usage(Path.home())
+    tmp_usage = shutil.disk_usage(Path("/tmp"))
     root_path = Path("/")
     shm_path = Path("/dev/shm")
     shm_mount_type = _mount_type_for(shm_path, proc_root / "mounts")
@@ -135,6 +137,8 @@ def collect_local_snapshot(
         "scratch_free_gib": round(scratch_usage.free / (1024 ** 3), 3),
         "scratch_total_gib": round(scratch_usage.total / (1024 ** 3), 3),
         "data_free_gib": round(data_usage.free / (1024 ** 3), 3),
+        "home_free_gib": round(home_usage.free / (1024 ** 3), 3),
+        "tmp_free_gib": round(tmp_usage.free / (1024 ** 3), 3),
         "shm_free_bytes": shm_usage.free,
         "shm_total_bytes": shm_usage.total,
         "shm_free_gib": round(shm_usage.free / (1024 ** 3), 3),
@@ -202,6 +206,8 @@ def assess_snapshot(
     root_total_bytes = integer_metric("root_total_bytes")
     scratch_gib = metric("scratch_free_gib")
     data_gib = metric("data_free_gib")
+    home_gib = metric("home_free_gib")
+    tmp_gib = metric("tmp_free_gib")
     shm_free_bytes = integer_metric("shm_free_bytes")
     shm_total_bytes = integer_metric("shm_total_bytes")
     shm_free_pct = metric("shm_free_pct")
@@ -222,6 +228,12 @@ def assess_snapshot(
     min_scratch = _policy_number(policy, "min_free_scratch_gib", 100.0)
     per_job_scratch = _policy_number(policy, "per_job_scratch_gib", 8.0)
     min_data = _policy_number(policy, "min_free_data_gib", 1.0)
+    min_home = _policy_number(policy, "min_free_home_gib", 10.0)
+    min_tmp = _policy_number(policy, "min_free_tmp_gib", 10.0)
+    if min_home <= 0:
+        raise ValueError("resource policy min_free_home_gib must be positive")
+    if min_tmp <= 0:
+        raise ValueError("resource policy min_free_tmp_gib must be positive")
     reserve_cores = _policy_integer(policy, "cpu_reserve_cores", 8)
     per_job_cpu_slots = _policy_integer(policy, "per_job_cpu_slots", 2)
 
@@ -271,6 +283,10 @@ def assess_snapshot(
         reasons.append(f"{label}: scratch {scratch_gib:.1f} GiB is below reserve plus job budget")
     if data_gib is not None and data_gib < min_data:
         reasons.append(f"{label}: data-volume free space {data_gib:.1f} GiB is below minimum")
+    if home_gib is not None and home_gib < min_home:
+        reasons.append(f"{label}: home free space {home_gib:.1f} GiB is below the {min_home:.1f} GiB reserve")
+    if tmp_gib is not None and tmp_gib < min_tmp:
+        reasons.append(f"{label}: temporary-filesystem free space {tmp_gib:.1f} GiB is below the {min_tmp:.1f} GiB reserve")
 
     if policy.get("require_separate_scratch_device", True) and snapshot.get("scratch_is_separate_device") is not True:
         reasons.append(f"{label}: scratch must be on a device separate from root and data volumes")
@@ -397,6 +413,8 @@ def build_advice(
             "root_total_bytes": snapshot.get("root_total_bytes"),
             "root_free_gib": snapshot.get("root_free_gib"),
             "root_total_gib": snapshot.get("root_total_gib"),
+            "home_free_gib": snapshot.get("home_free_gib"),
+            "tmp_free_gib": snapshot.get("tmp_free_gib"),
             "shm_free_bytes": snapshot.get("shm_free_bytes"),
             "shm_total_bytes": snapshot.get("shm_total_bytes"),
             "shm_free_gib": snapshot.get("shm_free_gib"),
@@ -461,6 +479,8 @@ def build_advice(
             "per_job_cpu_slots": per_job_cpu_slots,
             "per_job_memory_gib": _policy_number(policy, "per_job_memory_gib", 8.0),
             "min_free_root_gib": min_root,
+            "min_free_home_gib": _policy_number(policy, "min_free_home_gib", 10.0),
+            "min_free_tmp_gib": _policy_number(policy, "min_free_tmp_gib", 10.0),
             "min_free_shm_pct": min_shm_pct,
             "require_separate_shm_device": require_separate_shm_device,
             "require_shm_tmpfs": require_shm_tmpfs,
