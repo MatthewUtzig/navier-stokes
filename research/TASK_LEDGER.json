@@ -52,7 +52,9 @@
       "status": "in_progress",
       "branch": "research/NS-06-residual-degree-correction-20261205-gpt62",
       "base_sha": "7065fc04db503b798f2f1114f7b0ae0392ed9e72",
-      "related_prs": [126],
+      "related_prs": [
+        126
+      ],
       "notes": "Master-chat subtask: strengthen the finite-dimensional stable-slice degree correction with an additive coercivity residual and an exact limiting root-radius bound. This is a conditional topological lemma; the paper-specific obstruction-map coercivity, Floquet data, and full stable-manifold construction remain unverified."
     },
     {
@@ -98,7 +100,7 @@
       "priority": "P0",
       "title": "Reconcile Moana roles, route, leases, resource gates, and task manifests",
       "status": "blocked_admission",
-      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, Kūkülü lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
+      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, K\u016bk\u00fcl\u00fc lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
     },
     {
       "id": "NS-13",
@@ -208,6 +210,16 @@
       "parent_task": "NS-04",
       "notes": "PR 775 adds the sharp periodic half-total-variation supremum bound and the improved Sobolev enstrophy-ODE closure. Five exact-rational scalar/algebraic regression tests pass. Conditional necessary profile estimate only; no DSS profile existence or blow-up proof.",
       "pr": 775
+    },
+    {
+      "id": "NS-27",
+      "priority": "P1",
+      "title": "Generalize DSS zero-trace phase-sphere interpolation to anisotropic Holder regularity",
+      "status": "in_progress",
+      "branch": "research/NS-27-anisotropic-trace-interpolation-20261206",
+      "base_sha": "22e44b1e466b6fba99272362ccde552797d01bff",
+      "parent_task": "NS-08",
+      "notes": "Derives an explicit two-scale phase-time/spherical Holder L2-to-Linfinity estimate with c0=4^(-1/min(alpha,beta)), sharp power D=2+1/alpha+2/beta, and a conditional uniform L3 tail from zero-trace spherical mass decay. Exact-rational checker covers exponent homogeneity and tail integrability. Uniform positive phase-time/angular Holder moduli and the zero-trace trace law remain hypotheses; this does not construct a profile or prove blow-up."
     }
   ],
   "evidence_levels": [
