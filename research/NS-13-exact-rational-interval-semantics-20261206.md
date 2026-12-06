@@ -97,14 +97,18 @@ The module provides this enclosure conversion as a simple reference ball format.
 
 ## 4. Matrix support
 
-The module includes interval matrix multiplication, with outward rounding after each product and sum. It also includes a deliberately conservative Gershgorin lower bound for symmetric interval matrices with identical mirrored intervals:
+The module includes interval matrix multiplication, with outward rounding after each product and sum. Its Gershgorin lower-bound helper accepts a `SymmetricIntervalMatrix`, which stores only the upper triangle and uses each off-diagonal interval as one shared variable in both mirrored positions:
 \[
 \lambda_{\min}(A)\ge
 \min_i\left(
 \ell(A_{ii})-\sum_{j\ne i}\max(|\ell(A_{ij})|,|u(A_{ij})|)
 \right).
 \]
-A positive lower bound certifies positive definiteness. This is a basic reference certificate, not a replacement for sharper spectral or coercivity estimates in the paper.
+A positive lower bound certifies positive definiteness for every symmetric matrix in this constrained interval family. Indeed, for each member, the real-symmetric Gershgorin bound gives
+\[
+\lambda_{\min}(A)\ge \min_i\left(a_{ii}-\sum_{j\ne i}|a_{ij}|\right),
+\]
+and the stored endpoint bounds give the displayed uniform lower bound. A generic full matrix of intervals with identical mirrored bounds is not sufficient: its entries can vary independently and therefore include nonsymmetric realizations. For example, equal off-diagonal intervals \([-9/10,9/10]\) admit the nonsymmetric selection \(\begin{pmatrix}1&9/10\\-9/10&1\end{pmatrix}\). `SymmetricIntervalMatrix.from_full_matrix` explicitly interprets identical mirrored bounds as shared variables; it does not claim that the original Cartesian interval box was symmetric. This is a basic reference certificate, not a replacement for sharper spectral or coercivity estimates in the paper.
 
 ## 5. Files and reproducibility
 

@@ -338,32 +338,83 @@ def interval_matrix_multiply(
     return out
 
 
-def gershgorin_lower_bound_symmetric(
-    matrix: Sequence[Sequence[Interval]],
-) -> Fraction:
-    """Safe lower eigenvalue bound for a symmetric interval matrix.
+@dataclass(frozen=True)
+class SymmetricIntervalMatrix:
+    """Symmetric interval matrix with shared off-diagonal variables.
 
-    Requires identical mirrored intervals so every represented matrix is
-    symmetric. The result is min_i(lo(A_ii) - sum_{j!=i} max_abs(A_ij)).
+    Only the upper triangle is stored. Each off-diagonal interval is a
+    single variable used in both mirrored positions, so every represented
+    matrix is symmetric.
     """
-    n = len(matrix)
-    if n == 0 or any(len(row) != n for row in matrix):
-        raise ValueError("matrix must be nonempty and square")
-    for i in range(n):
-        for j in range(i + 1, n):
-            if matrix[i][j] != matrix[j][i]:
-                raise ValueError("mirrored intervals must be identical")
+
+    upper_triangle: tuple[tuple[Interval, ...], ...]
+
+    def __post_init__(self) -> None:
+        rows = tuple(tuple(row) for row in self.upper_triangle)
+        n = len(rows)
+        if n == 0 or any(len(row) != n - i for i, row in enumerate(rows)):
+            raise ValueError("upper triangle must have n-i entries in row i")
+        if any(not isinstance(entry, Interval) for row in rows for entry in row):
+            raise TypeError("all entries must be Interval instances")
+        object.__setattr__(self, "upper_triangle", rows)
+
+    @property
+    def size(self) -> int:
+        return len(self.upper_triangle)
+
+    def entry(self, i: int, j: int) -> Interval:
+        n = self.size
+        if not (0 <= i < n and 0 <= j < n):
+            raise IndexError("matrix index out of range")
+        if i <= j:
+            return self.upper_triangle[i][j - i]
+        return self.upper_triangle[j][i - j]
+
+    @classmethod
+    def from_full_matrix(
+        cls, matrix: Sequence[Sequence[Interval]]
+    ) -> SymmetricIntervalMatrix:
+        """Interpret equal mirrored bounds as shared symmetric variables.
+
+        This explicitly constructs the symmetric subfamily; equal bounds in
+        an ordinary interval matrix do not constrain independent selections.
+        """
+        n = len(matrix)
+        if n == 0 or any(len(row) != n for row in matrix):
+            raise ValueError("matrix must be nonempty and square")
+        for i in range(n):
+            for j in range(i + 1, n):
+                if matrix[i][j] != matrix[j][i]:
+                    raise ValueError("mirrored intervals must be identical")
+        upper = tuple(tuple(matrix[i][j] for j in range(i, n)) for i in range(n))
+        return cls(upper)
+
+
+def gershgorin_lower_bound_symmetric(
+    matrix: SymmetricIntervalMatrix,
+) -> Fraction:
+    """Lower eigenvalue bound for every matrix in a shared-variable family.
+
+    The upper-triangle representation makes each off-diagonal interval a
+    single shared variable in both mirrored positions. The result is
+    min_i(lo(A_ii) - sum_{j!=i} max_abs(A_ij)).
+    """
+    if not isinstance(matrix, SymmetricIntervalMatrix):
+        raise TypeError(
+            "matrix must be SymmetricIntervalMatrix with shared off-diagonal variables"
+        )
+    n = matrix.size
     bounds = []
     for i in range(n):
         row_radius = sum(
-            (matrix[i][j].max_abs for j in range(n) if j != i),
+            (matrix.entry(i, j).max_abs for j in range(n) if j != i),
             Fraction(0),
         )
-        bounds.append(matrix[i][i].lo - row_radius)
+        bounds.append(matrix.entry(i, i).lo - row_radius)
     return min(bounds)
 
 
 def certify_symmetric_positive_definite(
-    matrix: Sequence[Sequence[Interval]],
+    matrix: SymmetricIntervalMatrix,
 ) -> bool:
     return gershgorin_lower_bound_symmetric(matrix) > 0

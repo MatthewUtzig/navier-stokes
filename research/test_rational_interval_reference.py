@@ -7,6 +7,7 @@ from rational_interval_reference import (
     DyadicContext,
     Interval,
     RationalBall,
+    SymmetricIntervalMatrix,
     certify_symmetric_positive_definite,
     gershgorin_lower_bound_symmetric,
     interval_matrix_multiply,
@@ -143,21 +144,60 @@ class BallAndMatrixTests(unittest.TestCase):
         self.assertTrue(product[1][1].contains(Fraction(6)))
 
     def test_gershgorin_positive_definiteness_certificate(self):
-        off_diagonal = Interval(Fraction(0), Fraction(1, 4))
-        matrix = [
-            [Interval.point(2), off_diagonal],
-            [off_diagonal, Interval.point(2)],
-        ]
+        off_diagonal = Interval(Fraction(-1, 4), Fraction(1, 4))
+        matrix = SymmetricIntervalMatrix(
+            ((Interval.point(2), off_diagonal), (Interval.point(2),))
+        )
         self.assertEqual(gershgorin_lower_bound_symmetric(matrix), Fraction(7, 4))
         self.assertTrue(certify_symmetric_positive_definite(matrix))
+        self.assertIs(matrix.entry(0, 1), matrix.entry(1, 0))
 
     def test_gershgorin_rejects_nonpositive_lower_bound(self):
-        matrix = [
-            [Interval.point(1), Interval(Fraction(0), Fraction(2))],
-            [Interval(Fraction(0), Fraction(2)), Interval.point(1)],
-        ]
+        matrix = SymmetricIntervalMatrix(
+            ((Interval.point(1), Interval(Fraction(0), Fraction(2))),
+             (Interval.point(1),))
+        )
         self.assertLessEqual(gershgorin_lower_bound_symmetric(matrix), 0)
         self.assertFalse(certify_symmetric_positive_definite(matrix))
+
+    def test_gershgorin_rejects_independent_interval_matrix(self):
+        diagonal = Interval.point(1)
+        off_diagonal = Interval(Fraction(-9, 10), Fraction(9, 10))
+        independent = [
+            [diagonal, off_diagonal],
+            [off_diagonal, diagonal],
+        ]
+        # The Cartesian interval box admits nonsymmetric selections too.
+        nonsymmetric_selection = (
+            (Fraction(1), Fraction(9, 10)),
+            (Fraction(-9, 10), Fraction(1)),
+        )
+        self.assertTrue(off_diagonal.contains(nonsymmetric_selection[0][1]))
+        self.assertTrue(off_diagonal.contains(nonsymmetric_selection[1][0]))
+        self.assertNotEqual(
+            nonsymmetric_selection[0][1], nonsymmetric_selection[1][0]
+        )
+        with self.assertRaises(TypeError):
+            gershgorin_lower_bound_symmetric(independent)
+
+        # Explicit conversion defines the intended shared-variable family.
+        symmetric = SymmetricIntervalMatrix.from_full_matrix(independent)
+        self.assertIs(symmetric.entry(0, 1), symmetric.entry(1, 0))
+
+    def test_symmetric_interval_matrix_rejects_mismatched_mirrored_bounds(self):
+        diagonal = Interval.point(1)
+        with self.assertRaises(ValueError):
+            SymmetricIntervalMatrix.from_full_matrix(
+                [
+                    [diagonal, Interval(Fraction(0), Fraction(1))],
+                    [Interval(Fraction(0), Fraction(1, 2)), diagonal],
+                ]
+            )
+
+    def test_symmetric_interval_matrix_rejects_malformed_upper_triangle(self):
+        diagonal = Interval.point(1)
+        with self.assertRaises(ValueError):
+            SymmetricIntervalMatrix(((diagonal,), (diagonal,)))
 
 
 class DeterministicPropertyTests(unittest.TestCase):
