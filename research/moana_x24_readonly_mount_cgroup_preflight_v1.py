@@ -132,7 +132,7 @@ def cgroup_snapshot(proc_cgroup: str, cgroup_root: str = "/sys/fs/cgroup") -> di
     effective_cpu_capacity = (
         min(float(cpuset_count), quota_capacity)
         if cpuset_count is not None and quota_capacity is not None
-        else float(cpuset_count) if cpuset_count is not None and cpu_fields[0] == "max"
+        else float(cpuset_count) if cpuset_count is not None and len(cpu_fields) == 2 and cpu_fields[0] == "max"
         else None
     )
     memory_max = parse_limit(mem_max_raw)
