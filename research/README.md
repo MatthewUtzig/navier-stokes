@@ -29,3 +29,9 @@
 ### 2026-12-06 independent Lean rebuild and axiom evidence
 
 - `ALPOGE_BUCKMASTER_LEAN_REBUILD_AXIOM_EVIDENCE_20261206.md` records a third-party report from the authors' PR #4: successful 10,987-job Lean build, six comparator checks, standard axioms only for 27 theorems, and no opaque declarations in `Breakdown.*`. This materially upgrades Lean-side evidence, but the reviewer explicitly excluded the numerical Appendix B certificate; the certificate/verifier and paper-to-Lean obligations remain open.
+
+
+### 2026-12-06 DSS solenoidal localization
+
+- `NS07_RADIAL_HOMOTOPY_SOLENOIDAL_CUTOFF_20261206_GPT62.md` gives an explicit radial Poincare-homotopy vector potential for a smooth divergence-free `1/r` DSS tail. It constructs a compactly supported solenoidal cutoff agreeing on `B_R`, with `||W_R-W||_{dot H^1}=O(R^-1/2)`, `||W_R||_2^2=O(R)`, and conditional local pressure/heat-tail bounds. This is an R1 localization lemma under pointwise profile-tail assumptions, not profile existence or blow-up.
+- Regression: `test_ns07_radial_homotopy_cutoff_20261206.py`; four tests passed in normal, `-O`, and `-OO` modes.

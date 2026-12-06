@@ -81,7 +81,7 @@
         821,
         823
       ],
-      "notes": "Parent task active. NS-07-S1 exterior-pressure sublemma merged in PR #812; NS-07-S2 fixed-physical-radius local-energy flux estimate merged in PR #821. NS-07-S3 derives conditional H-minus-one nonlinear-stress and viscous truncation residuals for the solenoidal cutoff. Remaining gaps include actual profile tail proof, C1 Bogovskii-corrector time dependence, nonlinear stability/transition matching, stable-manifold persistence, smooth finite-energy reconstruction, and finite-time breakdown."
+      "notes": "Parent task active. NS-07-S1 exterior-pressure sublemma merged in PR #812; NS-07-S2 fixed-physical-radius local-energy flux estimate merged in PR #821. NS-07-S3 derives conditional H-minus-one nonlinear-stress and viscous truncation residuals for the solenoidal cutoff. Remaining gaps include actual profile tail proof, C1 Bogovskii-corrector time dependence, nonlinear stability/transition matching, stable-manifold persistence, smooth finite-energy reconstruction, and finite-time breakdown. NS-07-S6 adds an explicit radial Poincare-homotopy vector-potential alternative to the annular Bogovskii cutoff, with the same O(R^-1/2) homogeneous-H1 error and O(R) kinetic-energy cost, exact inner agreement, and conditional pressure/heat tail bounds. Moving-cutoff time derivative and nonlinear stability remain open."
     },
     {
       "id": "NS-08",
@@ -431,6 +431,19 @@
       ],
       "evidence_level": "R1",
       "notes": "Independent four-region double-Riesz kernel audit. Under the NS-07-S4 profile hypotheses, derives |grad P| <= sqrt(3) r^-3 [144 G1 + (36/pi) M0 + 3079 G0 + 144 G0 log(r/(4r0))], with G0=2 A0 A1 and G1=2(A1^2+A0 A2), then propagates it to an explicit O(R^-3/2 log R) Bogovskii similarity residual. The exact-rational checker verifies region coefficients, rational majorants and scaling only; it does not prove the analytic kernel representation, profile hypotheses, or blow-up."
+    },
+    {
+      "id": "NS-07-S6",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Replace annular divergence correction with an explicit radial-homotopy solenoidal cutoff and audit its pressure/heat tails",
+      "status": "in_review",
+      "branch": "research/NS-07-S6-radial-homotopy-cutoff-20261206-gpt62",
+      "base_sha": "26957c95017ba0d79a70aa4225ef50af275f5c95",
+      "evidence_level": "R1",
+      "notes": "Derive A(y)=integral_0^1 t W(ty) cross y dt, prove curl A=W, explicit bounds |A|<=C0 and |grad A|<=(C0+C1)/(1+|y|), and construct W_R=curl(chi_R A). Obtain exact inner agreement, O(R^-1/2) homogeneous-H1 error, O(R) kinetic energy, O(R^-2)/O(R^-3) local pressure/gradient-pressure tails, and a Gaussian heat-tail estimate under the stated pointwise profile hypotheses. Four regression tests pass, including closed forms vs quadrature and a polynomial curl check. This is an alternative cutoff lemma only; profile tails, A_s/moving-cutoff residual, nonlinear stability and blow-up remain open. Published as PR #901; PR head d436d63203980e77d0de1844d186e8b7292d72fe. Four local regression tests passed. GitHub reports mergeable_state=clean and no checks are configured/reported; do not merge until independent review of the exact head.",
+      "pr": 901,
+      "submitted_head_sha": "fc712b19705a10b51ac150168821d8116d03aa6b"
     }
   ],
   "evidence_levels": [
