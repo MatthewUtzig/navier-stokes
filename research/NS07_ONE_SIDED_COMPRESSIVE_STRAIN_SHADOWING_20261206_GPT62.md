@@ -16,6 +16,7 @@ Write
 Y_p(s)=\|v(s)\|_2^2,\qquad
 D_p(s)=\|\nabla v(s)\|_2^2.
 \]
+For the displayed zero-initial-error shadowing bound below, assume \(v(0)=0\), equivalently \(Y_p(0)=0\). For nonzero initial error, the integrating-factor estimates retain the corresponding \(e^{A_p(S)}Y_p(0)\) contribution.
 The comparison field is divergence-free, so its strain
 \[
 S_p(s,y)=\frac{\nabla U_p(s,y)+\nabla U_p(s,y)^\top}{2}
@@ -105,6 +106,64 @@ so \(\|S\|_F^2\ge3b^2/2\). Equality holds exactly when the other two eigenvalues
 \]
 Thus, if the gradient bound in the S14 setup is understood in Frobenius norm, its coefficient can be sharpened by the sharp factor \(\sqrt{2/3}\). If a different matrix norm is used, (2) with the exact \(\Lambda_-\) remains the norm-independent statement; no factor improvement should be claimed without fixing that convention.
 
+### 3.1 Finite-\(q\) compressive-strain alternative
+
+The \(L^\infty\) coefficient is not necessary when the compressive strain is controlled in a finite \(L^q\) space. Let \(3/2<q<\infty\), set
+\[
+\theta=\frac{3}{2q}\in(0,1),\qquad r=\frac{2q}{q-1},
+\]
+and write \(\sigma_-(s,y)=(-\lambda_{\min}(S_p(s,y)))_+\). Since
+\[
+\frac1r=\frac{1-\theta}{2}+\frac{\theta}{6},
+\]
+Hölder, interpolation, and Sobolev give
+\[
+-\int v^\top S_pv
+\le \|\sigma_-(s)\|_q\|v\|_r^2
+\le C_S^{2\theta}\|\sigma_-(s)\|_qY_p^{1-\theta}D_p^\theta,
+\]
+where \(\|v\|_6\le C_S\|\nabla v\|_2\). Weighted Young, reserving \(\nu/4\) of the diffusion for this term, yields
+\[
+C_S^{2\theta}\|\sigma_-\|_qY_p^{1-\theta}D_p^\theta
+\le \frac{\nu}{4}D_p+
+C_q\nu^{-3/(2q-3)}
+\|\sigma_-\|_q^{2q/(2q-3)}Y_p,
+\]
+with
+\[
+C_q=(1-\theta)(4\theta)^{\theta/(1-\theta)}
+C_S^{2\theta/(1-\theta)}.
+\]
+Absorbing the \(F_{-1,p}\) pairing with a second \(\nu/4\) diffusion budget gives the alternative estimate
+\[
+\frac12Y_p'+\frac{\nu}{2}D_p
+\le \left(\frac14+\varepsilon+
+C_q\nu^{-3/(2q-3)}\|\sigma_-\|_q^{2q/(2q-3)}\right)Y_p
++\frac{1}{4\varepsilon}\|F_{2,p}\|_2^2
++\frac1\nu\|F_{-1,p}\|_{\dot H^{-1}}^2.
+\tag{4a}
+\]
+Equivalently, use
+\[
+a_{p,q}(s)=\frac12+2\varepsilon+
+2C_q\nu^{-3/(2q-3)}\|\sigma_-(s)\|_q^{2q/(2q-3)},
+\quad
+g_{p,q}(s)=\frac{1}{2\varepsilon}\|F_{2,p}\|_2^2+
+\frac2\nu\|F_{-1,p}\|_{\dot H^{-1}}^2
+\]
+in (2) and the subsequent Gronwall/physical-energy arguments.
+
+For \(q=2\), \(\theta=3/4\), \(r=4\), and the growth term is \(C_2\nu^{-3}\|\sigma_-\|_2^4Y_p\). The sharp trace-free estimate (3) implies
+\[
+\|\sigma_-\|_2\le\sqrt{\frac23}\|S_p\|_{L^2_F}
+\le\sqrt{\frac23}\|\nabla U_p\|_{L^2_F},
+\]
+so finite enstrophy of the comparison field suffices for this coefficient to be finite; no \(L^\infty\) strain assumption is needed. At the critical endpoint \(q=3/2\), interpolation has \(\theta=1\) and gives
+\[
+-\int v^\top S_pv\le C_S^2\|\sigma_-\|_{3/2}D_p.
+\]
+Thus \(C_S^2\|\sigma_-\|_{3/2}\le\nu/4\) is a sufficient critical smallness condition for direct absorption. The \(q=\infty\) endpoint is the original \(\Lambda_-\) estimate. These are alternative conditional estimates; no profile-specific \(L^q\) bound or critical smallness is asserted.
+
 ## 4. Time-dependent Gronwall estimate
 
 Let
@@ -152,18 +211,18 @@ and the S14 window is recovered with \(K_-\) in place of the full-gradient bound
 
 ## 5. Physical-energy reweighting
 
-The similarity \(L^2\) norm contains a universal scaling drift. With \(\tau=T-t=e^{-s}\), \(y=x/\sqrt{\tau}\), and physical perturbation
+The similarity \(L^2\) norm contains a universal scaling drift. With \(\tau=T-t=Te^{-s}\), \(y=x/\sqrt{\tau}\), \(t(S)=T(1-e^{-S})\), and physical perturbation
 \[
 w(t,x)=\tau^{-1/2}v\!\left(s,\frac{x}{\sqrt{\tau}}\right),
 \]
 the physical energy and dissipation satisfy the exact identities
 \[
-\|w(t)\|_{L^2_x}^2=e^{-s/2}Y_p(s),
+\|w(t)\|_{L^2_x}^2=T^{1/2}e^{-s/2}Y_p(s),
 \qquad
 \int_0^{t(S)}\|\nabla_x w(t)\|_{L^2_x}^2\,dt
-=\int_0^S e^{-s/2}D_p(s)\,ds.
+=T^{1/2}\int_0^S e^{-s/2}D_p(s)\,ds.
 \]
-Set \(Z_p(s)=e^{-s/2}Y_p(s)\). Subtracting the similarity drift from (2) gives
+Set \(Z_p(s)=e^{-s/2}Y_p(s)\), so the physical energy is \(T^{1/2}Z_p(s)\). Subtracting the similarity drift from (2) gives
 \[
 Z_p'(s)+\nu e^{-s/2}D_p(s)
 \le \widetilde a_p(s)Z_p(s)+e^{-s/2}g_p(s),
