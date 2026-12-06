@@ -465,11 +465,11 @@
         },
         {
           "id": "solenoidal_cutoff_nonlinear_residual_Hminus1",
-          "status": "R1_derived_PR_pending"
+          "status": "in_review_PR823"
         },
         {
           "id": "solenoidal_cutoff_viscous_residual_Hminus1",
-          "status": "R1_derived_PR_pending"
+          "status": "in_review_PR823"
         }
       ],
       "edges": [

@@ -78,7 +78,8 @@
       "related_prs": [
         791,
         812,
-        821
+        821,
+        823
       ],
       "notes": "Parent task active. NS-07-S1 exterior-pressure sublemma merged in PR #812; NS-07-S2 fixed-physical-radius local-energy flux estimate merged in PR #821. NS-07-S3 derives conditional H-minus-one nonlinear-stress and viscous truncation residuals for the solenoidal cutoff. Remaining gaps include actual profile tail proof, C1 Bogovskii-corrector time dependence, nonlinear stability/transition matching, stable-manifold persistence, smooth finite-energy reconstruction, and finite-time breakdown."
     },
@@ -345,14 +346,17 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Bound nonlinear and viscous residuals of the solenoidal DSS cutoff in H-minus-one",
-      "status": "in_progress",
+      "status": "in_review",
       "base_sha": "0e98afd3ed88e6d200653920d4b0ca721a6fa08e",
       "related_prs": [
         812,
-        821
+        821,
+        823
       ],
       "branch": "research/NS-07-S3-solenoidal-cutoff-nonlinear-Hminus1-20261206",
-      "notes": "R1 conditional estimate: if a divergence-free profile has uniform |W|<=A0/r and |grad W|<=A1/r^2 tails, a fixed Bogovskii correction on the unit annulus produces a solenoidal cutoff V_R with ||V_R tensor V_R-W tensor W||_2 and ||nu Delta(V_R-W)||_Hminus1 both O(R^-1/2). The projected nonlinear stress residual is therefore O(R^-1/2) in homogeneous H^-1. Exact-rational checker verifies scaling exponents only. Actual profile tails, C1 corrector time dependence, and nonlinear stability remain unproved."
+      "notes": "R1 conditional estimate: if a divergence-free profile has uniform |W|<=A0/r and |grad W|<=A1/r^2 tails, a fixed Bogovskii correction on the unit annulus produces a solenoidal cutoff V_R with ||V_R tensor V_R-W tensor W||_2 and ||nu Delta(V_R-W)||_Hminus1 both O(R^-1/2). The projected nonlinear stress residual is therefore O(R^-1/2) in homogeneous H^-1. Exact-rational checker verifies scaling exponents only. Actual profile tails, C1 corrector time dependence, and nonlinear stability remain unproved.",
+      "pr": 823,
+      "submitted_head_sha": "5f62c6cddd8b02e4312e0fbec1e52fc43cf7566a"
     }
   ],
   "evidence_levels": [
