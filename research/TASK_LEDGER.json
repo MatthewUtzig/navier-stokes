@@ -514,6 +514,16 @@
       "merge_sha": "840bb9d9ad919becd12f49e30727c52a23f40995",
       "submitted_head_sha": "1a50233e75276b88c9dc9d081f17321fea2bee98",
       "merged_at": "2026-12-06T08:29:18Z"
+    },
+    {
+      "id": "NS-07-S13",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Convert the fixed-support vanishing profile residual into physical energy-forcing norms",
+      "status": "in_review",
+      "branch": "research/NS-07-S13-physical-energy-forcing-residual-20261206",
+      "evidence_level": "R1",
+      "notes": "With T_p=(L/R_p)^2, tau=T_p-t, s=-log(tau/T_p), and physical forcing f=tau^-3/2 F(s,x/sqrt(tau)), the 3D scaling gives ||f_2||_{L1_t L2_x} <= sqrt(L)[2B/R_p + D(a_p+1/2)/R_p^2] for the generator component, and ||f_-1||_{L2_t homogeneous-H^-1_x} <= C_- sqrt(L)/R_p for stress/viscosity. Both vanish as R_p grows. This is the energy-class dual forcing norm, but no nonlinear shadowing, exact solution, or blow-up is established."
     }
   ],
   "evidence_levels": [
