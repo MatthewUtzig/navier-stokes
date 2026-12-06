@@ -79,7 +79,8 @@
         791,
         812,
         821,
-        823
+        823,
+        824
       ],
       "notes": "Parent task active. NS-07-S1 exterior-pressure sublemma merged PR #812; NS-07-S2 fixed-physical-radius local-energy flux merged PR #821; NS-07-S3 solenoidal cutoff nonlinear/viscous H^-1 residual merged PR #823. NS-07-S4 derives the Bogovskii correction time-residual decay from the similarity profile equation under uniform spatial tail and pressure-kernel hypotheses. Actual profile tails, nonlinear matching, stable-manifold persistence, smooth finite-energy reconstruction, and finite-time breakdown remain open."
     },
@@ -365,15 +366,18 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Derive the Bogovskii cutoff time-residual decay from the similarity profile equation",
-      "status": "in_progress",
+      "status": "in_review",
       "base_sha": "7ae7da645631ff9a86cde653dc61474c9a94863c",
       "related_prs": [
         812,
         821,
-        823
+        823,
+        824
       ],
       "branch": "research/NS-07-S4-profile-equation-Bogovskii-time-decay-20261206",
-      "notes": "R1 conditional derivation. For fixed physical cutoff R(s)=R_phys exp(s/2), the rescaled annular derivative satisfies partial_s Wtilde_R=R L W. Under uniform |W|=O(r^-1), |grad W|=O(r^-2), |grad^2 W|=O(r^-3), a Calderon-Zygmund kernel split gives |grad P|=O(r^-3 log r). Hence ||partial_s b_R||_H1=O(R^-2 log R) and ||L B_R||_2=O(R^-3/2 log R), which meets the prior sigma>1/2 threshold. Actual spatial tail and core regularity hypotheses remain unproved."
+      "notes": "R1 conditional derivation. For fixed physical cutoff R(s)=R_phys exp(s/2), the rescaled annular derivative satisfies partial_s Wtilde_R=R L W. Under uniform |W|=O(r^-1), |grad W|=O(r^-2), |grad^2 W|=O(r^-3), a Calderon-Zygmund kernel split gives |grad P|=O(r^-3 log r). Hence ||partial_s b_R||_H1=O(R^-2 log R) and ||L B_R||_2=O(R^-3/2 log R), which meets the prior sigma>1/2 threshold. Actual spatial tail and core regularity hypotheses remain unproved.",
+      "pr": 824,
+      "submitted_head_sha": "2ac24342ca5b0bcea445dbc8f4fdabebac8a9516"
     }
   ],
   "evidence_levels": [

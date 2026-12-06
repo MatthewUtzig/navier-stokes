@@ -453,7 +453,7 @@
         },
         {
           "id": "Bogovskii_corrector_time_derivative",
-          "status": "R1_derived_PR_pending"
+          "status": "in_review_PR824"
         },
         {
           "id": "transition_annulus_nonlinear_matching",
@@ -477,7 +477,7 @@
         },
         {
           "id": "pressure_gradient_tail_kernel_log_bound",
-          "status": "R1_derived_PR_pending"
+          "status": "in_review_PR824"
         }
       ],
       "edges": [
