@@ -1,4 +1,4 @@
-# Tail-subtracted similarity norm: a conditional route around the polynomial-weight tradeoff
+# Tail-subtracted similarity norm: optional residual decomposition for positive-trace DSS profiles
 
 **Task:** NS-07-S5 (tail subtraction / modulation-adapted stability)  
 **Date:** 2026-12-06  
