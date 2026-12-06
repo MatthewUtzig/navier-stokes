@@ -40,7 +40,12 @@ TASK = {
     "deterministic_seed": 12345,
     "proof_obligations": ["exact coefficient identity"],
     "result_schema_version": "moana-result-v1",
-    "transport": {"public_egress": False},
+    "transport": {
+        "public_egress": False,
+        "path_kind": "same_vpc",
+        "transfer_cost_path_verified": True,
+        "route_evidence_sha256": SHA_A,
+    },
 }
 
 POLICY = {
@@ -88,6 +93,53 @@ class MoanaContractTests(unittest.TestCase):
         errors = validate_task_manifest(task, POLICY)
         self.assertIn("budget_exceeds_policy:cpu_slots", errors)
         self.assertIn("budget_exceeds_policy:wall_seconds", errors)
+
+    def test_task_requires_explicit_private_transport_evidence(self):
+        task = dict(TASK)
+        del task["transport"]
+        self.assertIn("missing:transport", validate_task_manifest(task, POLICY))
+
+        task = dict(TASK)
+        task["transport"] = {"public_egress": False}
+        errors = validate_task_manifest(task, POLICY)
+        self.assertIn("transport_path_not_verified_same_vpc", errors)
+        self.assertIn("transport_cost_path_not_verified", errors)
+        self.assertIn("transport_route_evidence_missing_or_invalid", errors)
+
+    def test_task_rejects_cross_vpc_or_public_transport(self):
+        for transport, expected in (
+            (
+                {
+                    "public_egress": True,
+                    "path_kind": "same_vpc",
+                    "transfer_cost_path_verified": True,
+                    "route_evidence_sha256": SHA_A,
+                },
+                "public_egress_forbidden",
+            ),
+            (
+                {
+                    "public_egress": False,
+                    "path_kind": "vpc_peering",
+                    "transfer_cost_path_verified": True,
+                    "route_evidence_sha256": SHA_A,
+                },
+                "transport_path_not_verified_same_vpc",
+            ),
+            (
+                {
+                    "public_egress": False,
+                    "path_kind": "same_vpc",
+                    "transfer_cost_path_verified": False,
+                    "route_evidence_sha256": SHA_A,
+                },
+                "transport_cost_path_not_verified",
+            ),
+        ):
+            with self.subTest(transport=transport):
+                task = dict(TASK)
+                task["transport"] = transport
+                self.assertIn(expected, validate_task_manifest(task, POLICY))
 
     def test_task_rejects_secret_fields(self):
         task = dict(TASK)
