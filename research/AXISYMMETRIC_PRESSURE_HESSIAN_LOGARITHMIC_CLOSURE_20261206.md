@@ -37,7 +37,14 @@ For the Navier--Stokes pressure source \(S=\operatorname{tr}((\nabla u)^2)\),
 \[
 |S(x)|\le |\nabla u(x)|_F^2,
 \]
-so finite enstrophy \(\nabla u\in L^2\) implies \(S\in L^1\) and hence (F) at almost every time for an energy-class solution. The bound is quantitative but not uniformly bounded in time without a corresponding uniform or time-integrable enstrophy estimate. For sources not known to be in \(L^1\), retain the explicit far-field hypothesis above.
+so finite enstrophy \(\nabla u\in L^2\) implies \(S\in L^1\) and hence (F) at almost every time for an energy-class solution. The bound is quantitative but not uniformly bounded in time without a corresponding uniform or time-integrable enstrophy estimate. For an unforced Leray--Hopf solution, the energy inequality supplies precisely the latter:
+\[
+\int_0^T F_R(x(t),t)\,dt
+\le C_0R^{-3}\int_0^T\|\nabla u(t)\|_2^2\,dt
+\le \frac{C_0R^{-3}}{2\nu}\|u_0\|_2^2,
+\tag{F-time}
+\]
+for every measurable path \(x(t)\), since the pointwise envelope is uniform in the center. Thus the exterior pressure-kernel debt is time-integrable along any candidate material trajectory, even though it need not be pointwise uniformly bounded near a singular time. This does not control the local logarithmic terms \(M(t)\) and \(H(t)\), nor does it make the pressure contribution sign-definite. For sources not known to be in \(L^1\), retain the explicit far-field hypothesis above.
 
 For \(0<\rho\le R\), cancellation and a near/far split give
 \[

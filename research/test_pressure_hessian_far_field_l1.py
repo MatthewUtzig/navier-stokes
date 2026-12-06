@@ -14,6 +14,12 @@ def far_field_envelope(c0, radius, l1_mass):
     return c0 * l1_mass / radius**3
 
 
+def energy_budget_far_field_envelope(c0, radius, viscosity, initial_energy):
+    if radius <= 0 or viscosity <= 0 or c0 < 0 or initial_energy < 0:
+        raise ValueError("expected c0 >= 0, radius > 0, viscosity > 0, energy >= 0")
+    return c0 * initial_energy / (2 * viscosity * radius**3)
+
+
 class TestPressureHessianFarFieldL1(unittest.TestCase):
     def test_kernel_is_uniformly_bounded_outside_radius(self):
         c0 = F(7, 3)
@@ -38,6 +44,26 @@ class TestPressureHessianFarFieldL1(unittest.TestCase):
             integral_bound,
             far_field_envelope(c0, radius, total_variation),
         )
+
+    def test_energy_inequality_makes_far_field_debt_time_integrable(self):
+        c0, radius, viscosity, energy0 = F(3, 2), F(2, 3), F(1, 5), F(7, 4)
+        bound = energy_budget_far_field_envelope(c0, radius, viscosity, energy0)
+        # Any nonnegative enstrophy-time samples with total mass below E0/(2 nu)
+        # are dominated by the path-uniform far-field envelope.
+        samples = (F(1, 10), F(1, 8), F(1, 6), F(1, 12))
+        total_dissipation = sum(samples)
+        energy_budget = energy0 / (2 * viscosity)
+        self.assertLessEqual(total_dissipation, energy_budget)
+        path_debt = c0 * total_dissipation / radius**3
+        # The analytic kernel envelope is uniform in x(t), so the same
+        # estimate applies to every translated material path.
+        self.assertLessEqual(path_debt, bound)
+
+    def test_invalid_energy_budget_inputs_are_rejected(self):
+        with self.assertRaises(ValueError):
+            energy_budget_far_field_envelope(F(1), F(0), F(1), F(1))
+        with self.assertRaises(ValueError):
+            energy_budget_far_field_envelope(F(1), F(1), F(0), F(1))
 
     def test_pressure_source_is_l1_when_gradient_is_l2(self):
         # |tr(A^2)| <= ||A||_F^2 follows from Cauchy-Schwarz on
