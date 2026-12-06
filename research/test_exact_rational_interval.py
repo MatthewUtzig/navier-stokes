@@ -236,4 +236,65 @@ class IntervalMatrixDeterminantTests(unittest.TestCase):
         determinant = interval_matrix_determinant([])
         self.assertEqual((determinant.lo, determinant.hi), (Fraction(1), Fraction(1)))
 
+
+
+class IntervalMatrixRandomizedTests(unittest.TestCase):
+    @staticmethod
+    def exact_determinant(matrix):
+        a = [[Fraction(value) for value in row] for row in matrix]
+        n = len(a)
+        sign = 1
+        determinant = Fraction(1)
+        for column in range(n):
+            pivot = next((row for row in range(column, n) if a[row][column] != 0), None)
+            if pivot is None:
+                return Fraction(0)
+            if pivot != column:
+                a[column], a[pivot] = a[pivot], a[column]
+                sign = -sign
+            pivot_value = a[column][column]
+            determinant *= pivot_value
+            for row in range(column + 1, n):
+                factor = a[row][column] / pivot_value
+                for j in range(column + 1, n):
+                    a[row][j] -= factor * a[column][j]
+                a[row][column] = 0
+        return sign * determinant
+
+    def test_random_exact_3x3_determinants_are_enclosed(self):
+        import random
+        from exact_rational_interval import interval_matrix_determinant
+
+        rng = random.Random(20261206)
+        for _ in range(200):
+            matrix = [[rng.randint(-4, 4) for _ in range(3)] for _ in range(3)]
+            enclosure = interval_matrix_determinant(matrix)
+            exact = self.exact_determinant(matrix)
+            self.assertLessEqual(enclosure.lo, exact)
+            self.assertGreaterEqual(enclosure.hi, exact)
+
+    def test_random_interval_matrices_enclose_sample_determinants(self):
+        import random
+        from exact_rational_interval import RationalInterval, interval_matrix_determinant
+
+        rng = random.Random(6122026)
+        for _ in range(50):
+            endpoints = []
+            for _row in range(3):
+                row = []
+                for _column in range(3):
+                    lo = rng.randint(-3, 3)
+                    hi = rng.randint(lo, 4)
+                    row.append(RationalInterval(lo, hi))
+                endpoints.append(row)
+            enclosure = interval_matrix_determinant(endpoints)
+            for _sample in range(4):
+                sample = [
+                    [rng.randint(int(value.lo), int(value.hi)) for value in row]
+                    for row in endpoints
+                ]
+                exact = self.exact_determinant(sample)
+                self.assertLessEqual(enclosure.lo, exact)
+                self.assertGreaterEqual(enclosure.hi, exact)
+
 [executed on device: ip-10-74-16-24 (cd32ab68-cc3e-46e0-be05-44547a6bd80d)]
