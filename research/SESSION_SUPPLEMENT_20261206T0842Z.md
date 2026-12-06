@@ -78,3 +78,10 @@ The X24-152 low-impact observer (PID 4174911) reached 55 minutes with 12 of 13 p
 ## 09:26 UTC one-hour boundary
 
 The planned 60-minute observation window (started 08:26:09 UTC) has elapsed. The last visible process check was at 59 minutes with 13 planned samples in the log. A final completion-marker/exit-status confirmation was attempted, but the remote result was not available in this session. Accordingly, the observer is recorded as having reached its one-hour boundary, but its successful monitor_completed marker is not certified here. No worker dispatch was enabled.
+
+
+## 09:10 UTC — endpoint Lorentz–Schatten monodromy improvement
+
+- A new conditional functional-analytic estimate upgrades the fixed-p Schatten result from PR #885. The local restriction map satisfies \(s_n(J_R)\le C_J R n^{-1/3}\), hence lies in weak \(\mathfrak S_{3,\infty}\). The singular-value product inequality gives \(\mathfrak S_2\cdot\mathfrak S_{3,\infty}\subset\mathfrak S_{6/5,2}\); the truncated monodromy correction has an \(N^{-5/6}\) singular-value tail. Balancing the inherited \(R^{-1}\) and \(\varepsilon^{1/2}\) cutoff errors with \(R=N^{5/24}\), \(\varepsilon=N^{-5/12}\) yields a conditional rank-\(N\) error \(O(N^{-5/24})\).
+- Full derivation: `DSS_MONODROMY_WEAK_SCHATTEN_ENDPOINT_20261206_GPT62.md`. Regression: `check_dss_monodromy_weak_schatten_endpoint_20261206.py`; exact-rational checks pass in normal, `-O`, and `-OO` modes.
+- Scope remains conditional on the DSS profile bounds, Oseen Hilbert–Schmidt estimate, bounded linearized evolution, and inherited smooth-coefficient cutoff estimates. It does not construct the profile, validate the external interval certificate, prove a Floquet instability, or establish blow-up.
