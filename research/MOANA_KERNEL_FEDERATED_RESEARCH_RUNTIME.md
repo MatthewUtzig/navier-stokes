@@ -28,6 +28,8 @@ A task manifest is immutable and identifies:
 
 The validator in `moana_contracts.py` rejects malformed manifests, public URLs, secret-like fields, invalid digests, and resource budgets exceeding policy.
 
+The task manifest must also carry an explicit `transport` object. It is accepted only when `public_egress` is exactly false, `path_kind` is exactly `same_vpc`, `transfer_cost_path_verified` is exactly true, and `route_evidence_sha256` is a valid SHA-256 digest. Missing transport metadata is an error, not an implicit declaration of a private route. This task-level check is a consistency gate only: the digest and booleans must still be populated by the trusted control plane after independent route and cost verification. Cross-VPC paths are rejected by this task schema; a future cross-VPC schema would require a separately reviewed, explicit policy and cost attestation.
+
 ## Result and evidence contract
 
 A result records task and worker identities, kernel and input digests, output digests and locations, exit status, elapsed and CPU time, peak RSS, tests, and proof status.
