@@ -197,6 +197,17 @@
       "base_sha": "3e3e2d6c1bfb7b3e89e5d9c6e49f5e1dcb64c0c2",
       "parent_task": "NS-21",
       "notes": "Adds exact Frobenius pressure-kernel contraction, retains the R^(5/2) volume scaling, and proves a weak-L^(3/2) stress receipt implies the time-integrated weighted tail. For the exact rank-one difference F=U tensor U-W tensor W, the spectral kernel norm yields a sharper weak-L^3 velocity receipt with far-pressure flux coefficient 16/sqrt(3) (4 pi/3)^(1/3) < 16. The actual profile/trajectory weak-L^(3/2) or weak-L^3 receipts remain unproved; this does not establish profile existence or blow-up."
+    },
+    {
+      "id": "NS-25",
+      "priority": "P1",
+      "title": "Sharpen the DSS peak-enstrophy supremum bound via periodic total variation",
+      "status": "in_progress_review",
+      "branch": "research/NS-25-periodic-enstrophy-variation-20261205-gpt62",
+      "base_sha": "85a045ea62636b95a8a523124b95e4629bfaf426",
+      "parent_task": "NS-04",
+      "notes": "PR 775 adds the sharp periodic half-total-variation supremum bound and the improved Sobolev enstrophy-ODE closure. Five exact-rational scalar/algebraic regression tests pass. Conditional necessary profile estimate only; no DSS profile existence or blow-up proof.",
+      "pr": 775
     }
   ],
   "evidence_levels": [
