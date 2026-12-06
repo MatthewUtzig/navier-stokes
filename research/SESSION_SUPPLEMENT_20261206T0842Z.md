@@ -1,0 +1,37 @@
+# Master-prompt child-branch supplement — 2026-12-06 08:42 UTC
+
+This supplement extends SESSION_HANDOFF_20261206T0833Z.md with the additional findings and merged changes completed afterward.
+
+## Additional merged changes
+
+- PR #957, merged as f04d54bd85fc39851cc508d25fa6a2d7cb936c75: exact audit of Alpöge–Buckmaster Theorem 1.1. The whole-space solution has strong gradient tracking
+  [
+  |\nabla(u-u_T^*)\|_2\le C(T-t)^{\kappa-1/4},
+  ]
+  while the profile gradient norm has uniform positive lower and finite upper bounds. The triangle inequality recovers the two-sided ((T-t)^{-1/4}) blow-up rate. The torus local H1 estimate on (B_{1/16}) similarly yields a lower bound on a shrinking physical ball.
+- PR #959, merged as afc25537f60cb49682fd82f86509a38d91c5c8ac: Moana read-only VPC/subnet and peer-route observation. It records VPC relation and route class but does not claim a signed route attestation.
+- PR #960, merged as 2d918f857a65bf55f6f18399d5ce13ff59dc465a: VPC separation audit and transfer gate.
+
+## Network topology discovered
+
+The three connected X24 nodes X24-24, X24-123 and X24-152 report the same VPC and subnet:
+- VPC: vpc-0cab561576fe835b1
+- Subnet: subnet-059654462e844468c
+- CIDR: 10.74.16.0/24
+
+X48 reports a different VPC and subnet:
+- VPC: vpc-0b7cc71d868be429b
+- Subnet: subnet-06edde6670e679177
+- CIDR: 10.75.48.64/26
+
+X24-to-X48 guest routes resolve via the X24 gateway 10.74.16.1; X48-to-X24 routes resolve via 10.75.48.65. These guest routes do not reveal the AWS route-table target, so they cannot distinguish peering/TGW from NAT or another route. No cross-VPC payload was transferred. Do not transfer research artifacts until route-table target and private-route properties are independently verified and signed.
+
+## Current Moana state
+
+The preflight and route-observation utilities are in this branch. Admission remains fail-closed because worker boot identity, signed lease/reservation, cgroup CPU quota/cpuset telemetry and private route attestation are missing. X24-152 has a full /home mount despite free root/tmp space. X24-24 had severe I/O PSI. X24-123's earlier disk snapshot was essentially full. No compute dispatch was enabled.
+
+The 60-minute low-impact observer on X24-152 (PID 4174911) began at 08:26:09 UTC and remains in progress. At this supplement, 4 samples were present; the hour is not complete. It writes only to /tmp and performs no dispatch, build, transfer or Git write.
+
+## Integrity
+
+The fixed-cell DSS exclusion remains restricted to spatially periodic profiles. It does not apply to the whole-space decaying profile in Theorem 1.1. The certificate and external interval verifier remain unavailable in the authors' public repository; no certificate reproduction or independent proof verification is claimed.
