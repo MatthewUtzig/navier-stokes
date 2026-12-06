@@ -5,6 +5,7 @@ from fractions import Fraction as F
 
 from residual_betchov_interval_gate import (
     appendix_b_profile_bounds,
+    appendix_b_required_Ca_squared_lower,
     atan_bounds,
     certificate_residual_upper,
     evaluate_appendix_b_gate,
@@ -110,6 +111,29 @@ class RationalIntervalGateTests(unittest.TestCase):
         self.assertLess(enstrophy[0], enstrophy[1])
         self.assertLessEqual(peak[0] ** 2, enstrophy[0])
         self.assertGreaterEqual(peak[1] ** 2, enstrophy[1])
+
+    def test_appendix_b_scalar_threshold_is_exact_and_conservative(self):
+        required = appendix_b_required_Ca_squared_lower(
+            nu_lower=F(1),
+            delta=F(1, 10),
+            b_star=F(1),
+            beta_norm=F(1, 10),
+            epsilon=F(1),
+            w_star=F(1),
+        )
+        self.assertIsNotNone(required)
+        self.assertGreater(required, F(100))
+
+    def test_appendix_b_scalar_threshold_declines_outside_floor_regime(self):
+        required = appendix_b_required_Ca_squared_lower(
+            nu_lower=F(1),
+            delta=F(2),
+            b_star=F(1),
+            beta_norm=F(0),
+            epsilon=F(1),
+            w_star=F(1),
+        )
+        self.assertIsNone(required)
 
     def test_appendix_b_gate_can_reject_inconsistent_scalar_bounds(self):
         result = evaluate_appendix_b_gate(
