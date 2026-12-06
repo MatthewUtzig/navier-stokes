@@ -30,3 +30,12 @@ Navier-Stokes singularity theorem.
 ## Tests
 
 Run `python3 -B -m unittest discover -v` from this directory.
+
+## Rational twist-frequency enclosures
+
+`interval_constants.py` uses Machin's identity and alternating-series bounds
+to enclose pi with exact `Fraction` endpoints. It propagates these enclosures
+through the DSS twist frequency `(2*pi*j - ell*alpha)/period`, provided the
+caller supplies certified rational intervals for `alpha` and a strictly
+positive period. The output endpoints are exact rationals; this does not
+certify the provenance or validity of the supplied parameter intervals.
