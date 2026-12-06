@@ -1,0 +1,212 @@
+# NS-09: Pressure-blind sign reversal for the lifted swirl-mass clock
+
+**Date:** 2026-12-06
+**Classification:** R2 — explicit smooth finite-energy construction, analytic identity, and exact-coefficient regression.
+**Scope:** An obstruction to instantaneous pressure-only or energy-only sign closure. This is not a blow-up result.
+
+## 1. The obstruction theorem
+
+Let \(u=(u_r,u_\theta,u_z)\) be a smooth axisymmetric incompressible velocity on \(\mathbb R^3\), let
+\[
+q(r,z)=\frac{u_\theta(r,z)}r,
+\]
+and let \(U=(u_r y/r,u_z)\) be its standard lift to
+\(\mathbb R^5=\mathbb R^4_y\times\mathbb R_z\), where \(r=|y|\).
+
+There are two smooth, rapidly decaying, finite-energy, divergence-free axisymmetric initial velocities \(u^+\) and \(u^-\) such that:
+
+1. \(q^+=q^-=e^{-r^2-z^2}\);
+2. their kinetic-energy and enstrophy densities agree pointwise;
+3. their decaying pressure fields agree;
+4. the initial derivatives of \(M_2(t)=\int_{\mathbb R^5}q(t,Y)^2\,dY\) have strictly opposite signs:
+\[
+(M_2^+)'(0)<0<(M_2^-)'(0).
+\]
+
+Thus the instantaneous sign of the lifted swirl \(L^2\)-mass derivative is not determined by the pressure field, the swirl profile, or the usual kinetic-energy/enstrophy data. Any successful Q2 pressure/strain closure must retain signed meridional information or a time-dependent dynamical correlation; a pressure-only or energy-only sign rule is insufficient.
+
+## 2. Lifted transport identity
+
+The axisymmetric swirl equation for \(q=u_\theta/r\) is
+\[
+\partial_tq+u_r\partial_rq+u_z\partial_zq
++2\frac{u_r}{r}q
+=\nu\left(\partial_{rr}q+\frac3r\partial_rq+\partial_{zz}q\right).
+\]
+Three-dimensional incompressibility gives
+\[
+\partial_ru_r+\frac{u_r}{r}+\partial_zu_z=0,
+\qquad
+\operatorname{div}_5U
+=\partial_ru_r+\frac{3u_r}{r}+\partial_zu_z
+=2\frac{u_r}{r}.
+\]
+Consequently
+\[
+\partial_tq+\operatorname{div}_5(Uq)=\nu\Delta_5q.
+\]
+For smooth decaying data, multiplication by \(2q\) and integration yields
+\[
+\boxed{\quad
+M_2'(t)+\int_{\mathbb R^5}(\operatorname{div}_5U)q^2\,dY
++2\nu\int_{\mathbb R^5}|\nabla_5q|^2\,dY=0.
+\quad} \tag{1}
+\]
+The middle term is the signed meridional-dilation contribution whose sign is at issue.
+
+## 3. Explicit smooth finite-energy pair
+
+Put
+\[
+a(s)=e^{-s},\qquad G(z)=e^{-z^2},\qquad
+g(z)=G(z)^2=e^{-2z^2},
+\qquad q(r,z)=a(r^2)G(z).
+\]
+Fix \(\nu>0\), set \(\lambda=9\nu\), and define the two meridional streamfunctions
+\[
+\psi_\varepsilon(r,z)=\varepsilon\lambda r^2a(r^2)g'(z),
+\qquad \varepsilon\in\{+1,-1\}.
+\]
+With the standard axisymmetric streamfunction convention
+\[
+u_r^\varepsilon=-r^{-1}\partial_z\psi_\varepsilon,
+\qquad
+u_z^\varepsilon=r^{-1}\partial_r\psi_\varepsilon,
+\]
+this gives
+\[
+u_r^\varepsilon=-\varepsilon\lambda r a(r^2)g''(z),
+\qquad
+u_z^\varepsilon=
+\varepsilon\lambda\big(2a(r^2)+2r^2a'(r^2)\big)g'(z).
+\]
+Set \(u_\theta^\varepsilon=rq\). In Cartesian coordinates,
+\[
+u_r^\varepsilon e_r
+=-\varepsilon\lambda e^{-(x^2+y^2)}g''(z)(x,y,0),
+\qquad
+u_\theta^\varepsilon e_\theta
+=q(-y,x,0),
+\]
+so the axis extension is smooth. Every component is a polynomial times a Gaussian; hence \(u^\varepsilon\in C^\infty\cap H^1(\mathbb R^3)\) and has finite energy. The streamfunction representation gives
+\[
+\partial_ru_r^\varepsilon+\frac{u_r^\varepsilon}{r}
++\partial_zu_z^\varepsilon=0.
+\]
+Moreover \(u_r^-=-u_r^+\), \(u_z^-=-u_z^+\), and \(u_\theta^-=u_\theta^+\), so \(q\) and \(|u|^2\) agree pointwise. The axisymmetric vorticity components are
+\[
+\omega_r=-\partial_zu_\theta,\qquad
+\omega_\theta=\partial_zu_r-\partial_ru_z,\qquad
+\omega_z=\frac1r\partial_r(ru_\theta).
+\]
+Under meridional reversal, \(\omega_r,\omega_z\) are unchanged and \(\omega_\theta\) changes sign; hence \(|\omega|^2\), the enstrophy density, also agrees pointwise. The cylindrical gradient matrix has the same componentwise squares, so \(|\nabla u|^2\) agrees as well.
+
+## 4. The pressure is identical
+
+For an incompressible velocity the pressure satisfies
+\[
+-\Delta p=\partial_i u_j\,\partial_j u_i
+=\operatorname{tr}\big((\nabla u)^2\big).
+\]
+In the orthonormal cylindrical frame, the axisymmetric gradient matrix (rows are vector components, columns are derivative directions) is
+\[
+A=
+\begin{pmatrix}
+\partial_ru_r&-u_\theta/r&\partial_zu_r\\
+\partial_ru_\theta&u_r/r&\partial_zu_\theta\\
+\partial_ru_z&0&\partial_zu_z
+\end{pmatrix}.
+\]
+Under the meridional reversal
+\((u_r,u_z)\mapsto(-u_r,-u_z)\), the diagonal entries and the
+\((r,z),(z,r)\) entries change sign. The swirl entries
+\(A_{r\theta},A_{\theta r},A_{\theta z}\) are unchanged and
+\(A_{z\theta}=0\). Since
+\[
+\operatorname{tr}(A^2)
+=\sum_i A_{ii}^2+2\sum_{i<j}A_{ij}A_{ji},
+\]
+every term is invariant. Therefore the pressure Poisson source is
+pointwise identical for \(u^+\) and \(u^-\). With the same decaying
+normalization at infinity, their pressure fields (and pressure gradients)
+are identical.
+
+This is stronger than equality of a pressure norm: the full instantaneous
+pressure field and the swirl profile coincide, while the meridional
+dilation changes sign.
+
+## 5. Exact evaluation of the two dilation clocks
+
+Let \(dY\) be Lebesgue measure on \(\mathbb R^5\); in cylindrical
+coordinates \(dY=2\pi^2r^3\,dr\,dz\). From
+\(\operatorname{div}_5U^\varepsilon=2u_r^\varepsilon/r\),
+\[
+D_\varepsilon:=
+\int_{\mathbb R^5}(\operatorname{div}_5U^\varepsilon)q^2\,dY
+=-4\pi^2\varepsilon\lambda
+\left(\int_0^\infty r^3e^{-3r^2}\,dr\right)
+\left(\int_{\mathbb R}g''(z)g(z)\,dz\right).
+\]
+The Gaussian moments are exact:
+\[
+\int_0^\infty r^3e^{-3r^2}\,dr=\frac1{18},
+\qquad
+\int_{\mathbb R}g''g\,dz
+=-\int_{\mathbb R}(g')^2\,dz=-\sqrt\pi.
+\]
+(The last equality follows from \(g'=-4ze^{-2z^2}\) and
+\(\int_{\mathbb R}z^2e^{-4z^2}\,dz=\sqrt\pi/16\).)
+It follows that
+\[
+\boxed{D_\varepsilon
+=\varepsilon\frac{2\lambda}{9}\pi^{5/2}
+=\varepsilon\,2\nu\pi^{5/2}.} \tag{2}
+\]
+
+The diffusion integral is also explicit. Since
+\(|\nabla_5q|^2=4(r^2+z^2)e^{-2(r^2+z^2)}\),
+\[
+\boxed{\int_{\mathbb R^5}|\nabla_5q|^2\,dY
+=\frac{5}{4\sqrt2}\pi^{5/2}.} \tag{3}
+\]
+Substituting (2)–(3) into (1) at \(t=0\) gives
+\[
+(M_2^+)'(0)
+=-\nu\pi^{5/2}\left(2+\frac5{2\sqrt2}\right)<0,
+\]
+whereas
+\[
+(M_2^-)'(0)
+=\nu\pi^{5/2}\left(2-\frac5{2\sqrt2}\right)>0.
+\]
+The second inequality is exact: \(2>5/(2\sqrt2)\) is equivalent to
+\(4\sqrt2>5\), whose square is \(32>25\).
+
+## 6. Consequence for the proof program
+
+No estimate whose inputs are only the instantaneous pair \((p,q)\) and
+the kinetic-energy/enstrophy data can determine the sign of the
+\(q^2\)-dilation contribution in (1). In particular, a pressure-dual
+argument cannot close the Q2 clock by assigning a universal favorable
+sign to this term from pressure and scalar energy data alone.
+
+A viable closure must add information that distinguishes the two
+meridional orientations—for example, a signed strain observable tied to
+the velocity, a time-integrated pressure/transport correlation, or a
+trajectory-level persistence estimate. The obstruction does not rule out
+such a dynamical estimate.
+
+## 7. Limitations and next obligation
+
+- The pair consists of admissible initial data, not two constructed
+  finite-time singular solutions.
+- The result is instantaneous; it does not assert that either sign
+  persists under Navier–Stokes evolution.
+- It does not invalidate pressure estimates that explicitly retain
+  meridional velocity/strain information.
+- It does not prove blow-up or regularity.
+
+**Next missing implication:** derive a trajectory-level estimate that
+controls the signed meridional-dilation contribution over a nontrivial
+time interval using information not invariant under
+\((u_r,u_z)\mapsto(-u_r,-u_z)\).

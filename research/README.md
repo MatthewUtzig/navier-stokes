@@ -778,3 +778,9 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - `check_dss_c19_resonant_forcing_split_20261206.py` checks the resonance lattice and the two-channel mode-energy inequality using exact integer and rational arithmetic.
 
 - [Weighted-L2 DSS zero-phase cutoff audit](DSS_PROFILE_WEIGHTED_L2_CUTOFF_AUDIT_20261206.md) — NS-04-S4: supplies explicit vanishing cutoff errors for the weighted velocity-energy uniqueness argument in merged PR #786 under the stated r^-1 velocity and r^-2 gradient envelopes. It removes the need for global second-derivative/time-derivative decay in that cutoff passage, conditional on canonical Riesz pressure; it does not prove the pressure normalization or construct a profile.
+
+
+## Q2 pressure/strain sign obstruction — 2026-12-06
+
+- [Pressure-blind sign reversal for the lifted swirl-mass clock](NS09_PRESSURE_BLIND_STRAIN_SIGN_REVERSAL_20261206.md) constructs two smooth finite-energy axisymmetric initial data with identical swirl \(q\), identical decaying pressure, and identical pointwise energy/enstrophy densities, but opposite initial derivatives of the lifted \(q\)-mass. This rules out instantaneous pressure-only or energy-only sign closure; it does not rule out trajectory-level signed meridional control or prove blow-up.
+- Exact companion: [check_ns09_pressure_blind_sign_reversal.py](check_ns09_pressure_blind_sign_reversal.py). Run: python3 -B -W error research/check_ns09_pressure_blind_sign_reversal.py.

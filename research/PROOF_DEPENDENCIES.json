@@ -510,6 +510,42 @@
           "transition_annulus_nonlinear_matching"
         ]
       ]
+    },
+    {
+      "id": "Q2-pressure-strain",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "lifted_q2_mass_identity",
+          "status": "derived_R1"
+        },
+        {
+          "id": "pressure_blind_sign_reversal_obstruction",
+          "status": "derived_R2"
+        },
+        {
+          "id": "trajectory_level_signed_meridional_control",
+          "status": "unproved"
+        },
+        {
+          "id": "actual_PDE_blowup",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "lifted_q2_mass_identity",
+          "pressure_blind_sign_reversal_obstruction"
+        ],
+        [
+          "pressure_blind_sign_reversal_obstruction",
+          "trajectory_level_signed_meridional_control"
+        ],
+        [
+          "trajectory_level_signed_meridional_control",
+          "actual_PDE_blowup"
+        ]
+      ]
     }
   ],
   "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."
