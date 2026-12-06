@@ -100,7 +100,18 @@
       "id": "NS-09",
       "priority": "P1",
       "title": "Close Q2 pressure and strain feedback on an actual PDE trajectory",
-      "status": "unclaimed"
+      "status": "in_progress",
+      "notes": "PR #839 merged the R1 energy-class H-minus-one Duhamel bound for the projected centrifugal source. NS-09-S1 establishes fixed-energy sharpness of its radial Hardy factor. Same-trajectory signed pressure/strain feedback, Gamma-equation time integrability, and a continuation consequence remain open."
+    },
+    {
+      "id": "NS-09-S1",
+      "parent": "NS-09",
+      "priority": "P1",
+      "title": "Prove fixed-energy sharpness of the centrifugal radial Hardy operator on smooth compactly supported swirl data",
+      "status": "in_progress",
+      "branch": "research/NS-09-S1-unit-energy-radial-hardy-20261206",
+      "base_sha": "658c7ed9f0a1ae6e146d204be5336e0d36e022ad",
+      "notes": "R1 analytic construction: smooth compactly supported divergence-free pure-swirl fields with exactly prescribed kinetic energy realize the p/2 radial Hardy constant (equivalently p in swirl form). The axial cutoff repairs the earlier scratch construction's noncompact z-baseline. No uniform H1 bound, time-dependent solution, Gamma time-integrability, or blow-up result is established."
     },
     {
       "id": "NS-10",

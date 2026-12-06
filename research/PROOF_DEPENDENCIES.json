@@ -510,6 +510,66 @@
           "transition_annulus_nonlinear_matching"
         ]
       ]
+    },
+    {
+      "id": "Q2-centrifugal-Hardy",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "radial_Hardy_primitive_operator_bound",
+          "status": "sharp_R1_PR839"
+        },
+        {
+          "id": "smooth_compact_swirl_near_extremizers",
+          "status": "fixed_energy_R1_NS-09-S1"
+        },
+        {
+          "id": "no_energy_only_Hardy_constant_improvement",
+          "status": "derived_R1_NS-09-S1"
+        },
+        {
+          "id": "energy_class_Hminus1_centrifugal_forcing",
+          "status": "merged_R1_PR839"
+        },
+        {
+          "id": "Gamma_dynamic_time_integrability",
+          "status": "unproved"
+        },
+        {
+          "id": "same_trajectory_signed_pressure_strain_feedback",
+          "status": "unproved"
+        },
+        {
+          "id": "actual_PDE_blowup",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "radial_Hardy_primitive_operator_bound",
+          "energy_class_Hminus1_centrifugal_forcing"
+        ],
+        [
+          "smooth_compact_swirl_near_extremizers",
+          "no_energy_only_Hardy_constant_improvement"
+        ],
+        [
+          "no_energy_only_Hardy_constant_improvement",
+          "Gamma_dynamic_time_integrability"
+        ],
+        [
+          "energy_class_Hminus1_centrifugal_forcing",
+          "Gamma_dynamic_time_integrability"
+        ],
+        [
+          "Gamma_dynamic_time_integrability",
+          "same_trajectory_signed_pressure_strain_feedback"
+        ],
+        [
+          "same_trajectory_signed_pressure_strain_feedback",
+          "actual_PDE_blowup"
+        ]
+      ]
     }
   ],
   "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."
