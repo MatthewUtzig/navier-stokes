@@ -444,6 +444,16 @@
       "notes": "Derive A(y)=integral_0^1 t W(ty) cross y dt, prove curl A=W, explicit bounds |A|<=C0 and |grad A|<=(C0+C1)/(1+|y|), and construct W_R=curl(chi_R A). Obtain exact inner agreement, O(R^-1/2) homogeneous-H1 error, O(R) kinetic energy, O(R^-2)/O(R^-3) local pressure/gradient-pressure tails, and a Gaussian heat-tail estimate under the stated pointwise profile hypotheses. Four regression tests pass, including closed forms vs quadrature and a polynomial curl check. This is an alternative cutoff lemma only; profile tails, A_s/moving-cutoff residual, nonlinear stability and blow-up remain open. Published as PR #901; PR head d436d63203980e77d0de1844d186e8b7292d72fe. Four local regression tests passed. GitHub reports mergeable_state=clean and no checks are configured/reported; do not merge until independent review of the exact head.",
       "pr": 901,
       "submitted_head_sha": "fc712b19705a10b51ac150168821d8116d03aa6b"
+    },
+    {
+      "id": "NS-07-S7",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Derive the exact similarity-generator residual for the radial-homotopy moving cutoff",
+      "status": "in_review",
+      "branch": "research/NS-07-S6-homotopy-similarity-generator-20261206",
+      "evidence_level": "R1",
+      "notes": "New conditional commutation result: for H[F](y)=integral_0^1 t F(ty) cross y dt, D H[W]=H[LW] with D=partial_s+(1/2)y dot grad and L=D+1/2. The expanding radial cutoff R_s/R=1/2 satisfies D chi_R=0, so L W_R-LW=(chi_R-1)LW+grad chi_R cross H[LW]. Under the NS-07-S4/S5 pointwise profile and canonical pressure-gradient tails plus a uniform core bound on LW, H[LW]=O(r^-1) and the full generator residual is O(R^-1/2) in L2. Exact-rational checker passes in normal/-O/-OO and the four static radial-homotopy regression tests pass. This closes a distinct moving-generator estimate for the homotopy cutoff only; full nonlinear stability, gluing, finite-energy data and blow-up remain open."
     }
   ],
   "evidence_levels": [
