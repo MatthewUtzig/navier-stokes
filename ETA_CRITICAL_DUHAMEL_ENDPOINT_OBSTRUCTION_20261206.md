@@ -77,7 +77,30 @@ It does **not** rule out the target estimate. Possible missing ingredients inclu
 
 Any proposed repair must be proved along the same solution trajectory and must retain the pressure and boundary contributions. A formal cancellation in a truncated or forced model is insufficient.
 
-## 4. Next decisive research question
+## 4. Scale-by-scale form of the endpoint failure
+
+The endpoint defect is not merely a loose integral test. On each dyadic time shell
+\[
+I_k=[2^{-(k+1)}T,2^{-k}T],
+\]
+one has
+\[
+\int_{I_k}\frac{d\tau}{\tau}=\log 2.
+\]
+Thus every logarithmic time scale contributes the same amount. Summing over \(N\) shells gives \(N\log 2\), so no scale-independent bound follows from a uniform-in-time source norm. This is the precise obstruction to closing the endpoint by absolute-value Duhamel integration.
+
+A sufficient *additional* temporal gain would be a bound of the form
+\[
+\|\xi(t-\tau)^2\|_{L^{5/2,1}}\le M\tau^\alpha,\qquad \alpha>0,
+\]
+near the evaluation time. Then the scalar kernel majorant is integrable:
+\[
+\int_0^T \tau^{-1}\,M\tau^\alpha\,d\tau
+=\frac{M T^\alpha}{\alpha}.
+\]
+This is only a conditional sufficient condition. The Navier–Stokes evolution does not automatically provide this vanishing estimate; deriving it from the coupled transport-diffusion system is the unresolved step.
+
+## 5. Next decisive research question
 
 Find the weakest scale-compatible hypothesis on \(\xi\) and the coupled transport field \(V\) that upgrades the endpoint \((t-s)^{-1}\) estimate to an integrable time bound, or prove that the required cancellation is unavailable for a candidate concentration profile.
 
