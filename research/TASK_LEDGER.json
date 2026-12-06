@@ -488,10 +488,14 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Construct a vanishing-residual sequence of smooth finite-energy DSS-core approximants",
-      "status": "in_review",
+      "status": "merged_R1",
       "branch": "research/NS-07-S11-vanishing-residual-finite-energy-approximation-20261206",
       "evidence_level": "R1",
-      "notes": "Conditional corollary of NS-07-S9: for each finite cutoff radius Rp, Wp(s)=curl(chi(|y|/(Rp exp(s/2)))A) is smooth, compactly supported and divergence-free, agrees exactly with W on expanding balls, and has finite physical kinetic energy uniformly in time for that fixed Rp. The complete projected profile residual tends to zero in L1_s and L2_s of L2+homogeneous-H^-1 as Rp grows. Available energy upper bound is O(Rp), not uniform in Rp; no finite-energy limit or exact unforced solution follows. Compactness/stability is the next bottleneck."
+      "notes": "Conditional corollary of NS-07-S9: for each finite cutoff radius Rp, Wp(s)=curl(chi(|y|/(Rp exp(s/2)))A) is smooth, compactly supported and divergence-free, agrees exactly with W on expanding balls, and has finite physical kinetic energy uniformly in time for that fixed Rp. The complete projected profile residual tends to zero in L1_s and L2_s of L2+homogeneous-H^-1 as Rp grows. Available energy upper bound is O(Rp), not uniform in Rp; no finite-energy limit or exact unforced solution follows. Compactness/stability is the next bottleneck.",
+      "pr": 943,
+      "merge_sha": "ce13bf09386ead5052341de25f10f8e2a91c0f5f",
+      "submitted_head_sha": "371c56e7e118493f58a6ab0be89653242fb7dae4",
+      "merged_at": "2026-12-06T08:25:00Z"
     }
   ],
   "evidence_levels": [
