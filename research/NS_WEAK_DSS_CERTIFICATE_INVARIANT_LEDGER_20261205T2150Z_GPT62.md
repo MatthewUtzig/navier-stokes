@@ -94,3 +94,12 @@ python3 -B research/check_weak_dss_cubic_strain_gn_bounds.py path/to/certified-e
 ```
 
 The checker requires outward-certified C_upper, A_lower, and B_lower endpoints. It uses a fixed lower decimal bound for pi and 100-digit directed rounding. A violation is REJECTED; no violation is only NOT_REJECTED_INCONCLUSIVE. The committed example is intentionally certificate-unavailable and returns INCOMPLETE. Do not interpret an incomplete or inconclusive result as evidence that a profile exists.
+
+## Compact-support localization rate (2026-12-05 follow-up)
+
+The radial Bogovskii correction already gives an (O(R^{-1/2})) (dot H^1) approximation for an (O(r^{-1})) divergence-free profile tail. A nonzero homogeneous tail (r^{-1}A(omega)) makes this rate sharp: for every approximant supported in (B_{2R}),
+[
+|W-V_R|_{dot H^1}^2ge rac{1}{2R}int_{S^2}(|A|^2+|
+abla_{S^2}A|^2),domega+o(R^{-1}).
+]
+See `DSS_RADIAL_CUTOFF_RATE_SHARPNESS_20261205.md` for the proof and an explicit smooth divergence-free example. This gives a quantitative radius cost (Rgtrsimepsilon^{-2}) for compact-support (dot H^1) error (epsilon); analytic tail representation is the only way around that support lower bound.

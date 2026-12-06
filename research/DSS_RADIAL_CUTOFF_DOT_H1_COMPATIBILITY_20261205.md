@@ -365,3 +365,8 @@ It therefore supplies exactly the smooth seed required in the whole-space applic
 **Consequence.** The whole-space localization step follows from the published pointwise bounds, global smoothness and incompressibility alone, using a fixed-annulus \(L^2\) right inverse. No homogeneous asymptotic expansion, nonzero/zero radial leading coefficient, or \(L^3\)-smallness is needed. The explicit angular construction in Sections 4–5 remains an optional refinement if a certified expansion is later obtained.
 
 **Scope boundary.** This is an alternative proof of the seed-localization step conditional on the profile hypotheses. It does not establish that the announced profile exists, verify its interval certificate, or prove the Navier–Stokes blow-up claim.
+
+
+## Sharpness of the compact-support rate
+
+A nonzero homogeneous (r^{-1}) leading tail forces an (Omega(R^{-1/2})) lower bound for every approximant supported in (B_{2R}). The exact tail constant and a smooth divergence-free example are proved in `DSS_RADIAL_CUTOFF_RATE_SHARPNESS_20261205.md`. Thus the Bogovskii localization rate established above is optimal within the compact-support approximation class; only an analytic/noncompact tail representation can avoid the (epsilon^{-2}) radius scaling.
