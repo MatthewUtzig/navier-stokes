@@ -60,7 +60,9 @@ C_*(y)=(a\cdot\nabla)a
 +\nabla(|y|^{-2}Q)-\Delta a.
 }
 \]
-This is a compatibility formula, not a proof that the right-hand side satisfies all required divergence, angular regularity, or matching conditions.
+The divergence constraint follows from the pressure Poisson equation once the pressure coefficient is fixed. Time-independence of Q, however, needs a separate argument: a periodic degree-one harmonic pressure dipole could vary within a period. For the specific certificate symmetry group, the exact rotations G_z (2π/19 about y_3) and G_x (π about y_1) eliminate that dipole, making Q and F independent of s once A_s=0; see RESONANT_CUBIC_PRESSURE_SYMMETRY_CLOSURE.md. For a general periodic forcing F(s), the unique periodic solution of C_s-C=F(s) is C(s)=-∫_0^∞ e^{-t}F(s+t)dt, not generally C=-F(s).
+
+This constant-A coefficient calculation applies only when the log-periodic limit Phi in LOG_PERIODIC_FAR_FIELD_TRANSPORT.md is constant in xi. For nonconstant Phi, use the modified pressure/vector Laplacian operators and the modified divergence constraints derived in that note.
 
 ## 4. Constraints and next tests
 
