@@ -82,7 +82,7 @@ where \(\chi_R>0\). Testing the vorticity equation against \(\chi_R\omega\) and 
 ={}&\int\chi_R\,\omega^TS\omega\\
 &+\frac14\int(y\cdot\nabla\chi_R)|\omega|^2
 +\frac12\int(W\cdot\nabla\chi_R)|\omega|^2\\
-&-\nu\int\nabla\chi_R\cdot(\omega\cdot\nabla\omega).
+&-\nu\sum_{j=1}^3\int(\partial_j\chi_R)\,\omega\cdot\partial_j\omega.
 \end{aligned}
 \]
 The last term is bounded by
