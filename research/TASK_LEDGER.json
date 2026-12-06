@@ -561,7 +561,7 @@
       "parent": "NS-10",
       "priority": "P1",
       "title": "Build an axisymmetric-compatible obstruction to divergence-only drift commutator estimates",
-      "status": "in_progress",
+      "status": "in_review",
       "branch": "research/NS-10-S9-mainline-20261206",
       "base_sha": "3b7ed3652d4fa71b8d9338d08570d2568666f235",
       "related_prs": [
@@ -572,7 +572,8 @@
       ],
       "evidence_level": "R1",
       "supersedes_pr": 969,
-      "notes": "R1 smooth-data obstruction. A sequence of smooth compactly supported axisymmetric divergence-free 3D data has uniformly bounded kinetic energy and H1 norm, fixed quadratic swirl source g=xi^2, div_5 V_k=O(k^-1), and an explicit positive lower bound for the instantaneous derivative-transfer commutator. This rules out divergence-only pointwise commutator control; it does not rule out time-integrated viscosity/shear estimates or PDE-specific cancellation, and is not a blow-up result. The prior PR #969 branch was not merged because its tree comparison against current main contained 67 unrelated deletions/changes; this mainline branch contains only the mathematical note, checker, and dependency/ledger updates."
+      "notes": "R1 smooth-data obstruction. A sequence of smooth compactly supported axisymmetric divergence-free 3D data has uniformly bounded kinetic energy and H1 norm, fixed quadratic swirl source g=xi^2, div_5 V_k=O(k^-1), and an explicit positive lower bound for the instantaneous derivative-transfer commutator. This rules out divergence-only pointwise commutator control; it does not rule out time-integrated viscosity/shear estimates or PDE-specific cancellation, and is not a blow-up result. The prior PR #969 branch was not merged because its tree comparison against current main contained 67 unrelated deletions/changes; this mainline branch contains only the mathematical note, checker, and dependency/ledger updates.",
+      "pr": 1008
     }
   ],
   "evidence_levels": [
