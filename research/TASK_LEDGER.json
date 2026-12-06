@@ -127,7 +127,7 @@
       "status": "in_progress",
       "branch": "research/NS-10-S6-heat-only-bilinear-lorentz-20261206",
       "base_sha": "7b77c19d472188dca38f654af437dbdaba33b313",
-      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier\u2013Stokes trajectory or a blow-up theorem."
+      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier–Stokes trajectory or a blow-up theorem."
     },
     {
       "id": "NS-11",
@@ -147,7 +147,10 @@
       "id": "NS-13",
       "priority": "P0",
       "title": "Add exact rational interval semantics reference for certificate verifier audits",
-      "status": "staged_unpublished"
+      "status": "in_progress",
+      "branch": "research/NS-13-exact-rational-interval-semantics-20261206-gpt62",
+      "base_sha": "2512cc9f8db9ec080b3bec930049e924e42942fa",
+      "notes": "Exact-rational reference model for outward-rounded dyadic interval operations, with differential tests against Arb/FLINT semantics where source/API behavior is available. This task does not claim verification of the missing Alpoge-Buckmaster certificate."
     },
     {
       "id": "NS-14",

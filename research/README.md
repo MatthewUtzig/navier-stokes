@@ -69,3 +69,9 @@
 
 - `NS07_PHYSICAL_TIME_ENERGY_FORCING_RESIDUAL_20261206_GPT62.md` converts the fixed-support approximate profile residual into physical time. The generator component is in (L^1_tL^2_x) with bound (sqrt L[2B/R_p+D(a_p+1/2)/R_p^2]); the stress/viscosity component is in (L^2_tdot H^{-1}_x) with bound (C_-sqrt L/R_p). Their sum tends to zero as (R_p	oinfty), in the natural duality for the energy class. This remains an approximate forcing estimate, not a nonlinear stability theorem.
 - Regression: `check_ns07_physical_time_energy_forcing_residual_20261206.py`; scaling and time-measure checks pass.
+
+
+### 2026-12-06 NS-13 exact-rational interval semantics
+
+- `NS-13-exact-rational-interval-semantics-20261206.md` documents an independent exact-rational endpoint-interval reference with p-significant-bit outward dyadic rounding, a midpoint-radius enclosure adapter, interval matrix multiplication, and a conservative symmetric Gershgorin check. It is a sound reference model, not a bit-for-bit Arb implementation and not a replay of the unavailable Alpöge–Buckmaster certificate.
+- Module: `rational_interval_reference.py`; deterministic tests: `test_rational_interval_reference.py`.
