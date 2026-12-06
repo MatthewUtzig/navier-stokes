@@ -54,3 +54,23 @@ There is also a useful noncommensurable special case. The recurrence and periodi
 A concrete example is A=sqrt(2) I (R=I and S=log 2). In each coordinate, the period group contains Z+sqrt(2)Z, which is dense in R: Pell solutions p_n^2-2q_n^2= +/-1 give nonzero periods |p_n-sqrt(2)q_n|=1/(p_n+sqrt(2)q_n) tending to zero, and an additive subgroup of R with arbitrarily small positive elements is dense. Hence a continuous q with both period families must be spatially constant, and the energy/DSS contradiction forces q=0.
 
 More generally, a sufficient criterion for G to be dense is that there is no nonzero k in Z^3 with A^T k in Z^3. This follows from the character criterion for closed subgroups of R^3: any proper closed subgroup containing G has a nontrivial character x -> exp(2 pi i k dot x) that is one on both Z^3 and A Z^3, which would give such a k. This criterion is only sufficient for the present argument; when such a k exists, no nonzero profile is thereby established.
+
+
+## 8. Rational/irrational dichotomy and a conditional no-DSS-blow-up corollary
+
+The preceding cases fit a sharper dichotomy. Define the Fourier period subgroup
+
+    L_A = { k in Z^3 : A^T k in Z^3 }.
+
+Because q(s,.) has both Z^3 and A Z^3 as periods, every nonzero Fourier coefficient qhat_k(s) must have k in L_A. If rank(L_A)=3, choose three independent integer columns K in L_A. Then A^T K has integer entries and K^{-1} is rational, so A is rational. Conversely, if A is rational, a common denominator d gives d Z^3 subset L_A, hence rank(L_A)=3.
+
+Therefore:
+
+- If A is rational, the commensurable-lattice argument in Section 6 gives exact L2 norm preservation over one DSS period, contradicting the strict fixed-cell energy contraction unless q=0.
+- If A is irrational, rank(L_A)<=2. All Fourier modes of q lie in a real subspace of dimension at most two. Choose a nonzero vector v orthogonal to span_R(L_A). Then k dot v=0 for every allowed Fourier frequency k, so q(s,z+tv)=q(s,z) for all real t. Thus q has a continuous spatial translation symmetry in at least one direction for every s.
+
+The second case is a 2D3C (or lower-dimensional) flow: after an orthogonal change of coordinates, the velocity is independent of one spatial coordinate. Its horizontal two-dimensional velocity solves 2D incompressible Navier–Stokes, and the remaining component solves a linear advection-diffusion equation with smooth coefficients. The standard global regularity of 2D Navier–Stokes and the passive-scalar estimate exclude finite-time classical blow-up for this symmetry class.
+
+Consequently, under all of the following hypotheses — (i) a smooth unforced solution on a fixed flat three-torus, (ii) the exact fixed-cell equation derived above, (iii) an exact expanding-lattice DSS relation with fixed S>0 and orthogonal R, and (iv) enough regularity for the energy identity and Fourier argument — the induced A=e^(S/2)R^{-1} forces either q=0 or a 2D3C symmetry class. Neither case gives a nonzero classical blow-up solution.
+
+This is a conditional obstruction to an exact DSS blow-up ansatz on a fixed physical torus. It is not a no-blow-up theorem for arbitrary periodic Navier–Stokes solutions, and it does not refute a construction on R^3. Before comparing it with any paper's T^3 claim, verify that the paper actually assumes this exact physical-torus DSS relation, rather than using a Euclidean profile plus a separate localization/periodization argument.
