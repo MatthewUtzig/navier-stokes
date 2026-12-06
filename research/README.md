@@ -24,3 +24,8 @@
 ### 2026-12-06 Appendix B.20 D-term axisymmetric interface test
 
 - `ALPOGE_BUCKMASTER_APPENDIX_B20_D_TERM_INTERFACE_TEST_20261206.md` records authors' open issue #3 and derives the exact normal-derivative jump 1/(2r) for the proposed D-term kink. It explains the omitted plane surface term and the reported localized axisymmetric test; the full O(epsilon) versus O(epsilon^2) comparison is not independently replayed. This is a failure of the unjoined piecewise class, not of the joined Lean hypothesis or evidence that the unpublished certificate violates it.
+
+
+### 2026-12-06 independent Lean rebuild and axiom evidence
+
+- `ALPOGE_BUCKMASTER_LEAN_REBUILD_AXIOM_EVIDENCE_20261206.md` records a third-party report from the authors' PR #4: successful 10,987-job Lean build, six comparator checks, standard axioms only for 27 theorems, and no opaque declarations in `Breakdown.*`. This materially upgrades Lean-side evidence, but the reviewer explicitly excluded the numerical Appendix B certificate; the certificate/verifier and paper-to-Lean obligations remain open.
