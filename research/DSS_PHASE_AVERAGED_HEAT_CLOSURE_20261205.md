@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-05
 **Task:** Master-assigned supporting subtask NS-04-S1 (profile a priori estimates; does not complete NS-04).
-**Base SHA:** c2e137fcadfa4fb8f3297f1500997c16046aae23.
+**Initial base SHA:** c2e137fcadfa4fb8f3297f1500997c16046aae23; **synchronized main:** 85a045ea62636b95a8a523124b95e4629bfaf426.
 **Dependency:** merged PR #768, merge commit 7065fc04db503b798f2f1114f7b0ae0392ed9e72.
 **Evidence class:** R1 — conditional analytic estimate with a reproducible numerical regression. No profile existence or blow-up theorem is claimed.
 
