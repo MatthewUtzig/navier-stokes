@@ -764,6 +764,7 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - [Pressure-aware DSS cutoff commutator](DSS_PRESSURE_CUTOFF_COMMUTATOR_20261206.md) — exact localized Stokes equation including pressure-cutoff and divergence defects; companion exact-rational polynomial regression checker.
 - [Bogovskii localization regularity audit](DSS_BOGOVSKII_LOCALIZATION_REGULARITY_AUDIT_20261206.md) — exact solenoidal correction and explicit derivative costs in its evolution equation.
 - [Gauge-normalized pressure cutoff](DSS_GAUGE_NORMALIZED_PRESSURE_TAIL_20261206.md) — removes arbitrary pressure constants and isolates the global nonlinear-tensor or exterior harmonic-tail estimate needed to bound the annular pressure commutator.
+- [DSS error-product criticality audit](DSS_ERROR_PRODUCT_CRITICALITY_20261206.md) — separates controlled profile/error cross terms from the quadratic error self-interaction and identifies the H¹ circularity in a global L^{3/2} pressure route.
 
 ## Homogeneous-H1 heat decomposition and DSS graph-norm closure
 
