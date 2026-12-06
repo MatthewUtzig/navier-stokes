@@ -202,6 +202,12 @@ def parse_route_output(output: str | None) -> dict:
     return route
 
 
+def compare_vpc_ids(local_vpc: str | None, peer_vpc: str | None) -> str:
+    if not local_vpc or not peer_vpc:
+        return "unknown"
+    return "same_vpc" if local_vpc == peer_vpc else "cross_vpc"
+
+
 def network_snapshot(peer_ip: str | None = None, peer_vpc_id: str | None = None) -> dict:
     token_req = urllib.request.Request(
         "http://169.254.169.254/latest/api/token",
@@ -239,9 +245,7 @@ def network_snapshot(peer_ip: str | None = None, peer_vpc_id: str | None = None)
         if same_subnet:
             route["route_class"] = "same_subnet"
     local_vpc = fields.get("vpc-id")
-    relation = "unknown"
-    if local_vpc and peer_vpc_id:
-        relation = "same_vpc" if local_vpc == peer_vpc_id else "cross_vpc"
+    relation = compare_vpc_ids(local_vpc, peer_vpc_id)
     return {
         "metadata_available": bool(local_vpc and fields.get("subnet-id")),
         "vpc_id": local_vpc, "subnet_id": fields.get("subnet-id"),
