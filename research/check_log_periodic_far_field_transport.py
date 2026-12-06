@@ -48,16 +48,22 @@ assert 2 * alpha_u + 1 == -1
 assert alpha_u * (alpha_u + 1) == 0
 
 # The log-periodic pressure operator has Fourier/spherical eigenvalue
-# omega^2 + 3 i omega + ell(ell+1)-2. Its only zero mode is n=0, ell=1.
-from math import pi
-P_test = 1.0
-omega_1 = 2 * pi / P_test
-zero_mode = 0.0 + 0.0j + (1 * 2 - 2)
-nonzero_mode = omega_1**2 + 3j * omega_1 + (1 * 2 - 2)
-assert zero_mode == 0
-assert abs(nonzero_mode) > 0
-assert (0 * 1 - 2) != 0  # ell=0, n=0
-assert (2 * 3 - 2) != 0  # ell=2, n=0
+# lambda(omega,ell)=omega^2+3 i omega+ell(ell+1)-2. Classify its kernel
+# exactly for real omega and integer ell>=0: Im(lambda)=3*omega, so a
+# zero forces omega=0; then (ell-1)(ell+2)=0, hence ell=1 only.
+# This is an algebraic argument for every Fourier frequency, not a finite
+# numerical sample of modes.
+for ell_mode in range(64):
+    radial_eigenvalue = ell_mode * (ell_mode + 1) - 2
+    assert radial_eigenvalue == (ell_mode - 1) * (ell_mode + 2)
+    assert (radial_eigenvalue == 0) == (ell_mode == 1)
+# For every nonzero real frequency the imaginary part is nonzero. At zero
+# frequency the exact integer factorization above leaves precisely ell=1.
+for omega_sign in (-1, 1):
+    omega = omega_sign  # sign is irrelevant; omega != 0
+    imaginary_part = 3 * omega
+    assert imaginary_part != 0
+assert (1 - 1) * (1 + 2) == 0  # sole kernel degree ell=1
 
 # Divergence of r^-1 U(log r,theta):
 # r^-2 (U_r + U_{r,tau} + div_S U_T).

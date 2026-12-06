@@ -191,7 +191,7 @@ where the source is computed from \(\Phi\) and \(\partial_\xi\Phi\). On a Fourie
 \[
 \omega_n^2+3i\omega_n+\ell(\ell+1)-2.
 \]
-The only zero mode is \((n,\ell)=(0,1)\). The two exact spatial symmetries eliminate every degree-one angular component, so the pressure is uniquely determined in the symmetry class once the periodic leading profile is known.
+The only zero mode is \((n,\ell)=(0,1)\): if the eigenvalue vanishes, its imaginary part \(3\omega_n\) forces \(n=0\); then its real part factors as \(\ell(\ell+1)-2=(\ell-1)(\ell+2)\), which vanishes for nonnegative integer \(\ell\) exactly when \(\ell=1\). The two exact spatial symmetries eliminate every degree-one angular component, so the pressure is uniquely determined in the symmetry class once the periodic leading profile is known.
 
 If differentiated convergence is available and
 \[
