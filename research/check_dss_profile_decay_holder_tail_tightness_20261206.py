@@ -23,6 +23,15 @@ def vorticity_budget(nu: F, hessian: F, grad_norm: F,
             + F(3, 4) * weighted + w_inf * grad_norm)
 
 
+def radial_gradient_tail_integral(R: F) -> F:
+    if not isinstance(R, F):
+        raise TypeError("R must be a Fraction")
+    if R < 0:
+        raise ValueError("R must be nonnegative")
+    a = 1 + R
+    return 1 / a - 1 / (a * a) + F(1, 3) / (a * a * a)
+
+
 def tail_radius(A: F, M: F, L: F, P: F) -> F:
     if not all(isinstance(x, F) for x in (A, M, L, P)):
         raise TypeError("A, M, L, P must be Fractions")
@@ -105,6 +114,11 @@ def main() -> None:
     assert beta_integral(3, 3) == F(1, 30)
     assert beta_integral(5, 1) == F(1, 5)
 
+    radii = (F(0), F(1), F(2), F(10), F(100))
+    tails = tuple(radial_gradient_tail_integral(R) for R in radii)
+    assert all(t >= 0 and t <= 1 / (1 + R) for R, t in zip(radii, tails))
+    assert all(tails[i + 1] < tails[i] for i in range(len(tails) - 1))
+
     # sqrt(2) <= 3/2 is used to keep the budget checker rational.
     assert F(2) <= F(9, 4)
     Dm1 = vorticity_budget(F(1, 2), F(1), F(1), F(2), F(1, 4))
@@ -153,10 +167,17 @@ def main() -> None:
         pass
     else:
         raise AssertionError("non-rational vorticity budget accepted")
+    for bad_radius, error in ((F(-1), ValueError), (1.0, TypeError)):
+        try:
+            radial_gradient_tail_integral(bad_radius)
+        except error:
+            pass
+        else:
+            raise AssertionError(f"invalid radial tail input accepted: {bad_radius}")
 
     print("PASS 3 exact-rational tail branches; 3 beta integrals; "
           "curl norm bounds; div-curl identity; curl multiplier; "
-          "4 invalid-input rejections")
+          "6 invalid-input rejections")
 
 
 if __name__ == "__main__":

@@ -199,7 +199,17 @@ Y\le C_2\sqrt{\frac{4\pi}{5}},\quad W_\infty\le C_0.
 \]
 Equations (7)–(8) then give finite explicit \(M_\omega,B_\omega,D_{\omega,-1},L_\omega\) in terms of \(C_0,C_1,C_2,\nu\).
 
-## 6. Scope and remaining checks
+## 6. Direct pointwise tail bound when (3) is available
+
+If the pointwise gradient decay in (3) is part of the accepted profile hypothesis (or has already been established from Remark 1.2), the full gradient tail has the simpler uniform bound
+\[
+\sup_s\int_{|y|>R}|\nabla W(s,y)|^2\,dy
+\le4\pi C_1^2\left(\frac1{1+R}-\frac1{(1+R)^2}+\frac1{3(1+R)^3}\right)
+=O(R^{-1}).
+\]
+In that setting, no time-modulus or vorticity argument is needed merely to prove gradient-tail tightness; this direct estimate is stronger than the (O(R^{-1/2})) cutoff-error route in (13). The vorticity argument above is an alternative proof mechanism when a pointwise gradient-tail bound is not available but the stated (H^1), weighted-moment, and period structure are.
+
+## 7. Scope and remaining checks
 
 **Derived conditionally from the profile hypotheses:** a pressure-free \(H^{-1}\) bound for the vorticity time derivative, \(1/2\)-Hölder continuity of vorticity in \(L^2\), uniform-in-phase vorticity-tail tightness, and—via the localized div-curl identity—uniform-in-phase tightness of the full gradient tail.
 
