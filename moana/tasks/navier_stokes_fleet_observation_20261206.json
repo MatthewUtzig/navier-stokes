@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "project": "NS-BLOWUP",
+  "observed_at_utc": "2026-12-06T08:45:00Z",
+  "primary_objective": "Rigorous progress toward finite-time blow-up for smooth finite-energy data in unforced classical 3D incompressible Navier-Stokes.",
+  "coordination": {
+    "hub": "X48",
+    "observed_hub_hostname": "ip-10-75-48-125",
+    "worker_dispatch_enabled": false,
+    "dispatch_veto_reasons": [
+      "Moana cluster service is inactive on the inspected X48 and X24 hosts.",
+      "No authenticated Kukulu worker admission receipts were available.",
+      "No fresh signed X48-to-worker private-route attestations were available.",
+      "The currently online X24 device registrations are not mapped to the four pinned worker identities.",
+      "All three online X24 candidates fail the 10 GiB free-scratch admission floor on their root filesystem; dedicated scratch mounts have not been verified."
+    ],
+    "subagent_delegation_status": "not_dispatched_no_authenticated_worker_admission"
+  },
+  "observed_devices": [
+    {
+      "registration": "ip-10-75-48-125",
+      "role": "X48 coordinator",
+      "load_average_1m": 22.23,
+      "root_free_gib_approx": 31.0,
+      "root_used_percent": 95,
+      "identity_status": "hostname_observation_only"
+    },
+    {
+      "registration": "ip-10-74-16-123",
+      "role": "X24 candidate",
+      "load_average_1m": 6.24,
+      "root_free_gib_approx": 0.115,
+      "root_used_percent": 100,
+      "identity_status": "hostname_observation_only",
+      "admission": "blocked_root_storage"
+    },
+    {
+      "registration": "ip-10-74-16-24",
+      "role": "X24 candidate",
+      "load_average_1m": 1.62,
+      "root_free_gib_approx": 1.4,
+      "root_used_percent": 96,
+      "identity_status": "hostname_observation_only",
+      "admission": "blocked_root_storage"
+    },
+    {
+      "registration": "ip-10-74-16-152",
+      "role": "X24 candidate",
+      "load_average_1m": 0.98,
+      "root_free_gib_approx": 8.6,
+      "root_used_percent": 94,
+      "identity_status": "hostname_observation_only",
+      "admission": "blocked_root_storage"
+    }
+  ],
+  "resource_policy": {
+    "max_concurrent_heavy_tasks": 1,
+    "max_cpu_percent": 70,
+    "min_memory_available_gib": 16,
+    "min_scratch_free_gib": 10,
+    "max_io_psi_some_avg10": 10,
+    "max_io_psi_full_avg10": 5,
+    "max_d_state_processes": 2,
+    "nice_level": 19,
+    "io_priority": "idle",
+    "convert_python_to_zig_only_after_profiling_shows_cpu_saturation": true
+  },
+  "route_policy": {
+    "allowed_paths": ["same-vpc-local", "active-vpc-peering"],
+    "require_fresh_signed_private_route_attestation": true,
+    "require_no_nat_or_internet_gateway_egress": true,
+    "require_zero_cross_az_bytes": true,
+    "require_content_addressed_sha256_artifact_sync": true,
+    "route_status": "unverified_no_worker_transfer"
+  },
+  "research_tasks": [
+    {
+      "task_id": "NS-DSS-NONZERO-ANGULAR-TAIL-STRONG-L3-ASYMPTOTIC-20261206",
+      "workstream": "NS-DSS-ENDPOINT",
+      "status": "local_x48_analysis_complete_pending_review",
+      "objective": "Prove the exact logarithmic strong-L3 asymptotic for a nonzero inverse-radius angular tail with an L3-small angular remainder, and identify the certificate fields needed to instantiate it uniformly over a DSS phase interval.",
+      "artifact": "research/DSS_NONZERO_ANGULAR_TAIL_STRONG_L3_ASYMPTOTIC_20261206.md",
+      "checker": "research/check_dss_nonzero_angular_tail_strong_l3_20261206.py",
+      "cpu_cores": 1,
+      "memory_gib": 1,
+      "allowed_role": "X48_COORDINATOR_ONLY",
+      "dispatch_target": "X48",
+      "acceptance": [
+        "The polar-coordinate logarithmic identity is stated with exact hypotheses.",
+        "The sharp leading coefficient is derived using L3 continuity and Cesaro averaging.",
+        "The finite-radius lower bound is proved using Minkowski.",
+        "The DSS phase-uniform hypothesis is distinguished from a single-phase tail.",
+        "The endpoint regularity implication is not overstated."
+      ]
+    }
+  ],
+  "moana_kernel": {
+    "status": "architecture_proposal_not_deployed",
+    "purpose": "User-space modular research runtime with Python orchestration and versioned Zig C-ABI hot-loop plugins.",
+    "immediate_priority": "Navier-Stokes blow-up remains dominant; no general-domain expansion until the primary objective reaches a verified mathematical milestone.",
+    "runtime_code_replacement": "process-isolated plugin swap only; no live executable-memory patching or custom kernel injection."
+  }
+}
