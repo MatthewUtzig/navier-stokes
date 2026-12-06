@@ -62,6 +62,31 @@ def parse_limit(value: str | None) -> int | None:
         return None
 
 
+def valid_limit_token(value: str | None) -> bool:
+    if value == "max":
+        return True
+    return value is not None and value.isdigit()
+
+
+def valid_cpu_set(value: str | None) -> bool:
+    if not value:
+        return False
+    try:
+        for part in value.split(","):
+            ends = part.split("-")
+            if len(ends) == 1:
+                int(ends[0])
+            elif len(ends) == 2:
+                lo, hi = map(int, ends)
+                if lo < 0 or hi < lo:
+                    return False
+            else:
+                return False
+        return True
+    except ValueError:
+        return False
+
+
 def cgroup_snapshot(proc_cgroup: str, cgroup_root: str = "/sys/fs/cgroup") -> dict:
     rel = None
     for line in proc_cgroup.splitlines():
@@ -86,8 +111,17 @@ def cgroup_snapshot(proc_cgroup: str, cgroup_root: str = "/sys/fs/cgroup") -> di
                 quota, period = int(fields[0]), int(fields[1])
             except ValueError:
                 pass
+    cpu_fields = cpu_max.split() if cpu_max else []
+    cpu_ok = (
+        len(cpu_fields) == 2
+        and (cpu_fields[0] == "max" or cpu_fields[0].isdigit())
+        and cpu_fields[1].isdigit() and int(cpu_fields[1]) > 0
+    )
+    limits_ok = valid_limit_token(mem_max_raw) and valid_limit_token(pids_max_raw)
     return {
-        "valid": all(v is not None for v in (cpu_max, cpus, mem_cur, mem_max_raw, pids_cur, pids_max_raw)),
+        "valid": cpu_ok and valid_cpu_set(cpus) and mem_cur is not None
+                 and mem_max_raw is not None and pids_cur is not None
+                 and pids_max_raw is not None and limits_ok,
         "path": str(base), "cpu_max": cpu_max, "cpu_quota": quota,
         "cpu_period": period, "cpuset_cpus_effective": cpus,
         "memory_current_bytes": mem_cur, "memory_max_bytes": parse_limit(mem_max_raw),
