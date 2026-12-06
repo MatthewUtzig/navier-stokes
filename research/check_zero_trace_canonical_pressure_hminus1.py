@@ -34,7 +34,10 @@ assert -2 + 1 == -1  # integrated tail R^-1
 
 # Phi=r^-2 psi; |grad Phi|^2 dy has log-radial weight r^-3.
 assert -6 + 3 == -3
-assert Q(-3, 2) == Q(-3, 2)  # annular H^-1 norm scales as R^-3/2
+annular_gradient_l2_squared_power = Q(-6) + Q(3)  # r^-6 times 3D volume r^3
+annular_gradient_l2_power = annular_gradient_l2_squared_power / 2
+assert annular_gradient_l2_squared_power == -3
+assert annular_gradient_l2_power == Q(-3, 2)  # H^-1 test-gradient norm scales as R^-3/2
 
 # H^-1/H^1 interpolation and 3D Lipschitz embedding.
 time_l2 = Q(1, 2)
