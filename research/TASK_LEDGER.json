@@ -103,7 +103,7 @@
       "status": "in_progress",
       "branch": "research/NS-09-pressure-blind-strain-sign-20261206",
       "base_sha": "7ae7da645631ff9a86cde653dc61474c9a94863c",
-      "notes": "Master-chat claim. Added R2 pressure-blind sign-reversal obstruction: two smooth finite-energy axisymmetric initial data have identical q, pressure, pointwise kinetic-energy/enstrophy densities, but opposite initial derivatives of the lifted q L2 mass; local classical well-posedness and continuity preserve each strict sign on a data-dependent short interval. Exact Gaussian coefficients and cylindrical pressure-Poisson reversal are checked by research/check_ns09_pressure_blind_sign_reversal.py. This rules out instantaneous pressure-only or energy-only sign closure; longer-time trajectory-level signed meridional control remains open."
+      "notes": "Master-chat claim. Added R2 pressure-blind sign-reversal obstruction: two smooth finite-energy axisymmetric initial data have identical q, pressure, pointwise kinetic-energy/enstrophy densities, but opposite initial derivatives of the lifted q L2 mass; local classical well-posedness and continuity preserve each strict sign on a data-dependent short interval. Exact Gaussian coefficients and cylindrical pressure-Poisson reversal are checked by research/check_ns09_pressure_blind_sign_reversal.py. Also derived the exact mixed strain-swirl moment identity I'=... with its pressure dual; the pressure pairing and mixed-diffusion terms still need time-integrated control. This rules out instantaneous pressure-only or energy-only sign closure; longer-time trajectory-level signed meridional control remains open."
     },
     {
       "id": "NS-10",

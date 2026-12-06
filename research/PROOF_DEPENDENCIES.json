@@ -524,6 +524,10 @@
           "status": "derived_R2"
         },
         {
+          "id": "mixed_strain_swirl_moment_pressure_dual_identity",
+          "status": "derived_R1_exact_identity"
+        },
+        {
           "id": "trajectory_level_signed_meridional_control",
           "status": "unproved"
         },
@@ -544,6 +548,14 @@
         [
           "trajectory_level_signed_meridional_control",
           "actual_PDE_blowup"
+        ],
+        [
+          "lifted_q2_mass_identity",
+          "mixed_strain_swirl_moment_pressure_dual_identity"
+        ],
+        [
+          "mixed_strain_swirl_moment_pressure_dual_identity",
+          "trajectory_level_signed_meridional_control"
         ]
       ]
     }

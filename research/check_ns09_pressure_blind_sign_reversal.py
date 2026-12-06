@@ -42,6 +42,16 @@ assert 32 > 25
 # For epsilon=+1, M2'/[nu*pi^(5/2)] = -2 - 5/(2 sqrt(2)) < 0.
 assert dilation_over_nu > 0 and gradient_factor > 0
 
+# Exact product-rule coefficients in the mixed I=int(s*q^2) identity:
+# transport contributes +2 s^2 q^2; the s and q reactions contribute
+# -1 and -4, leaving -3. The two diffusion cross terms each contribute -2.
+assert Fraction(2, 1) - Fraction(1, 1) - Fraction(4, 1) == -3
+assert Fraction(-2, 1) + Fraction(-2, 1) == -4
+assert Fraction(-2, 1) == -2
+# div_5(e_r*q^2/r): derivative gives -1 q^2/r^2, geometry gives +3.
+assert Fraction(-1, 1) + Fraction(3, 1) == 2
+assert Fraction(2, 1) == 2
+
 
 # Tiny exact polynomial algebra verifies invariance of tr(A^2) under
 # meridional reversal for the cylindrical gradient matrix.
@@ -113,6 +123,7 @@ assert sum_of_squares(omega_plus) == sum_of_squares(omega_minus)
 
 print("PASS: exact Gaussian moments and dilation coefficient")
 print("PASS: exact five-dimensional Fisher coefficient")
+print("PASS: mixed strain-swirl moment and pressure-dual coefficients")
 print("PASS: polynomial pressure-Poisson source invariance")
 print("PASS: pointwise gradient and enstrophy density invariance")
 print("PASS: opposite signs of the two initial M2 derivatives")

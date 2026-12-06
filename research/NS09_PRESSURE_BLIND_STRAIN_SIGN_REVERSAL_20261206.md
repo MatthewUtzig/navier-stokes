@@ -215,3 +215,61 @@ such a dynamical estimate.
 controls the signed meridional-dilation contribution over a nontrivial
 time interval using information not invariant under
 \((u_r,u_z)\mapsto(-u_r,-u_z)\).
+
+
+## 8. Exact evolution of the mixed strain–swirl moment
+
+Write \(s=u_r/r\). Dividing the radial momentum equation by \(r\)
+and using \(u_\theta=rq\) gives the exact lifted equation
+\[
+\partial_ts+U\cdot\nabla_5s
+=\nu\Delta_5s-s^2+q^2-\frac{\partial_rp}{r}.
+\tag{4}
+\]
+Together with
+\[
+\partial_tq+U\cdot\nabla_5q+2sq=\nu\Delta_5q,
+\]
+this gives an evolution identity for
+\[
+I(t)=\int_{\mathbb R^5}s q^2\,dY.
+\]
+Differentiate, substitute both equations, combine the transport terms
+as \(-U\cdot\nabla_5(sq^2)\), use
+\(\operatorname{div}_5U=2s\), and integrate the Laplacians by parts.
+The result is
+\[
+\boxed{
+\begin{aligned}
+I'(t)
+&+3\int_{\mathbb R^5}s^2q^2\,dY
++4\nu\int_{\mathbb R^5}q\,\nabla_5s\cdot\nabla_5q\,dY\\
+&+2\nu\int_{\mathbb R^5}s|\nabla_5q|^2\,dY
+=\int_{\mathbb R^5}q^4\,dY
+-\int_{\mathbb R^5}\frac{\partial_rp}{r}q^2\,dY .
+\end{aligned}
+} \tag{5}
+\]
+The pressure term has the exact dual representation
+\[
+\boxed{
+\int_{\mathbb R^5}\frac{\partial_rp}{r}q^2\,dY
+=-2\int_{\mathbb R^5}p
+\left(\frac{q\,\partial_rq}{r}+\frac{q^2}{r^2}\right)dY.
+} \tag{6}
+\]
+Indeed, integrate \(\nabla_5p\) against \(e_rq^2/r\) and use
+\[
+\operatorname{div}_5\left(e_r\frac{q^2}{r}\right)
+=2\left(\frac{q\,\partial_rq}{r}+\frac{q^2}{r^2}\right).
+\]
+The boundary flux vanishes at the axis and at infinity for the smooth
+decaying class considered here.
+
+For the sign-reversal pair above, \(I_\varepsilon=D_\varepsilon/2
+=\varepsilon\nu\pi^{5/2}\), while \(p\) and \(q\) are identical.
+Thus (5) identifies the precise additional signed strain/diffusion
+correlations that accompany the pressure dual. It is an exact
+trajectory identity, not a sign estimate: controlling the right-hand
+pressure pairing and the two mixed diffusion terms over time remains
+the next Q2 obligation.
