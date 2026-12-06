@@ -60,6 +60,36 @@ Let \(R_a\) denote the unforced left-hand side. The Betchov identity pairs this 
 \]
 Thus the evaluator can be called with \(R_-=0\) and the outward upper bound \(R_+=\delta_++b_{*,+}\beta_+\), using its certificate-adapted wrapper. This avoids incorrectly treating an arbitrary representative of the residual modulo gradients as the quantity paired in the Betchov identity.
 
+### Deriving enstrophy and peak-strain bounds from Appendix B scalars
+
+The certificate also supplies two scalar conditions that close the remaining inputs. Its condition (7.28) gives
+\[
+B=\|\nabla W_\alpha^a\|_{\mathcal H}^2>\frac{4\varepsilon^2}{w_*}.
+\]
+The profile decay condition (7.8) gives
+\[
+|\nabla W_\alpha^a(\theta,y)|\le C_a(1+|y|)^{-2}.
+\]
+Since
+\[
+\int_{\mathbb R^3}(1+|y|)^{-4}\,dy
+=4\pi\int_0^\infty\frac{r^2}{(1+r)^4}\,dr
+=\frac{4\pi}{3},
+\]
+we obtain
+\[
+\frac{4\varepsilon^2}{w_*}<B\le X_*^2
+\le\frac{4\pi C_a^2}{3}.
+\]
+Consequently, outward enclosures can be built from only \(\varepsilon,w_*,C_a\):
+\[
+B\in\left[\frac{4\varepsilon^2}{w_*},
+\frac{4\pi_+ C_a^2}{3}\right],\qquad
+X_*\in\left[\sqrt{\frac{4\varepsilon^2}{w_*}}_-,
+C_a\sqrt{\frac{4\pi_+}{3}}_+\right],
+\]
+where the subscript signs denote rational lower/upper square-root bounds. The helper appendix_b_profile_bounds implements this step. Together with the residual bridge, evaluate_appendix_b_gate now screens a candidate using only the certificate scalars \(\nu,\delta,b_*,|\beta^a|,\varepsilon,w_*,C_a\). A rejection is a genuine incompatibility among these necessary bounds; passing remains only a necessary-condition check.
+
 ## 3. Exact outward arithmetic
 
 For rational \(x\ge0\), the square-root routine returns dyadic \(L,U\) with

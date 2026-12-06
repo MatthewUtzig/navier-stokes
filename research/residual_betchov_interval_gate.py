@@ -95,6 +95,59 @@ def certificate_residual_upper(
     return delta + b_star * beta_norm
 
 
+def appendix_b_profile_bounds(
+    epsilon: Fraction,
+    w_star: Fraction,
+    C_a: Fraction,
+    bits: int = 192,
+    pi_terms: int = 48,
+) -> tuple[tuple[Fraction, Fraction], tuple[Fraction, Fraction]]:
+    """Derive B and X_* enclosures from certificate conditions (7.8), (7.28).
+
+    The certificate gives B=||grad W^a||_H^2 > 4 epsilon^2/w_star.
+    Its uniform pointwise decay gives B <= X_*^2 <= (4*pi/3) C_a^2.
+    Also X_*^2 >= B, so sqrt(B_lower) is a valid lower bound for X_*.
+    """
+    epsilon, w_star, C_a = map(Fraction, (epsilon, w_star, C_a))
+    if epsilon <= 0 or w_star <= 0 or C_a <= 0:
+        raise ValueError("require epsilon, w_star, and C_a to be positive")
+    B_lower = 4 * epsilon * epsilon / w_star
+    _, pi_upper = pi_bounds(pi_terms)
+    B_upper = 4 * pi_upper * C_a * C_a / 3
+    if B_lower > B_upper:
+        raise ValueError("certificate constants give inconsistent enstrophy bounds")
+    X_lower, _ = sqrt_bounds(B_lower, bits)
+    _, X_upper = sqrt_bounds(B_upper, bits)
+    return (B_lower, B_upper), (X_lower, X_upper)
+
+
+def evaluate_appendix_b_gate(
+    *,
+    nu: tuple[Fraction, Fraction],
+    delta: Fraction,
+    b_star: Fraction,
+    beta_norm: Fraction,
+    epsilon: Fraction,
+    w_star: Fraction,
+    C_a: Fraction,
+    bits: int = 192,
+    pi_terms: int = 48,
+) -> GateResult:
+    """Evaluate the Betchov gate from Appendix B scalar certificate bounds."""
+    residual_upper = certificate_residual_upper(delta, b_star, beta_norm)
+    enstrophy, peak_strain = appendix_b_profile_bounds(
+        epsilon, w_star, C_a, bits=bits, pi_terms=pi_terms
+    )
+    return evaluate_gate(
+        nu=nu,
+        residual_l2=(Fraction(0), residual_upper),
+        enstrophy=enstrophy,
+        peak_strain=peak_strain,
+        bits=bits,
+        pi_terms=pi_terms,
+    )
+
+
 def evaluate_certificate_gate(
     *,
     nu: tuple[Fraction, Fraction],
