@@ -102,3 +102,8 @@ The fleet preflight now requires the coordinator to declare compute role x48 and
 Every worker route must identify source and destination VPC IDs and a region matching both endpoints. Same-VPC paths use billing class same_vpc_reviewed; VPC peering uses vpc_peering_metered; transit gateway uses transit_gateway_metered. Each path must carry a fresh transfer-cost attestation containing an ID, estimated GiB, estimated USD cost, approved USD budget, and attestation age. The preflight rejects stale attestations and estimates above budget.
 
 Private VPC peering and transit gateway avoid public-network fallback when correctly configured, but they do not guarantee zero AWS data-transfer charges. In particular, cross-VPC and cross-AZ transfer may be metered. The manifest must record the applicable billing class and budget; do not infer a zero-cost route from an RFC1918 address or a private route. All attestation fields are self-reported preflight data and must be authenticated by the trusted control plane before signed-lease review. Dispatch remains disabled by this tool.
+
+
+## 2026-12-06 live fleet recheck
+
+See `FLEET_RECHECK_20261206T1020Z.md` for the latest observed four-X24/X48 resource and admission status. The decision is HOLD: two X24 root filesystems are effectively full, one has severe I/O pressure and D-state processes, another has high CPU pressure, and authenticated Moana identities/private-route attestations are absent. This is an observation record, not a dispatch authorization.
