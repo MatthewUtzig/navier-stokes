@@ -1,5 +1,5 @@
 {
-  "schema_version": "moana-admission-policy-v5",
+  "schema_version": "moana-admission-policy-v6",
   "dispatch_enabled": false,
   "operator_approval": false,
   "required_worker_role": "x24-compute",
@@ -36,21 +36,26 @@
   "max_telemetry_age_seconds": 15.0,
   "require_same_availability_zone": true,
   "require_same_vpc": false,
-  "allow_cross_vpc_private_sync": true,
+  "allow_cross_vpc_private_sync": false,
   "allowed_network_path_kinds": [
     "same_vpc",
-    "vpc_peering",
-    "transit_gateway"
+    "regional_s3_gateway_mailbox"
   ],
-  "allowed_cross_vpc_private_path_kinds": [
-    "vpc_peering",
-    "transit_gateway"
-  ],
+  "allowed_cross_vpc_private_path_kinds": [],
+  "allow_regional_s3_gateway_mailbox": false,
+  "mailbox_region": "",
+  "mailbox_bucket_arn": "",
+  "mailbox_endpoint_policy_sha256": "",
+  "mailbox_bucket_policy_sha256": "",
+  "mailbox_kms_key_policy_sha256": "",
+  "mailbox_object_prefix": "",
+  "max_mailbox_object_bytes": 0,
   "coordinator": {
     "role": "x48-coordinator",
     "instance_id": "REPLACE_WITH_VERIFIED_X48_INSTANCE_ID",
     "vpc_id": "REPLACE_WITH_VERIFIED_X48_VPC_ID",
     "availability_zone": "REPLACE_WITH_VERIFIED_X48_AZ",
+    "region": "REPLACE_WITH_VERIFIED_REGION",
     "identity_attested": false,
     "identity_attestation_sha256": "",
     "telemetry_snapshot_sha256": "",
