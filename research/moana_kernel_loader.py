@@ -8,6 +8,8 @@ from dataclasses import dataclass
 
 
 ABI_VERSION = 1
+DEFAULT_BUFFER_BYTES = 64 * 1024 * 1024
+MAX_BUFFER_BYTES = 256 * 1024 * 1024
 
 
 class KernelError(RuntimeError):
@@ -47,12 +49,17 @@ class KernelHandle:
     name: str
     inflight: int = 0
     retired: bool = False
+    max_buffer_bytes: int = DEFAULT_BUFFER_BYTES
 
     def run(self, payload: bytes, output_capacity: int | None = None) -> bytes:
         data = bytes(payload)
+        if len(data) > self.max_buffer_bytes:
+            raise KernelError("input exceeds configured buffer limit")
         capacity = len(data) if output_capacity is None else int(output_capacity)
         if capacity < 0:
             raise KernelError("output capacity cannot be negative")
+        if capacity > self.max_buffer_bytes:
+            raise KernelError("output capacity exceeds configured buffer limit")
 
         input_storage = (ctypes.c_uint8 * max(1, len(data)))()
         if data:
@@ -78,12 +85,31 @@ class KernelHandle:
 
 
 class KernelManager:
-    """Atomically swaps verified modules and leases old handles until drained."""
+    """Atomically swaps verified modules and leases old handles until drained.
 
-    def __init__(self, *, library_loader=ctypes.CDLL, manifest_verifier=None):
+    max_buffer_bytes caps host-side input/output buffers only. It is not an
+    execution sandbox and does not constrain allocations made inside native code.
+    """
+
+    def __init__(
+        self,
+        *,
+        library_loader=ctypes.CDLL,
+        manifest_verifier=None,
+        max_buffer_bytes: int = DEFAULT_BUFFER_BYTES,
+    ):
+        if (
+            type(max_buffer_bytes) is not int
+            or max_buffer_bytes < 1
+            or max_buffer_bytes > MAX_BUFFER_BYTES
+        ):
+            raise ValueError(
+                f"max_buffer_bytes must be an integer in [1, {MAX_BUFFER_BYTES}]"
+            )
         self._library_loader = library_loader
         # Native code is never loaded unless the caller supplies a verifier.
         self._manifest_verifier = manifest_verifier or (lambda _path: False)
+        self._max_buffer_bytes = max_buffer_bytes
         self._lock = threading.RLock()
         self._current: KernelHandle | None = None
         self._retired: list[KernelHandle] = []
@@ -119,7 +145,12 @@ class KernelManager:
             raise KernelError("kernel name is empty")
         if int(api.self_test()) != 0:
             raise KernelError("kernel self-test failed")
-        return KernelHandle(library=library, api=api, name=name)
+        return KernelHandle(
+            library=library,
+            api=api,
+            name=name,
+            max_buffer_bytes=self._max_buffer_bytes,
+        )
 
     def swap(self, path: str) -> str:
         candidate = self._load_candidate(path)
