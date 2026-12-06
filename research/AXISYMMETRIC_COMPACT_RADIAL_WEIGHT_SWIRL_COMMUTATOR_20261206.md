@@ -29,17 +29,19 @@ Nonnegativity and monotonicity of \(\phi\) alone are not sufficient.
 
 ## Explicit counterexample
 
-Take \(\phi(r)=(1-r)^2\) on \(0<r<1\), extended by zero outside. This is continuous and piecewise smooth (a C1 compactly supported alternative can be obtained by smoothing its outer endpoint without changing the strict sign on a compact subinterval). Its commutator coefficient is
+For a genuinely smooth compactly supported example, define \(\eta(s)=0\) for \(s\leq0\) and \(\eta(s)=e^{-1/s}\) for \(s>0\), and let \(H(s)=\eta(s)/(\eta(s)+\eta(1-s))\). Set
 \[
-\phi+r\phi'=(1-r)(1-3r),
+\chi(r)=H(4r-1)\,H(7-8r),\qquad \phi(r)=\chi(r)(1-r)^2.
 \]
-which is strictly negative on \((1/3,1)\).
-
-Choose the compactly supported polynomial test \(\xi(r)=(r-1/2)^2(3/4-r)^2\) on \([1/2,3/4]\), extended by zero. It is C1; smooth compactly supported approximations preserve the strict negative integral. Then
+Then \(\chi\in C_c^\infty((0,\infty))\), \(\chi=1\) on \([1/2,3/4]\), and \(\chi'=0\) there. Hence on this interval
 \[
-I_\phi=\int (1-r)(1-3r)r\xi(r)^2\,dr<0.
+\phi+r\phi'=(1-r)(1-3r)<0.
 \]
-This proves that the full-radial positivity identity cannot be localized by an arbitrary nonnegative decreasing cutoff without paying for the derivative commutator.
+Choose \(\xi(r)=\exp(-1/((r-1/2)(3/4-r)))\) for \(1/2<r<3/4\), and zero otherwise. This is a nonzero \(C_c^\infty((0,\infty))\) function. Therefore
+\[
+I_\phi=\int_{1/2}^{3/4}(1-r)(1-3r)r\xi(r)^2\,dr<0.
+\]
+This gives a smooth compactly supported counterexample, not merely a piecewise-polynomial witness. It proves that the full-radial positivity identity cannot be localized by an arbitrary nonnegative decreasing cutoff without paying for the derivative commutator.
 
 ## Consequence for the PDE programme
 
