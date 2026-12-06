@@ -28,6 +28,17 @@ def frobenius_sq(matrix):
     )
 
 
+
+def test_physical_energy_scaling():
+    # w = tau^(-1/2) v and dx = tau^(3/2) dy.
+    velocity_exponent = Fraction(-1, 2)
+    volume_exponent = Fraction(3, 2)
+    gradient_velocity_exponent = Fraction(-1, 1)
+    time_exponent = Fraction(1, 1)
+    assert 2 * velocity_exponent + volume_exponent == Fraction(1, 2)
+    assert 2 * gradient_velocity_exponent + volume_exponent + time_exponent == Fraction(1, 2)
+
+
 def main():
     rng = random.Random(20261206)
 
@@ -65,6 +76,8 @@ def main():
     print("PASS: symmetric-part Frobenius contraction in 5,000 rational samples")
     print(f"PASS: sharp trace-free compression bound in {triples:,} rational eigenvalue triples")
     print("PASS: equality witness diag(-2, 1, 1) and wrong-sign counterexample")
+    test_physical_energy_scaling()
+    print("PASS: physical L2 and dissipation scaling exponents")
     print("SCOPE: finite-dimensional algebra only; no PDE inequality or blow-up is certified")
 
 
