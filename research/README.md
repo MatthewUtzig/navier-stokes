@@ -134,3 +134,6 @@
 
 
 - [D19 divergence-free angular-band sharpness](DSS_D19_DIVERGENCE_FREE_ANGULAR_BAND_SHARPNESS_20261206.md) — exact D19/Floquet-compatible divergence-free poloidal witness showing the degree-37 partner shift cannot be uniformly narrowed to 36; includes all four component-pair contractions and the complete nonzero high-tail contribution. Model sharpness only, not an actual-profile coefficient.
+
+
+- [One-sided compressive-strain DSS energy shadowing](NS07_S15_DSS_ENERGY_SHADOWING_20261206.md) — conditional weak-strong relative-energy estimate using only the compressive eigenvalue of the comparison strain, with a sharp trace-free Frobenius bound, finite-q endpoints, and physical-energy reweighting. Exact-rational checker included; actual profile hypotheses remain unverified.
