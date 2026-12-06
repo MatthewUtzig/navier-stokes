@@ -171,6 +171,21 @@ def _check_metric(worker, policy, metric, limit_key, comparison, reasons):
         reasons.append("below_minimum:" + metric)
 
 
+
+def _check_nonnegative_integer_minimum(record, policy, metric, limit_key, reasons):
+    """Check byte counters without converting them through floating point."""
+    value = _nonnegative_integer(record.get(metric))
+    limit = _nonnegative_integer(policy.get(limit_key))
+    if value is None:
+        reasons.append("missing_or_invalid_metric:" + metric)
+        return
+    if limit is None:
+        reasons.append("missing_or_invalid_policy_limit:" + limit_key)
+        return
+    if value < limit:
+        reasons.append("below_minimum:" + metric)
+
+
 def _validate_regional_s3_mailbox(worker, policy, coordinator, reasons):
     """Validate an explicitly approved regional S3 gateway mailbox path.
 
@@ -490,6 +505,9 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> Adm
     )
     for metric, limit_key, comparison in metric_limits:
         _check_metric(worker, policy, metric, limit_key, comparison, reasons)
+    _check_nonnegative_integer_minimum(
+        worker, policy, "shm_free_bytes", "min_shm_free_bytes", reasons
+    )
 
     d_state = _nonnegative_integer(worker.get("d_state_processes"))
     max_d_state = _nonnegative_integer(policy.get("max_d_state_processes"))
@@ -589,6 +607,10 @@ def plan_dispatch(
     coordinator_reasons = []
     for metric, limit_key, comparison in coordinator_metric_limits:
         _check_metric(coordinator, policy, metric, limit_key, comparison, coordinator_reasons)
+    _check_nonnegative_integer_minimum(
+        coordinator, policy, "shm_free_bytes", "min_coordinator_shm_free_bytes",
+        coordinator_reasons,
+    )
     coordinator_d_state = _nonnegative_integer(coordinator.get("d_state_processes"))
     max_coordinator_d_state = _nonnegative_integer(policy.get("max_coordinator_d_state_processes"))
     if coordinator_d_state is None or max_coordinator_d_state is None:

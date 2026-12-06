@@ -48,6 +48,7 @@ def make_coordinator(**overrides):
         "scratch_free_gib": 500,
         "root_disk_used_pct": 30,
         "home_disk_used_pct": 30,
+        "shm_free_bytes": 64 * 1024**3,
         "telemetry_age_seconds": 3,
     }
     record.update(overrides)
@@ -81,6 +82,7 @@ def make_policy(**overrides):
         "max_io_psi_full_avg10_pct": 5.0,
         "min_available_memory_gib": 64.0,
         "min_scratch_free_gib": 32.0,
+        "min_shm_free_bytes": 2 * 1024**3,
         "max_root_disk_used_pct": 85.0,
         "max_home_disk_used_pct": 85.0,
         "max_telemetry_age_seconds": 15.0,
@@ -104,6 +106,7 @@ def make_policy(**overrides):
         "max_coordinator_io_psi_full_avg10_pct": 5.0,
         "min_coordinator_memory_available_gib": 64.0,
         "min_coordinator_scratch_free_gib": 32.0,
+        "min_coordinator_shm_free_bytes": 2 * 1024**3,
         "max_coordinator_root_disk_used_pct": 85.0,
         "max_coordinator_home_disk_used_pct": 85.0,
         "max_coordinator_telemetry_age_seconds": 15.0,
@@ -156,6 +159,7 @@ def make_worker(worker_id, **overrides):
         "scratch_free_gib": 200,
         "root_disk_used_pct": 40,
         "home_disk_used_pct": 40,
+        "shm_free_bytes": 64 * 1024**3,
         "cpu_slots_available": 2,
         "active_jobs": 0,
     }
@@ -199,6 +203,34 @@ class MoanaAdmissionTests(unittest.TestCase):
         decision = evaluate_worker(make_worker("x24-01", scratch_free_gib=31), make_policy())
         self.assertFalse(decision.admitted)
         self.assertIn("below_minimum:scratch_free_gib", decision.reasons)
+
+    def test_low_shared_memory_is_rejected(self):
+        decision = evaluate_worker(
+            make_worker("x24-01", shm_free_bytes=1024**3), make_policy()
+        )
+        self.assertFalse(decision.admitted)
+        self.assertIn("below_minimum:shm_free_bytes", decision.reasons)
+
+    def test_missing_shared_memory_metric_fails_closed(self):
+        worker = make_worker("x24-01")
+        del worker["shm_free_bytes"]
+        decision = evaluate_worker(worker, make_policy())
+        self.assertFalse(decision.admitted)
+        self.assertIn("missing_or_invalid_metric:shm_free_bytes", decision.reasons)
+
+    def test_missing_shared_memory_policy_floor_fails_closed(self):
+        policy = make_policy()
+        del policy["min_shm_free_bytes"]
+        decision = evaluate_worker(make_worker("x24-01"), policy)
+        self.assertFalse(decision.admitted)
+        self.assertIn("missing_or_invalid_policy_limit:min_shm_free_bytes", decision.reasons)
+
+    def test_noninteger_shared_memory_metric_fails_closed(self):
+        decision = evaluate_worker(
+            make_worker("x24-01", shm_free_bytes=1.5), make_policy()
+        )
+        self.assertFalse(decision.admitted)
+        self.assertIn("missing_or_invalid_metric:shm_free_bytes", decision.reasons)
 
     def test_full_root_disk_is_rejected(self):
         decision = evaluate_worker(make_worker("x24-01", root_disk_used_pct=86), make_policy())
@@ -680,6 +712,20 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertFalse(result["dispatch_allowed"])
         self.assertEqual(result["reason"], "coordinator_resource_envelope_not_admitted")
 
+    def test_coordinator_low_shared_memory_blocks_dispatch(self):
+        policy = make_policy()
+        policy["coordinator"]["shm_free_bytes"] = 1024**3
+        result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "coordinator_resource_envelope_not_admitted")
+
+    def test_coordinator_missing_shared_memory_blocks_dispatch(self):
+        policy = make_policy()
+        del policy["coordinator"]["shm_free_bytes"]
+        result = plan_dispatch(four_workers(), [{"task_id": "task-1"}], policy)
+        self.assertFalse(result["dispatch_allowed"])
+        self.assertEqual(result["reason"], "coordinator_resource_envelope_not_admitted")
+
     def test_coordinator_high_load_per_vcpu_blocks_dispatch(self):
         policy = make_policy()
         # Mirrors the live X48 load-per-vCPU admission signal: an overloaded
@@ -693,7 +739,7 @@ class MoanaAdmissionTests(unittest.TestCase):
         policy_path = Path(__file__).with_name("moana-kernel-policy.example.json")
         with policy_path.open("r", encoding="utf-8") as handle:
             policy = json.load(handle)
-        self.assertEqual(policy["schema_version"], "moana-admission-policy-v6")
+        self.assertEqual(policy["schema_version"], "moana-admission-policy-v7")
         self.assertFalse(policy["dispatch_enabled"])
         self.assertFalse(policy["operator_approval"])
         self.assertEqual(policy["required_worker_count"], 4)
@@ -719,6 +765,9 @@ class MoanaAdmissionTests(unittest.TestCase):
         self.assertEqual(policy["required_plugin_abi"], "moana-plugin-abi-v1")
         self.assertEqual(policy["required_kernel_digest_sha256"], "")
         self.assertFalse(policy["coordinator"]["identity_attested"])
+        self.assertEqual(policy["min_shm_free_bytes"], 2 * 1024**3)
+        self.assertEqual(policy["min_coordinator_shm_free_bytes"], 2 * 1024**3)
+        self.assertIsNone(policy["coordinator"]["shm_free_bytes"])
         self.assertIsNone(policy["coordinator"]["telemetry_age_seconds"])
 
     def test_parallel_job_policy_cannot_exceed_two(self):
