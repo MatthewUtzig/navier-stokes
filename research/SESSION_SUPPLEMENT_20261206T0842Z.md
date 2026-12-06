@@ -35,3 +35,12 @@ The 60-minute low-impact observer on X24-152 (PID 4174911) began at 08:26:09 UTC
 ## Integrity
 
 The fixed-cell DSS exclusion remains restricted to spatially periodic profiles. It does not apply to the whole-space decaying profile in Theorem 1.1. The certificate and external interval verifier remain unavailable in the authors' public repository; no certificate reproduction or independent proof verification is claimed.
+
+
+## Additional proof and Moana work after 08:42 UTC
+
+- PR #964 merged the exact Lean proof-chain scope audit. The upstream public source has wrappers from the extended certificate orbit to weak-profile breakdown on both R3 and the torus. The weak-profile chain proves qualitative breakdown; the patched Lean package was not rebuilt in the upstream repository, the numerical certificate and interval verifier remain absent, and the paper's quantitative Theorem 1.1 rates are not all formalized.
+- PR #968 merged the Moana four-X24 admission/task-boundary plan. It specifies the fail-closed state machine, signed worker identities and leases, cgroup/mount/PSI gates, VPC route receipts, task manifests and plugin loading only between tasks.
+- Lean, Lake and Zig executables were not found on X24-152, X24-24 or X48. No toolchain installation was attempted because the relevant /home and /dev/shm mounts are full or constrained; no stable CPU-bound research kernel was profiled.
+- The full X24 peer route matrix was checked with ip route get: all six directed routes between the three X24 nodes are on-link in 10.74.16.0/24. X48 routes to X24 peers through its gateway; the AWS route-table target remains unknown. No X24-to-X48 payload was transferred.
+- X48's later preflight found /home with only 634,880 bytes free and /dev/shm with zero free bytes, despite 32.6 GB free on root. This independently blocks X48 staging/build work.
