@@ -1,7 +1,7 @@
 import unittest
 
 from moana_x24_readonly_mount_cgroup_preflight_v2 import (
-    compare_vpc_ids, parse_route_output,
+    compare_subnet, compare_vpc_ids, parse_route_output,
 )
 
 
@@ -10,6 +10,16 @@ class NetworkPreflightTests(unittest.TestCase):
         self.assertEqual(compare_vpc_ids("vpc-a", "vpc-b"), "cross_vpc")
         self.assertEqual(compare_vpc_ids("vpc-a", "vpc-a"), "same_vpc")
         self.assertEqual(compare_vpc_ids("vpc-a", None), "unknown")
+
+    def test_subnet_membership_is_independent_of_route_status(self):
+        self.assertEqual(compare_subnet("10.74.16.125", "10.74.16.0/24"), "same_subnet")
+        self.assertEqual(compare_subnet("10.75.48.125", "10.74.16.0/24"), "different_subnet")
+        self.assertEqual(compare_subnet("10.74.16.125", None), "unknown")
+        self.assertEqual(compare_subnet("not-an-ip", "10.74.16.0/24"), "unknown")
+        # An unreachable route remains unreachable even if the address is in
+        # the configured subnet; membership is not a successful route lookup.
+        route = parse_route_output("unreachable 10.74.16.125")
+        self.assertEqual(route["route_class"], "unreachable")
 
     def test_gateway_route_is_not_misclassified_as_on_link(self):
         route = parse_route_output(
