@@ -36,7 +36,13 @@
       "id": "NS-04",
       "priority": "P0",
       "title": "Construct or independently certify a nonzero exact DSS profile",
-      "status": "unclaimed"
+      "status": "in_progress",
+      "related_prs": [
+        774,
+        783,
+        785
+      ],
+      "notes": "The parent nonzero exact DSS profile-existence obligation remains unproved. Supporting subtask NS-04-S1 merged as PR 774 (common-phase heat closure). NS-04-S2 is active: it sharpens the conditional vorticity-enstrophy gap using solenoidal Hardy-Leray plus a weighted-tail bathtub estimate; this does not construct or certify an exact profile."
     },
     {
       "id": "NS-05",
@@ -235,6 +241,20 @@
       "pr": 777,
       "parent_task": "NS-08",
       "notes": "Derives an explicit two-scale phase-time/spherical Holder L2-to-Linfinity estimate with c0=4^(-1/min(alpha,beta)), sharp power D=2+1/alpha+2/beta, and a conditional uniform L3 tail from zero-trace spherical mass decay. Exact-rational checker covers exponent homogeneity and tail integrability. Uniform positive phase-time/angular Holder moduli and the zero-trace trace law remain hypotheses; this does not construct a profile or prove blow-up."
+    },
+    {
+      "id": "NS-04-S2",
+      "parent": "NS-04",
+      "priority": "P0",
+      "title": "Sharpen DSS enstrophy coercivity using solenoidal Hardy-Leray and weighted-tail bathtub",
+      "status": "in_progress",
+      "branch": "research/NS-04-S2-solenoidal-hardy-bathtub-20261206",
+      "base_sha": "1fb439f22aa50d18ee31c7a81c60fc42797902ef",
+      "related_prs": [
+        783,
+        785
+      ],
+      "notes": "Derives the conditional phasewise bound A >= 25 B^3/(3264 pi^2 C_Omega^4), with rational coefficient 1225/1579776, and a stronger necessary DSS decay-constant compatibility test. Profile hypotheses and the period-averaged enstrophy identity remain to be established for an actual nonzero profile."
     }
   ],
   "evidence_levels": [
