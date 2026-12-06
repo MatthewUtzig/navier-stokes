@@ -776,3 +776,5 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - `DSS_C19_RESONANT_FORCING_PROJECTION_AND_TWO_CHANNEL_RESOLVENT_20261206.md` gives the exact fixed-frame time-average formula for the resonant projection and a two-channel energy estimate for the subleading transport-drift operator. The stationary source is treated algebraically; the Floquet gap is applied only to the zero-mean oscillatory remainder.
 - `check_dss_c19_resonant_forcing_split_20261206.py` checks the resonance lattice and the two-channel mode-energy inequality using exact integer and rational arithmetic.
+
+- [Weighted-L2 DSS zero-phase cutoff audit](DSS_PROFILE_WEIGHTED_L2_CUTOFF_AUDIT_20261206.md) — NS-04-S4: supplies explicit vanishing cutoff errors for the weighted velocity-energy uniqueness argument in merged PR #786 under the stated r^-1 velocity and r^-2 gradient envelopes. It removes the need for global second-derivative/time-derivative decay in that cutoff passage, conditional on canonical Riesz pressure; it does not prove the pressure normalization or construct a profile.
