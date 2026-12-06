@@ -30,7 +30,7 @@ Then for every $r\ge0$,
 
 $$\boxed{\|c'\|_{H^r_{\rm per}}\le C_{\partial}\|F\|_{H^r_{\rm per}}.}$$
 
-Moreover, $C_{\partial}$ is the exact operator norm of $F\mapsto c'$ on $H^r_{\rm per}$: each Fourier/eigenmode is multiplied by the displayed scalar modulus, and a maximizing mode realizes the norm. A maximum exists: for each of finitely many $j$, the multiplier tends to $1$ as $|m|\to\infty$, so its supremum is either $1$ or attained among finitely many modes. In particular $C_{\partial}\ge1$.
+Moreover, $C_{\partial}$ is the exact operator norm of $F\mapsto c'$ on $H^r_{\rm per}$: each Fourier/eigenmode is multiplied by the displayed scalar modulus. The supremum is at least $1$, since each multiplier tends to $1$ as $|m|\to\infty$. If the supremum is strictly greater than $1$, it is attained at a finite Fourier/eigenmode; if it equals $1$, it need not be attained (for example, $K=0$ and $\lambda\ne0$ give multipliers strictly below $1$ at every finite mode).
 
 This bound is independent of $r$ because the same Sobolev weight multiplies input and output Fourier coefficients.
 

@@ -49,3 +49,11 @@ print("PASS: exact discrete maximizer agrees with 401-mode rational sweep")
 print("PASS: lambda=0 nonresonant cases handled by adjacent-to-pole modes")
 print("PASS: kappa=0 case has exact operator norm 1")
 print("LIMIT: finite tests verify the algebraic maximizer, not a PDE profile")
+
+# Norm 1 need not be attained: for kappa=0 and lambda!=0, every finite
+# Fourier multiplier is strictly below 1, while the sequence tends to 1.
+lam, omega, kappa = Q(3, 4), Q(2, 3), Q(0)
+assert all(ratio2(lam, omega, kappa, m) < 1 for m in range(-100, 101))
+assert candidate_max2(lam, omega, kappa) == 1
+assert ratio2(lam, omega, kappa, 10000) > ratio2(lam, omega, kappa, 100)
+print("PASS: norm-one nonattainment case is distinguished from a maximizing mode")
