@@ -52,7 +52,9 @@
       "status": "in_progress",
       "branch": "research/NS-06-residual-degree-correction-20261205-gpt62",
       "base_sha": "7065fc04db503b798f2f1114f7b0ae0392ed9e72",
-      "related_prs": [126],
+      "related_prs": [
+        126
+      ],
       "notes": "Master-chat subtask: strengthen the finite-dimensional stable-slice degree correction with an additive coercivity residual and an exact limiting root-radius bound. This is a conditional topological lemma; the paper-specific obstruction-map coercivity, Floquet data, and full stable-manifold construction remain unverified."
     },
     {
@@ -98,7 +100,7 @@
       "priority": "P0",
       "title": "Reconcile Moana roles, route, leases, resource gates, and task manifests",
       "status": "blocked_admission",
-      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, Kūkülü lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
+      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, K\u016bk\u00fcl\u00fc lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
     },
     {
       "id": "NS-13",
@@ -201,13 +203,12 @@
     {
       "id": "NS-25",
       "priority": "P1",
-      "title": "Sharpen the DSS peak-enstrophy supremum bound via periodic total variation",
-      "status": "in_progress_review",
-      "branch": "research/NS-25-periodic-enstrophy-variation-20261205-gpt62",
-      "base_sha": "85a045ea62636b95a8a523124b95e4629bfaf426",
-      "parent_task": "NS-04",
-      "notes": "PR 775 adds the sharp periodic half-total-variation supremum bound and the improved Sobolev enstrophy-ODE closure. Five exact-rational scalar/algebraic regression tests pass. Conditional necessary profile estimate only; no DSS profile existence or blow-up proof.",
-      "pr": 775
+      "title": "Energy-assisted weak-L3 pressure-tail summability via dyadic dissipation",
+      "status": "in_progress",
+      "branch": "research/NS-25-energy-assisted-weak-l3-pressure-summability-20261205-gpt62",
+      "base_sha": "7c51cfb867adbb444b07e741a5ec0e86ae4ab966",
+      "parent_task": "NS-24",
+      "notes": "Uses the rank-one weak-L3 pressure receipt to replace a uniform weak-L3 bound on the actual rescaled velocity by the energy-assisted cell estimate integral_I_n ||U||_(3,infinity)^2 <= C_S nu^(-2) E_0^(1/2) D_n^(1/2) tau_n^(-1/2). The total far-pressure debt is summable under sum_n e_n^2/tau_n < infinity; e_n=O(tau_n^(1/2+epsilon)) is sufficient. This gives a >1/2 Floquet decay threshold for this particular energy-based closure. It does not prove the tracking rate, profile existence, or blow-up."
     }
   ],
   "evidence_levels": [
