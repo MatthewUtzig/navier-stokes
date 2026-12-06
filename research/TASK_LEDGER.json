@@ -482,6 +482,16 @@
       "branch": "research/NS-07-S9-complete-projected-cutoff-residual-20261206",
       "evidence_level": "R1",
       "notes": "Combines static homotopy cutoff H1 error, moving similarity-generator L2 residual, nonlinear stress-tail L2 tensor bound implying projected divergence in homogeneous H^-1, and viscous truncation H^-1 bound. Under the NS-07-S6/S7 hypotheses, the projected profile residual lies in L2+homogeneous-H^-1 with bound B_all R^-1/2 + D R^-3/2(1+log(R/r0)); for R(s)=R_p exp(s/2), this is L1_s and L2_s integrable. This closes conditional projected-profile residual bookkeeping only; it does not establish stability in the mixed space, profile existence, finite-energy gluing or blow-up."
+    },
+    {
+      "id": "NS-07-S11",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Construct a vanishing-residual sequence of smooth finite-energy DSS-core approximants",
+      "status": "in_review",
+      "branch": "research/NS-07-S11-vanishing-residual-finite-energy-approximation-20261206",
+      "evidence_level": "R1",
+      "notes": "Conditional corollary of NS-07-S9: for each finite cutoff radius Rp, Wp(s)=curl(chi(|y|/(Rp exp(s/2)))A) is smooth, compactly supported and divergence-free, agrees exactly with W on expanding balls, and has finite physical kinetic energy uniformly in time for that fixed Rp. The complete projected profile residual tends to zero in L1_s and L2_s of L2+homogeneous-H^-1 as Rp grows. Available energy upper bound is O(Rp), not uniform in Rp; no finite-energy limit or exact unforced solution follows. Compactness/stability is the next bottleneck."
     }
   ],
   "evidence_levels": [

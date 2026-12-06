@@ -54,3 +54,8 @@
 
 - `NS07_RADIAL_HOMOTOPY_COMPLETE_PROJECTED_RESIDUAL_20261206_GPT62.md` combines the static homogeneous-H1 cutoff error, the moving similarity-generator L2 residual, the nonlinear stress tail in homogeneous-H-1, and the viscous truncation in homogeneous-H-1. The Leray-projected profile residual is bounded in the sum space L2 plus homogeneous-H-1 by B_all R^(-1/2)+D R^(-3/2)(1+log(R/r0)), hence is L1/L2 integrable in similarity time for R(s)=R_p e^(s/2). This is a complete conditional projected-profile residual estimate, not a stability or blow-up theorem.
 - Regression: `check_ns07_homotopy_complete_projected_residual_20261206.py`; exact-rational scaling and time-budget checks pass.
+
+### 2026-12-06 NS-07-S11 vanishing-residual finite-energy approximants
+
+- `NS07_VANISHING_RESIDUAL_FINITE_ENERGY_APPROXIMANTS_20261206_GPT62.md` records the consequence of NS-07-S9: for each finite cutoff, the similarity profile is smooth, compactly supported and divergence-free, agrees exactly with the candidate profile on expanding balls, and has finite physical kinetic energy uniformly in time for that cutoff. The complete projected residual tends to zero in the stated mixed similarity-time norms as the cutoff grows. The available energy upper bound is (O(R_p)), not uniform in cutoff; no exact unforced solution or limiting finite-energy datum follows.
+- Regression: `check_ns07_vanishing_residual_approximation_20261206.py`; cutoff, residual-budget and physical-energy scaling sanity checks pass.
