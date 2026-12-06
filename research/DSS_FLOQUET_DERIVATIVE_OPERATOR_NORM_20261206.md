@@ -62,3 +62,29 @@ The enclosure can be used to replace the coarser $1+\kappa_{\max}/\delta$ estima
 ## Evidence boundary
 
 This is an exact finite-dimensional Fourier multiplier statement. It does not establish that a Navier–Stokes DSS profile exists, that a formal asymptotic expansion converges, that the pressure hierarchy closes, or that the coefficient equation accurately captures a PDE profile. Those remain separate obligations.
+
+## Exact discrete maximizer for scalar Floquet shifts
+
+For a single shift $\kappa$ and $\lambda\ne0$, regard
+
+$$R(x)^2=\frac{x^2}{\lambda^2+(x+\kappa)^2},\qquad x=m\omega.$$
+
+Differentiation gives
+
+$$\frac{d}{dx}R(x)^2=
+\frac{2x(\lambda^2+\kappa x+\kappa^2)}
+{[\lambda^2+(x+\kappa)^2]^2}.$$
+
+If $\kappa\ne0$, the nonzero critical point is
+
+$$x_*=-\frac{\lambda^2+\kappa^2}{\kappa}.$$
+
+It is the unique maximum on the half-line having the sign opposite to $\kappa$; the other half-line has $R(x)<1$, and $R(x)\to1$ at infinity. Therefore the exact discrete supremum over $x=m\omega$ is the maximum of $1$ and the values at the two lattice points adjacent to $x_*$:
+
+$$C_{\partial}(\lambda,\kappa)^2=
+\max\left\{1, R(\omega\lfloor x_*/\omega\rfloor)^2,
+R(\omega\lceil x_*/\omega\rceil)^2\right\}.$$
+
+For $\kappa=0$, the exact supremum is $1$. For $\lambda=0$ and a positive gap (so $-\kappa/\omega\notin\mathbb Z$), the multiplier is $|m\omega|/|m\omega+\kappa|$. Its only potentially super-unit branch has a pole at $x=-\kappa$; monotonicity on either side shows that the maximum is attained at one of the two adjacent lattice points $m=\lfloor-\kappa/\omega\rfloor$ or $m=\lceil-\kappa/\omega\rceil$. Thus the exact scalar norm is obtained by checking those two modes and the limiting value $1$.
+
+For a matrix $K$, take the maximum of these scalar constants over its finitely many eigen-shifts $\kappa_j$. This yields a finite exact-rational computation whenever $\lambda,\omega,\kappa_j$ are rational; interval inputs can use outward-rounded floor/ceil isolation and interval evaluation, with special care when an interval crosses an integer or the zero-gap resonance.
