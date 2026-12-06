@@ -35,6 +35,7 @@ def ready_manifest():
             "vpc_id": "vpc-test",
             "compute_role": "x24",
             "architecture": "aarch64",
+            "cpu_cores": 64,
             "region": "us-east-2",
             "auth_ref": f"secrets://moana/test-worker-{i}",
             "heartbeat_age_seconds": 5,
