@@ -74,3 +74,10 @@ The second case is a 2D3C (or lower-dimensional) flow: after an orthogonal chang
 Consequently, under all of the following hypotheses — (i) a smooth unforced solution on a fixed flat three-torus, (ii) the exact fixed-cell equation derived above, (iii) an exact expanding-lattice DSS relation with fixed S>0 and orthogonal R, and (iv) enough regularity for the energy identity and Fourier argument — the induced A=e^(S/2)R^{-1} forces either q=0 or a 2D3C symmetry class. Neither case gives a nonzero classical blow-up solution.
 
 This is a conditional obstruction to an exact DSS blow-up ansatz on a fixed physical torus. It is not a no-blow-up theorem for arbitrary periodic Navier–Stokes solutions, and it does not refute a construction on R^3. Before comparing it with any paper's T^3 claim, verify that the paper actually assumes this exact physical-torus DSS relation, rather than using a Euclidean profile plus a separate localization/periodization argument.
+
+
+## 9. Applicability check against Alpöge–Buckmaster (20 Nov 2026)
+
+The paper's profile definition (Section 1.1, equation (1.2)) is on R x R^3 and its DSS relation is a Euclidean whole-space relation. The periodic-domain argument is separate: Section 6 periodizes a cutoff of the whole-space approximate solution and controls the periodization error. It does not assert that the exact profile W is itself periodic on the expanding physical similarity lattice at every similarity time. Therefore the fixed-physical-torus dichotomy in Section 8 does **not** presently apply to, and does not refute, the paper's T^3 construction. The relevant remaining audit is whether any intermediate periodized field is incorrectly treated as an exact DSS solution; the paper's stated cutoff/periodization framework appears specifically designed to avoid that identification.
+
+Pinned source: Alpöge–Buckmaster, `paper/finite-time-blow-up-navier-stokes.pdf`, repository revision `ad53419`, Sections 1.1 and 6 (especially the profile definition and the periodization construction). This is a scope/applicability correction, not a validation of the paper's certificate or theorem.
