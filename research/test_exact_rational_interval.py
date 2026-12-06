@@ -178,4 +178,62 @@ class ArbIntervalHullAdapterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             arb_interval_product_hull(a_lo, a_hi, b_lo, b_hi)
 
+
+
+class IntervalMatrixDeterminantTests(unittest.TestCase):
+    def test_exact_two_by_two_determinant(self):
+        from exact_rational_interval import interval_matrix_determinant
+
+        matrix = [[1, 2], [3, 4]]
+        determinant = interval_matrix_determinant(matrix)
+        self.assertEqual((determinant.lo, determinant.hi), (Fraction(-2), Fraction(-2)))
+
+    def test_interval_diagonal_matrix_certifies_invertibility(self):
+        from exact_rational_interval import (
+            RationalInterval,
+            interval_matrix_certifiably_invertible,
+            interval_matrix_determinant,
+        )
+
+        matrix = [
+            [RationalInterval(2, 3), RationalInterval.point(0)],
+            [RationalInterval.point(0), RationalInterval(4, 5)],
+        ]
+        determinant = interval_matrix_determinant(matrix)
+        self.assertEqual((determinant.lo, determinant.hi), (Fraction(8), Fraction(15)))
+        self.assertTrue(interval_matrix_certifiably_invertible(matrix))
+
+    def test_singular_matrix_does_not_certify_invertibility(self):
+        from exact_rational_interval import interval_matrix_certifiably_invertible
+
+        matrix = [[1, 2], [2, 4]]
+        self.assertFalse(interval_matrix_certifiably_invertible(matrix))
+
+    def test_uncertain_determinant_containing_zero_is_inconclusive(self):
+        from exact_rational_interval import (
+            RationalInterval,
+            interval_matrix_certifiably_invertible,
+            interval_matrix_determinant,
+        )
+
+        matrix = [
+            [RationalInterval(1, 2), RationalInterval(1, 2)],
+            [RationalInterval(1, 2), RationalInterval(1, 2)],
+        ]
+        determinant = interval_matrix_determinant(matrix)
+        self.assertTrue(determinant.contains_zero if hasattr(determinant, "contains_zero") else determinant.lo <= 0 <= determinant.hi)
+        self.assertFalse(interval_matrix_certifiably_invertible(matrix))
+
+    def test_non_square_matrix_rejected(self):
+        from exact_rational_interval import interval_matrix_determinant
+
+        with self.assertRaises(ValueError):
+            interval_matrix_determinant([[1, 2, 3], [4, 5, 6]])
+
+    def test_empty_matrix_determinant_is_one(self):
+        from exact_rational_interval import interval_matrix_determinant
+
+        determinant = interval_matrix_determinant([])
+        self.assertEqual((determinant.lo, determinant.hi), (Fraction(1), Fraction(1)))
+
 [executed on device: ip-10-74-16-24 (cd32ab68-cc3e-46e0-be05-44547a6bd80d)]

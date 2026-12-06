@@ -239,4 +239,49 @@ def arb_interval_product_hull(a_lo_ball, a_hi_ball, b_lo_ball, b_hi_ball):
     b = arb_endpoint_interval_to_rational(b_lo_ball, b_hi_ball)
     return a * b
 
+
+
+def interval_matrix_determinant(matrix):
+    """Return a rigorous rational interval enclosing an interval matrix determinant.
+
+    Uses subset dynamic programming for the Leibniz expansion, O(n*2^n).
+    This is intended for small certificate matrices; dependency overestimation
+    can make the result inconclusive, but never makes a zero-containing result
+    a proof of singularity.
+    """
+    rows = [tuple(RationalInterval._coerce(value) for value in row) for row in matrix]
+    n = len(rows)
+    if any(len(row) != n for row in rows):
+        raise ValueError("matrix must be square")
+    if n == 0:
+        return RationalInterval.point(1)
+
+    partial = {0: RationalInterval.point(1)}
+    for _row_index in range(n):
+        next_partial = {}
+        for mask, subtotal in partial.items():
+            for column in range(n):
+                bit = 1 << column
+                if mask & bit:
+                    continue
+                # Appending this column creates one inversion for each prior
+                # column larger than it.
+                inversions = sum(1 for prior in range(column + 1, n) if mask & (1 << prior))
+                term = subtotal * rows[_row_index][column]
+                if inversions % 2:
+                    term = -term
+                new_mask = mask | bit
+                if new_mask in next_partial:
+                    next_partial[new_mask] = next_partial[new_mask] + term
+                else:
+                    next_partial[new_mask] = term
+        partial = next_partial
+    return partial[(1 << n) - 1]
+
+
+def interval_matrix_certifiably_invertible(matrix):
+    """True only when the exact determinant enclosure excludes zero."""
+    determinant = interval_matrix_determinant(matrix)
+    return determinant.hi < 0 or determinant.lo > 0
+
 [executed on device: ip-10-74-16-24 (cd32ab68-cc3e-46e0-be05-44547a6bd80d)]
