@@ -72,11 +72,11 @@
       "id": "NS-07",
       "priority": "P0",
       "title": "Complete smooth finite-energy initial-data reconstruction",
-      "status": "unclaimed",
+      "status": "in_progress",
       "related_prs": [
         791
       ],
-      "notes": "PR #791 shows that a global exact DSS profile with positive averaged 1/R-energy trace has a positive-measure set of infinite-L2 phases and cannot directly generate a finite-energy physical solution. The next constructive route is a localized DSS core with a non-DSS finite-energy outer tail, with uniform-in-time control of cutoff commutator, pressure, and nonlinear flux."
+      "notes": "Parent task active. NS-07-S1 has an R1 finite-energy exterior-pressure/pressure-flux sublemma on branch research/NS-07-S1-outer-pressure-tail-20261206. Remaining core-to-tail obligations include moving-cutoff derivative, convective/viscous commutators, transition-annulus nonlinear flux, inner pressure, stable-manifold persistence and smooth finite-energy reconstruction."
     },
     {
       "id": "NS-08",
@@ -115,7 +115,7 @@
       "priority": "P0",
       "title": "Reconcile Moana roles, route, leases, resource gates, and task manifests",
       "status": "blocked_admission",
-      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, Kūkülü lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
+      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, K\u016bk\u00fcl\u00fc lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
     },
     {
       "id": "NS-13",
@@ -285,12 +285,13 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Construct a finite-energy localized-DSS-core to non-DSS-tail gluing theorem",
-      "status": "unclaimed",
-      "base_sha": "e316c0e91f3cface593fd7f561feec22e060900f",
+      "status": "in_progress",
+      "base_sha": "66bac4909da2d749e8bc4eb8619b9e130833b348",
       "related_prs": [
         791
       ],
-      "notes": "PR #791 excludes the direct finite-energy use of a global exact DSS profile when its averaged 1/R-energy trace is positive. Build a uniform-in-time localized-core/outer-tail construction controlling the cutoff commutator, pressure, and nonlinear flux up to T. No worker task has been claimed yet."
+      "notes": "R1 pressure sublemma now written and exact-rational checker passes: for finite-energy exterior stress, the canonical Newtonian pressure obeys ||grad p_out||_Linf(B_R/2) <= 24 E0/(pi R^4), with local pressure-flux bound 4 sqrt(6/pi) E0^(3/2) R^(-5/2), and rescaled core gradient O((T-t)^(3/2)). Moving-cutoff derivative, convective/viscous commutators, nonlinear transition flux, inner pressure, stability and complete finite-energy reconstruction remain open.",
+      "branch": "research/NS-07-S1-outer-pressure-tail-20261206"
     }
   ],
   "evidence_levels": [
