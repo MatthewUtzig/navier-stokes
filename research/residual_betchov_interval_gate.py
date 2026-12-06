@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Proof-grade rational interval gate for the residual Betchov strain floor.
+
+No floating point, Arb, FLINT, NumPy, or external dependencies are used.
+All input enclosures and output bounds are exact Fractions.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from fractions import Fraction
+from math import isqrt
+
+
+@dataclass(frozen=True)
+class GateResult:
+    status: str
+    eta_lower: Fraction
+    eta_upper: Fraction
+    threshold_squared_lower: Fraction | None
+    threshold_squared_upper: Fraction | None
+    explanation: str
+
+
+def sqrt_bounds(value: Fraction, bits: int = 192) -> tuple[Fraction, Fraction]:
+    """Return exact dyadic L,U with L <= sqrt(value) <= U."""
+    value = Fraction(value)
+    if value < 0:
+        raise ValueError("square-root input must be nonnegative")
+    if bits < 8:
+        raise ValueError("bits must be at least 8")
+    if value == 0:
+        return Fraction(0), Fraction(0)
+    scale = 1 << bits
+    k = isqrt((value.numerator * scale * scale) // value.denominator)
+    lower = Fraction(k, scale)
+    if lower * lower == value:
+        return lower, lower
+    upper = Fraction(k + 1, scale)
+    assert lower * lower < value < upper * upper
+    return lower, upper
+
+
+def atan_bounds(x: Fraction, terms: int = 48) -> tuple[Fraction, Fraction]:
+    """Alternating-series enclosure for atan(x), for 0 <= x <= 1."""
+    x = Fraction(x)
+    if not 0 <= x <= 1 or terms < 1:
+        raise ValueError("require 0 <= x <= 1 and terms >= 1")
+    total = Fraction(0)
+    for n in range(terms):
+        term = x ** (2 * n + 1) / (2 * n + 1)
+        total += term if n % 2 == 0 else -term
+    next_term = x ** (2 * terms + 1) / (2 * terms + 1)
+    if terms % 2 == 0:
+        return total, total + next_term
+    return total - next_term, total
+
+
+def pi_bounds(terms: int = 48) -> tuple[Fraction, Fraction]:
+    """Machin formula: pi = 16 atan(1/5) - 4 atan(1/239)."""
+    a_lo, a_hi = atan_bounds(Fraction(1, 5), terms)
+    b_lo, b_hi = atan_bounds(Fraction(1, 239), terms)
+    lower = 16 * a_lo - 4 * b_hi
+    upper = 16 * a_hi - 4 * b_lo
+    assert lower < upper
+    return lower, upper
+
+
+def residual_floor_bounds(
+    nu: Fraction, eta: Fraction, bits: int = 192
+) -> tuple[Fraction, Fraction]:
+    """Bound F(nu,eta) using its positive rationalized formula."""
+    nu, eta = Fraction(nu), Fraction(eta)
+    if nu <= 0 or eta < 0 or eta * eta >= nu:
+        raise ValueError("require nu > 0 and 0 <= eta < sqrt(nu)")
+    root_lo, root_hi = sqrt_bounds(eta * eta + 3 * nu, bits)
+    numerator = 27 * nu * (nu - eta * eta) ** 2
+    tail = eta * (9 * nu - eta * eta)
+    denominator_lower = root_lo**3 + tail
+    denominator_upper = root_hi**3 + tail
+    if denominator_lower <= 0:
+        raise ArithmeticError("nonpositive rationalized denominator")
+    lower = numerator / denominator_upper
+    upper = numerator / denominator_lower
+    assert 0 < lower <= upper
+    return lower, upper
+
+
+def evaluate_gate(
+    *,
+    nu: tuple[Fraction, Fraction],
+    residual_l2: tuple[Fraction, Fraction],
+    enstrophy: tuple[Fraction, Fraction],
+    peak_strain: tuple[Fraction, Fraction],
+    bits: int = 192,
+    pi_terms: int = 48,
+) -> GateResult:
+    """Screen a candidate using outward rational enclosures.
+
+    nu       = [nu-, nu+]
+    residual_l2 = [R-, R+] for period-normalized L2_s L2_x residual
+    enstrophy  = [B-, B+] for period-averaged ||grad W||_2^2
+    peak_strain = [X-, X+] for ess sup_s ||grad W(s)||_2
+    """
+    nlo, nhi = map(Fraction, nu)
+    rlo, rhi = map(Fraction, residual_l2)
+    blo, bhi = map(Fraction, enstrophy)
+    xlo, xhi = map(Fraction, peak_strain)
+    if not (0 < nlo <= nhi and 0 <= rlo <= rhi and 0 < blo <= bhi and 0 <= xlo <= xhi):
+        raise ValueError("invalid or unordered input enclosure")
+
+    b_lo_sqrt, _ = sqrt_bounds(blo, bits)
+    _, b_hi_sqrt_for_lower = sqrt_bounds(bhi, bits)
+    if b_lo_sqrt == 0:
+        raise ArithmeticError("increase bits to resolve positive sqrt(enstrophy lower bound)")
+    eta_lower = rlo / b_hi_sqrt_for_lower
+    eta_upper = rhi / b_lo_sqrt
+
+    if eta_upper * eta_upper >= nlo:
+        return GateResult(
+            "REGIME_NOT_CERTIFIED",
+            eta_lower,
+            eta_upper,
+            None,
+            None,
+            "The full input box is not contained in eta^2 < nu; no positive floor is certified.",
+        )
+
+    f_lower, _ = residual_floor_bounds(nlo, eta_upper, bits)
+    _, f_upper = residual_floor_bounds(nhi, eta_lower, bits)
+    p_lo, p_hi = pi_bounds(pi_terms)
+    threshold_lower = 16 * p_lo * p_lo * f_lower
+    threshold_upper = 16 * p_hi * p_hi * f_upper
+
+    if xhi * xhi < threshold_lower:
+        status = "CERTIFIED_REJECT"
+        explanation = "Even the largest peak-strain enclosure is below the smallest required floor."
+    elif xlo * xlo >= threshold_upper:
+        status = "NECESSARY_GATE_SATISFIED"
+        explanation = "Every value in the input box satisfies this necessary strain-floor inequality."
+    else:
+        status = "INCONCLUSIVE"
+        explanation = "The peak-strain and necessary-floor enclosures overlap; refine inputs."
+    return GateResult(
+        status,
+        eta_lower,
+        eta_upper,
+        threshold_lower,
+        threshold_upper,
+        explanation,
+    )
+
+
+def fraction_pair(value: Fraction) -> tuple[int, int]:
+    value = Fraction(value)
+    return value.numerator, value.denominator

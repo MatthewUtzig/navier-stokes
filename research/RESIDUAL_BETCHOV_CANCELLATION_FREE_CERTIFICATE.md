@@ -208,6 +208,11 @@ identity, the zero-residual and threshold limits, the dimensionless
 normalization, and the algebra behind the monotonicity signs. It does
 not implement outward-rounded interval arithmetic.
 
+For interval-valued rational inputs, use the independent exact-rational gate in
+`residual_betchov_interval_gate.py`; its regression suite is
+`test_residual_betchov_interval_gate.py`. It avoids floating-point and Arb
+comparison semantics, but still requires certified whole-space/time input bounds.
+
 The result inherits every analytic hypothesis of
 BETCHOV_L2_PERIOD_AVERAGED_RESIDUAL_FLOOR.md: the period enstrophy
 identity, vanishing boundary fluxes, the fractional-Betchov inequality,
