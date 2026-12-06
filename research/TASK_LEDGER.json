@@ -49,7 +49,11 @@
       "id": "NS-06",
       "priority": "P0",
       "title": "Certify Floquet spectrum and stable-manifold construction",
-      "status": "unclaimed"
+      "status": "in_progress",
+      "branch": "research/NS-06-residual-degree-correction-20261205-gpt62",
+      "base_sha": "7065fc04db503b798f2f1114f7b0ae0392ed9e72",
+      "related_prs": [126],
+      "notes": "Master-chat subtask: strengthen the finite-dimensional stable-slice degree correction with an additive coercivity residual and an exact limiting root-radius bound. This is a conditional topological lemma; the paper-specific obstruction-map coercivity, Floquet data, and full stable-manifold construction remain unverified."
     },
     {
       "id": "NS-07",
