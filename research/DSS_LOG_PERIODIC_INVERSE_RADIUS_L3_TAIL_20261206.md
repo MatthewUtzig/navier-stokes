@@ -9,9 +9,7 @@ A stationary leading tail has the form
 \[
 W(r\omega)=r^{-1}a(\omega)+o_{L^3(S^2)}(r^{-1}).
 \]
-The radial phase in Appendix B of Alpöge--Buckmaster is asymptotic to
-\(\log r+\text{constant}\). If the angular/harmonic coefficient depends
-periodically on that phase, the natural leading term is instead
+The radial phase in Appendix B, around equation (B.9) on page 52, is stated to differ from \(\log r\) by a constant for large radius. If the angular/harmonic coefficient depends periodically on that phase, the natural leading term is instead
 \[
 W(r\omega)=r^{-1}A(\log r,\omega)+R(r,\omega),
 \]
