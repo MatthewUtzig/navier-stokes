@@ -19,6 +19,7 @@ def healthy_metrics():
         "io_psi_full_avg10_pct": 0.0,
         "memory_available_pct": 60.0,
         "scratch_free_gib": 500.0,
+        "shm_free_gib": 64.0,
         "root_disk_used_pct": 40.0,
         "d_state_processes": 0,
         "active_cpu_jobs": 0,
@@ -55,6 +56,34 @@ class ResourceGovernorTests(unittest.TestCase):
         self.assertEqual(result.mode, "paused")
         self.assertEqual((result.max_new_cpu_tasks, result.max_new_io_tasks), (0, 0))
         self.assertIn("hard_io_stall", result.reasons)
+
+    def test_shared_memory_pressure_throttles_and_pauses_new_work(self):
+        metrics = healthy_metrics()
+        metrics["shm_free_gib"] = 4.0
+        throttled = recommend_budget(metrics)
+        self.assertEqual(throttled.mode, "throttled")
+        self.assertIn("shared_memory_pressure", throttled.reasons)
+
+        metrics["shm_free_gib"] = 0.0
+        paused = recommend_budget(metrics)
+        self.assertEqual(paused.mode, "paused")
+        self.assertIn("critical_shared_memory_pressure", paused.reasons)
+        self.assertEqual((paused.max_new_cpu_tasks, paused.max_new_io_tasks), (0, 0))
+
+    def test_inconsistent_shared_memory_policy_fails_closed(self):
+        policy = replace(
+            GovernorPolicy(), shm_soft_floor_gib=1.0, shm_hard_floor_gib=2.0
+        )
+        result = recommend_budget(healthy_metrics(), policy=policy)
+        self.assertEqual(result.mode, "paused")
+        self.assertIn("inconsistent_shm_thresholds", result.reasons)
+
+    def test_missing_shared_memory_telemetry_fails_closed(self):
+        metrics = healthy_metrics()
+        del metrics["shm_free_gib"]
+        result = recommend_budget(metrics)
+        self.assertEqual(result.mode, "paused")
+        self.assertIn("missing_or_invalid_metric:shm_free_gib", result.reasons)
 
     def test_stale_or_malformed_telemetry_fails_closed(self):
         for bad in (None, True, "0.1", float("nan"), float("inf"), -1):
