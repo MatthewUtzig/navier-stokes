@@ -119,41 +119,41 @@ Consequently:
 
 **Deployment status:** proposal only. Do not enable worker dispatch until the acceptance tests and live identity/route evidence pass.
 
+
 ## 10. Live fleet revalidation (2026-12-06 07:14 UTC)
 
-This is a fresh read-only observation, not a worker admission receipt.
+Read-only observations only; this section is not an admission receipt.
 
-### Identity and topology
+### Logical roster and EC2 classes
 
-IMDSv2 identified:
-- X48 coordinator candidate: i8g.48xlarge, us-east-2, AZ name us-east-2b.
-- Two actual X24 candidates: m8gd.24xlarge in us-east-2, AZ name us-east-2b. They share an AWS account and VPC with each other.
-- The X48 and the two X24 candidates are in different AWS accounts and different VPCs. The AZ name matches, but the physical AZ ID for the X48 was not verified; AZ-name equality across accounts is not proof of the same physical AZ.
-- Two other connected hosts are r8gd.16xlarge and i4g.16xlarge, not X24 workers. They must not be counted as the missing third and fourth X24 workers.
+The connected inventory and prior IMDSv2 readbacks show a heterogeneous four-slot pool:
+- X24-1: r8gd.16xlarge;
+- X24-2: m8gd.24xlarge;
+- X24-3: m8gd.24xlarge;
+- X24-4: i4g.16xlarge.
 
-The AWS CLI is unavailable on the X48 and X24 hosts, so authenticated route-table, peering, and control-plane evidence could not be obtained. The observed host route to an X24 address traverses a gateway; this is not proof of a private, non-metered VPC path. No bulk artifact transfer is authorized by this observation.
+Only X24-2 and X24-3 are actual 24xlarge EC2 classes. The true X48 coordinator is gary-i8g48 (i8g.48xlarge); the i4g.16xlarge endpoint is a separate logical worker slot, not the coordinator. Existing comments and template role labels are not yet reconciled into a signed active roster. Until that is done, treat the four endpoints as heterogeneous roles, not four compute workers; retain the stricter one-conditional-compute-worker ceiling from the role-policy review.
 
 ### Resource gate observations
 
-| Host role | Observed resource state | Admission |
-|---|---|---|
-| X48 i8g.48xlarge | 192 visible CPUs; load average 136.48 at the initial sample; CPU PSI low; IO PSI full 5.5%; /srv/x48 filesystem 91% used | HOLD / PAUSE |
-| X24 candidate A | root filesystem 96% used with 1.5 GiB free; IO PSI full 57.25% | PAUSE |
-| X24 candidate B | home filesystem 100% used with 2.6 GiB free; IO PSI full 38.81% | PAUSE |
-| r8gd.16xlarge | root and home filesystems 100% used, about 113 MiB free | NOT A WORKER |
-| i4g.16xlarge | home filesystem 100% used; root 95% used | NOT A WORKER |
+- X48: 192 visible CPUs; load average 136.48 at the initial sample; CPU PSI low; IO PSI full 5.5%; the observed /srv/x48 filesystem was 91% used. A prior read-only check found /dev/shm full, and a prior attempt to create a scoped directory on /mnt/voltmp returned EACCES. Neither /dev/shm capacity nor scratch writeability was freshly cleared in this session, so both remain explicit blockers.
+- X24-3 (m8gd.24xlarge): root filesystem 96% used with about 1.5 GiB free; IO PSI full 57.25%.
+- X24-2 (m8gd.24xlarge): home filesystem 100% used with about 2.6 GiB free; IO PSI full 38.81%.
+- X24-1 (r8gd.16xlarge): root/home filesystems were full, with about 113 MiB free.
+- X24-4 (i4g.16xlarge): home filesystem was full and root was about 95% used.
 
-The X48 also had approximately 978 GiB MemAvailable, but healthy memory does not override the IO and disk gates. Existing processes were not interrupted and no scratch was deleted.
+No process was killed, no scratch was deleted, and no worker was admitted.
 
-### Fail-closed interpretation
+### Network and transfer gate
 
-The admission column in the policy table is a strict healthy band, not a soft preference. A value between the admit and pause thresholds is HOLD: do not admit a new task. A pause threshold, missing identity, missing route proof, missing lease, or missing artifact budget blocks dispatch. Resume only after all admission signals are healthy for three consecutive samples.
+IMDSv2 confirms the X48 and the three worker-pool endpoints X24-1/2/3 are in different VPCs; those three worker endpoints share a VPC. X24-4 is in the hub-side VPC. The reported AZ name is us-east-2b, but physical AZ-ID equality is not verified for every endpoint. AWS CLI/control-plane route-table and peering evidence was unavailable. A host route lookup traversed a gateway and is not proof of a private-only, non-metered path. Keep X48-to-worker-pool bulk transfer classified as cost/route unknown; do not transfer solver states or large artifacts.
 
-### Current disposition
+### Fail-closed disposition
 
-- Zero of the four requested X24 worker slots are admitted by this observation: only two X24-class hosts are currently visible, and both fail IO/disk admission.
-- X48 remains the integration/control-plane candidate but fails its current IO/disk admission thresholds for new heavy work.
+- Zero worker slots are admitted for new compute. In particular, neither m8gd.24xlarge passes the current IO/disk gates.
+- X48 is coordination-only; its current IO/disk state and unresolved /dev/shm/scratch-writeability gates block new heavy jobs.
+- The worker-role count, compute eligibility, physical AZ IDs, reciprocal route evidence, and per-mount scratch budgets must be reconciled before any lease.
+- Resource receipts must report root, home/repository, designated scratch, /dev/shm, and free inodes separately. Missing or stale mount telemetry is HOLD; zero /dev/shm free bytes or an unwritable required scratch path is a hard block.
 - No Moana lease was issued, no subagent was dispatched, no new compute job was started, and no cross-VPC data was transferred.
-- Re-run IMDSv2 identity, physical AZ ID, AWS route-table/peering, disk, memory, CPU and PSI checks immediately before any future admission.
 
-This section records a temporary fleet state. It does not enable dispatch or change any runtime configuration.
+This section records a temporary fleet state. It does not enable dispatch or change runtime configuration.
