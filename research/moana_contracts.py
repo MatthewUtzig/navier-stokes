@@ -62,7 +62,7 @@ def validate_task_manifest(
     required = (
         "schema_version", "task_id", "domain", "question", "git_commit",
         "kernel", "inputs", "budgets", "deterministic_seed",
-        "proof_obligations", "result_schema_version",
+        "proof_obligations", "result_schema_version", "transport",
     )
     for key in required:
         if key not in task:
@@ -142,12 +142,18 @@ def validate_task_manifest(
     if not isinstance(obligations, list) or any(not _nonempty_string(x) for x in obligations):
         errors.append("invalid:proof_obligations")
 
-    transport = task.get("transport", {})
-    if isinstance(transport, Mapping):
-        if transport.get("public_egress", False) is not False:
-            errors.append("public_egress_forbidden")
-    else:
+    transport = task.get("transport")
+    if not isinstance(transport, Mapping):
         errors.append("invalid:transport")
+    else:
+        if transport.get("public_egress") is not False:
+            errors.append("public_egress_forbidden")
+        if transport.get("path_kind") != "same_vpc":
+            errors.append("transport_path_not_verified_same_vpc")
+        if transport.get("transfer_cost_path_verified") is not True:
+            errors.append("transport_cost_path_not_verified")
+        if not _is_sha256(transport.get("route_evidence_sha256")):
+            errors.append("transport_route_evidence_missing_or_invalid")
 
     for path in _secret_key_paths(task):
         errors.append(f"secret_field_forbidden:{path}")
