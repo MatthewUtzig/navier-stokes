@@ -780,3 +780,6 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - `check_dss_c19_resonant_forcing_split_20261206.py` checks the resonance lattice and the two-channel mode-energy inequality using exact integer and rational arithmetic.
 
 - [Weighted-L2 DSS zero-phase cutoff audit](DSS_PROFILE_WEIGHTED_L2_CUTOFF_AUDIT_20261206.md) — NS-04-S4: supplies explicit vanishing cutoff errors for the weighted velocity-energy uniqueness argument in merged PR #786 under the stated r^-1 velocity and r^-2 gradient envelopes. It removes the need for global second-derivative/time-derivative decay in that cutoff passage, conditional on canonical Riesz pressure; it does not prove the pressure normalization or construct a profile.
+
+- [Near-parabolic localized critical-L3 concentration](DSS_NEAR_PARABOLIC_LOCALIZED_L3_CONCENTRATION_20261206.md) lets the annular logarithmic width grow arbitrarily slowly while remaining sublinear in similarity time. It yields diverging local critical-L3 mass inside shrinking balls of radius parabolic-scale times \(e^{o(s)}\), on a fixed positive fraction of every sufficiently late logarithmic-time period. The exact-rational checker validates scalar scaling and measure algebra only.
+- Run the companion regression with: \`python3 -B research/check_dss_near_parabolic_localized_l3_concentration_20261206.py\`.
