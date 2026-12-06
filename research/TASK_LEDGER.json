@@ -41,10 +41,12 @@
         774,
         783,
         785,
+        786,
         788,
-        791
+        791,
+        793
       ],
-      "notes": "The parent nonzero exact DSS profile-existence obligation remains unproved. NS-04-S1 merged PR 774; NS-04-S2 merged PR 788 (solenoidal Hardy-Leray plus weighted-tail bathtub enstrophy gap); NS-04-S3 is active and bridges PR 786's conditional no-zero-phase lemma to a uniform vorticity-enstrophy floor. PR 791 adds an important limitation: with positive averaged 1/R-energy trace, a positive-measure set of DSS phases has infinite L2 energy, so such a global exact profile cannot itself be the finite-energy physical solution. Localized-core/outer-tail gluing remains necessary."
+      "notes": "The parent nonzero exact DSS profile-existence obligation remains unproved. NS-04-S1 merged PR 774; NS-04-S2 merged PR 788; NS-04-S3 merged PR 793. NS-04-S4 is active and audits the weighted-L2 cutoff passage in PR 786. PR 791 adds an important limitation: with positive averaged 1/R-energy trace, a positive-measure set of DSS phases has infinite L2 energy, so a global exact profile cannot itself be the finite-energy physical solution. Localized-core/outer-tail gluing remains necessary."
     },
     {
       "id": "NS-05",
@@ -270,7 +272,7 @@
       "parent": "NS-04",
       "priority": "P0",
       "title": "Bridge the DSS no-zero-phase lemma to a uniform vorticity-enstrophy floor",
-      "status": "in_progress",
+      "status": "merged",
       "branch": "research/NS-04-S3-no-zero-phase-enstrophy-bridge-20261206",
       "base_sha": "8500fd50849acb5b1718e4b30ac8caf286730ad1",
       "related_prs": [
@@ -278,7 +280,11 @@
         788,
         791
       ],
-      "notes": "Conditionally use PR #786's weighted-L2 no-zero-phase lemma to obtain m_* = min_s ||grad W(s)||_2 > 0. Prove the homogeneous div-curl identity ||grad W||_2^2 = ||curl W||_2^2 under the stated W=O(r^-1), grad W=O(r^-2) decay, so b_*=m_*^2 in the NS-04-S2 enstrophy gap. This does not independently close PR #786's pressure normalization/cutoff hypotheses. PR #791 also shows why this is only a profile/core constraint under positive averaged energy trace: a finite-energy physical construction needs a separate localized-core/outer-tail gluing argument."
+      "notes": "Conditionally use PR #786's weighted-L2 no-zero-phase lemma to obtain m_* = min_s ||grad W(s)||_2 > 0. Prove the homogeneous div-curl identity ||grad W||_2^2 = ||curl W||_2^2 under the stated W=O(r^-1), grad W=O(r^-2) decay, so b_*=m_*^2 in the NS-04-S2 enstrophy gap. This does not independently close PR #786's pressure normalization/cutoff hypotheses. PR #791 also shows why this is only a profile/core constraint under positive averaged energy trace: a finite-energy physical construction needs a separate localized-core/outer-tail gluing argument.",
+      "pr": 793,
+      "merge_sha": "55baca76aa6f875b773a1e86a11f327a9d96b33f",
+      "merged_at": "2026-12-06T01:00:40Z",
+      "evidence_level": "R1"
     },
     {
       "id": "NS-07-S1",
@@ -286,12 +292,28 @@
       "priority": "P0",
       "title": "Construct a finite-energy localized-DSS-core to non-DSS-tail gluing theorem",
       "status": "in_progress",
-      "base_sha": "66bac4909da2d749e8bc4eb8619b9e130833b348",
+      "base_sha": "e316c0e91f3cface593fd7f561feec22e060900f",
       "related_prs": [
         791
       ],
       "notes": "R1 pressure sublemma now written and exact-rational checker passes: for finite-energy exterior stress, the canonical Newtonian pressure obeys ||grad p_out||_Linf(B_R/2) <= 24 E0/(pi R^4), with local pressure-flux bound 4 sqrt(6/pi) E0^(3/2) R^(-5/2), and rescaled core gradient O((T-t)^(3/2)). Moving-cutoff derivative, convective/viscous commutators, nonlinear transition flux, inner pressure, stability and complete finite-energy reconstruction remain open.",
-      "branch": "research/NS-07-S1-outer-pressure-tail-20261206"
+      "branch": "research/NS-07-S1-outer-pressure-tail-20261206",
+      "branch_base_sha": "66bac4909da2d749e8bc4eb8619b9e130833b348",
+      "last_integrated_main_sha": "d7d85a5815d31b59515be115921a93eb771684d5"
+    },
+    {
+      "id": "NS-04-S4",
+      "parent": "NS-04",
+      "priority": "P0",
+      "title": "Prove the weighted-L2 DSS no-zero-phase spatial cutoff passage",
+      "status": "in_progress",
+      "branch": "research/NS-04-S4-weighted-DSS-cutoff-audit-20261206-gpt62",
+      "base_sha": "9d0a11f0a81ea484b4158685a7e4896a23a67216",
+      "related_prs": [
+        786,
+        793
+      ],
+      "notes": "Independent cutoff audit for merged PR 786. Shows that smoothness, the uniform |W|<=C0(1+|y|)^-1 and |grad W|<=C1(1+|y|)^-2 envelopes, and canonical A2-weighted Riesz pressure suffice for the weighted velocity-energy cutoff passage, with explicit R^-1, R^-2, R^-3 boundary errors. This closes the spatial cutoff passage only; canonical pressure normalization and the existence of a nonzero profile remain open. Validation: six new exact-rational cutoff tests and five merged-PR-786 algebra tests pass; the standalone checker, JSON parse, and git diff --check pass."
     }
   ],
   "evidence_levels": [
