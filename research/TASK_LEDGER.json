@@ -529,14 +529,15 @@
       "id": "NS-07-S15",
       "priority": "P0",
       "title": "Refine Leray-Hopf DSS shadowing with the exact compressive-strain budget",
-      "status": "branch_pushed_review_pending",
+      "status": "in_review",
       "branch": "research/NS-07-S15-one-sided-strain-shadowing-20261206",
       "base_sha": "d36b6dae58232c427ca042513b203c7ff0e96da7",
       "related_prs": [
         948,
         956
       ],
-      "notes": "R1 conditional relative-energy refinement. Replaces the full-gradient growth coefficient by Lambda_-(s)=esssup(-lambda_min(S(U_p)))_+, derives a time-dependent integrating-factor bound, and proves the sharp trace-free estimate Lambda_- <= sqrt(2/3)||S||_F. Exact-rational regression checks skew cancellation, Frobenius contraction, 40,401 trace-free eigenvalue triples, and the sharp wrong-sign witness. Does not bound accumulated compression for the actual profile, reach infinite similarity time, or prove blow-up."
+      "notes": "R1 conditional relative-energy refinement. Replaces the full-gradient growth coefficient by Lambda_-(s)=esssup(-lambda_min(S(U_p)))_+, derives a time-dependent integrating-factor bound, and proves the sharp trace-free estimate Lambda_- <= sqrt(2/3)||S||_F. Exact-rational regression checks skew cancellation, Frobenius contraction, 40,401 trace-free eigenvalue triples, and the sharp wrong-sign witness. Does not bound accumulated compression for the actual profile, reach infinite similarity time, or prove blow-up.",
+      "pr": 1004
     }
   ],
   "evidence_levels": [
