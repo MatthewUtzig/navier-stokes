@@ -35,9 +35,10 @@ class WorkerProbeTests(unittest.TestCase):
                 "2 1 8:2 / /tmp rw - xfs /dev/scratch rw\n"
             )
             with patch("worker_probe.shutil.disk_usage",
-                       return_value=SimpleNamespace(free=64 * 1024**3)):
+                       return_value=SimpleNamespace(total=128 * 1024**3, used=64 * 1024**3, free=64 * 1024**3)):
                 result = collect_snapshot(
                     scratch, proc_root=root, mountinfo_path=mountinfo,
+                    root_path=root, home_path=scratch,
                     cpu_count=4, load1=3.0, observed_at_utc="2026-12-05T00:00:00Z",
                 )
             self.assertEqual(result["schema"], "moana.raw-worker-observation.v1")
@@ -48,6 +49,8 @@ class WorkerProbeTests(unittest.TestCase):
             self.assertEqual(result["io_psi_some_avg10_percent_observed"], 3.5)
             self.assertEqual(result["io_psi_full_avg10_percent_observed"], 0.75)
             self.assertEqual(result["scratch_free_gib_observed"], 64)
+            self.assertEqual(result["root_disk_used_pct_observed"], 50.0)
+            self.assertEqual(result["home_disk_used_pct_observed"], 50.0)
             self.assertEqual(result["admission_decision"], "not_authorized")
 
     def test_d_state_parser_handles_parentheses_in_comm(self):
@@ -96,6 +99,8 @@ class WorkerProbeTests(unittest.TestCase):
             self.assertIsNone(result["io_psi_some_avg10_percent_observed"])
             self.assertEqual(result["d_state_processes_observed"], 0)
             self.assertIsNone(result["scratch_mount_observation"])
+            self.assertIsNone(result["root_disk_used_pct_observed"])
+            self.assertIsNone(result["home_disk_used_pct_observed"])
 
     def test_probe_never_emits_trusted_attestation_fields(self):
         forbidden = {
