@@ -1,0 +1,24 @@
+{
+  "Bogovskii_residual_power": "-3/2",
+  "annulus_volume_upper": "88/3",
+  "classification": "R1 coefficient/scaling audit only",
+  "far_G0_per_component": "2/3",
+  "inner_M0_per_component_upper": "4/3",
+  "inner_log_G0_per_component": "16",
+  "kernel_abs_bound_from_pi_ge_3": "1/6",
+  "limitations": [
+    "does not prove the Calderon-Zygmund representation",
+    "does not prove the profile tail or core hypotheses",
+    "does not compute the Bogovskii operator norm",
+    "does not prove a Navier-Stokes blow-up result"
+  ],
+  "middle_G0_per_component": "1024/3",
+  "near_G1_per_component": "16",
+  "rescaled_profile_power": "-2",
+  "sqrt3_upper": "7/4",
+  "sqrt_annulus_volume_upper": "6",
+  "summed_G0_constant_including_local_term": "3079",
+  "summed_G1_coefficient": "144",
+  "summed_M0_coefficient_upper": "12",
+  "summed_log_G0_coefficient": "144"
+}

@@ -382,6 +382,31 @@
       ],
       "notes": "R1 conditional analytic correction to merged PR #818. Pairing the backward DSS profile equation with rho W adds the diffusion commutator -(1/2) integral (Delta rho)|W|^2. The corrected potential V_corr=(r^4-4r^2+11)/(4(1+r^2)^3) satisfies V_corr/rho=7/64+(3r^2-13)^2/(64(1+r^2)^2), yielding the period-averaged signed transfer bound -(7/64) integral E. Requires explicit weighted decay/cutoff hypotheses; exact-rational checker covers scalar algebra only. Does not construct a profile, replay Appendix B, establish Floquet/stable manifold, construct finite-energy data, or prove blow-up. PR #825 opened with the corrected identity and four exact-rational regression checks.",
       "pr": 825
+    },
+    {
+      "id": "NS-07-S4",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Derive the moving Bogovskii-corrector time-decay from the DSS profile equation",
+      "status": "branch_pushed_review_pending",
+      "branch": "research/NS-07-S4-profile-equation-Bogovskii-time-decay-20261206",
+      "submitted_head_sha": "9cb7cd675bb4ada72ccf486236da273a00baf813",
+      "evidence_level": "R1",
+      "notes": "Conditional estimate: under uniform W=O(r^-1), grad W=O(r^-2), Hessian W=O(r^-3), C1-in-s/C2-in-y profile regularity and a canonical Riesz pressure, the profile equation gives a pointwise pressure-gradient tail O(r^-3 log r), hence rescaled annular derivative O(R^-2 log R) and Bogovskii similarity residual O(R^-3/2 log R). Profile existence, those tails, transition matching, stable manifold, finite-energy reconstruction and blow-up remain open. PR number/status not independently confirmed."
+    },
+    {
+      "id": "NS-07-S5",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Make the canonical pressure-gradient tail constant explicit in the profile-equation Bogovskii estimate",
+      "status": "in_progress",
+      "branch": "research/NS-07-S5-explicit-riesz-pressure-tail-20261206",
+      "base_sha": "2f840aead07e930ea0446ae9d077109063b9fa1f",
+      "related_tasks": [
+        "NS-07-S4"
+      ],
+      "evidence_level": "R1",
+      "notes": "Independent four-region double-Riesz kernel audit. Under the NS-07-S4 profile hypotheses, derives |grad P| <= sqrt(3) r^-3 [144 G1 + (36/pi) M0 + 3079 G0 + 144 G0 log(r/(4r0))], with G0=2 A0 A1 and G1=2(A1^2+A0 A2), then propagates it to an explicit O(R^-3/2 log R) Bogovskii similarity residual. The exact-rational checker verifies region coefficients, rational majorants and scaling only; it does not prove the analytic kernel representation, profile hypotheses, or blow-up."
     }
   ],
   "evidence_levels": [
