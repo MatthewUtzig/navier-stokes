@@ -128,3 +128,6 @@
 
 - `NS-10-S9-axisymmetric-lifted-commutator-obstruction-20261206.md` constructs smooth compactly supported axisymmetric divergence-free 3D data with uniformly bounded kinetic energy and H1 norm, fixed quadratic swirl source `g = xi^2`, `div_5 V_k = O(k^-1)`, and a strictly positive lower bound for the instantaneous derivative-transfer commutator. It rules out divergence-only pointwise control; it does not rule out time-integrated viscosity/shear estimates, PDE-specific cancellation, or prove blow-up.
 - Regression: `check_ns10_s9_axisymmetric_lifted_commutator.py`; six exact-rational/scaling tests pass in normal, `-O`, and `-OO` modes.
+
+
+- [D19 radial-pair symmetry reduction](DSS_D19_RADIAL_SPLIT_SYMMETRY_REDUCTION_20261206.md) — proves the exact Hessian/Fourier symmetry that reduces the twenty ordered order-19 stress contractions to ten unordered radial pairs, retains the even-order diagonal rule, and records the real-source \(M=\pm38\) conjugacy; Gaussian-rational checker included. This reduces certificate bookkeeping only and does not determine the actual profile coefficient.
