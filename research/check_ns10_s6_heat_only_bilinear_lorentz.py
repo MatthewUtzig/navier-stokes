@@ -70,9 +70,15 @@ class HeatResponseExponentTests(unittest.TestCase):
         tail_integral = 1 / (2 * (gaussian_tail_power - 1))
         self.assertEqual(tail_integral, Q(1, 3))
 
+        # The Lorentz interpolation constant is 5 + 5/4 = 25/4.
+        lorentz_interpolation_constant = Q(5) + Q(5, 4)
+        self.assertEqual(lorentz_interpolation_constant, Q(25, 4))
+
         tau = Q(7, 3)
         for s in (Q(0), tau / 2, tau):
-            b = 1 + 4 * tau - 2 * s
+            a = 1 + 2 * s
+            b = a + 4 * (tau - s)
+            self.assertEqual(b, 1 + 4 * tau - 2 * s)
             self.assertGreaterEqual(b, 1 + 2 * tau)
 
         # d_z exp(-|x|^2/B): amplitude B^-1/2 and L^5
