@@ -1,6 +1,6 @@
 # Non-geometric critical-tail obstruction in finite Lorentz spaces
 
-**Date:** 2026-12-06  
+**Date:** 2026-12-06
 **Classification:** rigorous conditional rearrangement lemma; not a DSS profile construction or Navier–Stokes blow-up theorem.
 
 ## Theorem
