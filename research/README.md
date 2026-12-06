@@ -75,3 +75,10 @@
 
 - `DSS_MONODROMY_WEAK_SCHATTEN_ENDPOINT_20261206_GPT62.md` upgrades the PR #885 fixed-p estimate using the endpoint weak-Schatten restriction bound \(\mathfrak S_{3,\infty}\) and the product inclusion \(\mathfrak S_2\cdot\mathfrak S_{3,\infty}\subset\mathfrak S_{6/5,2}\). Conditional on the same profile, Oseen-kernel, and cutoff hypotheses, the balanced rank-\(N\) approximation error improves to \(O(N^{-5/24})\). This is a spectral-approximation improvement, not profile existence or blow-up.
 - Regression: `check_dss_monodromy_weak_schatten_endpoint_20261206.py`; exact-rational checks pass in normal, `-O`, and `-OO` modes. The test verifies ideal-exponent and cutoff-balancing arithmetic only.
+
+### 2026-12-06 DSS weak-H1 fixed-shell vorticity transfer
+
+- NS_DSS_VORTICITY_WEAK_H1_FIXED_SHELL_TRANSFER_20261206_GPT62.md removes the unsupported third-derivative dependency from the fixed-shell vorticity lower-bound route. It transfers nonzero leading curl using uniform velocity-tail convergence and weak-H1 compactness. The half-period rotational symmetry is treated as twisted covariance; the full identity period S is used for vector Fourier/Hodge analysis.
+- Regressions: test_ns_dss_vorticity_weak_h1_transfer_20261206.py (PASS: 1,024 exact spectral samples, twisted-period witness, and scaling checks) and test_ns_dss_fixed_shell_typei_20261206.py (PASS: 7 tests).
+- Status: conditional analytic corollary only. Independent review of the projected-tail estimate, ESS suitability passage, spectral decomposition, and tracking theorem remains required; the numerical certificate remains a separate gate.
+- Session handoff: SESSION_HANDOFF_20261206_DSS_WEAK_H1_GPT62.md.
