@@ -59,3 +59,8 @@
 
 - `NS07_VANISHING_RESIDUAL_FINITE_ENERGY_APPROXIMANTS_20261206_GPT62.md` records the consequence of NS-07-S9: for each finite cutoff, the similarity profile is smooth, compactly supported and divergence-free, agrees exactly with the candidate profile on expanding balls, and has finite physical kinetic energy uniformly in time for that cutoff. The complete projected residual tends to zero in the stated mixed similarity-time norms as the cutoff grows. The available energy upper bound is (O(R_p)), not uniform in cutoff; no exact unforced solution or limiting finite-energy datum follows.
 - Regression: `check_ns07_vanishing_residual_approximation_20261206.py`; cutoff, residual-budget and physical-energy scaling sanity checks pass.
+
+### 2026-12-06 NS-07-S12 fixed-support, uniform-energy vanishing-residual sequence
+
+- `NS07_FIXED_SUPPORT_UNIFORM_ENERGY_VANISHING_RESIDUAL_20261206_GPT62.md` rescales the NS-07-S9/S11 cutoff sequence with (T_p=(L/R_p)^2). The physical support remains (B_{2L}), the velocity agrees exactly with the candidate profile on (B_L), and the physical kinetic-energy upper bound is (C_E L), uniformly in time and cutoff index. The full projected similarity residual still tends to zero in (L^1_s) and (L^2_s) of (L^2+dot H^{-1}). Initial enstrophy grows at most like (R_p/L); the result is approximate only.
+- Regression: `check_ns07_fixed_support_uniform_energy_vanishing_residual_20261206.py`; support, energy, residual-budget and gradient-scaling checks pass.

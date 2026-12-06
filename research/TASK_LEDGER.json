@@ -496,6 +496,16 @@
       "merge_sha": "ce13bf09386ead5052341de25f10f8e2a91c0f5f",
       "submitted_head_sha": "371c56e7e118493f58a6ab0be89653242fb7dae4",
       "merged_at": "2026-12-06T08:25:00Z"
+    },
+    {
+      "id": "NS-07-S12",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Rescale the vanishing-residual cutoff family to fixed physical support and uniform kinetic energy",
+      "status": "in_review",
+      "branch": "research/NS-07-S12-uniform-energy-vanishing-residual-core-20261206",
+      "evidence_level": "R1",
+      "notes": "Choose fixed physical outer radius L and candidate blow-up horizon T_p=(L/R_p)^2. With tau=T_p-t, s=-log(tau/T_p), y=x/sqrt(tau), and similarity cutoff R_p(s)=R_p exp(s/2), the physical cutoff radius sqrt(tau)R_p(s)=L is constant. The smooth divergence-free approximate field is supported in B_2L, agrees exactly with the candidate profile in B_L, and has physical kinetic-energy upper bound C_E L uniformly in time and p. The complete projected similarity residual from NS-07-S9 still vanishes in L1_s and L2_s of L2+homogeneous-H^-1 as R_p grows. Initial gradient upper bound scales like R_p/L; no exact solution, nonlinear shadowing, or blow-up is established."
     }
   ],
   "evidence_levels": [
