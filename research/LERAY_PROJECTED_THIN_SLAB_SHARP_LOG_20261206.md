@@ -97,3 +97,16 @@ This is an instantaneous Fourier statement for a separable forcing model. It doe
 ## Numerical sanity check
 
 For \(|\widehat H(s)|^2=e^{-s^2}\), fixed \(\kappa=|\xi|=1\), and projected multiplier \(s^2/(s^2+\epsilon^2|\xi|^2)\), dependency-free Simpson integration after \(s=\epsilon\sinh t\) gave ratios \(I_\epsilon(\xi)/\log(1/\epsilon)\) of 1.74169938, 1.82759951, and 1.87069739 for \(\epsilon=10^{-2},10^{-3},10^{-4}\), approaching the proved coefficient 2. For the zero-mean model \(|\widehat H(s)|^2=s^2e^{-s^2}\), the corresponding integral remained bounded and approached 1. These are sanity checks, not interval certificates.
+
+## Nonnegative axial-profile corollary for pure-swirl forcing
+
+Suppose additionally that the separable vertical profile satisfies (H\in L^1(\mathbb R)), (H\ge0) almost everywhere, and (H\not\equiv0). Under the Fourier convention used here, \(\widehat H(0)=c_{\mathcal F}\int H\) with a fixed nonzero normalization constant, so \(\widehat H(0)\ne0\). The sharp logarithmic coefficient is therefore strictly positive:
+\[
+\lim_{\epsilon\downarrow0}
+\frac{N_\kappa(PF_\epsilon)^2}
+{\epsilon^2\log(1/\epsilon)}
+=2|c_{\mathcal F}|^2\left(\int_{\mathbb R}H(z)\,dz\right)^2\|A\|_2^2>0.
+\]
+In particular, the zero-mean branch \(\widehat H(0)=0\) is unavailable for a nontrivial nonnegative axial profile. For a separable centrifugal source \(q(r,z)=a(r)H(z/\epsilon)\) with \(a(r)\ge0\) and \(q\ge0\), nontriviality forces the axial factor to have nonzero mean whenever the factorization is valid.
+
+This makes the low-frequency logarithm a structural obstruction for the nonnegative separable pure-swirl slab model, not a removable artifact of a rough upper bound. Avoiding it requires changing at least one premise: a sign-changing axial source (not compatible with a nonnegative separable q), nonseparable geometry, or a different function-space/observable target. This corollary does not apply to general axisymmetric Navier–Stokes trajectories without the separability and integrability assumptions, and it does not prove blow-up or rule out other geometries.
