@@ -27,11 +27,11 @@ The new checker, `research/check_lean_release_manifest.py`, verified the followi
 
 ## Reproduction
 
-From a checkout of the canonical repository:
+From the root of a checkout of the canonical repository:
 
 ```bash
 python3 -B research/check_lean_release_manifest.py --repo . --revision HEAD
-python3 -B -m unittest research.test_lean_release_manifest -v
+python3 -B -m unittest -v research.test_lean_release_manifest
 ```
 
 The checker reads the specified Git revision from the object database, so its result is tied to the commit SHA rather than uncommitted working-tree edits.

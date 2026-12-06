@@ -1,7 +1,10 @@
 import json
 import unittest
 
-from check_lean_release_manifest import audit_snapshot, parse_unique_json
+try:
+    from .check_lean_release_manifest import audit_snapshot, parse_unique_json
+except ImportError:
+    from check_lean_release_manifest import audit_snapshot, parse_unique_json
 
 AXIOMS = ["propext", "Quot.sound", "Classical.choice"]
 
