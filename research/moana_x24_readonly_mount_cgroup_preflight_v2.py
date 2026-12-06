@@ -208,6 +208,19 @@ def compare_vpc_ids(local_vpc: str | None, peer_vpc: str | None) -> str:
     return "same_vpc" if local_vpc == peer_vpc else "cross_vpc"
 
 
+def compare_subnet(peer_ip: str | None, subnet_cidr: str | None) -> str:
+    if not peer_ip or not subnet_cidr:
+        return "unknown"
+    try:
+        return (
+            "same_subnet"
+            if ipaddress.ip_address(peer_ip) in ipaddress.ip_network(subnet_cidr, strict=False)
+            else "different_subnet"
+        )
+    except ValueError:
+        return "unknown"
+
+
 def network_snapshot(peer_ip: str | None = None, peer_vpc_id: str | None = None) -> dict:
     token_req = urllib.request.Request(
         "http://169.254.169.254/latest/api/token",
@@ -227,7 +240,7 @@ def network_snapshot(peer_ip: str | None = None, peer_vpc_id: str | None = None)
         for key in ("vpc-id", "subnet-id", "subnet-ipv4-cidr-block", "local-ipv4s", "interface-id"):
             fields[key] = imds_get("meta-data/network/interfaces/macs/" + mac + key, token)
     route = None
-    same_subnet = None
+    subnet_relation = compare_subnet(peer_ip, fields.get("subnet-ipv4-cidr-block"))
     if peer_ip:
         try:
             completed = subprocess.run(
@@ -237,13 +250,6 @@ def network_snapshot(peer_ip: str | None = None, peer_vpc_id: str | None = None)
             route = parse_route_output(completed.stdout if completed.returncode == 0 else completed.stderr)
         except (OSError, subprocess.TimeoutExpired):
             route = {"status": "unavailable", "route_class": "unknown"}
-        cidr = fields.get("subnet-ipv4-cidr-block")
-        try:
-            same_subnet = ipaddress.ip_address(peer_ip) in ipaddress.ip_network(cidr, strict=False)
-        except (ValueError, TypeError):
-            pass
-        if same_subnet:
-            route["route_class"] = "same_subnet"
     local_vpc = fields.get("vpc-id")
     relation = compare_vpc_ids(local_vpc, peer_vpc_id)
     return {
@@ -253,6 +259,7 @@ def network_snapshot(peer_ip: str | None = None, peer_vpc_id: str | None = None)
         "local_ipv4s": fields.get("local-ipv4s"),
         "interface_id": fields.get("interface-id"),
         "peer_ip": peer_ip, "peer_vpc_relation": relation,
+        "peer_subnet_relation": subnet_relation,
         "peer_route": route, "route_attestation_signed": False,
     }
 
