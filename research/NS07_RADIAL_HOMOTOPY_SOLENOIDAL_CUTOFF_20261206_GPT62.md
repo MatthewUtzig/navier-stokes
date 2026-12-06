@@ -1,8 +1,8 @@
 # NS-07-S6: explicit radial-homotopy solenoidal cutoff for a DSS 1/r tail
 
-**Date:** 2026-12-06  
-**Evidence:** R1 conditional analytic lemma; scalar regression checks passed.  
-**Base:** `26957c95017ba0d79a70aa4225ef50af275f5c95`  
+**Date:** 2026-12-06
+**Evidence:** R1 conditional analytic lemma; scalar regression checks passed.
+**Base:** `26957c95017ba0d79a70aa4225ef50af275f5c95`
 **Scope:** alternative to the annular Bogovskii correction in NS-07-S3. This does not establish a DSS profile, nonlinear stability, or blow-up.
 
 ## 1. Statement
