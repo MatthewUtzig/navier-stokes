@@ -130,6 +130,23 @@ def _disk_used_pct(path: pathlib.Path) -> float | None:
     return (total - free) * 100.0 / total
 
 
+def _available_bytes(path: pathlib.Path) -> int | None:
+    """Return bytes available to an unprivileged caller on this exact mount."""
+    try:
+        stats = os.statvfs(path)
+        blocks = stats.f_bavail
+        fragment_size = stats.f_frsize
+    except (OSError, AttributeError, TypeError):
+        return None
+    if (
+        type(blocks) is not int or type(fragment_size) is not int
+        or blocks < 0 or fragment_size <= 0
+    ):
+        return None
+    available = blocks * fragment_size
+    return available if type(available) is int and available >= 0 else None
+
+
 def collect_snapshot(
     scratch_path: str | pathlib.Path,
     *,
@@ -137,6 +154,7 @@ def collect_snapshot(
     mountinfo_path: str | pathlib.Path | None = None,
     root_path: str | pathlib.Path = "/",
     home_path: str | pathlib.Path | None = None,
+    shm_path: str | pathlib.Path = "/dev/shm",
     cpu_count: int | None = None,
     load1: float | None = None,
     observed_at_utc: str | None = None,
@@ -165,11 +183,14 @@ def collect_snapshot(
 
     root = pathlib.Path(root_path)
     home = pathlib.Path(home_path) if home_path is not None else pathlib.Path.home()
+    shm = pathlib.Path(shm_path)
     root_disk_used_pct = _disk_used_pct(root)
     home_disk_used_pct = _disk_used_pct(home)
+    shm_free_bytes = _available_bytes(shm)
 
     mountinfo = pathlib.Path(mountinfo_path) if mountinfo_path else proc / "self" / "mountinfo"
     mount = _observed_mount(scratch, mountinfo)
+    shm_mount = _observed_mount(shm, mountinfo)
     if observed_at_utc is None:
         observed_at_utc = dt.datetime.now(dt.timezone.utc).isoformat()
 
@@ -193,6 +214,9 @@ def collect_snapshot(
         "root_disk_used_pct_observed": root_disk_used_pct,
         "home_path_observed": str(home),
         "home_disk_used_pct_observed": home_disk_used_pct,
+        "shm_path_observed": str(shm),
+        "shm_free_bytes_observed": shm_free_bytes,
+        "shm_mount_observation": shm_mount,
         "admission_decision": "not_authorized",
         "attestation_note": (
             "All fields are untrusted worker-local observations. No worker ID, "
@@ -209,6 +233,7 @@ def main() -> int:
     parser.add_argument("--mountinfo")
     parser.add_argument("--root-path", default="/")
     parser.add_argument("--home-path", default=str(pathlib.Path.home()))
+    parser.add_argument("--shm-path", default="/dev/shm")
     args = parser.parse_args()
     snapshot = collect_snapshot(
         args.scratch_path,
@@ -216,6 +241,7 @@ def main() -> int:
         mountinfo_path=args.mountinfo,
         root_path=args.root_path,
         home_path=args.home_path,
+        shm_path=args.shm_path,
     )
     print(json.dumps(snapshot, indent=2, sort_keys=True))
     return 0
