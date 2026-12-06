@@ -21,3 +21,9 @@ Research notes are evidence-led. They do not replace the source paper, formal co
 - [Weak-L2 annular tangent selection](WEAK_L2_ANNULAR_TANGENT_SELECTION.md) — extends periodic DSS homogeneous-tail selection from uniform annular convergence to weak \(L^2_{\rm loc}\) homogeneous tangent limits, proves the same exponent/critical-time restrictions, and adds a period-independent \(H^{-1}\) residual-stability bound; includes exact-rational scaling checks.
 
 - [Moana live admission status (2026-12-05 11:25 UTC)](MOANA_LIVE_ADMISSION_STATUS_20261205_1125.md) — fresh read-only Kūkülü health checks, worker-identity/roster blockers, CPU and Git-maintenance observations, and the fail-closed restoration sequence.
+
+- [Approximate-DSS monodromy stability](APPROXIMATE_DSS_MONODROMY_STABILITY.md) — quantifies how a measured one-period closure defect and profile residual bound vorticity tangents away from the critical exponent; includes exact-rational regression checks.
+
+- [Mode-resolved DSS monodromy at the critical exponent](DSS_MODE_RESOLVENT_CRITICAL_BRANCH.md) — decomposes vorticity into rotationally invariant and non-invariant modes; finite-order closure gives a spectral gap that controls non-invariant errors even at alpha=1.
+
+- [Master research progress tracker (2026-12-05)](PROGRESS_TRACKER_20261205.md) — proof-status ledger, workstream blockers, compute admission and next actions.
