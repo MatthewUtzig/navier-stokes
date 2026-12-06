@@ -221,7 +221,60 @@ construction. The \(q\) test can be realized as a meridional vorticity
 quotient through the decaying stream-function inverse; \(u^\theta=rF\)
 realizes the swirl factor.
 
-## 5. Consequence for the Q4 programme
+## 5. Weighted-measure tradeoff: energy compatibility versus divergence-free transport
+
+For a power weight (d\mu_\alpha=r^{\alpha+3}\,dr\,dz), the meridional
+transport field (V=(u^r,u^z)) has weighted divergence
+\[
+\operatorname{div}_{\mu_\alpha}V
+= r^{-(\alpha+3)}\partial_r(r^{\alpha+3}u^r)+\partial_z u^z
+=(\alpha+2)\frac{u^r}{r},
+\]
+where the last identity uses three-dimensional incompressibility. Thus
+transport is divergence-free in the physical cylindrical measure
+\(d\mu_{-2}=r\,dr\,dz\), but in the energy-compatible five-dimensional
+measure \(d\mu_0=r^3\,dr\,dz\) its compression is exactly
+\(2u^r/r=\operatorname{div}_5U\).
+
+The source has the weighted bound
+\[
+\|\partial_z(F^2)\|_{L^1(d\mu_\alpha)}
+\le 2\left(\int |u^\theta|^2r^{\alpha+1}\,dr\,dz\right)^{1/2}
+\left(\int |\partial_zu^\theta|^2r^{\alpha+1}\,dr\,dz\right)^{1/2}.
+\]
+The physical kinetic-energy and dissipation terms carry weight (r\,dr\,dz),
+so \(\alpha=0\) is the natural power weight for which this source estimate
+closes directly from the standard energy inequality. The unique power weight
+that removes transport compression is \(\alpha=-2\), for which the source
+requires the stronger quantity
+\(\int |\partial_zu^\theta|^2r^{-1}\,dr\,dz\).
+
+That stronger source norm is not controlled by the standard energy class.
+For fixed nonzero smooth compactly supported profiles \(\psi,\chi\), with
+\(\psi\) smooth radial at the axis and \(\chi'\not\equiv0\), take
+\[
+u^\theta_\epsilon(r,z)=\epsilon^{-3/2}r\,
+\psi(r/\epsilon)\chi(z/\epsilon).
+\]
+Then the physical kinetic energy of this pure-swirl field is
+\(O(\epsilon^2)\), while
+\[
+\|\partial_ru^\theta_\epsilon\|_2^2+
+\|u^\theta_\epsilon/r\|_2^2+
+\|\partial_zu^\theta_\epsilon\|_2^2=O(1).
+\]
+But, with (F_\epsilon=u^\theta_\epsilon/r),
+\[
+\|\partial_z(F_\epsilon^2)\|_{L^1(d\mu_{-2})}
+=\int |\partial_z(F_\epsilon^2)|r\,dr\,dz
+\asymp \epsilon^{-1}.
+\]
+Thus the physical measure removes the compression term but loses an
+energy-class bound on the swirl source. Conversely, the five-dimensional
+measure controls the source but retains the compression term that Q4 must
+absorb. This is a structural weight tradeoff, not a coordinate artifact.
+
+## 6. Consequence for the Q4 programme
 
 NS-10-S1 (PR #828) gives the conditional absorption coefficient
 \[
@@ -247,7 +300,7 @@ or gives time equiintegrability of \(Q(t)D_\eta(t)\) directly. A separate
 argument must still control \(\operatorname{div}_5U\) and the moving-core
 flux on the same solution.
 
-## 6. Dependencies and validation
+## 7. Dependencies and validation
 
 - NS-10-S1 / PR #828: canonical lift, HLS bound for
   \(\operatorname{div}_5U\), and conditional Q4 absorption. Its PR is open

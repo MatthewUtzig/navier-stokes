@@ -71,7 +71,6 @@ def main() -> None:
                 "time-spike product should grow like sqrt(n)")
 
     # Parabolic energy-class pulse F_lambda=lambda^(5/2)F(lambda^2 t,lambda x).
-    # Both energy norms and ||F_lambda^2||_{L2_t L5/4_x} are invariant.
     ae = F(5, 2)
     f_linf_l2_exp = ae - F(5, 2)
     f_grad_l2time_exp = ae + 1 - F(5, 2) - 1
@@ -80,8 +79,6 @@ def main() -> None:
     require(f_grad_l2time_exp == 0, "parabolic gradient L2_t L2 norm must be invariant")
     require(f2_l2time_l54_exp == 0, "parabolic F^2 L2_t L5/4 norm must be invariant")
 
-    # Heat response q_lambda has amplitude lambda^4. Its pointwise L5/3
-    # norm grows like lambda, while its L2_t L5/3 norm is invariant.
     q_amp = 2 * ae - 1
     q_l53_exp = q_amp - 3
     q_l2time_l53_exp = q_l53_exp - 1
@@ -94,8 +91,6 @@ def main() -> None:
     require(source_amp == 6 and source_l1time_l1_exp == -1,
             "parabolic source L1_t L1_x scaling mismatch")
 
-    # phi=(-Delta_5)^-1 q has amplitude lambda^2; U has amplitude lambda^2.
-    # U.grad(q) has amplitude lambda^7 versus lambda^6 for q_t and source.
     phi_amp = q_amp - 2
     drift_amp = phi_amp + q_amp + 1
     q_time_amp = q_amp + 2
@@ -103,16 +98,44 @@ def main() -> None:
     require(phi_amp == 2 and drift_amp == 7 and q_time_amp == 6,
             "lifted drift/source amplitude scaling mismatch")
     require(drift_source_ratio == q_l53_exp == 1,
-            "drift/source ratio must grow with the pointwise critical Q norm")
+            "drift/source ratio must grow with pointwise critical Q norm")
+
+    # Power-weight tradeoff: dmu_alpha=r^(alpha+3)drdz.
+    alpha_energy = 0
+    alpha_transport = -2
+    div_energy = alpha_energy + 2
+    div_transport = alpha_transport + 2
+    source_weight_energy = alpha_energy + 1
+    source_weight_transport = alpha_transport + 1
+    require(div_energy == 2 and source_weight_energy == 1,
+            "5D energy weight must retain divU=2 ur/r and physical r weight")
+    require(div_transport == 0 and source_weight_transport == -1,
+            "physical measure removes compression but requires r^-1 source weight")
+
+    # Near-axis pure-swirl profile:
+    # u_theta=eps^(-3/2) r psi(r/eps) chi(z/eps).
+    amp = F(-3, 2)
+    radial_measure = F(3)  # r dr dz over r,z scales eps^3.
+    kinetic_exp = 2 * (amp + 1) + radial_measure
+    radial_grad_exp = 2 * amp + radial_measure
+    angular_grad_exp = 2 * amp + radial_measure
+    axial_grad_exp = 2 * amp + radial_measure
+    weighted_source_exp = (2 * amp - 1) + radial_measure
+    require(kinetic_exp == 2, "near-axis swirl kinetic energy should be O(eps^2)")
+    require(radial_grad_exp == angular_grad_exp == axial_grad_exp == 0,
+            "near-axis swirl physical dissipation should remain O(1)")
+    require(weighted_source_exp == -1,
+            "physical-measure swirl source should grow like eps^-1")
 
     print("PASS: H1_5 concentration exponents")
     print("PASS: L(5/2) interpolation and W1,5/4 -> L(5/3)")
     print("PASS: L1 source and L2_t W^-1,5/4 source scaling")
     print("PASS: trilinear L2-source pairing scales as lambda^(1/2)")
     print("PASS: Q in L2_t and D in L1_t do not control integral Q*D")
-    print("PASS: parabolic energy-class source pulse keeps energy norms fixed")
-    print("PASS: pointwise Q grows while L2_t Q stays fixed")
+    print("PASS: parabolic energy-class source pulse and endpoint obstruction")
     print("PASS: self-generated drift/source ratio scales like pointwise Q")
+    print("PASS: weighted-measure transport/source tradeoff")
+    print("PASS: near-axis profile defeats physical-measure source bound")
 
 
 if __name__ == "__main__":
