@@ -26,59 +26,58 @@ for a fixed orthogonal map \(Q\), and enough decay/regularity to justify the wei
 \[
 \sup_{s\in\mathbb R}\|W(s)\|_\infty<\infty,\qquad
 E(s)=\int_{\mathbb R^3}\rho|W(s,y)|^2\,dy<\infty,
-\quad \rho=(1+|y|^2)^{-1}.
+\quad \rho=(1+|y|^2)^{-1},\qquad \int\rho|\nabla W(s)|^2<\infty.
 \]
 
-## 2. Weighted energy identity
+## 2. Corrected weighted energy identity
 
-Pair (1.1) with \(\rho W\). The diffusion plus linear similarity drift is the quadratic form from NS-07-S7:
+The drift contribution is
 \[
-Q[W]=\int\rho|\nabla W|^2+
-\int\rho\frac{|y|^2-1}{4(1+|y|^2)}|W|^2
-\ge\frac{11}{144}E(s).
-\tag{2.1}
+\int \rho W\cdot\left(\frac12W+\frac12y\cdot\nabla W\right)
+=\int\rho\,\frac{|y|^2-1}{4(1+|y|^2)}|W|^2.
 \]
-
-The nonlinear transport term is
+The diffusion pairing also contains a weight-derivative term:
 \[
-\begin{aligned}
-\int\rho W\cdot(W\cdot\nabla W)
-&=\frac12\int\rho W\cdot\nabla|W|^2\\
-&=-\frac12\int\rho|W|^2W\cdot\nabla\log\rho,
-\end{aligned}
+\int\rho W\cdot(-\Delta W)
+=\int\rho|\nabla W|^2-\frac12\int\Delta\rho\,|W|^2,
+\qquad
+\Delta\rho=\frac{2(|y|^2-3)}{(1+|y|^2)^3}.
 \]
-so, since \(|\nabla\log\rho|\le1\),
+Therefore the complete linear form is
+\[
+\widetilde Q[W]=\int\rho|\nabla W|^2+
+\int\rho\,b(r)|W|^2,\qquad
+b(r)=\frac{r^4-4r^2+11}{4(1+r^2)^2}.
+\]
+The corrected ground-state transform with
+\(\phi=\sqrt{\rho}W\) and \(\phi_0=(1+r^2)^{-7/16}\) gives
+\[
+\widetilde Q[W]\ge\frac{6479}{57600}E(s).
+\]
+In particular, the drift-only \(11/144\) form from NS-07-S7 is not the full
+PDE energy pairing; see NS07_WEIGHTED_ENERGY_PAIRING_CORRECTION_20261206.md.
+
+The nonlinear transport and pressure terms obey
 \[
 \left|\int\rho W\cdot(W\cdot\nabla W)\right|
-\le\frac12\|W(s)\|_\infty E(s).
-\tag{2.2}
+\le\frac12\|W(s)\|_\infty E(s),
 \]
-
-For pressure, weighted Calderón–Zygmund theory applies because \(\rho\in A_2\):
+Because \(\rho\in A_2\), weighted Calderón–Zygmund theory gives
 \[
-\|q\|_{L^2(\rho)}
-\le C_{\mathrm{CZ},\rho}\|W\otimes W\|_{L^2(\rho)}
-\le C_{\mathrm{CZ},\rho}\|W(s)\|_\infty E(s)^{1/2}.
+\|q\|_{L^2(\rho)}\le C_{\mathrm{CZ},\rho}\|W\otimes W\|_{L^2(\rho)}\le C_{\mathrm{CZ},\rho}\|W(s)\|_\infty E(s)^{1/2}.
 \]
-Using \(\nabla\cdot W=0\),
+Using \(\nabla\cdot W=0\) and \( |\nabla\log\rho|\le1\),
 \[
-\begin{aligned}
 \left|\int\rho W\cdot\nabla q\right|
-&=\left|\int\rho q\,W\cdot\nabla\log\rho\right|\\
-&\le C_{\mathrm{CZ},\rho}\|W(s)\|_\infty E(s).
-\end{aligned}
-\tag{2.3}
+\le C_{\mathrm{CZ},\rho}\|W(s)\|_\infty E(s).
 \]
-
-Combining (2.1)–(2.3),
+Combining these terms with the corrected full-pairing gap gives
 \[
 \boxed{
-\frac12E'(s)+\frac{11}{144}E(s)
+\frac12E'(s)+\frac{6479}{57600}E(s)
 \le C_{\mathrm{NL},\rho}\|W(s)\|_\infty E(s),
-\qquad
-C_{\mathrm{NL},\rho}=\frac12+C_{\mathrm{CZ},\rho}.
+\qquad C_{\mathrm{NL},\rho}=\frac12+C_{\mathrm{CZ},\rho}.
 }
-\tag{2.4}
 \]
 
 ## 3. DSS periodicity forces a non-smallness threshold
@@ -88,13 +87,13 @@ Suppose
 \sup_{s\in\mathbb R}\|W(s)\|_\infty
 <\varepsilon_*,
 \qquad
-\varepsilon_*=\frac{11}{144C_{\mathrm{NL},\rho}}.
+\varepsilon_*=\frac{6479}{57600C_{\mathrm{NL},\rho}}.
 \tag{3.1}
 \]
-Then (2.4) implies
+Then the corrected differential inequality implies
 \[
 E'(s)\le -2\delta E(s),\qquad
-\delta=\frac{11}{144}-C_{\mathrm{NL},\rho}
+\delta=\frac{6479}{57600}-C_{\mathrm{NL},\rho}
 \sup_s\|W(s)\|_\infty>0.
 \]
 Hence
@@ -113,7 +112,7 @@ Therefore every nonzero bounded backward DSS profile satisfying the hypotheses m
 \[
 \boxed{
 \sup_{s\in\mathbb R}\|W(s)\|_\infty
-\ge \frac{11}{144C_{\mathrm{NL},\rho}}>0.
+\ge \frac{6479}{57600C_{\mathrm{NL},\rho}}>0.
 }
 \tag{3.4}
 \]

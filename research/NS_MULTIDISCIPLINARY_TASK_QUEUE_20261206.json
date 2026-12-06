@@ -1,6 +1,6 @@
 {
   "schema": "navier-stokes-multidisciplinary-task-queue.v1",
-  "updated_utc": "2026-12-06T01:44:00Z",
+  "updated_utc": "2026-12-06T02:00:53Z",
   "primary_objective": "Establish a rigorous finite-time blow-up construction for 3D incompressible Navier-Stokes, or identify a decisive obstruction to the current DSS route.",
   "coordination_policy": {
     "source_of_truth": "This file and the linked research notes on main",
@@ -31,11 +31,11 @@
     },
     {
       "id": "NS07-S12",
-      "title": "Sharpen nonlinear stability against the 11/144 spectral gap",
+      "title": "Sharpen nonlinear stability against the corrected 6479/57600 weighted energy gap",
       "priority": "P0",
       "status": "unassigned",
-      "goal": "Use enstrophy gap, divergence-free structure, and log-radial modulation to bound the nonlinear transport/pressure coefficient in the weighted difference estimate.",
-      "depends_on": ["NS07-S7", "NS07-S8", "NS07-S9"],
+      "goal": "Use enstrophy gap, divergence-free structure, and log-radial modulation to bound the nonlinear transport/pressure coefficient in the corrected full PDE energy pairing with gap 6479/57600.",
+      "depends_on": ["NS07-S7", "NS07-S8", "NS07-S9", "NS07-S16"],
       "acceptance": ["A closed stability estimate with explicit coefficient and lifespan", "Or a rigorous instability obstruction for the candidate profile"]
     },
     {
@@ -82,14 +82,24 @@
       "goal": "Encode finite-dimensional Galerkin constraints for candidate discovery; keep P=NP claims separate from analytic PDE proof.",
       "depends_on": ["NS07-S14"],
       "acceptance": ["Explicit finite encoding and size bounds", "Search witness reproducible", "Interval proof obligation documented"]
+    },
+    {
+      "id": "NS07-S16",
+      "title": "Correct the full weighted DSS energy pairing and exact spectral gap",
+      "priority": "P0",
+      "status": "in_review",
+      "branch": "research/NS-07-S16-weighted-energy-pairing-20261206",
+      "depends_on": ["NS07-S7", "NS07-S9"],
+      "goal": "Include the diffusion-weight term -1/2 int Delta(rho)|W|^2 in the PDE pairing and prove the corrected full-form coercivity.",
+      "acceptance": ["Exact derivation of the diffusion cross-term and full weighted form", "Ground-state proof with the rational gap 6479/57600", "Updated period-average identity and non-smallness estimate", "Exact-rational checker passes", "Limitations and weighted form-domain hypotheses stated"]
     }
   ],
   "current_mathematical_baseline": {
     "positive_trace_lp_obstruction": "Conditional on positive DSS trace and Type-I envelope, positive-measure phase sets have infinite spatial Lp norm for each fixed 1<=p<=3.",
     "log_radial_tail": "Conditional on |Delta W|+|grad q|=O(r^-3), Z=rW obeys a transport law and has a log-periodic leading tail F(log r-s/2,theta) with O(r^-3) remainder.",
-    "weighted_linear_gap": "For rho=(1+|y|^2)^-1, diffusion plus backward similarity drift has weighted L2 spectral gap 11/144.",
-    "non_smallness": "Every nonzero bounded DSS profile satisfying the weighted hypotheses exceeds a positive L-infinity threshold determined by the weighted CZ norm.",
-    "energy_transfer": "The period-averaged weighted nonlinear transport-plus-pressure transfer is strictly negative with magnitude at least 11/144 times the period-averaged weighted kinetic energy.",
+    "weighted_linear_gap": "The drift-only auxiliary form in NS07-S7 has gap 11/144. The complete PDE pairing adds -1/2 int Delta(rho)|W|^2 and has corrected weighted gap 6479/57600 under the weighted H1/decay hypotheses (NS07-S16).",
+    "non_smallness": "Every nonzero bounded DSS profile satisfying the weighted hypotheses exceeds 6479/(57600 C_NL,rho) in L-infinity, using the corrected full PDE energy pairing.",
+    "energy_transfer": "The corrected period-averaged weighted nonlinear transport-plus-pressure transfer is at most -(6479/57600) times the period-averaged weighted kinetic energy, conditional on the corrected full PDE pairing and DSS hypotheses (NS07-S16).",
     "finite_energy_cutoff": "Bogovskii correction yields compactly supported divergence-free finite-energy truncations with O(R^-1/2) homogeneous-H1 error, conditional on r^-1 and r^-2 envelopes.",
     "blowup_status": "No nonzero profile has been independently constructed/verified in this session, and no finite-energy finite-time blow-up theorem is established."
   }

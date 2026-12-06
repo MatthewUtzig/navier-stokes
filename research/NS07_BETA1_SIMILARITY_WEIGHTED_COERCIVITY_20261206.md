@@ -34,6 +34,8 @@ Q[w]=\int_{\mathbb R^3}\rho|\nabla w|^2\,dy+
 \tag{1.2}
 \]
 
+**Important distinction.** The form in (1.2) is the drift-only quadratic form. Pairing the PDE diffusion term with \(\rho w\) adds \(-\frac12\int\Delta\rho\,|w|^2\); hence (1.2) is not the complete diffusion-plus-drift energy form. The corrected full pairing and its stronger exact gap are given in NS07_WEIGHTED_ENERGY_PAIRING_CORRECTION_20261206.md.
+
 ## 2. Ground-state transform
 
 Set
@@ -95,9 +97,18 @@ This is a global weighted spectral gap. It handles the negative drift contributi
 
 ## 3. Application to the nonlinear difference equation
 
-Let \(U,V\) be smooth divergence-free backward-similarity solutions and \(w=U-V\). Their difference equation has transport \(U\cdot\nabla w\), stretching \(w\cdot\nabla V\), and pressure difference
+Let \(U,V\) be smooth divergence-free backward-similarity solutions and \(w=U-V\) lie in the weighted form domain. Their difference equation has transport \(U\cdot\nabla w\), stretching \(w\cdot\nabla V\), and pressure difference
 \[
 \pi=R_iR_j(w_iU_j+V_iw_j).
+\]
+The full diffusion-plus-drift pairing is
+\[
+\widetilde Q[w]=Q[w]-\frac12\int\Delta\rho\,|w|^2.
+\]
+For \(\rho=(1+|y|^2)^{-1}\), the corrected ground-state certificate in
+NS07_WEIGHTED_ENERGY_PAIRING_CORRECTION_20261206.md proves
+\[
+\widetilde Q[w]\ge\frac{6479}{57600}\int\rho|w|^2.
 \]
 Because \(\rho\in A_2\), weighted Calderón–Zygmund theory gives
 \[
@@ -105,28 +116,29 @@ Because \(\rho\in A_2\), weighted Calderón–Zygmund theory gives
 \le C_\rho(\|U\|_\infty+\|V\|_\infty)
 \left(\int\rho|w|^2\right)^{1/2}.
 \]
-Also \(|\nabla\log\rho|\le1\). Pairing the difference equation with \(\rho w\), the transport and pressure terms are bounded by
+Also \(|\nabla\log\rho|\le1\). Pairing the difference equation with
+\(\rho w\), the transport and pressure terms are bounded by
 \(C_\rho(\|U\|_\infty+\|V\|_\infty)E\), and stretching by
-\(\|\nabla V\|_\infty E\). The exact linear coercivity (2.5) therefore yields
+\(\|\nabla V\|_\infty E\). Thus the corrected full-pairing estimate is
 \[
 \boxed{
-\frac12E'(s)+\frac{11}{144}E(s)
+\frac12E'(s)+\frac{6479}{57600}E(s)
 \le C_\rho\left(\|U(s)\|_\infty+\|V(s)\|_\infty+
 \|\nabla V(s)\|_\infty\right)E(s),
 }
-\tag{3.1}
 \]
 where \(E(s)=\int\rho|w(s)|^2\).
+\tag{3.1}
 
-If the nonlinear coefficient on the right is strictly smaller than \(11/144\), the weighted difference decays exponentially in similarity time. More generally, (3.1) gives a Gronwall estimate with the explicit linear spectral gap retained.
+If the nonlinear coefficient on the right is strictly smaller than \(6479/57600\), the weighted difference decays exponentially in similarity time. More generally, (3.1) gives a Gronwall estimate with the corrected full-pairing gap retained.
 
-For the Bogovskii cutoff sequence, the initial weighted error is \(E(0)=O(R^{-1})\). Thus the estimate is directly applicable on intervals where both comparison solutions exist smoothly and the nonlinear coefficient is controlled.
+For the Bogovskii cutoff sequence, the initial weighted error is \(E(0)=O(R^{-1})\). Thus the estimate applies on intervals where both comparison solutions exist smoothly and the nonlinear coefficient is controlled.
 
 ## 4. What remains open
 
-The spectral gap is a property of the linear similarity operator. This note does not show that the candidate DSS profile has a sufficiently small \(L^\infty\) amplitude or that the stretching coefficient \(\|\nabla V\|_\infty\) is below the gap. Nor does it establish a uniform coefficient bound up to the candidate singular time.
+The corrected full-pairing spectral gap is a property of the linear similarity operator. This note does not show that the candidate DSS profile has a sufficiently small \(L^\infty\) amplitude or that the stretching coefficient \(\|\nabla V\|_\infty\) is below the gap. Nor does it establish a uniform coefficient bound up to the candidate singular time.
 
-The next step is to sharpen the nonlinear coefficient using the enstrophy gap, the log-radial tail decomposition, or a modulation of the core. The linear coercivity is now explicit; the nonlinear stability threshold is the remaining issue.
+The next step is to sharpen the nonlinear coefficient using the enstrophy gap, the log-radial tail decomposition, or a modulation of the core. The corrected full-pairing linear coercivity is explicit; the nonlinear stability threshold is the remaining issue.
 
 ## 5. Evidence boundary
 

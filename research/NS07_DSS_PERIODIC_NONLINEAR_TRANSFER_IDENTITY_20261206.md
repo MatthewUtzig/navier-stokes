@@ -1,8 +1,8 @@
-# Period-averaged nonlinear energy-transfer identity for backward DSS profiles
+# Corrected period-averaged nonlinear energy-transfer identity for backward DSS profiles
 
-**Task:** NS-07-S9 (profile validation invariant)  
-**Date:** 2026-12-06  
-**Status:** exact necessary identity under the weighted profile hypotheses. It is a validation invariant, not an existence or blow-up theorem.
+**Task:** NS-07-S9, corrected by NS-07-S16
+**Date:** 2026-12-06
+**Status:** exact necessary identity under the weighted profile hypotheses. This is a validation invariant, not an existence or blow-up theorem.
 
 ## 1. Definitions
 
@@ -14,63 +14,80 @@ Let \(W\) be a nonzero bounded backward DSS profile satisfying
 \]
 with period \(P\) up to an orthogonal return. Let
 \[
-\rho=(1+|y|^2)^{-1},\quad
-E(s)=\int\rho|W|^2,\quad
-Q(s)=\int\rho|\nabla W|^2+
-\int\rho\,\frac{|y|^2-1}{4(1+|y|^2)}|W|^2.
+\rho=(1+|y|^2)^{-1},\qquad E(s)=\int\rho|W|^2.
 \]
-Define the weighted nonlinear transfer terms
+Assume \(E(s)<\infty\), \(\int\rho|\nabla W|^2<\infty\), and enough decay to justify the weighted integrations by parts. Define
 \[
 T(s)=\int\rho W\cdot(W\cdot\nabla W),\qquad
 \Pi(s)=\int\rho W\cdot\nabla q.
 \]
 
-## 2. Exact energy identity
+## 2. Complete weighted energy form
 
-Pair the profile equation with \(\rho W\). Integration by parts gives
+The drift contribution is
 \[
-\frac12E'(s)+Q(s)+T(s)+\Pi(s)=0.
-\tag{2.1}
+\int\rho W\cdot\left(\frac12W+\frac12y\cdot\nabla W\right)
+=\int\rho\,\frac{|y|^2-1}{4(1+|y|^2)}|W|^2.
 \]
-The weighted spectral-gap result gives
+The diffusion contribution is
 \[
-Q(s)\ge\frac{11}{144}E(s).
-\tag{2.2}
+\int\rho W\cdot(-\Delta W)
+=\int\rho|\nabla W|^2-\frac12\int\Delta\rho\,|W|^2,
+\qquad
+\Delta\rho=\frac{2(|y|^2-3)}{(1+|y|^2)^3}.
 \]
-The orthogonal DSS return and radiality of \(\rho\) imply \(E(s+P)=E(s)\). Integrating (2.1) over one period therefore yields
+Thus the full form in the PDE pairing is
+\[
+\mathcal Q_\rho[W]
+=\int\rho|\nabla W|^2+\int\rho\,b(r)|W|^2,
+\qquad
+b(r)=\frac{r^4-4r^2+11}{4(1+r^2)^2}.
+\]
+The \(11/144\) estimate for the drift-only form in NS07-S7 omits the diffusion-weight term and is not the full PDE energy gap.
+
+The corrected ground-state transform with
+\(\phi=\sqrt{\rho}W\) and \(\phi_0=(1+r^2)^{-7/16}\) gives
+\[
+\mathcal Q_\rho[W]\ge\frac{6479}{57600}E(s),
+\]
+because
+\[
+\frac{-\Delta\phi_0+V\phi_0}{\phi_0}
+=\frac{6479}{57600}
++\frac{(89r^2-361)^2}{57600(1+r^2)^2},
+\qquad
+V(r)=\frac{r^4-4r^2-1}{4(1+r^2)^2}.
+\]
+
+## 3. Exact energy and period-average identities
+
+Pairing the profile equation with \(\rho W\) now gives
 \[
 \boxed{
-\int_0^P[T(s)+\Pi(s)]\,ds
-=-\int_0^P Q(s)\,ds
-\le-\frac{11}{144}\int_0^P E(s)\,ds<0.
+\frac12E'(s)+\mathcal Q_\rho[W](s)+T(s)+\Pi(s)=0.
 }
-\tag{2.3}
 \]
-The strict inequality holds for every nonzero profile with \(E\not\equiv0\).
-
-Thus the period-averaged weighted nonlinear transport-plus-pressure transfer must be strictly negative, with magnitude at least \(11/144\) times the period-averaged weighted kinetic energy.
-
-## 3. Equivalent local formulas
-
 Using \(\nabla\cdot W=0\),
 \[
-T(s)=-\frac12\int\rho|W|^2W\cdot\nabla\log\rho,
-\qquad
+T(s)=-\frac12\int\rho|W|^2W\cdot\nabla\log\rho,\qquad
 \Pi(s)=-\int\rho q\,W\cdot\nabla\log\rho.
-\tag{3.1}
 \]
-Since
+The orthogonal DSS return and radiality of \(\rho\) imply \(E(s+P)=E(s)\). Integrating over one period yields
 \[
-\nabla\log\rho=-\frac{2y}{1+|y|^2},
+\boxed{
+\int_0^P(T+\Pi)\,ds
+=-\int_0^P\mathcal Q_\rho[W]\,ds
+\le-\frac{6479}{57600}\int_0^P E(s)\,ds<0.
+}
 \]
-the identity is a signed correlation between the radial transport of weighted kinetic energy and the nonlocal pressure response. Neither term must be negative individually; their sum must satisfy (2.3).
+The strict inequality holds for every nonzero profile with positive weighted energy.
 
 ## 4. Candidate-validation use
 
-A numerical, Galerkin, or interval candidate can be rejected if its period-averaged \(T+\Pi\) is nonnegative, or if it fails the lower-magnitude condition (2.3) beyond its certified error bars. A candidate that passes this identity is not thereby proven to solve the PDE; the full residual, tail, pressure, DSS return, and functional-analytic hypotheses still require independent validation.
+A numerical, Galerkin, or interval candidate can be rejected if its period-averaged \(T+\Pi\) is nonnegative, or if it fails the lower-magnitude condition above beyond certified error bars. Passing this identity does not prove the PDE residual, tail, pressure, DSS return, or functional-analytic hypotheses.
 
-The non-smallness threshold from NS-07-S8 follows by bounding \(|T+\Pi|\) with the profile supremum. Equation (2.3) is the stronger signed balance to preserve in a candidate search.
+The corrected non-smallness threshold from NS-07-S8 uses \(6479/57600\), not \(11/144\). This signed balance remains a necessary condition only.
 
 ## 5. Evidence boundary
 
-The identity follows from the weighted energy equation, the \(11/144\) spectral gap, and DSS periodicity. No nonzero profile is constructed, no external Appendix B certificate is verified, and no finite-energy blow-up theorem or P=NP implication is claimed.
+The corrected identity follows from the weighted PDE pairing, the exact ground-state square, and DSS periodicity under the stated weighted form-domain assumptions. The rational checker verifies the algebraic identities, not profile existence or the PDE decay hypotheses. No nonzero profile is constructed, no Appendix B certificate is verified, and no finite-energy blow-up theorem is claimed.

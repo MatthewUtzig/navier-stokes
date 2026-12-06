@@ -166,6 +166,14 @@
         {
           "id": "finite_time_breakdown",
           "status": "unproved"
+        },
+        {
+          "id": "corrected_full_weighted_energy_pairing",
+          "status": "R1_in_review_NS-07-S16"
+        },
+        {
+          "id": "period_averaged_signed_transfer_constraint",
+          "status": "conditional_necessary_identity_in_review_NS-07-S16"
         }
       ],
       "edges": [
@@ -192,6 +200,14 @@
         [
           "actual_solution_reconstruction",
           "finite_time_breakdown"
+        ],
+        [
+          "nonzero_exact_profile_existence",
+          "corrected_full_weighted_energy_pairing"
+        ],
+        [
+          "corrected_full_weighted_energy_pairing",
+          "period_averaged_signed_transfer_constraint"
         ]
       ]
     },
