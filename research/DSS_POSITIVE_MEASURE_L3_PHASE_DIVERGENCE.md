@@ -231,7 +231,7 @@ C_{\mathcal R}
 +16\pi P C_W C_{q,*}
 +16\pi\nu P C_W C_\nabla.
 \]
-They also show that \(L=\lim_{R\to\infty}E(R)/R\ge0\), and that \(L=0\) forces \(G_\infty=0\), hence \(W\equiv0\) by spatial decay. Therefore every nonzero profile in this stronger class has \(L>0\).
+The corrected finite-part expansion and the endpoint-criterion closure in DSS_POSITIVE_TRACE_ESS_CLOSURE_20261206.md show that every nonzero profile in this strong class has \(L>0\).
 
 For such a nonzero profile, one may choose
 \[
@@ -276,7 +276,7 @@ The pressure boundary flux is therefore \(O(R^{-1}\log R)\); the viscous and con
 \]
 Since the derivative bound gives \(G_\infty-G(R)=O(R^{-1})\), the same finite-part argument yields
 \[
-E(R)=LR-4\nu G_\infty
+E(R)=LR+4\nu G_\infty
 +O\!\left(\frac{\log R}{R}\right),
 \]
 and
@@ -285,7 +285,7 @@ and
 S(R)=L+O\!\left(\frac{\log R}{R^2}\right).
 }
 \]
-As before, \(L\ge0\). If \(L=0\), nonnegativity of \(E(R)\) forces \(G_\infty=0\), and spatial decay forces \(W\equiv0\). Thus every nonzero profile satisfying this weaker logarithmic pressure-tail bound still has \(L>0\) and \(S(R)\ge L/2\) for all sufficiently large \(R\).
+As before, \(L\ge0\). If \(L=0\), the corrected expansion gives \(E(R)\to4\nu G_\infty<\infty\); nonnegativity alone does not force \(G_\infty=0\). Instead, the similarity-time \(L^2\) energy inequality and the Escauriaza--Seregin--Sverak endpoint criterion in DSS_POSITIVE_TRACE_ESS_CLOSURE_20261206.md exclude \(L=0\) for a nonzero profile. Thus \(L>0\), and (3.2) gives \(S(R)\ge L/2\) for all sufficiently large \(R\).
 
 Section 8.1 derives this logarithmic pointwise pressure-gradient bound from the profile equation, pressure Poisson equation, and the velocity/first-/second-derivative decay. Thus within the paper's strong profile class, positive trace is automatic for every nonzero profile; the remaining gate is profile and certificate existence.
 
@@ -351,6 +351,6 @@ Combining the regions, and absorbing the bounded core \(R<4\) into the constant,
 \]
 The constant is uniform in \(s\) when the profile decay bounds are uniform in \(s\).
 
-Consequently the logarithmic pressure-tail hypothesis of Section 8 follows from the velocity, first-derivative, and second-derivative decay stated for the DSS profile (in particular, the second-derivative consequence recorded in Alpöge–Buckmaster, Remark 1.2). The pressure gauge then satisfies \(q-c(s)=O(r^{-2}\log r)\), the radial boundary remainder is \(O(r^{-1}\log r)\), and the nonzero-profile implication \(L>0\) follows.
+Consequently the logarithmic pressure-tail hypothesis of Section 8 follows from the velocity, first-derivative, and second-derivative decay stated for the DSS profile (in particular, the second-derivative consequence recorded in Alpöge–Buckmaster, Remark 1.2). The pressure gauge then satisfies \(q-c(s)=O(r^{-2}\log r)\), the radial boundary remainder is \(O(r^{-1}\log r)\), and the corrected finite-part expansion plus similarity-time \(L^2\)/ESS closure in DSS_POSITIVE_TRACE_ESS_CLOSURE_20261206.md establishes \(L>0\).
 
-**Conclusion:** within the paper's strong profile class, positive spherical trace is automatic for every nonzero profile. The remaining issue is not pressure decay, but verifying the exact profile and its numerical certificate.
+**Conclusion:** within the paper's strong profile class, positive spherical trace is automatic for every nonzero profile. The remaining issue is verifying the exact profile and its numerical certificate; the trace argument is conditional on the stated strong-profile decay and pressure estimates.

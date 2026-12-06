@@ -6,6 +6,8 @@
 
 **Depends on:**
 - DSS_POSITIVE_MEASURE_L3_PHASE_DIVERGENCE.md
+- DSS_POSITIVE_TRACE_ESS_CLOSURE_20261206.md
+- DSS_RADIAL_FLUX_SIGN_CORRECTION_20261206.md
 - QUANTITATIVE_SPHERICAL_TRACE_TAIL_LAW.md
 - CRITICAL_TAIL_ENERGY_FLUX_IDENTITY.md
 
@@ -35,7 +37,7 @@ Fix any s_* in E_alpha. Then infinitely many integers n satisfy
 \tag{1.2}
 \]
 
-The positive-trace hypothesis needed for (1.1) is automatic for every nonzero profile in the paper's strong class: the radial energy-flux identity plus the logarithmic pressure-gradient estimate derived from the profile's second-derivative decay gives L=lim_{R to infinity} E(R)/R>0 and S(R)=L+O(log(R)/R^2). Hence S(R)>=L/2 for all sufficiently large R. Details are in DSS_POSITIVE_MEASURE_L3_PHASE_DIVERGENCE.md, Sections 8–8.1.
+The positive-trace hypothesis needed for (1.1) is automatic for every nonzero profile in the stated strong class, but not from nonnegativity of E(R) alone. The corrected radial-flux sign and finite-part expansion, followed by the similarity-time L2 energy inequality and Escauriaza–Seregin–Sverak endpoint criterion, are proved in DSS_POSITIVE_TRACE_ESS_CLOSURE_20261206.md. Under the stated velocity, derivative, and pressure-tail bounds this gives L=lim_{R to infinity} E(R)/R>0 and S(R)=L+O(log(R)/R^2), hence S(R)>=L/2 for all sufficiently large R.
 
 ## 2. Stability estimate in similarity variables
 
@@ -186,7 +188,7 @@ This is consistent with the Escauriaza–Seregin–Šverák endpoint criterion: 
 
 1. The result is conditional on the exact profile and the stability estimate in Theorem 1.1.
 2. It does not verify the numerical certificate or prove that the claimed profile exists.
-3. The automatic L>0 step uses the strong-profile pressure-gradient/derivative hypotheses of the companion radial-flux identity; those hypotheses must be checked against the final profile regularity upgrade.
+3. The L>0 step is supplied by DSS_POSITIVE_TRACE_ESS_CLOSURE_20261206.md, conditional on the strong-profile velocity, derivative, and pressure-tail bounds. The final profile regularity upgrade must establish those hypotheses.
 4. The logarithmic lower bound holds along a sequence and on positive-measure time intervals selected around good phases. Their lengths may shrink without a uniform lower bound; no pointwise-in-time lower rate is claimed.
 5. No conclusion is drawn about Lp-time L3-space integrability for finite p, since the selected radii and times may be sparse.
 

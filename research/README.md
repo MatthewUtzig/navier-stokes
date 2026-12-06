@@ -123,3 +123,14 @@ Run the regression with:
 
 - [Fractional homogeneous-Sobolev dilation coercivity](FRACTIONAL_HOMOGENEOUS_DSS_DILATION_COERCIVITY.md) extends the integer-order DSS temporal-dilation identity to homogeneous Sobolev order \(\sigma\in\mathbb R\) and spatial dimension \(d\), with exact shift \((\sigma-(d/2-1))/2\). It identifies the Navier–Stokes critical Sobolev index as the unique zero-gap order and gives a fractional low-frequency scale-family obstruction.
 - `check_fractional_homogeneous_dss_dilation_coercivity.py` checks the rational coefficients and scaling exponents; it does not prove the continuum operator identity or a blow-up theorem.
+
+## Positive spherical trace: radial-flux sign repair and ESS closure
+
+- DSS_RADIAL_FLUX_SIGN_CORRECTION_20261206.md audits the backward-DSS integration by parts. The correct identity is E(R)-4 nu G(R)=R S(R)+Rem(R); the finite-part constant has sign +4 nu G_infinity, not -4 nu G_infinity. A scalar countermodel shows that the flux identity alone does not force positive trace.
+- DSS_POSITIVE_TRACE_ESS_CLOSURE_20261206.md adds the PDE-level closure: if the trace limit L were zero, the corrected finite-part expansion gives period-integrated L2. The similarity-time L2 energy inequality and relative periodicity then give uniform L2; the Type-I L-infinity bound gives uniform L3; the Escauriaza-Seregin-Sverak endpoint criterion excludes a nonzero singular DSS profile. Thus L>0 for every nonzero profile satisfying the stated strong velocity, derivative, and pressure-tail bounds.
+- DSS_POSITIVE_MEASURE_L3_PHASE_DIVERGENCE.md has been corrected to use the positive finite-part sign and this ESS closure. Its phase-measure theorem remains conditional on the existence of the exact profile and the stated tail bounds.
+- check_dss_radial_flux_sign_correction_20261206.py is a four-case exact-rational regression for the integrated sign, radial derivative, finite-part sign, and scalar zero-trace countermodel. Run with:
+
+      python3 -B research/check_dss_radial_flux_sign_correction_20261206.py
+
+Evidence boundary: these results repair and close the positive-trace implication under the stated profile hypotheses; they do not construct the DSS profile, verify the authors' numerical certificate, or independently establish the upstream blow-up claim.
