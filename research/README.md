@@ -131,3 +131,6 @@
 
 
 - [D19 radial-pair symmetry reduction](DSS_D19_RADIAL_SPLIT_SYMMETRY_REDUCTION_20261206.md) — proves the exact Hessian/Fourier symmetry that reduces the twenty ordered order-19 stress contractions to ten unordered radial pairs, retains the even-order diagonal rule, and records the real-source \(M=\pm38\) conjugacy; Gaussian-rational checker included. This reduces certificate bookkeeping only and does not determine the actual profile coefficient.
+
+
+- [D19 divergence-free angular-band sharpness](DSS_D19_DIVERGENCE_FREE_ANGULAR_BAND_SHARPNESS_20261206.md) — exact D19/Floquet-compatible divergence-free poloidal witness showing the degree-37 partner shift cannot be uniformly narrowed to 36; includes all four component-pair contractions and the complete nonzero high-tail contribution. Model sharpness only, not an actual-profile coefficient.
