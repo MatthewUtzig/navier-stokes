@@ -13,6 +13,7 @@ GOOD_METRICS = {
     "io_psi_avg10": 1.0,
     "io_full_psi_avg10": 0.1,
     "memory_available_gib": 64.0,
+    "disk_free_gib": 128.0,
 }
 
 
@@ -28,6 +29,7 @@ def ready_manifest():
             "auth_ref": f"secrets://moana/test-worker-{i}",
             "heartbeat_age_seconds": 5,
             "free_memory_gib": 32,
+            "free_disk_gib": 128,
             "cpu_psi_avg10": 1.0,
             "io_psi_avg10": 1.0,
         })
@@ -49,6 +51,23 @@ class MoanaPreflightTests(unittest.TestCase):
 
     def test_four_ready_private_workers_pass(self):
         self.assertEqual(validate_manifest(ready_manifest(), GOOD_METRICS), [])
+
+    def test_low_worker_disk_is_rejected(self):
+        manifest = ready_manifest()
+        manifest["workers"][0]["free_disk_gib"] = 1.0
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("free disk space" in error for error in errors))
+
+    def test_low_coordinator_disk_is_rejected(self):
+        metrics = dict(GOOD_METRICS, disk_free_gib=1.0)
+        errors = validate_manifest(ready_manifest(), metrics)
+        self.assertTrue(any("coordinator free disk space" in error for error in errors))
+
+    def test_unsupported_network_path_kind_is_rejected(self):
+        manifest = ready_manifest()
+        manifest["network_policy"]["allowed_path_kinds"].append("public")
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("exactly the supported private path kinds" in error for error in errors))
 
     def test_vpc_mismatch_is_rejected(self):
         manifest = ready_manifest()
@@ -113,6 +132,7 @@ class MoanaPreflightTests(unittest.TestCase):
         manifest = ready_manifest()
         manifest["resource_policy"]["per_job_memory_gib"] = "eight"
         manifest["resource_policy"]["worker_min_cpu_cores"] = None
+        manifest["resource_policy"]["min_free_disk_gib"] = "twenty"
         manifest["network_policy"]["allowed_path_kinds"] = None
         manifest["workers"][0]["network_path"]["kind"] = []
         errors = validate_manifest(manifest, GOOD_METRICS)

@@ -10,6 +10,7 @@ import argparse
 import ipaddress
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -62,8 +63,9 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
     allowed_kinds = set(allowed_raw) if isinstance(allowed_raw, list) and all(
         isinstance(item, str) for item in allowed_raw
     ) else set()
-    if not {"same_vpc", "vpc_peering", "transit_gateway"}.issubset(allowed_kinds):
-        errors.append("network_policy must explicitly allow only supported private path kinds")
+    supported_path_kinds = {"same_vpc", "vpc_peering", "transit_gateway"}
+    if allowed_kinds != supported_path_kinds:
+        errors.append("network_policy must allow exactly the supported private path kinds")
     if network_policy.get("require_private_route_verified") is not True:
         errors.append("private route verification must be required")
 
@@ -80,6 +82,7 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         "coordinator_max_jobs": 1,
         "coordinator_cpu_slots": 1,
         "worker_min_cpu_cores": 24,
+        "min_free_disk_gib": 20,
     }
     for key, expected in required_policy.items():
         if policy.get(key) != expected:
@@ -102,7 +105,7 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
         if not _number(value) or value < 0:
             errors.append(f"resource_policy.{key} must be a nonnegative number")
 
-    for key in ("cpu_psi_avg10", "io_psi_avg10", "io_full_psi_avg10", "memory_available_gib"):
+    for key in ("cpu_psi_avg10", "io_psi_avg10", "io_full_psi_avg10", "memory_available_gib", "disk_free_gib"):
         if not _number(metrics.get(key)):
             errors.append(f"coordinator metric {key} is missing or invalid")
     if _number(cpu_limit) and _number(metrics.get("cpu_psi_avg10")) and metrics["cpu_psi_avg10"] > cpu_limit:
@@ -123,6 +126,11 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
     )
     if _number(metrics.get("memory_available_gib")) and metrics["memory_available_gib"] < required_memory:
         errors.append("coordinator available memory is below reserve plus active-job budget")
+    min_free_disk = policy.get("min_free_disk_gib", 20)
+    if not _number(min_free_disk):
+        min_free_disk = 20
+    if _number(metrics.get("disk_free_gib")) and metrics["disk_free_gib"] < min_free_disk:
+        errors.append("coordinator free disk space is below the admission minimum")
 
     if not isinstance(workers, list) or len(workers) != 4:
         errors.append("workers must contain exactly four x24 entries")
@@ -204,6 +212,8 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
             per_job_memory = 8
         if not _number(worker.get("free_memory_gib")) or worker["free_memory_gib"] < per_job_memory:
             errors.append(f"{label}: free memory is below the per-job memory budget")
+        if not _number(worker.get("free_disk_gib")) or worker["free_disk_gib"] < min_free_disk:
+            errors.append(f"{label}: free disk space is below the admission minimum")
         if not _number(cpu_limit) or not _number(worker.get("cpu_psi_avg10")) or worker["cpu_psi_avg10"] > cpu_limit:
             errors.append(f"{label}: CPU PSI is missing or exceeds admission threshold")
         if not _number(io_limit) or not _number(worker.get("io_psi_avg10")) or worker["io_psi_avg10"] > io_limit:
@@ -242,11 +252,14 @@ def load_local_metrics() -> dict[str, float]:
             break
     if mem_available_kib is None:
         raise ValueError("MemAvailable missing from /proc/meminfo")
+    disk_paths = (Path("/"), Path.home(), Path("/tmp"))
+    disk_free_gib = min(shutil.disk_usage(path).free for path in disk_paths) / (1024.0 ** 3)
     return {
         "cpu_psi_avg10": cpu,
         "io_psi_avg10": io_some,
         "io_full_psi_avg10": io_full,
         "memory_available_gib": mem_available_kib / (1024.0 * 1024.0),
+        "disk_free_gib": disk_free_gib,
     }
 
 

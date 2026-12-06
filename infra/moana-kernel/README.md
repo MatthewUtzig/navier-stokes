@@ -19,6 +19,7 @@ The initial policy mirrors the observed four-host candidate policy:
 - Require all four x24 workers to be registered and ready before enabling the fleet.
 - Allow at most two active workers concurrently, not four, until resource telemetry justifies raising the limit.
 - Limit each worker task to two CPU slots, one I/O slot, and 8 GiB RAM.
+- Require at least 20 GiB free on every worker and coordinator across the root, home, and temporary filesystems; the preflight measures the minimum of those mounts.
 - Keep x48 coordinator work to one job and one CPU slot; use it for scheduling, provenance, tests, and Git integration rather than heavy numerical work.
 - Refuse public-network egress. Accept either same-VPC private addressing or an explicitly verified private VPC-peering / transit-gateway route.
 - Require unique worker IDs, private IPs, fresh heartbeats, and secret references. Never put tokens or private keys in the manifest or repository.

@@ -26,6 +26,7 @@
     "coordinator_cpu_slots": 1,
     "heartbeat_ttl_seconds": 60,
     "worker_min_cpu_cores": 24,
+    "min_free_disk_gib": 20,
     "cpu_psi_avg10_max": 20,
     "io_psi_avg10_max": 10,
     "io_full_psi_avg10_max": 5,
@@ -48,6 +49,7 @@
       "heartbeat_age_seconds": null,
       "cpu_cores": 24,
       "free_memory_gib": null,
+      "free_disk_gib": null,
       "cpu_psi_avg10": null,
       "io_psi_avg10": null,
       "role": "profile-pressure"
@@ -68,6 +70,7 @@
       "heartbeat_age_seconds": null,
       "cpu_cores": 24,
       "free_memory_gib": null,
+      "free_disk_gib": null,
       "cpu_psi_avg10": null,
       "io_psi_avg10": null,
       "role": "certificate-interval"
@@ -88,6 +91,7 @@
       "heartbeat_age_seconds": null,
       "cpu_cores": 24,
       "free_memory_gib": null,
+      "free_disk_gib": null,
       "cpu_psi_avg10": null,
       "io_psi_avg10": null,
       "role": "log-periodic-numerics"
@@ -108,6 +112,7 @@
       "heartbeat_age_seconds": null,
       "cpu_cores": 24,
       "free_memory_gib": null,
+      "free_disk_gib": null,
       "cpu_psi_avg10": null,
       "io_psi_avg10": null,
       "role": "independent-review"
