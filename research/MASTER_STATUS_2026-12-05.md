@@ -83,3 +83,15 @@ PR status is time-sensitive; inspect live GitHub state before relying on this li
 - Proved an a.e.-to-every-phase liminf lemma under a common equicontinuity modulus, and supplied a continuous counterexample showing Fatou/a.e. convergence alone is insufficient.
 - This directly addresses the open review issues in PR #491, but the actual branch's time variable and the required uniform energy modulus must still be mapped and verified.
 - New files: DSS_SIMILARITY_TIME_PHASE_UNIFORMITY_LEMMA_20261205.md and check_dss_similarity_time_phase_lemma.py. Scratch publication only; GitHub status unconfirmed.
+
+
+## 2026-12-06 addendum — NS-10-S6 heat-response / drift-commutator audit
+
+- Branch: `research/NS-10-S6-heat-only-bilinear-lorentz-20261206`, based on `7b77c19d472188dca38f654af437dbdaba33b313`.
+- Added `research/NS-10-S6-heat-only-bilinear-lorentz-20261206.md` with a global-time Lorentz (L^1_tL^{5,1}_x) estimate for the zero-drift 5D heat model, exact concentration/viscosity scaling, and the derivative-transfer commutator for nonzero drift.
+- Added `research/check_ns10_s6_heat_only_bilinear_lorentz.py`; its exact-rational exponent and scaling regression tests pass. The tests check exponent arithmetic, not the analytic heat-kernel inequalities.
+- Mathematical status remains R1/model-level. The estimate is not a bound for the full drift-coupled NS trajectory and does not establish blowup.
+- Next proof obligation: a same-trajectory, scale-critical estimate for the (\partial_zV\)-gradient commutator (or a closed direct (L^2)-source bootstrap) under the actual axisymmetric constraints.
+- Moana: a read-only five-machine strict-four-X24 advisory could not obtain a coherent authenticated snapshot; the capture failed because the Kukulu worker configuration was absent. No worker dispatch, cross-VPC payload transfer, scheduler modification, or subagent delegation was performed. The connected tools expose no authenticated subagent-spawn endpoint.
+- Fleet: X48 remains the research hub. The two online 96-vCPU hosts remain candidates only; the two other online devices are not X24 workers. No compute admission was inferred from hostnames or CPU counts.
+- X48 load/pressure snapshot did not indicate 100% CPU saturation; this subtask is analytic and its exact-rational tests are negligible. No Python-to-Zig port was warranted.
