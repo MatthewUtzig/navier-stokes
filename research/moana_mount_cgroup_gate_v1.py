@@ -29,7 +29,14 @@ def _finite(value):
 
 
 def _absolute(path):
-    return isinstance(path, str) and path.startswith("/") and path == path.strip() and "\x00" not in path
+    return (
+        isinstance(path, str)
+        and path.startswith("/")
+        and path == path.strip()
+        and "\x00" not in path
+        and posixpath.normpath(path) == path
+        and (path == "/" or not path.endswith("/"))
+    )
 
 
 def _is_under(path, mountpoint):
@@ -233,4 +240,10 @@ def evaluate_snapshot_pair(first: Mapping[str, Any], second: Mapping[str, Any], 
             reasons.append("snapshot_gap_too_short")
         if maximum_gap is None or gap > maximum_gap:
             reasons.append("snapshot_gap_too_long")
+        now = _finite(policy.get("current_monotonic_time_seconds"))
+        max_age = _finite(policy.get("maximum_snapshot_age_seconds"))
+        if now is None or max_age is None or now < t1:
+            reasons.append("snapshot_freshness_clock_invalid")
+        elif now - t1 > max_age:
+            reasons.append("resource_snapshot_stale")
     return not reasons, tuple(sorted(set(reasons)))

@@ -116,15 +116,40 @@ class MountCgroupGateTests(unittest.TestCase):
         ok, reasons = evaluate_snapshot_pair(first, second, {
             "minimum_snapshot_gap_seconds": 1.0,
             "maximum_snapshot_gap_seconds": 10.0,
+            "current_monotonic_time_seconds": 105.0,
+            "maximum_snapshot_age_seconds": 2.0,
         })
         self.assertTrue(ok, reasons)
         second["worker_boot_id"] = "new-boot"
         ok, reasons = evaluate_snapshot_pair(first, second, {
             "minimum_snapshot_gap_seconds": 1.0,
             "maximum_snapshot_gap_seconds": 10.0,
+            "current_monotonic_time_seconds": 105.0,
+            "maximum_snapshot_age_seconds": 2.0,
         })
         self.assertFalse(ok)
         self.assertIn("snapshot_pair_binding_mismatch:worker_boot_id", reasons)
+
+
+    def test_noncanonical_mount_path_is_rejected(self):
+        s = snapshot()
+        s["mounts"][1]["mountpoint"] = "/home/../home"
+        admitted, reasons, _ = evaluate_resource_snapshot(s, policy())
+        self.assertFalse(admitted)
+        self.assertIn("mountpoint_invalid_or_duplicate", reasons)
+
+    def test_stale_resource_snapshot_pair_is_rejected(self):
+        first, second = snapshot(), snapshot()
+        second["sequence"] = 11
+        second["monotonic_time_seconds"] = 104.0
+        ok, reasons = evaluate_snapshot_pair(first, second, {
+            "minimum_snapshot_gap_seconds": 1.0,
+            "maximum_snapshot_gap_seconds": 10.0,
+            "current_monotonic_time_seconds": 200.0,
+            "maximum_snapshot_age_seconds": 5.0,
+        })
+        self.assertFalse(ok)
+        self.assertIn("resource_snapshot_stale", reasons)
 
 
 if __name__ == "__main__":
