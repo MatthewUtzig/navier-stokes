@@ -100,7 +100,7 @@ Its dissipation is locally integrable up to \(T\), since
 \int_{t_0}^T\|\nabla u_T^*(t)\|_2^2\,dt
 =\int_{t_0}^T(T-t)^{-1/2}\|\nabla W(s)\|_2^2\,dt<\infty
 \]
-by the uniform profile gradient bound. Thus the smooth pre-\(T\) solution has the finite-energy/suitable weak extension needed for the Escauriaza–Seregin–Šverák endpoint criterion. The scale-invariant \(L^3\) bound would make it regular at \((T,0)\).
+by the uniform profile gradient bound. Moreover \(\|u_T^*(t)\|_2\to0\) as \(t\uparrow T\). Extend \(u_T^*\) by zero for \(t\ge T\). The weak formulation passes across \(T\): the terminal \(L^2\) boundary term vanishes, \(u\otimes u\) is time-integrable in \(L^1_x\) because \(\|u(t)\|_2^2=O((T-t)^{1/2})\), and the pressure flux is locally integrable since the canonical Riesz pressure satisfies \(p\in L^\infty_tL^{3/2}_x\) under the uniform \(L^3\) bound. The smooth local energy equality on \(t<T\) passes to the local energy inequality because the dissipation is integrable and the terminal local kinetic energy tends to zero. Thus the zero extension is a suitable finite-energy weak solution. The Escauriaza–Seregin–Šverák endpoint criterion then makes it regular at \((T,0)\).
 
 This contradicts the nonzero DSS profile: Lemma 4.2 of the paper gives \(\|\nabla W(s)\|_2\ge c_0>0\) uniformly in \(s\), while \(|\nabla W|\le Cr^{-2}\) makes the gradient tail outside \(B_R\) at most \(C/R\) in squared \(L^2\). Choosing a fixed large \(R\), we obtain \(\|\nabla W(s)\|_{L^2(B_R)}\ge c_1>0\). Consequently
 \[
