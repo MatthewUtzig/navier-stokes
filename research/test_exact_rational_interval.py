@@ -8,25 +8,19 @@ class RationalIntervalTests(unittest.TestCase):
     def test_exact_arithmetic(self):
         a = RationalInterval(Fraction(1, 3), Fraction(2, 3))
         b = RationalInterval(Fraction(1, 4), Fraction(1, 2))
-        self.assertTrue((a + b).same_enclosure(
-            RationalInterval(Fraction(7, 12), Fraction(7, 6))))
-        self.assertTrue((a - b).same_enclosure(
-            RationalInterval(Fraction(-1, 6), Fraction(5, 12))))
-        self.assertTrue((a * b).same_enclosure(
-            RationalInterval(Fraction(1, 12), Fraction(1, 3))))
+        self.assertTrue((a + b).same_enclosure(RationalInterval(Fraction(7, 12), Fraction(7, 6))))
+        self.assertTrue((a - b).same_enclosure(RationalInterval(Fraction(-1, 6), Fraction(5, 12))))
+        self.assertTrue((a * b).same_enclosure(RationalInterval(Fraction(1, 12), Fraction(1, 3))))
 
     def test_division_and_negative_reciprocal(self):
         a = RationalInterval(Fraction(1, 3), Fraction(2, 3))
-        self.assertTrue((a / 2).same_enclosure(
-            RationalInterval(Fraction(1, 6), Fraction(1, 3))))
+        self.assertTrue((a / 2).same_enclosure(RationalInterval(Fraction(1, 6), Fraction(1, 3))))
         self.assertTrue(RationalInterval(-3, -2).reciprocal().same_enclosure(
             RationalInterval(Fraction(-1, 2), Fraction(-1, 3))))
 
     def test_integer_powers(self):
-        self.assertTrue((RationalInterval(-2, 3) ** 2).same_enclosure(
-            RationalInterval(0, 9)))
-        self.assertTrue((RationalInterval(-2, -1) ** 3).same_enclosure(
-            RationalInterval(-8, -1)))
+        self.assertTrue((RationalInterval(-2, 3) ** 2).same_enclosure(RationalInterval(0, 9)))
+        self.assertTrue((RationalInterval(-2, -1) ** 3).same_enclosure(RationalInterval(-8, -1)))
         self.assertTrue((RationalInterval(-2, -1) ** -1).same_enclosure(
             RationalInterval(-1, Fraction(-1, 2))))
         self.assertTrue((RationalInterval(2, 4) ** -2).same_enclosure(
@@ -52,7 +46,7 @@ class RationalIntervalTests(unittest.TestCase):
     def test_float_collision_is_not_exact_equality(self):
         a = Fraction(1, 2**60)
         b = a + Fraction(1, 2**120)
-        self.assertEqual(float(a), float(b))  # deliberate IEEE-754 collision
+        self.assertEqual(float(a), float(b))
         ia = RationalInterval.point(a)
         ib = RationalInterval.point(b)
         self.assertFalse(ia.same_enclosure(ib))
@@ -76,6 +70,27 @@ class RationalIntervalTests(unittest.TestCase):
             RationalInterval(1, 2) / RationalInterval(-1, 1)
         with self.assertRaises(ZeroDivisionError):
             RationalInterval(-1, 1).reciprocal()
+
+    def test_sqrt_bounds_are_outward_and_tight(self):
+        x = RationalInterval(2, 3)
+        y = x.sqrt(bits=128)
+        self.assertLessEqual(y.lo * y.lo, x.lo)
+        self.assertGreaterEqual(y.hi * y.hi, x.hi)
+        step = Fraction(1, 1 << 128)
+        self.assertGreater((y.lo + step) ** 2, x.lo)
+        self.assertLess((y.hi - step) ** 2, x.hi)
+
+    def test_exact_square_root_stays_exact(self):
+        self.assertTrue(RationalInterval.point(4).sqrt(128).same_enclosure(
+            RationalInterval.point(2)))
+
+    def test_negative_sqrt_and_invalid_precision_rejected(self):
+        with self.assertRaises(ValueError):
+            RationalInterval(-1, 4).sqrt()
+        with self.assertRaises(ValueError):
+            RationalInterval(1, 4).sqrt(bits=0)
+        with self.assertRaises(ValueError):
+            RationalInterval(1, 4).sqrt(bits=True)
 
 
 if __name__ == "__main__":
