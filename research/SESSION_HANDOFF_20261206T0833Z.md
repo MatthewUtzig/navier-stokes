@@ -112,7 +112,7 @@ The connected tool inventory exposes no separate subagent-spawn action. No deleg
 
 A read-only preflight monitor is running on X24-152:
 
-- Process: PID 4174910
+- Process: PID 4174911
 - Started: 2026-12-06 08:26:09 UTC
 - Target: 13 samples, 300 seconds apart (approximately 60 minutes)
 - Log: `/tmp/MOANA_60MIN_RESOURCE_GUARD_20261206_GPT62.log`
