@@ -55,7 +55,11 @@
       "id": "NS-07",
       "priority": "P0",
       "title": "Complete smooth finite-energy initial-data reconstruction",
-      "status": "unclaimed"
+      "status": "in_progress",
+      "branch": "research/NS-07-physical-curve-h1-continuity-20261205",
+      "base_sha": "c2e137fcadfa4fb8f3297f1500997c16046aae23",
+      "related_prs": [768],
+      "notes": "Master-chat subtask: formalize a continuous X-valued representative of the physical similarity curve from GlobalRepresentative and TimeChangeNull. This is a prerequisite for applying the homogeneous H1 heat-uniqueness bridge in finite-energy reconstruction; it does not itself establish compactly supported initial data or blow-up."
     },
     {
       "id": "NS-08",
