@@ -682,6 +682,18 @@
         {
           "id": "actual_finite_energy_solution_and_breakdown",
           "status": "unproved"
+        },
+        {
+          "id": "DSS_linearized_energy_form",
+          "status": "merged_R1_PR1006"
+        },
+        {
+          "id": "profile_specific_Floquet_coercivity_gap",
+          "status": "unproved"
+        },
+        {
+          "id": "forced_energy_coercivity_for_S13_Hminus1_residual",
+          "status": "unproved"
         }
       ],
       "edges": [
@@ -716,6 +728,26 @@
         [
           "infinite_similarity_time_stability_or_stable_manifold",
           "actual_finite_energy_solution_and_breakdown"
+        ],
+        [
+          "DSS_linearized_energy_form",
+          "profile_specific_Floquet_coercivity_gap"
+        ],
+        [
+          "DSS_linearized_energy_form",
+          "forced_energy_coercivity_for_S13_Hminus1_residual"
+        ],
+        [
+          "physical_time_energy_forcing_residual",
+          "forced_energy_coercivity_for_S13_Hminus1_residual"
+        ],
+        [
+          "profile_specific_Floquet_coercivity_gap",
+          "forced_energy_coercivity_for_S13_Hminus1_residual"
+        ],
+        [
+          "forced_energy_coercivity_for_S13_Hminus1_residual",
+          "infinite_similarity_time_stability_or_stable_manifold"
         ]
       ]
     }

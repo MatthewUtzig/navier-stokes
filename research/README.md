@@ -122,3 +122,4 @@
 
 - `NS07_S13_S15_EXACT_SOURCE_BUDGET_20261206.md` integrates the merged S13 pointwise residual envelopes in both unweighted and physical-energy-weighted similarity time. It gives exact source-budget constants, chooses `epsilon_R=(R/r0)^(-theta)`, and proves conditional physical-energy/dissipation decay on logarithmic windows if the accumulated one-sided compressive strain is at most `kappa log(R/r0)+C0` with `kappa<1/2`. The balanced choice gives rate `(R/r0)^(-(1-2*kappa)/2)`. This does not derive the compression budget or prove blow-up.
 - Regression: `check_ns07_s13_s15_source_budget_20261206.py`; 58 exact-rational checks pass in normal, `-O`, and `-OO` modes.
+- Related alternative: merged PR #1006 derives the exact unforced DSS perturbation-energy identity and a conditional Floquet/coercivity-gap criterion. A profile-specific gap and a forced version that absorbs the S13 homogeneous-H-minus-one residual while retaining gradient control remain unproved.

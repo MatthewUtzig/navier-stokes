@@ -267,6 +267,16 @@ The result remains conditional on:
 
 It does not construct the DSS profile, prove a stable manifold, establish an exact unforced solution, or prove finite-time blow-up. If \(\kappa\ge1/2\), this particular source/energy estimate does not yield a vanishing error for any \(\theta>0\); that is a limitation of this estimate, not a no-go theorem for Navier–Stokes blow-up.
 
-## 7. Next proof obligation
+## 7. Relation to the merged Floquet energy identity
 
-The next decisive step is to derive or refute (15) from the DSS profile equation and its spectral/strain structure, with constants uniform in the cutoff sequence. The open S15 branch supplies the one-sided strain coefficient; this task supplies its exact source receipt and the sharp \(1/2\) logarithmic compression threshold.
+PR #1006 now supplies a separate exact nonlinear perturbation-energy identity and a sufficient coercivity/Floquet criterion. It keeps the full quadratic form
+\[
+\mathcal Q_s[E]=\nu\|\nabla E\|_2^2+\int E^T S(W)E\,dy-\frac14\|E\|_2^2
+\]
+instead of replacing the strain pairing by its pointwise one-sided supremum. A profile-specific positive gap on a suitable invariant stable subspace could therefore provide an alternative to the logarithmic compression hypothesis (15).
+
+There is one additional bridge before that route can absorb the S13 residual: the \(\dot H^{-1}\) component pairs with \(\nabla E\). A forced coercivity estimate must retain a positive fraction of the gradient term as well as a positive \(L^2\) gap, or otherwise control the residual in the dual of the certified stable space. PR #1006 gives the unforced identity and conditional gap criterion; it does not establish this forced estimate or a profile-specific gap. The S18 source receipts (7)–(10) provide the exact integrable forcing budgets needed to formulate that next theorem.
+
+## 8. Next proof obligation
+
+The immediate compression-route obligation is to derive or refute (15) from the DSS profile equation and its spectral/strain structure, with constants uniform in the cutoff sequence. The complementary Floquet-route obligation is to establish a profile-specific coercivity gap and a forced version that absorbs the S13 (L^2+\dot H^{-1}) residual while retaining dissipation. Neither route is presently closed. This task supplies the exact source receipt and the sharp (1/2) logarithmic compression threshold, not the missing gap or compression estimate.
