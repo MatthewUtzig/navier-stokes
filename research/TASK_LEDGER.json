@@ -52,7 +52,9 @@
       "status": "in_progress",
       "branch": "research/NS-06-residual-degree-correction-20261205-gpt62",
       "base_sha": "7065fc04db503b798f2f1114f7b0ae0392ed9e72",
-      "related_prs": [126],
+      "related_prs": [
+        126
+      ],
       "notes": "Master-chat subtask: strengthen the finite-dimensional stable-slice degree correction with an additive coercivity residual and an exact limiting root-radius bound. This is a conditional topological lemma; the paper-specific obstruction-map coercivity, Floquet data, and full stable-manifold construction remain unverified."
     },
     {
@@ -208,6 +210,17 @@
       "parent_task": "NS-04",
       "notes": "PR 775 adds the sharp periodic half-total-variation supremum bound and the improved Sobolev enstrophy-ODE closure. Five exact-rational scalar/algebraic regression tests pass. Conditional necessary profile estimate only; no DSS profile existence or blow-up proof.",
       "pr": 775
+    },
+    {
+      "id": "NS-26",
+      "priority": "P1",
+      "title": "Derive effective-rank Fisher absorption for the Q5 q^4 covariance determinant clock",
+      "status": "in_progress_review",
+      "pr": 778,
+      "branch": "research/NS-26-q5-covariance-fisher-20261205",
+      "base_sha": "7c51cfb867adbb444b07e741a5ec0e86ae4ab966",
+      "parent_task": "NS-11",
+      "notes": "Derived the exact 5D axisymmetric-swirl q^4 conservative source identity and covariance-weighted Fisher lower bound J_S >= M(tr S^{-1/2})^2. This yields the sufficient effective-rank threshold r_eff >= 8/3 for nonpositive diffusion-plus-gradient contribution to the log-det covariance clock. Exact-rational threshold tests, Gaussian mass-identity check, and the prior affine covariance regression pass. Remaining A q^4 source, non-affine transport covariance, and effective-rank persistence are open; no blow-up theorem is claimed."
     }
   ],
   "evidence_levels": [

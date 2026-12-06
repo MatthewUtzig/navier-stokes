@@ -132,4 +132,6 @@ Thus (5) gives (log det S)'=23/3. In the inviscid case the same trace-free affin
 
 ## Next Q5 obligation
 
-Derive and bound the actual lifted q^4 reaction/divergence covariance term and gradient-sink covariance term in (3), including the off-diagonal radial/axial block. The static affine-covariant and cross-covariance interpolation inequalities become dynamically useful only if these terms yield a favorable determinant or mass clock on the same PDE trajectory.
+The exact standard axisymmetric swirl specialization and a covariance-weighted Fisher bound for the gradient-sink trace are now recorded in Q5_COVARIANCE_FISHER_EFFECTIVE_RANK_20261205.md. In particular, the q^4 source coefficient is div_5(U)+4 alpha = 2A-8A=-6A, and the viscous part of the log-determinant clock is nonpositive when the inverse-square-root covariance effective rank is at least 8/3.
+
+The remaining obligations are to bound the A q^4 covariance source and the non-affine transport covariance C, including the off-diagonal radial/axial block, on the same actual PDE trajectory. The static affine-covariant and cross-covariance interpolation inequalities become dynamically useful only if these terms yield a favorable determinant or mass clock.
