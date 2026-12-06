@@ -297,4 +297,27 @@ class IntervalMatrixRandomizedTests(unittest.TestCase):
                 self.assertLessEqual(enclosure.lo, exact)
                 self.assertGreaterEqual(enclosure.hi, exact)
 
+
+
+class OptionalPythonFlintIntegrationTests(unittest.TestCase):
+    def test_real_python_flint_bounds_round_trip_when_installed(self):
+        try:
+            from flint import arb, ctx
+        except ImportError:
+            self.skipTest("python-flint is not installed in this worker")
+
+        from exact_rational_interval import arb_ball_to_interval
+
+        ctx.prec = 128
+        ball = arb(1) / arb(3)
+        converted = arb_ball_to_interval(ball)
+        lower = ball.lower()
+        upper = ball.upper()
+        lo_m, lo_e = lower.man_exp()
+        hi_m, hi_e = upper.man_exp()
+        expected_lo = Fraction(int(lo_m) << int(lo_e), 1) if int(lo_e) >= 0 else Fraction(int(lo_m), 1 << -int(lo_e))
+        expected_hi = Fraction(int(hi_m) << int(hi_e), 1) if int(hi_e) >= 0 else Fraction(int(hi_m), 1 << -int(hi_e))
+        self.assertEqual(converted.lo, expected_lo)
+        self.assertEqual(converted.hi, expected_hi)
+
 [executed on device: ip-10-74-16-24 (cd32ab68-cc3e-46e0-be05-44547a6bd80d)]
