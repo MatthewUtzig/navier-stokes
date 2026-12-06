@@ -95,3 +95,14 @@ PR status is time-sensitive; inspect live GitHub state before relying on this li
 - Moana: a read-only five-machine strict-four-X24 advisory could not obtain a coherent authenticated snapshot; the capture failed because the Kukulu worker configuration was absent. No worker dispatch, cross-VPC payload transfer, scheduler modification, or subagent delegation was performed. The connected tools expose no authenticated subagent-spawn endpoint.
 - Fleet: X48 remains the research hub. The two online 96-vCPU hosts remain candidates only; the two other online devices are not X24 workers. No compute admission was inferred from hostnames or CPU counts.
 - X48 load/pressure snapshot did not indicate 100% CPU saturation; this subtask is analytic and its exact-rational tests are negligible. No Python-to-Zig port was warranted.
+
+
+## 2026-12-06 addendum — NS-10-S6-G explicit Gaussian heat-response benchmark
+
+- Fresh-mainline branch: `research/NS-10-S6-gaussian-benchmark-mainline-20261206`, based on `d06308fb74fef11d58c80ac92d2e5d1272deb3c3`; PR #946. The old PR #906 branch was 48 commits behind/diverged after the main history update and was not merged.
+- Added the exact 5D Gaussian heat identity and explicit representation for the zero-drift response with `Phi_G(x)=exp(-|x|^2/2)`, `A(s)=1+2s`, and `B(s,tau)=1+4tau-2s`.
+- Fixed the Lorentz convention explicitly: `||g||_(5,1)=integral_0^infty t^(1/5) g*(t) dt/t`. Splitting at `t0=||g||_1/||g||_infty` proves the coefficient `25/4`; the Gaussian derivative has `L^1` norm `2 pi^2` and `L^infinity` norm `sqrt(2/e)`.
+- Derived `||H_G(tau)||_(5,1) <= (C_G/3)(1+2tau)^(-5/2)` and `integral_0^infty ||H_G(tau)||_(5,1) dtau <= C_G/9 <= (25/36)(2 pi^2)^(1/5)(2/e)^(2/5)`. The integrand is strictly negative for `x_5>0`, so the model response is nonzero without sign cancellation.
+- Updated the proof-dependency graph with a Q4 axisymmetric-swirl route. The Gaussian node is an auxiliary zero-drift benchmark; the full drift shear commutator, same-trajectory critical source control, and actual unforced blow-up remain unproved.
+- Validation on X48: `git diff --check` passed; the targeted exact-rational Python regression suite passed all 5 tests after rebasing on the fresh mainline. No build or heavy numerical job was run.
+- Evidence classification: R1 analytic heat-model benchmark only. This does not prove a bound for the full drift-coupled Navier-Stokes trajectory and does not establish finite-time blow-up.

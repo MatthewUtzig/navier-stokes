@@ -130,6 +130,19 @@
       "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier\u2013Stokes trajectory or a blow-up theorem."
     },
     {
+      "id": "NS-10-S6-G",
+      "parent": "NS-10-S6",
+      "priority": "P1",
+      "title": "Derive an explicit Gaussian heat-response benchmark and Lorentz constant for the zero-drift 5D model",
+      "status": "in_review",
+      "branch": "research/NS-10-S6-gaussian-benchmark-mainline-20261206",
+      "base_sha": "d06308fb74fef11d58c80ac92d2e5d1272deb3c3",
+      "pr": 946,
+      "supersedes_pr": 906,
+      "evidence_level": "R1",
+      "notes": "Exact Schwartz Gaussian model: A(s)=1+2s, B(s,tau)=1+4tau-2s; ||H_G(tau)||_{L^{5,1}} <= (C_G/3)(1+2tau)^(-5/2), integral_0^infty ||H_G|| <= C_G/9 <= (25/36)(2 pi^2)^(1/5)(2/e)^(2/5). The Lorentz coefficient 25/4 and Gaussian derivative L1/Linfinity norms are derived explicitly; five exact-rational regression tests pass. R1 heat-model benchmark only: no full drift-coupled NS trajectory, no blow-up claim."
+    },
+    {
       "id": "NS-11",
       "priority": "P1",
       "title": "Close Q5 moving-core mass, pressure, and Riccati/Fisher feedback",
