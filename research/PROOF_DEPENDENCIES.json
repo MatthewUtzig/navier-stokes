@@ -445,7 +445,7 @@
         },
         {
           "id": "fixed_physical_radius_local_energy_flux",
-          "status": "in_review_PR821"
+          "status": "merged_R1_PR821"
         },
         {
           "id": "fixed_physical_radius_similarity_dilation_cancellation",
@@ -462,6 +462,14 @@
         {
           "id": "smooth_finite_energy_reconstruction",
           "status": "unproved"
+        },
+        {
+          "id": "solenoidal_cutoff_nonlinear_residual_Hminus1",
+          "status": "R1_derived_PR_pending"
+        },
+        {
+          "id": "solenoidal_cutoff_viscous_residual_Hminus1",
+          "status": "R1_derived_PR_pending"
         }
       ],
       "edges": [
@@ -484,6 +492,22 @@
         [
           "transition_annulus_nonlinear_matching",
           "smooth_finite_energy_reconstruction"
+        ],
+        [
+          "fixed_physical_radius_similarity_dilation_cancellation",
+          "solenoidal_cutoff_nonlinear_residual_Hminus1"
+        ],
+        [
+          "fixed_physical_radius_similarity_dilation_cancellation",
+          "solenoidal_cutoff_viscous_residual_Hminus1"
+        ],
+        [
+          "solenoidal_cutoff_nonlinear_residual_Hminus1",
+          "transition_annulus_nonlinear_matching"
+        ],
+        [
+          "solenoidal_cutoff_viscous_residual_Hminus1",
+          "transition_annulus_nonlinear_matching"
         ]
       ]
     }

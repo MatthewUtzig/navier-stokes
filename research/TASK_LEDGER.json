@@ -80,7 +80,7 @@
         812,
         821
       ],
-      "notes": "Parent task active. NS-07-S1 pressure sublemma merged in PR #812 (main merge b1e82b5a0e68fa358d7c80f1b9201e5fe37b6f5d). NS-07-S2 derives an R1 time-integrated fixed-physical-radius local-energy flux bound from global energy and dissipation; branch research/NS-07-S2-fixed-radius-local-energy-flux-20261206. Remaining obligations include the profile-specific Bogovskii-corrector time derivative, transition-annulus nonlinear matching, stable-manifold persistence, actual smooth finite-energy reconstruction, and finite-time breakdown."
+      "notes": "Parent task active. NS-07-S1 exterior-pressure sublemma merged in PR #812; NS-07-S2 fixed-physical-radius local-energy flux estimate merged in PR #821. NS-07-S3 derives conditional H-minus-one nonlinear-stress and viscous truncation residuals for the solenoidal cutoff. Remaining gaps include actual profile tail proof, C1 Bogovskii-corrector time dependence, nonlinear stability/transition matching, stable-manifold persistence, smooth finite-energy reconstruction, and finite-time breakdown."
     },
     {
       "id": "NS-08",
@@ -327,7 +327,7 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Bound fixed-physical-radius local-energy cutoff flux from global energy and dissipation",
-      "status": "in_review",
+      "status": "merged_R1",
       "base_sha": "f169a57d062d6e8f0c33e6e76f6165476860368c",
       "related_prs": [
         812,
@@ -336,7 +336,23 @@
       "branch": "research/NS-07-S2-fixed-radius-local-energy-flux-20261206",
       "notes": "R1 analytic estimate: for a fixed physical cutoff chi_R, global energy and integrated dissipation imply an L1_t convective-plus-full-pressure flux bound O(R^-1) and viscous cutoff bound O(R^-2). Uses L2-L6 interpolation, Sobolev, time Holder, and the L^(3/2) double-Riesz pressure bound. Exact-rational checker covers exponent/radius algebra only. Does not control shrinking cutoffs, the time-varying Bogovskii corrector, transition-annulus matching, stable manifold, or blow-up.",
       "pr": 821,
-      "submitted_head_sha": "b646ec53d9033f7f428aafe78a274549c28d3d40"
+      "submitted_head_sha": "b646ec53d9033f7f428aafe78a274549c28d3d40",
+      "merged_sha": "8c685dc476fd8325fc42c921d48371ab12846b85",
+      "last_integrated_main_sha": "8c685dc476fd8325fc42c921d48371ab12846b85"
+    },
+    {
+      "id": "NS-07-S3",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Bound nonlinear and viscous residuals of the solenoidal DSS cutoff in H-minus-one",
+      "status": "in_progress",
+      "base_sha": "8c685dc476fd8325fc42c921d48371ab12846b85",
+      "related_prs": [
+        812,
+        821
+      ],
+      "branch": "research/NS-07-S3-solenoidal-cutoff-nonlinear-Hminus1-20261206",
+      "notes": "R1 conditional estimate: if a divergence-free profile has uniform |W|<=A0/r and |grad W|<=A1/r^2 tails, a fixed Bogovskii correction on the unit annulus produces a solenoidal cutoff V_R with ||V_R tensor V_R-W tensor W||_2 and ||nu Delta(V_R-W)||_Hminus1 both O(R^-1/2). The projected nonlinear stress residual is therefore O(R^-1/2) in homogeneous H^-1. Exact-rational checker verifies scaling exponents only. Actual profile tails, C1 corrector time dependence, and nonlinear stability remain unproved."
     }
   ],
   "evidence_levels": [
