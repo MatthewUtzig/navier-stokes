@@ -68,3 +68,8 @@ The fixed-cell DSS exclusion remains restricted to spatially periodic profiles. 
 ## 09:13 UTC resource-guard checkpoint
 
 The X24-152 observer (PID 4174911) was still running at elapsed 47 minutes, with 10 of 13 planned samples recorded. Every recorded sample reported dispatch_admissible=false and snapshot_complete=false. The 60-minute observation is not yet complete; do not claim it complete until the process exits after the final sample and its completion marker is verified.
+
+
+## 09:21 UTC resource-guard checkpoint
+
+The X24-152 low-impact observer (PID 4174911) reached 55 minutes with 12 of 13 planned samples recorded. All recorded samples remain dispatch_admissible=false. The final sample and process completion marker are still pending; the one-hour observation is not yet complete.
