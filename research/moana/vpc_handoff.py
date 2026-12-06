@@ -7,6 +7,7 @@ coordinator must supply trusted policy SHA and fresh route/resource receipts.
 from datetime import datetime, timedelta, timezone
 from ipaddress import ip_address, ip_network
 from pathlib import PurePosixPath
+import math
 import re
 
 
@@ -41,6 +42,12 @@ def _need(mapping, key, kind, where):
 
 def _number(mapping, key, where, *, minimum=0):
     value = _need(mapping, key, (int, float), where)
+    try:
+        finite = math.isfinite(value)
+    except (OverflowError, TypeError, ValueError):
+        finite = False
+    if not finite:
+        raise AdmissionError(f"{where}.{key} must be finite")
     if value < minimum:
         raise AdmissionError(f"{where}.{key} below minimum")
     return value
