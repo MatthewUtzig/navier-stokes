@@ -46,3 +46,18 @@ This theorem concerns the scalar weight coefficient only. It does not rule out a
 ## Verification
 
 The proof is a direct application of the fundamental theorem of calculus and monotonicity. It is exact and requires no numerical approximation, profile assumption, or unverified external certificate.
+
+
+## Decaying-weight corollary
+
+Suppose additionally that \(\phi\geq0\), \(g(r)=r\phi(r)\) is nondecreasing, and \(g(r)\to0\) as \(r\to\infty\). Then \(g\equiv0\): for each \(r\), monotonicity gives \(g(r)\leq\lim_{R\to\infty}g(R)=0\), while nonnegativity gives \(g(r)\geq0\). Hence \(\phi\equiv0\).
+
+More generally, if \(\phi(r_0)>0\) at some \(r_0>0\), monotonicity forces
+\[
+\phi(r)\geq\frac{r_0\phi(r_0)}{r},\qquad r\geq r_0.
+\]
+Thus any nontrivial nonnegative weight satisfying the pointwise sign condition has a \(1/r\) lower tail and
+\[
+\int_{r_0}^\infty \phi(r)\,r\,dr=\infty.
+\]
+So the obstruction is not limited to compact support: no nonzero nonnegative weight can simultaneously satisfy global pointwise sign preservation and finite cylindrical radial mass.
