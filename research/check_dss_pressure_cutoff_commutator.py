@@ -46,6 +46,8 @@ def p(seed):
 chi=p(2); E=[p(3),p(4),p(5)]; Qp=p(6); G=[p(7),p(8),p(9)]
 F=[[p(10+3*i+j) for j in range(3)] for i in range(3)]
 nu=Q(7,5)
+# Arbitrary spatially constant, time-dependent pressure gauge c(t).
+c={(1,0,0,0):Q(3,7),(0,0,0,0):Q(-2,5)}
 
 def sum_poly(items):
     out={}
@@ -71,7 +73,7 @@ for i in range(3):
     visc=sum_poly([mul(deriv(chi,j+1),deriv(E[i],j+1)) for j in range(3)])
     lhs.append(sum_poly([mul(chi,L[i]),scale(visc,-2*nu),
                          scale(mul(lapchi,E[i]),-nu),
-                         mul(Qp,deriv(chi,i+1))]))
+                         mul(sub(Qp,c),deriv(chi,i+1))]))
 
 # Expanded RHS: -div(chi F) + grad(chi).F + chi G
 # -2 nu grad(chi).grad(E) -nu Delta(chi) E + Q grad(chi).
@@ -83,7 +85,7 @@ for i in range(3):
     visc=sum_poly([mul(deriv(chi,j+1),deriv(E[i],j+1)) for j in range(3)])
     terms=[neg(div_chi_F),gradchi_F,mul(chi,G[i]),
            scale(visc,-2*nu),scale(mul(lapchi,E[i]),-nu),
-           mul(Qp,deriv(chi,i+1))]
+           mul(sub(Qp,c),deriv(chi,i+1))]
     rhs.append(sum_poly(terms))
 
 def sum_poly(items):
@@ -98,6 +100,6 @@ divZ=sum_poly([deriv(Z[i],i+1) for i in range(3)])
 expected=sum_poly([mul(deriv(chi,j+1),E[j]) for j in range(3)] + [mul(chi,deriv(E[j],j+1)) for j in range(3)])
 assert zero(sub(divZ,expected)), "localized divergence defect mismatch"
 
-print("PASS: exact rational polynomial identity, all 3 components")
+print("PASS: exact rational cutoff identity, all 3 components, arbitrary c(t) pressure gauge")
 print("PASS: div(chi E) = chi div(E) + grad(chi) dot E")
 print("Scope: algebraic regression only; no PDE estimate or blow-up claim")
