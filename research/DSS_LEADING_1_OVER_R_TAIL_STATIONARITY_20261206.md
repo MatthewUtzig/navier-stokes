@@ -65,3 +65,23 @@ abla q(x)=O(r^{-2})=o(r^{-1}).
 
 This is sufficient for the leading-tail stationarity argument: no pressure term survives after multiplying the profile equation by (r) and taking (r	oinfty). It avoids assuming a nonconstant order-one angular pressure term and makes explicit the pressure-gauge condition needed for the estimate.
 
+## 9. Kinematic example of a nonzero admissible (1/r) tail
+
+For a fixed nonzero vector (ainmathbb R^3), set
+
+[
+A(	heta)=a	imes	heta,qquad
+W_{mathrm{tail}}(y)=rac{a	imes y}{|y|^2}
+=rac1{|y|}A!left(rac{y}{|y|}ight).
+]
+
+This field is divergence-free because (
+abla(|y|^{-2})) is radial and orthogonal to (a	imes y), while (
+ablacdot(a	imes y)=0). Its angular coefficient is tangential, surface-divergence-free, and equivariant under rotations about the axis (a). Also,
+
+[
+int_{S^2}|A(	heta)|^3,d	heta>0.
+]
+
+Thus the kinematic constraints derived above are compatible with a nonzero (1/r) tail and the logarithmic (L^3) signature. This is only a far-field model: it is not asserted to solve the full DSS profile equation or the Navier–Stokes equations.
+
