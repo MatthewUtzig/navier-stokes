@@ -1,0 +1,46 @@
+{
+  "observed_date_utc": "2026-12-06",
+  "observation_scope": "sanitized Desktop Commander endpoint inventory; not an AWS control-plane attestation",
+  "coordinator": {
+    "online": true,
+    "vpc_matches_x24_worker_pool": false,
+    "identity_authenticated_for_dispatch": false,
+    "live_host_metrics_captured": false
+  },
+  "worker_pool": {
+    "expected_x24_workers": 4,
+    "observed_spec_eligible_workers": 2,
+    "missing_workers": 2
+  },
+  "x24_candidate_observations": [
+    {
+      "logical_cpus": 96,
+      "home_filesystem_use_percent": 100,
+      "home_filesystem_free_gib": 0,
+      "note": "host capacity probe only; exact EC2 type and dedicated scratch mount not attested"
+    },
+    {
+      "logical_cpus": 96,
+      "home_filesystem_use_percent": 89,
+      "home_filesystem_free_gib": 229,
+      "note": "host capacity probe only; exact EC2 type and dedicated scratch mount not attested"
+    }
+  ],
+  "auxiliary_hosts": [
+    {
+      "vcpus": 64,
+      "counts_as_x24_worker": false
+    },
+    {
+      "vcpus": 64,
+      "counts_as_x24_worker": false
+    }
+  ],
+  "private_route_to_coordinator_verified": false,
+  "dispatch_authorized": false,
+  "bulk_sync_authorized": false,
+  "cross_vpc_data_transfer_attempted": false,
+  "moana_runtime_installed_on_research_worker": false,
+  "moana_preflight_tests_passed": 31,
+  "moana_preflight_tests_total": 31
+}

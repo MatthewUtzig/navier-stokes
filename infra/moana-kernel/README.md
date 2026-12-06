@@ -14,6 +14,14 @@ The latest read-only inventory does **not** establish four eligible X24 workers:
 
 No private IPs, VPC IDs, instance IDs, credentials, or secret values belong in this public template. The template is intentionally unconfigured and must report BLOCKED. Do not relabel a 16xlarge auxiliary instance as an X24 worker merely because it has more than 24 logical CPUs.
 
+### Sanitized endpoint refresh (December 6, 2026)
+
+A fresh endpoint probe found two 96-logical-CPU candidates and two 64-logical-CPU auxiliaries. The 96-CPU candidates showed materially different home-filesystem headroom (one at 100% use, one at 89% use); one 64-CPU auxiliary was also at 100% use. These are host-level observations only: logical CPU count does not authenticate the EC2 instance type, and home-filesystem capacity is not a substitute for the policy's dedicated scratch-mount measurement.
+
+The X48 candidate was online, but its local host metrics were not recoverable in this probe. The prior topology audit still does not establish a coordinator-to-worker same-VPC local route. The sanitized snapshot is in `evidence/live-fleet-20261206.json`; it deliberately contains no private addresses, VPC IDs, instance IDs, or credentials.
+
+**Admission remains BLOCKED.** No workers were claimed, no jobs dispatched, and no artifacts bulk-synchronized. Do not infer network locality from similar private-address prefixes or host labels.
+
 ## Admission policy v2
 
 The prototype now matches the strictest currently observed policy:
