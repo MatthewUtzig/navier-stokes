@@ -41,3 +41,10 @@ Companion files: \`DSS_D19_STRESS_MULTIPOLE_SPECTRAL_TAIL_BOUND_20261205.md\` an
 **Established exact algebra:** symmetry of the Hessian kernel gives \(B_{b,a,-n}=B_{a,b,n}\). The complete order-19 stress coefficient therefore equals twice the sum over the ten unordered radial pairs \((a,19-a)\), \(a=0,\ldots,9\). For even total order, the central diagonal pair is retained once. For the real mean source, the \(M=-38\) target coefficient is the conjugate of \(M=38\).
 
 **Classification:** exact reduction of certificate bookkeeping, checked with Gaussian-rational synthetic coefficients and a nonsymmetric-kernel counterexample. No actual profile coefficients were evaluated; no nonvanishing, profile existence, or blow-up conclusion follows.
+
+
+## 2026-12-06 — D19 divergence-free angular-tail sharpness
+
+**Established exact model result:** a D19/Floquet-compatible divergence-free poloidal pair at radial orders 9 and 10 gives a nonzero degree-40-by-degree-3 stress-Hessian interaction, while the degree-40-by-degree-1 interaction vanishes. The complete vector contraction is nonzero, and the high-tail contribution paired with the full second field is exactly the nonzero degree-3 partner term. Hence the uniform degree-37 angular partner shift cannot be reduced to 36 from incompressibility and these symmetries alone.
+
+**Classification:** exact model-field sharpness witness. It does not establish that the actual profile has the witness coefficients, determine the actual order-19 coefficient, or prove profile existence or blow-up.

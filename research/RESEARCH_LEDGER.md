@@ -49,3 +49,12 @@ Companion files: \`DSS_D19_BILINEAR_HIGH_HIGH_SPECTRAL_TAIL_20261206.md\`, \`che
 - Recorded real-source conjugacy of target harmonics \(M=\pm38\); only one target sign needs an independent nonvanishing certificate.
 - Added a Gaussian-rational checker for \(1\le k\le19\), three symmetric Fourier bands, and a nonsymmetric-kernel counterexample.
 - This is a bookkeeping reduction only. All profile coefficient fields, angular/time modes, vector sectors, spectral tails, and the actual resonance sign remain to be certified.
+
+
+## 2026-12-06 — full-vector D19 divergence-free angular sharpness
+
+- Constructed D19/Floquet-compatible real harmonic seeds of degrees 39 and 2 and their exact divergence-free poloidal fields at radial orders 9 and 10.
+- Decomposed Cartesian components into degrees (40,38) and (3,1).
+- Verified the degree-40-by-degree-3 stress-Hessian interaction is nonzero and the degree-40-by-degree-1 interaction vanishes.
+- Independently evaluated all four component-pair contractions. The complete vector contraction is nonzero, and the entire omitted high tail paired with the full second field equals the nonzero degree-3 partner term.
+- This proves the uniform angular shift 37 cannot be narrowed to 36 using only D19/Floquet symmetry and incompressibility. It remains a model witness, not an actual-profile coefficient or blow-up proof.
