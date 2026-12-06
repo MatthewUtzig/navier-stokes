@@ -470,6 +470,14 @@
         {
           "id": "solenoidal_cutoff_viscous_residual_Hminus1",
           "status": "in_review_PR823"
+        },
+        {
+          "id": "profile_equation_Bogovskii_time_decay",
+          "status": "branch_pushed_review_pending_NS-07-S4"
+        },
+        {
+          "id": "canonical_pressure_gradient_tail_constant",
+          "status": "in_progress_NS-07-S5"
         }
       ],
       "edges": [
@@ -508,6 +516,14 @@
         [
           "solenoidal_cutoff_viscous_residual_Hminus1",
           "transition_annulus_nonlinear_matching"
+        ],
+        [
+          "canonical_pressure_gradient_tail_constant",
+          "profile_equation_Bogovskii_time_decay"
+        ],
+        [
+          "profile_equation_Bogovskii_time_decay",
+          "Bogovskii_corrector_time_derivative"
         ]
       ]
     }
