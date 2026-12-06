@@ -26,7 +26,7 @@ A task manifest is immutable and identifies:
 - explicit proof obligations and expected result schema;
 - transport policy, with public egress disabled.
 
-The validator in moana_contracts.py rejects malformed manifests, public URLs, secret-like fields, invalid digests, and resource budgets exceeding policy.
+The validator in `moana_contracts.py` rejects malformed manifests, public URLs, secret-like fields, invalid digests, and resource budgets exceeding policy.
 
 ## Result and evidence contract
 
@@ -43,33 +43,23 @@ A successful numerical experiment is never promoted automatically to a theorem. 
 
 ## Admission and resource policy
 
-The planner in moana_admission.py is a pure function: it does not contact hosts or launch jobs. The strict adapter in moana_policy_adapter.py maps the installed v1 admission-policy shape to planner v2; it rejects missing or wrongly typed fields and never grants dispatch or worker-claim authority. Operator approval is a separate explicit input and defaults to false. Policy v2 is fail-closed and requires all of the following before a worker can be admitted:
+The planner in `moana_admission.py` is a pure function: it does not contact hosts, launch jobs, transfer artifacts, or acquire leases. It fails closed when dispatch is disabled, operator approval is absent, identity attestation or a signed heartbeat is missing, the private route/handshake/transfer-cost path is unverified, telemetry is missing/stale/non-finite/over limits, persistent scratch is unavailable, a worker is busy, worker IDs are duplicated, or the kernel ABI/digest is unverified.
 
-- exact canonical worker ID matching both the scheduler identity and signed heartbeat;
-- authenticated registration, pinned worker-config digest, pinned runtime-release digest, and compatible kernel/plugin ABI;
-- verified private route and authenticated private application handshake, verified transfer-cost path, same VPC and same availability zone;
-- explicit proof that public routes, cross-VPC sync, cross-AZ sync, and bulk artifact sync were not used;
-- fresh load, memory, CPU-PSI and I/O-PSI telemetry;
-- a verified persistent scratch mount with at least the configured free GiB;
-- available CPU and I/O slots, no active-job overflow, and optional D-state ceiling;
-- a worker claim authorized separately from global dispatch and operator approval.
+The admission function consumes attestation booleans that must be produced by the authenticated control plane after cryptographic verification. It does not itself verify signatures and must never trust booleans copied from an untrusted worker payload. Until the approved Kūkülü wrapper and signed worker configuration are restored, these fields remain unavailable and no worker can be admitted.
 
-Numeric telemetry must be finite and nonnegative. Missing thresholds, missing samples, stale samples, duplicate worker identities, and unsupported policy schemas fail closed. A planner decision is not a scheduler lease.
+Default example policy:
+- dispatch disabled and operator approval false;
+- authenticated identity attestation and signed heartbeat required;
+- private route, private application handshake, and verified transfer-cost path required; public routes forbidden;
+- fresh telemetry and heartbeat no older than 30 seconds;
+- load per vCPU at most 0.75; at least 16 GiB available memory;
+- CPU and I/O PSI some-avg10 each at most 10%, full I/O PSI avg10 at most 5%, and at most two D-state processes;
+- a verified persistent scratch mount with at least 32 GiB free;
+- maximum one job and one CPU slot per worker;
+- initial parallel cap two, absolute cap four;
+- no implicit scale-up.
 
-The example policy keeps dispatch_enabled=false, worker_claim_authorized=false, and operator_approval=false. Its 32-GiB scratch minimum, 10% CPU/I/O PSI ceilings, 30-second telemetry freshness, one-job/one-CPU/one-I/O worker caps, same-VPC/AZ requirements, and 65,536-byte metadata-sync ceiling are illustrative admission limits; they do not override the installed coordinator policy or any authenticated scheduler decision.
-
-## Current fleet observations — 5 December 2026
-
-The 09:35 UTC read-only audit found no authenticated worker among the reachable X24 candidates. Worker identity/configuration and complete runtime enrollment were absent; the canonical named X24 registrations were offline. X24-01 had less than the 32-GiB scratch minimum, X24-02 had I/O pressure above the configured ceiling, and the other reachable candidates lacked a verified persistent scratch mount and worker identity. X48 remains coordinator-only.
-
-The active local policy snapshot also has both dispatch_authorized=false and worker_claim_authorized=false. Therefore:
-- do not dispatch or claim work on any candidate;
-- do not infer worker identity from a private IP or Desktop Commander device name;
-- do not create credentials, worker JSON, or enrollment records;
-- do not bypass the queue, leases, or resource gates;
-- use read-only observation and source review until a fresh authenticated fleet advisory, exact worker enrollment, and explicit operator approval all pass.
-
-No verified subagent-spawn endpoint is exposed in the connected tool surface. Do not claim subagents were launched or emulate them by spawning unmanaged processes.
+Each worker also needs independent CPU, I/O, memory, scratch, wall-time, and output quotas. Coordinator policy and worker policy must both pass. Invalid booleans, malformed thresholds, NaN/infinite telemetry, negative counters, stale heartbeats, and duplicate worker identities are rejected.
 
 ## Execution lifecycle
 
@@ -77,13 +67,12 @@ No verified subagent-spawn endpoint is exposed in the connected tool surface. Do
 2. enroll and pin identity;
 3. attest private route and transfer-cost path;
 4. verify signed heartbeat and runtime ABI;
-5. evaluate fresh telemetry, scratch availability, and I/O pressure;
+5. evaluate telemetry and scratch availability;
 6. produce a dry-run admission receipt;
-7. require operator approval and worker-claim authorization;
-8. obtain a fresh scheduler-fenced lease;
-9. run one-worker smoke test;
-10. validate result manifest and artifact digests;
-11. expand only within the approved parallel cap.
+7. require operator approval;
+8. run one-worker smoke test;
+9. validate result manifest and artifact digests;
+10. expand only within the approved parallel cap.
 
 No stage silently skips a failed gate. Cancellation, checkpoint/resume, and lease expiry must be explicit and auditable.
 

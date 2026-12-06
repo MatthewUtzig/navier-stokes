@@ -137,5 +137,10 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 
 - `research/moana_readonly_fleet_audit.py` provides a read-only, sanitized AWS/VPC route and private-reachability audit; it never enables dispatch or certifies billing treatment.
 
-- `research/DSS_LOG_PERIODIC_L3_PATCH_CERTIFICATE.md` gives a finite patch certificate that converts a nonzero log-periodic `r^-1` leading tail, a global product-metric derivative bound, and a uniform remainder bound into an explicit logarithmic-shell lower bound for strong-L3 mass. `research/check_dss_log_periodic_l3_patch_certificate.py` checks the patch geometry, 400 lattice offsets, rational cap-area lower bound, and exact coefficient. This is conditional on the actual profile certificate and is not a blow-up theorem.
-- `research/SESSION_PROGRESS_20261206T0647Z_GPT62.md` records the derivation, validation status, live fleet admission constraints, and publication blockers for the 6 December continuation.
+
+### 2026-12-05 zero-trace pressure-tail closure
+
+- `research/ZERO_TRACE_DSS_EXPLICIT_PRESSURE_TAIL_CLOSURE.md` gives an explicit three-region Calderón–Zygmund pressure-tail estimate under uniform `W=O(r^-1)`, `grad W=O(r^-2)` assumptions and the decaying double-Riesz pressure gauge. It separates boundedness of the rescaled pressure from the distinct weak `H^-1` pressure-gradient obligation.
+- `research/check_zero_trace_pressure_tail_closure.py` checks the radial decay powers and the exact zero-trace interpolation exponents. These are conditional estimates and do not prove existence of the profile or Navier–Stokes blow-up.
+
+- `research/RIESZ_PRESSURE_HMINUS1_FROM_L4_PROFILE.md` proves that the canonical double-Riesz pressure of a divergence-free `L^4` velocity lies in `L^2`, and its gradient lies in homogeneous `H^-1`; a uniform `W=O(r^-1)` tail plus a bounded core supplies the required uniform `L^4` bound. It makes the pressure-gauge identification a separate explicit obligation. `research/check_riesz_pressure_hminus1_from_l4_profile.py` checks the radial tail integrability and exponent bookkeeping; it does not verify the Fourier multiplier proof or a candidate profile.

@@ -1,42 +1,37 @@
 {
-  "schema": "moana.policy.v2",
+  "schema": "moana.policy.v1",
   "deployment_state": {
     "dispatch_enabled": false,
-    "worker_claim_authorized": false,
     "operator_approval": false
   },
   "admission": {
     "require_private_route": true,
     "require_private_application_handshake": true,
     "require_verified_transfer_cost_path": true,
-    "require_same_vpc": true,
     "require_same_availability_zone": true,
     "max_load1_per_vcpu": 0.75,
-    "min_available_memory_gib": 8,
+    "min_available_memory_gib": 16,
+    "min_scratch_free_gib": 32,
+    "require_persistent_scratch_mount": true,
     "require_cpu_pressure_telemetry": true,
     "max_cpu_psi_some_avg10_percent": 10,
     "require_io_pressure_telemetry": true,
     "max_io_psi_some_avg10_percent": 10,
-    "require_scratch_mount": true,
-    "min_free_scratch_gib": 32,
-    "require_fresh_telemetry": true,
     "max_telemetry_age_seconds": 30,
-    "max_d_state_processes": 4
+    "max_heartbeat_age_seconds": 30,
+    "require_io_full_pressure_telemetry": true,
+    "max_io_full_psi_avg10_percent": 5,
+    "max_d_state_processes": 2
   },
   "transport": {
-    "allow_public_worker_hub_traffic": false,
-    "allow_cross_vpc_sync": false,
-    "allow_cross_az_sync": false,
-    "allow_bulk_artifact_sync": false,
-    "max_metadata_sync_bytes": 65536
+    "allow_public_worker_hub_traffic": false
   },
   "worker_pool": {
     "require_authenticated_registration": true,
-    "require_canonical_identity": true,
+    "require_identity_attestation": true,
     "require_signed_heartbeat": true,
     "max_jobs_per_worker": 1,
-    "max_cpu_slots_per_worker": 1,
-    "max_io_slots_per_worker": 1
+    "max_cpu_slots_per_worker": 1
   },
   "control_plane": {
     "max_parallel_workers_initial": 2,
