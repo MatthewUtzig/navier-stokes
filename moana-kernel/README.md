@@ -123,8 +123,7 @@ heartbeat, scratch, ABI, and kernel attestation fields must be populated only
 after trusted verification; never copy them or other attestation booleans from
 untrusted worker JSON.
 
-The example policy caps full I/O PSI avg10 at 5% and D-state processes at
-zero. Its roster is intentionally empty and unattested until the canonical
+The example policy caps full I/O PSI avg10 at 5%, D-state processes at zero, and both root and home filesystem occupancy at 85%. Its roster is intentionally empty and unattested until the canonical
 x24-coordinator board supplies the authoritative revision and worker identity
 mapping. The example keeps dispatch and operator approval false.
 
