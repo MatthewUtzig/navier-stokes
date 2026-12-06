@@ -106,7 +106,8 @@
       "id": "NS-10",
       "priority": "P1",
       "title": "Close Q4 localized vortex-compression feedback",
-      "status": "unclaimed"
+      "status": "in_progress",
+      "notes": "NS-10-S1 derives an R1 conditional localized Q4 compression-absorption estimate using the critical R^5 L^(5/3) norm of q=omega_theta/r, Hardy-Littlewood-Sobolev for the meridional strain, and Sobolev on eta F^2. The actual trajectory-level q norm or boundary-flux lower-growth alternative remains open; no blow-up theorem is claimed."
     },
     {
       "id": "NS-11",
@@ -357,6 +358,17 @@
       "notes": "R1 conditional estimate: if a divergence-free profile has uniform |W|<=A0/r and |grad W|<=A1/r^2 tails, a fixed Bogovskii correction on the unit annulus produces a solenoidal cutoff V_R with ||V_R tensor V_R-W tensor W||_2 and ||nu Delta(V_R-W)||_Hminus1 both O(R^-1/2). The projected nonlinear stress residual is therefore O(R^-1/2) in homogeneous H^-1. Exact-rational checker verifies scaling exponents only. Actual profile tails, C1 corrector time dependence, and nonlinear stability remain unproved.",
       "pr": 823,
       "submitted_head_sha": "5f62c6cddd8b02e4312e0fbec1e52fc43cf7566a"
+    },
+    {
+      "id": "NS-10-S1",
+      "parent": "NS-10",
+      "priority": "P1",
+      "title": "Absorb localized Q4 swirl compression below the critical meridional-vorticity threshold",
+      "status": "in_progress",
+      "branch": "research/NS-10-S1-q4-critical-compression-20261206",
+      "base_sha": "7ae7da645631ff9a86cde653dc61474c9a94863c",
+      "evidence_level": "R1",
+      "notes": "Conditional localized estimate: Z_eta' + [12 nu - 24 C_H S_5^2 (1+epsilon) ||q||_(5/3)] D_eta is bounded above by the moving-cutoff flux plus 6 C_H S_5^2 (1+epsilon^-1)||q||_(5/3) B_eta. Exact Q4 lift identity, stream-function HLS bound, moving anisotropic cutoff flux, and nine exact-rational bookkeeping tests are recorded in research/NS10_S1_Q4_CRITICAL_COMPRESSION_ABSORPTION_20261206.md. The tests do not verify the PDE integrations or HLS/Sobolev hypotheses. A trajectory-level bound or lower-growth alternative for the critical q norm and boundary debt remains unproved."
     }
   ],
   "evidence_levels": [

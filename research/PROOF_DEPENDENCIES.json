@@ -510,6 +510,59 @@
           "transition_annulus_nonlinear_matching"
         ]
       ]
+    },
+    {
+      "id": "Q4-localized-vortex-compression",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "axisymmetric_swirl_F_5d_transport",
+          "status": "derived_R1"
+        },
+        {
+          "id": "meridional_strain_HLS_L5_3_bound",
+          "status": "conditional_R1"
+        },
+        {
+          "id": "localized_Q4_compression_absorption",
+          "status": "derived_R1"
+        },
+        {
+          "id": "moving_core_boundary_flux_control",
+          "status": "exact_identity_conditional_flux_bound"
+        },
+        {
+          "id": "critical_q_or_boundary_debt_growth_on_actual_trajectory",
+          "status": "unproved"
+        },
+        {
+          "id": "actual_unforced_PDE_breakdown",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "axisymmetric_swirl_F_5d_transport",
+          "meridional_strain_HLS_L5_3_bound"
+        ],
+        [
+          "meridional_strain_HLS_L5_3_bound",
+          "localized_Q4_compression_absorption"
+        ],
+        [
+          "localized_Q4_compression_absorption",
+          "moving_core_boundary_flux_control"
+        ],
+        [
+          "moving_core_boundary_flux_control",
+          "critical_q_or_boundary_debt_growth_on_actual_trajectory"
+        ],
+        [
+          "critical_q_or_boundary_debt_growth_on_actual_trajectory",
+          "actual_unforced_PDE_breakdown"
+        ]
+      ],
+      "note": "NS-10-S1 is an R1 conditional absorption criterion. It does not prove that the critical meridional-vorticity norm grows, that the boundary debt is small, or that Q4 amplifies on an actual trajectory."
     }
   ],
   "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."
