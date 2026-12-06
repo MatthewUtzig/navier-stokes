@@ -35,6 +35,9 @@ abla u(t)|_2asymp(T-t)^{-1/4}) rate.
 
 - [ ] Identify the exact norm in which the localized solution tracks the DSS profile.
 - [ ] Prove a uniform physical (H^1) error bound, or directly prove a uniform (L^3) error bound on expanding annuli.
+- [ ] Record the actual similarity (dot H^1) decay exponent kappa; if kappa < 1/4, obtain a direct expanding-annulus (L^3) or weighted error estimate rather than inferring uniform physical (L^3) control.
+- [ ] Exclude the intermediate-scale divergence-free concentration family in DSS_DOT_H1_ENDPOINT_L3_TRANSFER_THRESHOLD_20261206.md by a PDE-derived or weighted-annular estimate.
+- [ ] Do not identify similarity-space (dot H^1) convergence with a uniform physical (H^1) error bound.
 - [ ] Check that the comparison covers (Rledelta/sqrt{T-t}), not only fixed similarity balls.
 - [ ] Bound the similarity core and outer physical cutoff contributions to (L^3).
 - [ ] Bound the core and exterior contributions to kinetic energy independently of the tail estimate.

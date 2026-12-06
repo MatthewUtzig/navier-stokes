@@ -101,7 +101,7 @@ This is a useful proof-audit fork: the construction must identify where the endp
 
 The upper estimate (|W|lesssim r^{-1}) is not enough. The certificate should establish a lower tail integral, for example a positive angular lower bound for (rW), or a validated lower bound on (int_{R_0le|y|le R}|W|^3dy) over expanding radii.
 
-The uniform (H^1)-error hypothesis is essential to the transfer argument. A bound only on fixed similarity balls, or only in a rescaled norm, does not imply a uniform physical (L^3) error. Also, the endpoint criterion constrains the exact solution; it does not by itself identify whether the profile tail or the perturbation supplies the divergence.
+The uniform (H^1)-error hypothesis is essential to the transfer argument. A bound only on fixed similarity balls, or only in a rescaled norm, does not imply a uniform physical (L^3) error. In particular, Theorem 1.1 supplies similarity (dot H^1) convergence at a rate 0 < kappa < 1/4; this is below the sharp kappa >= 1/4 threshold for uniform L3 transfer on expanding balls. The companion note DSS_DOT_H1_ENDPOINT_L3_TRANSFER_THRESHOLD_20261206.md gives the exact scaling and a divergence-free norm-level sharpness family, even under an additional bounded physical L2 error. Also, the endpoint criterion constrains the exact solution; it does not by itself identify whether the profile tail or the perturbation supplies the divergence.
 
 **Research conclusion:** The DSS construction should be audited jointly at the level of (i) profile-tail integrability and (ii) the physical norm in which the localization error is controlled. This is sharper than checking the pointwise upper decay alone.
 
