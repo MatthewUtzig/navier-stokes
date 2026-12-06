@@ -776,3 +776,8 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - `DSS_C19_RESONANT_FORCING_PROJECTION_AND_TWO_CHANNEL_RESOLVENT_20261206.md` gives the exact fixed-frame time-average formula for the resonant projection and a two-channel energy estimate for the subleading transport-drift operator. The stationary source is treated algebraically; the Floquet gap is applied only to the zero-mean oscillatory remainder.
 - `check_dss_c19_resonant_forcing_split_20261206.py` checks the resonance lattice and the two-channel mode-energy inequality using exact integer and rational arithmetic.
+
+
+## C19 resonant-dominance threshold
+
+- `DSS_C19_RESONANT_DOMINANCE_THRESHOLD_20261206.md` derives the sufficient resonant-forcing fraction above which the stationary response dominates the worst-case nonresonant response, including the refinement for a verified minimum nonzero Floquet frequency.
