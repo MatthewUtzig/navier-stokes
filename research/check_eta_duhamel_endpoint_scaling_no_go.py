@@ -24,12 +24,23 @@ assert OUTPUT_TIME_EXPONENT == -1
 P = Fraction(5, 3)
 Q_ENDPOINT = Fraction(5, 2)
 Q_TARGET = Fraction(5, 1)
-def gamma(p, q):
-    return Fraction(1, 2) + Fraction(5, 2) * (1 / p - 1 / q)
+def gamma(p, q, dimension=DIM, derivative_order=1):
+    """Heat-kernel time singularity for D^m e^(nu t Delta): t^-gamma."""
+    return Fraction(derivative_order, 2) + Fraction(dimension, 2) * (1 / p - 1 / q)
+
+
+def time_integrable(p, q, dimension=DIM, derivative_order=1):
+    return gamma(p, q, dimension, derivative_order) < 1
 
 assert gamma(P, Q_ENDPOINT) == 1       # logarithmic endpoint
 assert gamma(P, Q_TARGET) == Fraction(3, 2)  # nonintegrable power
 assert gamma(P, Fraction(12, 5)) == Fraction(23, 24)  # q=2.4 is subcritical
+assert time_integrable(P, Fraction(12, 5))
+assert not time_integrable(P, Q_ENDPOINT)
+assert not time_integrable(P, Q_TARGET)
+# General threshold: 1/p - 1/q < (2-m)/d for an m-th derivative.
+for q in (Fraction(2), Fraction(12, 5), Fraction(5, 2), Fraction(5), Fraction(10)):
+    assert time_integrable(P, q) == (Fraction(1, 1) / P - Fraction(1, 1) / q < Fraction(1, 5))
 
 print({
     "input_L1_L53_lorentz_scale_exponent": str(INPUT_SPATIAL_EXPONENT),
