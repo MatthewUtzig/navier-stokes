@@ -123,3 +123,8 @@
 - `NS07_S13_S15_EXACT_SOURCE_BUDGET_20261206.md` integrates the merged S13 pointwise residual envelopes in both unweighted and physical-energy-weighted similarity time. It gives exact source-budget constants, chooses `epsilon_R=(R/r0)^(-theta)`, and proves conditional physical-energy/dissipation decay on logarithmic windows if the accumulated one-sided compressive strain is at most `kappa log(R/r0)+C0` with `kappa<1/2`. The balanced choice gives rate `(R/r0)^(-(1-2*kappa)/2)`. This does not derive the compression budget or prove blow-up.
 - Regression: `check_ns07_s13_s15_source_budget_20261206.py`; 58 exact-rational checks pass in normal, `-O`, and `-OO` modes.
 - Related alternative: merged PR #1006 derives the exact unforced DSS perturbation-energy identity and a conditional Floquet/coercivity-gap criterion. A profile-specific gap and a forced version that absorbs the S13 homogeneous-H-minus-one residual while retaining gradient control remain unproved.
+
+### 2026-12-06 NS-10-S9 axisymmetric lifted commutator obstruction
+
+- `NS-10-S9-axisymmetric-lifted-commutator-obstruction-20261206.md` constructs smooth compactly supported axisymmetric divergence-free 3D data with uniformly bounded kinetic energy and H1 norm, fixed quadratic swirl source `g = xi^2`, `div_5 V_k = O(k^-1)`, and a strictly positive lower bound for the instantaneous derivative-transfer commutator. It rules out divergence-only pointwise control; it does not rule out time-integrated viscosity/shear estimates, PDE-specific cancellation, or prove blow-up.
+- Regression: `check_ns10_s9_axisymmetric_lifted_commutator.py`; six exact-rational/scaling tests pass in normal, `-O`, and `-OO` modes.

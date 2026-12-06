@@ -614,6 +614,10 @@
         {
           "id": "actual_unforced_finite_time_blowup",
           "status": "unproved"
+        },
+        {
+          "id": "axisymmetric_lifted_divergence_only_commutator_obstruction",
+          "status": "derived_R1"
         }
       ],
       "edges": [
@@ -636,6 +640,14 @@
         [
           "same_trajectory_critical_source_control",
           "actual_unforced_finite_time_blowup"
+        ],
+        [
+          "five_dimensional_swirl_lift",
+          "axisymmetric_lifted_divergence_only_commutator_obstruction"
+        ],
+        [
+          "axisymmetric_lifted_divergence_only_commutator_obstruction",
+          "full_drift_shear_commutator_bound"
         ]
       ]
     },

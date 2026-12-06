@@ -106,3 +106,10 @@ PR status is time-sensitive; inspect live GitHub state before relying on this li
 - Updated the proof-dependency graph with a Q4 axisymmetric-swirl route. The Gaussian node is an auxiliary zero-drift benchmark; the full drift shear commutator, same-trajectory critical source control, and actual unforced blow-up remain unproved.
 - Validation on X48: `git diff --check` passed; the targeted exact-rational Python regression suite passed all 5 tests after rebasing on the fresh mainline. No build or heavy numerical job was run.
 - Evidence classification: R1 analytic heat-model benchmark only. This does not prove a bound for the full drift-coupled Navier-Stokes trajectory and does not establish finite-time blow-up.
+
+## 2026-12-06 master-chat integration addendum
+
+- NS-10-S9 is being integrated on current `main` base `3b7ed3652d4fa71b8d9338d08570d2568666f235` as `research/NS-10-S9-mainline-20261206`. Its R1 result is an axisymmetric-compatible obstruction to divergence-only pointwise control of the lifted derivative-transfer commutator. Six exact-rational/scaling tests pass in normal, `-O`, and `-OO` modes.
+- The earlier PR #969 was not merged: its tree differed from current `main` by 67 paths, including unrelated deletions in research and Moana files. The replacement branch intentionally carries only the S9 note, checker, task-ledger entry, README entry, and Q4 dependency node/edges.
+- Current fleet admission remains HOLD: only two connected 96-vCPU X24 candidates match the expected worker size; both need storage/runtime reconciliation, the other connected candidates are 64-vCPU and/or in a separate VPC, and the live Moana advisory returned `invalid_capture`. No worker dispatch or cross-VPC payload transfer was performed.
+- Mainline replacement PR #1008 is open from `research/NS-10-S9-mainline-20261206`; exact head `aeea751b1cddf9b47768a6704a3276636e3ad62f`. The oversized PR #969 remains unmerged and is superseded.
