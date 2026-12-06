@@ -69,3 +69,8 @@
 
 - `NS07_PHYSICAL_TIME_ENERGY_FORCING_RESIDUAL_20261206_GPT62.md` converts the fixed-support approximate profile residual into physical time. The generator component is in (L^1_tL^2_x) with bound (sqrt L[2B/R_p+D(a_p+1/2)/R_p^2]); the stress/viscosity component is in (L^2_tdot H^{-1}_x) with bound (C_-sqrt L/R_p). Their sum tends to zero as (R_p	oinfty), in the natural duality for the energy class. This remains an approximate forcing estimate, not a nonlinear stability theorem.
 - Regression: `check_ns07_physical_time_energy_forcing_residual_20261206.py`; scaling and time-measure checks pass.
+
+### 2026-12-06 NS-07-S14 logarithmically expanding energy-shadowing window
+
+- `NS07_ENERGY_SHADOWING_LOGARITHMIC_WINDOW_20261206_GPT62.md` applies a conditional relative-energy inequality to any Leray--Hopf solution starting from the same smooth cutoff data. The cutoff-uniform similarity gradient bound (K) follows from the static homotopy derivative estimates; the perturbation obeys (||v(s)||_2^2\le G_p e^{\lambda s}), where (G_p=O(R_p^{-1})) and (\lambda=1/2+2K+2\varepsilon). Thus the exact weak solution shadows the approximate DSS core on a window (S_p=(1/\lambda-\delta)\log(R_p/r_0)), with energy error (O((R_p/r_0)^{-\lambda\delta})). The window approaches but does not reach the terminal time; spectral/stable-mode control is still required.
+- Regression: `check_ns07_energy_shadowing_logarithmic_window_20261206.py`; forcing-budget and Gronwall-window scaling checks pass.
