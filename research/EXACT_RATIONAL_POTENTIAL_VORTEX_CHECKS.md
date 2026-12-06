@@ -18,6 +18,14 @@ The circulation is independent of the core radius:
 
 `2 pi integral_0^infty r omega_z dr = 2 pi c`.
 
+The regularized core still has infinite energy per unit axial length because its far-field tail is `c/r`. More precisely, for a cylinder of radius `R`,
+
+`E_core(R)/L = 2*pi integral_0^R |f(r)|^2 r dr`
+
+`= pi*c^2*(log((R^2+a^2)/a^2) + a^2/(R^2+a^2) - 1)`,
+
+which grows like `2*pi*c^2*log(R/a)` as `R` tends to infinity. For the singular potential vortex, the annular energy per unit length between `epsilon` and `R` is `2*pi*c^2*log(R/epsilon)`. Thus smoothing the axis does not fix the infinite-energy obstruction; axial localization and a divergence-free matching field remain essential.
+
 The time derivative of the shrinking-core profile is
 
 `partial_t f = -2 c a r a_dot/(r^2+a^2)^2`.

@@ -14,6 +14,11 @@ class ExactPotentialVortexTests(unittest.TestCase):
         self.assertEqual(result["sample_count"], 4)
         self.assertTrue(all(result["checks"].values()))
 
+    def test_smooth_core_still_has_logarithmically_infinite_energy(self):
+        result = verify()
+        self.assertIn("log((R^2+a^2)/a^2)", result["smooth_core_energy_per_axial_length_zero_to_R"])
+        self.assertIn("log(R/epsilon)", result["potential_vortex_energy_per_axial_length_epsilon_to_R"])
+
     def test_scope_is_not_overstated(self):
         result = verify()
         self.assertIn("finite samples", result["limitations"][0])

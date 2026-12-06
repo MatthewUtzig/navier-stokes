@@ -88,6 +88,8 @@ def verify():
         "sample_count": len(samples),
         "checks": checks,
         "analytic_circulation_identity": "2*pi*c",
+        "potential_vortex_energy_per_axial_length_epsilon_to_R": "2*pi*c^2*log(R/epsilon)",
+        "smooth_core_energy_per_axial_length_zero_to_R": "pi*c^2*(log((R^2+a^2)/a^2)+a^2/(R^2+a^2)-1)",
         "scope": "pointwise rational regression plus separately stated analytic integral",
         "limitations": [
             "finite samples do not replace a symbolic derivation",
