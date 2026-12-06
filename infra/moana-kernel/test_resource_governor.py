@@ -27,6 +27,8 @@ def policy():
         "max_load1_per_core": 0.75,
         "min_free_memory_gib": 32,
         "min_free_root_gib": 64,
+        "min_free_home_gib": 10,
+        "min_free_tmp_gib": 10,
         "min_free_shm_pct": 10,
         "require_separate_shm_device": True,
         "require_shm_tmpfs": True,
@@ -66,6 +68,8 @@ def snapshot(cores=96, now=1000.0):
         "scratch_free_gib": 512.0,
         "scratch_total_gib": 1024.0,
         "data_free_gib": 128.0,
+        "home_free_gib": 512.0,
+        "tmp_free_gib": 128.0,
         "shm_free_bytes": 200 * (1 << 30),
         "shm_total_bytes": 249 * (1 << 30),
         "shm_free_gib": 200.0,
@@ -227,6 +231,8 @@ class ResourceAssessmentTests(unittest.TestCase):
         samples = [
             usage(1024 * gib, 512 * gib, 512 * gib),  # scratch
             usage(512 * gib, 256 * gib, 256 * gib),   # data
+            usage(256 * gib, 192 * gib, 64 * gib),    # home
+            usage(128 * gib, 0, 128 * gib),           # /tmp
             usage(256 * gib, 128 * gib, 128 * gib),   # root
             usage(64 * gib, 48 * gib, 16 * gib),      # /dev/shm
         ]
@@ -248,12 +254,28 @@ class ResourceAssessmentTests(unittest.TestCase):
                 )
         self.assertEqual(result["root_free_bytes"], 128 * gib)
         self.assertEqual(result["root_total_bytes"], 256 * gib)
+        self.assertEqual(result["home_free_gib"], 64.0)
+        self.assertEqual(result["tmp_free_gib"], 128.0)
         self.assertEqual(result["shm_free_bytes"], 16 * gib)
         self.assertEqual(result["shm_total_bytes"], 64 * gib)
         self.assertEqual(result["shm_free_pct"], 25.0)
         self.assertEqual(result["shm_mount_type"], "tmpfs")
         self.assertTrue(result["shm_is_tmpfs"])
         self.assertIsInstance(result["shm_is_separate_device"], bool)
+
+    def test_low_home_space_holds_worker(self):
+        sample = snapshot()
+        sample["home_free_gib"] = 0.0
+        result = assess_snapshot(sample, policy(), expected_cores=96)
+        self.assertFalse(result["eligible"])
+        self.assertTrue(any("home free space" in reason for reason in result["reasons"]))
+
+    def test_low_tmp_space_holds_worker(self):
+        sample = snapshot()
+        sample["tmp_free_gib"] = 0.0
+        result = assess_snapshot(sample, policy(), expected_cores=96)
+        self.assertFalse(result["eligible"])
+        self.assertTrue(any("temporary-filesystem free space" in reason for reason in result["reasons"]))
 
     def test_low_data_volume_is_warning_when_scratch_is_separate(self):
         sample = snapshot(cores=96)

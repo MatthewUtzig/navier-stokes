@@ -25,6 +25,7 @@ The initial policy mirrors the observed four-host candidate policy:
 - Require research artifacts to synchronize through versioned GitHub branches with content hashes. Direct X24-to-X48 cross-VPC artifact payload is forbidden (`cross_vpc_payload_bytes = 0`); a private route is not permission to transfer bulk payloads.
 - Require unique worker IDs, private IPs, fresh heartbeats, and secret references. Never put tokens or private keys in the manifest or repository.
 - Gate dispatch on CPU PSI, I/O-some PSI, full-I/O PSI, D-state process count, and available memory on both coordinator and every worker. Missing or malformed worker observations fail closed; the example policy caps full-I/O PSI avg10 at 5% and D-state processes at two.
+- Measure `/home` and `/tmp` independently of root, scratch, and data mounts; require at least 10 GiB free on each for both coordinator and workers.
 
 The PSI thresholds in workers.template.json are conservative starting values and must be reconciled with the installed Moana policy before live dispatch. The preflight is an additional guard, not a replacement for the fleet scheduler. Its GitHub-branch/zero-payload fields validate the declared policy only; the installed scheduler and worker runtime must independently enforce that transfer rule. This read-only preflight is not a network firewall or egress-control mechanism.
 
@@ -80,7 +81,7 @@ Until steps 1–4 pass, no x24 compute is dispatched. This avoids bypassing Moan
 
 `resource_governor.py` provides two read-only operations:
 
-- `snapshot` collects local CPU utilization, load per core, CPU/I/O pressure, available memory, root/scratch/data free space, exact root and `/dev/shm` byte capacities, and D-state process counts. It verifies that `/dev/shm` is a tmpfs mount on a device separate from root. It reads procfs and filesystem metadata only; it makes no network calls and writes no files.
+- `snapshot` collects local CPU utilization, load per core, CPU/I/O pressure, available memory, root/home/tmp/scratch/data free space, exact root and `/dev/shm` byte capacities, and D-state process counts. It verifies that `/dev/shm` is a tmpfs mount on a device separate from root. It reads procfs and filesystem metadata only; it makes no network calls and writes no files.
 - `advise` evaluates a coordinator snapshot and four worker snapshots against the manifest resource policy and the existing identity/private-route preflight. It returns `READY_FOR_SIGNED_LEASE_REVIEW` or `HOLD`; `dispatch_enabled` is always false.
 
 Example local snapshot:
