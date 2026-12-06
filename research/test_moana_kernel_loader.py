@@ -3,6 +3,8 @@ import unittest
 
 from moana_kernel_loader import (
     ABI_VERSION,
+    DEFAULT_BUFFER_BYTES,
+    MAX_BUFFER_BYTES,
     KernelContextV1,
     KernelError,
     KernelManager,
@@ -52,11 +54,12 @@ class FakeLibrary:
 
 
 class KernelLoaderTests(unittest.TestCase):
-    def manager(self, libraries, signed=None):
+    def manager(self, libraries, signed=None, max_buffer_bytes=DEFAULT_BUFFER_BYTES):
         signed = set(libraries) if signed is None else set(signed)
         return KernelManager(
             library_loader=lambda path: libraries[path],
             manifest_verifier=lambda path: path in signed,
+            max_buffer_bytes=max_buffer_bytes,
         )
 
     def test_load_and_run_identity_kernel(self):
@@ -120,6 +123,21 @@ class KernelLoaderTests(unittest.TestCase):
         manager = self.manager({})
         with self.assertRaisesRegex(KernelError, "no kernel"):
             manager.run(b"x")
+
+    def test_input_and_output_buffers_are_capped_before_allocation(self):
+        manager = self.manager({"v1": FakeLibrary("identity-v1")}, max_buffer_bytes=4)
+        manager.swap("v1")
+        with self.assertRaisesRegex(KernelError, "input exceeds"):
+            manager.run(b"12345")
+        with self.assertRaisesRegex(KernelError, "output capacity exceeds"):
+            manager.run(b"1234", output_capacity=5)
+        self.assertEqual(manager.run(b"1234"), b"1234")
+
+    def test_buffer_limit_configuration_is_strictly_bounded(self):
+        for value in (0, -1, True, MAX_BUFFER_BYTES + 1, float(DEFAULT_BUFFER_BYTES)):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    KernelManager(max_buffer_bytes=value)
 
 
 if __name__ == "__main__":
