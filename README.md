@@ -199,3 +199,8 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 ## 2026-12-06 research continuation
 
 - `research/DSS_SELF_NORMALIZED_HOLDER_TAIL_SHARPNESS_20261206.md` improves the uniform-phase spatial-tail lemma by replacing the global amplitude bound with the actual projected tail supremum. It yields the sharper exponent `2 alpha/(2 alpha+1)`, removes the global `M` constant, and proves exponent sharpness with an explicit scalar Hölder pulse. `research/check_dss_self_normalized_holder_tail_sharpness_20261206.py` checks the pulse integral, regime boundary, and exponent comparison using exact rational arithmetic. This is an abstract compactness estimate; the matching uniform Hölder modulus for a Navier–Stokes vorticity/strain profile remains an open PDE obligation.
+
+
+## 2026-12-06 research continuation — negative-norm time regularity
+
+- `research/DSS_HMINUS2_TIME_CONTROL_NOT_UNIFORM_SPATIAL_TAIL_20261206.md` constructs smooth, compactly supported divergence-free vorticity packets with increasing spatial frequency and escaping supports. A summable sequence of time pulses has bounded (L^infty_tL^2_x) norm, bounded (L^infty_tH^{-2}_x) time derivative, and finite spacetime (L^2) mass, but its uniform-in-time exterior (L^2) tail never decays. `research/check_dss_hminus2_tail_pulse_obstruction_20261206.py` checks the exact rational frequency/time schedule. This is a kinematic obstruction, not a Navier–Stokes trajectory or blow-up result.
