@@ -41,7 +41,7 @@ class WorkerProbeTests(unittest.TestCase):
                     root_path=root, home_path=scratch,
                     cpu_count=4, load1=3.0, observed_at_utc="2026-12-05T00:00:00Z",
                 )
-            self.assertEqual(result["schema"], "moana.raw-worker-observation.v1")
+            self.assertEqual(result["schema"], "moana.raw-worker-observation.v2")
             self.assertEqual(result["trust"], "unattested_local_observation")
             self.assertEqual(result["load1_per_vcpu_observed"], 0.75)
             self.assertEqual(result["available_memory_gib_observed"], 0.5)
