@@ -19,3 +19,8 @@
 ### 2026-12-06 Appendix B.1 cross-plane join regularity gap
 
 - `ALPOGE_BUCKMASTER_APPENDIX_B1_JOIN_REGULARITY_GAP_20261206.md` audits authors' open issue #2: the written piecewise-weight description omits cross-plane joins at y3=0, while the Lean `IsJoinedScalar` / `plane_joins` and `IsWeightValues` structures require them. It derives the local distributional jump from a |y3| kink and records the reported B.20 counterexample as not independently replayed. This is a paper/Lean specification gap, not a refutation of the Lean theorem or evidence that the missing certificate violates the joins.
+
+
+### 2026-12-06 Appendix B.20 D-term axisymmetric interface test
+
+- `ALPOGE_BUCKMASTER_APPENDIX_B20_D_TERM_INTERFACE_TEST_20261206.md` records authors' open issue #3 and derives the exact normal-derivative jump 1/(2r) for the proposed D-term kink. It explains the omitted plane surface term and the reported localized axisymmetric test; the full O(epsilon) versus O(epsilon^2) comparison is not independently replayed. This is a failure of the unjoined piecewise class, not of the joined Lean hypothesis or evidence that the unpublished certificate violates it.
