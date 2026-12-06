@@ -26,12 +26,26 @@ The streamfunction is \(\psi_\varepsilon=r^2\phi_\varepsilon\), so the standard 
 =-\Delta_5\phi_\varepsilon
 =\eta_\varepsilon.
 \]
-Because \(\eta_\varepsilon\) is smooth and compactly supported, \(\phi_\varepsilon\) is smooth. At infinity \(\nabla_5\phi_\varepsilon=O(|X|^{-4})\), hence \(\nabla_5\phi_\varepsilon\in L^2(\mathbb R^5)\). The lifted/physical energy identity
+Because \(\eta_\varepsilon\) is smooth and compactly supported, \(\phi_\varepsilon\) is smooth. At infinity \(\nabla_5\phi_\varepsilon=O(|X|^{-4})\), hence \(\nabla_5\phi_\varepsilon\in L^2(\mathbb R^5)\). More strongly, the family has a uniform energy bound. With \(q=10/7\),
+\[
+\|\eta_\varepsilon\|_q^q
+\lesssim 1+\int_{2\varepsilon}^{R_0}
+R^{4-q}(\log(e/R))^{-q/2}\,dR\le C,
+\]
+since \(4-q=18/7>-1\). The homogeneous Sobolev inequality in \(\mathbb R^5\), \(\|\phi\|_{10/3}\le C\|\nabla\phi\|_2\), and \(-\Delta_5\phi_\varepsilon=\eta_\varepsilon\) imply
+\[
+\|\nabla_5\phi_\varepsilon\|_2^2
+=\int\eta_\varepsilon\phi_\varepsilon
+\le \|\eta_\varepsilon\|_{10/7}
+\|\phi_\varepsilon\|_{10/3}
+\le C\|\nabla_5\phi_\varepsilon\|_2.
+\]
+Thus \(\|\nabla_5\phi_\varepsilon\|_2\le C\) uniformly in \(\varepsilon\). The lifted/physical energy identity
 \[
 \int_{\mathbb R^5}|\nabla_5\phi_\varepsilon|^2dX
 =\pi\int_{\mathbb R^3}|u_\varepsilon|^2dx
 \]
-(up to the fixed convention for the axisymmetric angular integral) therefore gives finite kinetic energy for each \(\varepsilon>0\).
+By this identity, the physical kinetic energy is uniformly bounded in \(\varepsilon\).
 
 The radial strain at the origin is
 \[
@@ -42,6 +56,6 @@ The aligned-sign kernel calculation in the preceding note shows \(|a_\varepsilon
 
 ## Precise conclusion
 
-There is no uniform estimate of the instantaneous radial strain \(\|u^r/r\|_\infty\) by the strong \(L^5(\mathbb R^5)\) norm of \(\omega^\theta/r\), even over smooth finite-energy axisymmetric initial data with zero swirl.
+There is no uniform estimate of the instantaneous radial strain \(\|u^r/r\|_\infty\) by the combination of kinetic energy and the strong \(L^5(\mathbb R^5)\) norm of \(\omega^\theta/r\): this family has uniformly bounded kinetic energy and uniformly bounded lifted \(L^5\) norm, while \(\|u^r/r\|_\infty\) diverges. Every member is smooth, divergence-free, axisymmetric, finite-energy, and has zero swirl.
 
 This still does **not** produce a Navier--Stokes singularity. It is an initial-data obstruction to a proposed elliptic estimate. The nonlinear evolution may impose additional time-integrated constraints, and the Lorentz endpoint \(L^{5,1}\) remains a sufficient condition for the potential bound.
