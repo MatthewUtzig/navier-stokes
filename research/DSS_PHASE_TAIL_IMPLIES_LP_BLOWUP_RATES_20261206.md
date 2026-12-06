@@ -10,6 +10,13 @@ Let \(W(s,y)\) be a backward discretely self-similar profile with logarithmic pe
 \[
 A_n=\{y:R_*<|y|<R_*e^n\}.
 \]
+Assume period translation preserves the radial annular mass:
+\[
+\int_{A_n}|W(s_*+kP,y)|^3\,dy
+=\int_{A_n}|W(s_*,y)|^3\,dy
+\quad(k\in\mathbb Z).
+\]
+This holds for an ordinary \(P\)-periodic profile and for an orthogonally twisted period \(W(s+P,y)=QW(s,Q^{-1}y)\), since \(A_n\) is rotation-invariant.
 Assume there are \(a>0\), a phase \(s_*\), and an unbounded sequence \(n_j\to\infty\) such that
 \[
 \int_{A_{n_j}}|W(s_*,y)|^3\,dy\ge a n_j.
@@ -25,7 +32,7 @@ and the stability estimate
 \|\nabla_y(U(s)-W(s))\|_2\le C_{\rm stab}e^{-\kappa s},
 \qquad 0<\kappa<\frac14.
 \]
-By Sobolev,
+Assume \(U(s)-W(s)\in\dot H^1(\mathbb R^3)\) with its standard \(L^6\) representative, so the homogeneous Sobolev inequality applies. Thus
 \[
 \|U(s)-W(s)\|_6\le C_{\rm Sob}C_{\rm stab}e^{-\kappa s}.
 \]
@@ -47,7 +54,7 @@ For each sufficiently large \(n_j\), choose a period translate
 \[
 s_j=s_*+k_jP\in[s_{n_j}^0,s_{n_j}^0+P).
 \]
-Discrete self-similarity preserves the profile's annular L3 mass at these phases, while
+By the stated period-mass invariance, the profile has the same annular L3 mass at these phases, while
 \[
 C_{\rm ann}e^{n_j/2-\kappa s_j}
 \le C_{\rm ann}e^{-\kappa C_0}n_j^{1/3}
@@ -97,8 +104,7 @@ Consequently,
 \[
 \|u(t_j)\|_{L^p(B_{\rho_j})}
 \ge c_p n_j^{1/3}\rho_j^{-d_p}
-\ge c'_p n_j^{1/3-d_p/(6\kappa)}
-e^{d_p\alpha n_j}.
+\ge c'_p n_j^{1/3-d_p/(6\kappa)}\,e^{d_p\alpha n_j}.
 \]
 
 The phase selection gives
