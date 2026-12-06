@@ -46,3 +46,16 @@ Network compatibility does not override resource admission. No worker dispatch i
 IMDSv2 supplied local VPC/subnet identifiers; guest route lookup supplied the next-hop observation. Neither is a signed cross-account or route-table attestation. The AWS CLI was not installed on the inspected X24-152/X48 hosts, and this session did not query AWS route tables through an alternate credential path.
 
 No X24-to-X48 payload was transferred. No NAT/IGW path was used intentionally. The Moana preflight continues to report dispatch inadmissible until signed worker identity, lease, reservation, resource, and private-route evidence are available.
+
+
+## 6. X48 reverse-route and mount recheck (08:47 UTC)
+
+The structured v2 preflight was also run on X48 with X24-152 as the peer:
+
+- Local identity again reported VPC vpc-0b7cc71d868be429b, subnet subnet-06edde6670e679177, CIDR 10.75.48.64/26.
+- X48 route to 10.74.16.152 resolved via gateway 10.75.48.65 on ens5, source 10.75.48.125; relation was cross_vpc.
+- This remains an unsigned guest-route observation; AWS route-table target is unknown.
+- X48 root had about 32.6 GB free, but separate /home had only 634,880 bytes free and /dev/shm had 0 free bytes.
+- X48 load average was about 32 and I/O PSI full avg10 about 0.9%; cgroup CPU quota/cpuset telemetry remained unavailable.
+
+This strengthens the resource hold: the X48 hub is not a safe build/staging location under its current /home and /dev/shm conditions, despite root free space. No files were written under /home or /dev/shm by this check.
