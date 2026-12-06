@@ -14,7 +14,7 @@ For `r>=1` define
 a(r\omega)=r^{-1}G(\log r-\sigma,\omega),
 \qquad W=a+E.
 \]
-Let `S_k={e^{kL}<=|x|<e^{(k+1)L)}`. Suppose
+Let `S_k={e^{kL}<=|x|<e^{(k+1)L}}`. Suppose
 \[
 \frac{\|E\|_{L^p(S_k)}}{\|a\|_{L^p(S_k)}}\longrightarrow0.
 \]
