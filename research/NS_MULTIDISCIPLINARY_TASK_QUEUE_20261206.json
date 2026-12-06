@@ -1,6 +1,6 @@
 {
   "schema": "navier-stokes-multidisciplinary-task-queue.v1",
-  "updated_utc": "2026-12-06T01:44:00Z",
+  "updated_utc": "2026-12-06T02:08:53Z",
   "primary_objective": "Establish a rigorous finite-time blow-up construction for 3D incompressible Navier-Stokes, or identify a decisive obstruction to the current DSS route.",
   "coordination_policy": {
     "source_of_truth": "This file and the linked research notes on main",
@@ -16,18 +16,31 @@
       "priority": "P0",
       "status": "unassigned",
       "goal": "Derive or refute uniform |Delta W| + |grad q| <= C r^-3 from the actual DSS profile hypotheses, without assuming the desired conclusion.",
-      "depends_on": ["NS07-S6"],
-      "acceptance": ["Complete PDE/elliptic-regularity proof with all far-field pressure terms controlled", "Or a concrete counterexample showing the stated assumptions are insufficient"],
+      "depends_on": [
+        "NS07-S6"
+      ],
+      "acceptance": [
+        "Complete PDE/elliptic-regularity proof with all far-field pressure terms controlled",
+        "Or a concrete counterexample showing the stated assumptions are insufficient"
+      ],
       "why": "This is the key missing hypothesis for the log-radial tail limit F and its O(r^-3) remainder."
     },
     {
       "id": "NS07-S11",
       "title": "Prove differentiated log-radial tail convergence and solenoidality",
       "priority": "P0",
-      "status": "unassigned",
-      "depends_on": ["NS07-S10"],
+      "status": "master_local_in_progress",
+      "depends_on": [
+        "NS07-S10"
+      ],
       "goal": "Establish a C1 or distributionally sufficient remainder estimate and verify (1+partial_xi)F_r + div_S F_tan = 0.",
-      "acceptance": ["A rigorous trace-space convergence theorem", "A valid solenoidal leading-tail corrector with quantified cutoff defect"]
+      "acceptance": [
+        "A rigorous trace-space convergence theorem",
+        "A valid solenoidal leading-tail corrector with quantified cutoff defect"
+      ],
+      "branch": "research/NS-07-S11-solenoidal-logradial-tail-20261206",
+      "base_sha": "7ae7da645631ff9a86cde653dc61474c9a94863c",
+      "notes": "Master-local X48 work only; no Moana worker assignment. Conditional on NS07-S10. Distributional solenoidality and the Bogovskii leading-tail cutoff are derived; strong derivative convergence remains open."
     },
     {
       "id": "NS07-S12",
@@ -35,8 +48,15 @@
       "priority": "P0",
       "status": "unassigned",
       "goal": "Use enstrophy gap, divergence-free structure, and log-radial modulation to bound the nonlinear transport/pressure coefficient in the weighted difference estimate.",
-      "depends_on": ["NS07-S7", "NS07-S8", "NS07-S9"],
-      "acceptance": ["A closed stability estimate with explicit coefficient and lifespan", "Or a rigorous instability obstruction for the candidate profile"]
+      "depends_on": [
+        "NS07-S7",
+        "NS07-S8",
+        "NS07-S9"
+      ],
+      "acceptance": [
+        "A closed stability estimate with explicit coefficient and lifespan",
+        "Or a rigorous instability obstruction for the candidate profile"
+      ]
     },
     {
       "id": "NS07-S13",
@@ -45,7 +65,11 @@
       "status": "unassigned",
       "goal": "Locate the exact certificate inputs, verify hashes/provenance, reproduce the interval verifier, and audit every interval inclusion.",
       "depends_on": [],
-      "acceptance": ["Original certificate and verifier identified", "Independent interval verification with reproducible receipts", "All assumptions mapped to the profile equations"]
+      "acceptance": [
+        "Original certificate and verifier identified",
+        "Independent interval verification with reproducible receipts",
+        "All assumptions mapped to the profile equations"
+      ]
     },
     {
       "id": "NS07-S14",
@@ -53,8 +77,15 @@
       "priority": "P1",
       "status": "unassigned",
       "goal": "Use Fourier modes in xi and vector spherical harmonics for F, enforce DSS/solenoidal constraints, and search truncated profile residuals.",
-      "depends_on": ["NS07-S6", "NS07-S11"],
-      "acceptance": ["Reproducible candidate coefficients and residual bounds", "Independent interval/Newton-Kantorovich validation plan", "No claim of exact profile until validated"]
+      "depends_on": [
+        "NS07-S6",
+        "NS07-S11"
+      ],
+      "acceptance": [
+        "Reproducible candidate coefficients and residual bounds",
+        "Independent interval/Newton-Kantorovich validation plan",
+        "No claim of exact profile until validated"
+      ]
     },
     {
       "id": "NS07-S15",
@@ -62,8 +93,18 @@
       "priority": "P0",
       "status": "unassigned",
       "goal": "Close the nonlinear localized stability estimate for the Bogovskii solenoidal cutoff sequence up to the candidate singular time.",
-      "depends_on": ["NS07-S2", "NS07-S7", "NS07-S10", "NS07-S11", "NS07-S12"],
-      "acceptance": ["Uniform-in-cutoff control up to singular time", "A finite-energy divergence-free initial datum", "A rigorous proof its solution loses regularity"]
+      "depends_on": [
+        "NS07-S2",
+        "NS07-S7",
+        "NS07-S10",
+        "NS07-S11",
+        "NS07-S12"
+      ],
+      "acceptance": [
+        "Uniform-in-cutoff control up to singular time",
+        "A finite-energy divergence-free initial datum",
+        "A rigorous proof its solution loses regularity"
+      ]
     },
     {
       "id": "MOANA-01",
@@ -72,7 +113,12 @@
       "status": "blocked_pending_tests",
       "pr": 802,
       "goal": "Run the targeted worker-probe and admission suites on a freshly admitted validation host, then deploy only after identity/route/disk checks pass.",
-      "acceptance": ["Worker probe tests pass", "Admission tests pass", "Home/root metrics mapped by trusted collector", "No held/unidentified/routed-failed host is dispatched"]
+      "acceptance": [
+        "Worker probe tests pass",
+        "Admission tests pass",
+        "Home/root metrics mapped by trusted collector",
+        "No held/unidentified/routed-failed host is dispatched"
+      ]
     },
     {
       "id": "PNP-01",
@@ -80,8 +126,14 @@
       "priority": "P2",
       "status": "design_only",
       "goal": "Encode finite-dimensional Galerkin constraints for candidate discovery; keep P=NP claims separate from analytic PDE proof.",
-      "depends_on": ["NS07-S14"],
-      "acceptance": ["Explicit finite encoding and size bounds", "Search witness reproducible", "Interval proof obligation documented"]
+      "depends_on": [
+        "NS07-S14"
+      ],
+      "acceptance": [
+        "Explicit finite encoding and size bounds",
+        "Search witness reproducible",
+        "Interval proof obligation documented"
+      ]
     }
   ],
   "current_mathematical_baseline": {
