@@ -58,8 +58,11 @@ The admission function consumes attestation booleans that must be produced by th
 
 Default example policy:
 - dispatch disabled and operator approval false; all four logical X24 slots must be present and attested;
-- architecture `aarch64` and instance type suffix `.24xlarge` are independently enforced;
-- same-VPC paths are permitted; cross-VPC paths are limited to VPC peering or Transit Gateway and require private-route, private-application-handshake, no-NAT/IGW, public-route-disabled, same-AZ, and transfer-cost evidence;
+- architecture `aarch64` and instance type suffix `.24xlarge` are independently enforced; the canonical roster pins region as well as VPC/AZ and instance identity;
+- direct same-VPC EC2 traffic is permitted only with same-AZ, private application handshake, no-NAT/IGW, public-route-disabled, and transfer-cost evidence;
+- direct cross-VPC EC2-to-EC2 synchronization over VPC peering or Transit Gateway is prohibited, even when the route is private; private reachability is not proof of zero data-transfer charges;
+- a separate `regional_s3_gateway_mailbox` mode is available only after explicit policy opt-in. It requires the coordinator and worker in the same AWS region, a verified S3 gateway endpoint and route-table association in each VPC, pinned endpoint/bucket/KMS policy digests, a pinned object-key prefix and SHA-256 for every object, an independently verified transfer-cost path, per-object byte caps, and explicit proof that no public route, NAT/IGW path, or direct worker-to-hub sync was used. This mode is disabled in the example policy; an S3 gateway endpoint is not automatically treated as free or approved;
+- same-AZ enforcement applies to direct EC2 paths; the mailbox path instead requires region agreement and separately attested local gateway routes;
 - fresh signed heartbeat and telemetry no older than 15 seconds;
 - load per vCPU at most 0.5; at least 64 GiB available memory; at least 32 GiB persistent scratch;
 - CPU PSI some-avg10 and I/O PSI some/full-avg10 each at most 5%, zero D-state processes, root-disk use at most 85%;
@@ -104,3 +107,11 @@ The runtime serves the Navier–Stokes blow-up research program. It must not div
 ## Current deployment gate
 
 This specification does not enroll workers, establish VPC routes, authorize transfers, or start jobs. Until all four canonical worker identities and their private routes are verified and the operator approves dispatch, the fleet remains observation-only.
+
+## Policy v6 migration and deployment gate
+
+The admission policy example is now schema `moana-admission-policy-v6`. The canonical worker roster digest includes the AWS region, and the coordinator identity record must also attest its region. Existing v5 roster hashes are not reusable: every worker registration and the coordinator receipt must be reissued and re-attested before a v6 dry run.
+
+The v6 planner rejects direct cross-VPC EC2-to-EC2 synchronization over VPC peering or Transit Gateway even if a cost-approval boolean is present. The legacy `allow_cross_vpc_private_sync` flag must remain false. The separate regional S3 gateway mailbox path requires an explicit opt-in plus pinned region, bucket ARN, endpoint/bucket/KMS policy digests, local route-table association, object prefix, per-object SHA-256, byte cap, and independent transfer-cost evidence. Missing or mismatched evidence blocks admission.
+
+The example keeps `dispatch_enabled=false`, `operator_approval=false`, the four-worker roster unattested, and the mailbox opt-in false. This change updates the pure admission planner and its policy contract only. It does not enroll devices, modify AWS routes/endpoints/buckets, write live worker configuration, transfer research artifacts, acquire reservations, or start jobs. The current fleet remains observation-only until a fresh signed Kūkülü worker configuration, four canonical worker identities, coordinator attestation, and explicit operator approval are all available.

@@ -28,12 +28,18 @@ Remaining obligations: recover the exact profile coefficient fields for every co
 
 ## Spectral-tail certificate requirements for the D19 stress moment
 
-The stress-multipole truncation theorem now gives explicit angular and log-periodic Fourier errors with \(C_H=76\sqrt{1370}\). To turn it into a certificate, the remaining requirements are:
+The sharp Hessian constant is
+\[
+C_H^\sharp=76\sqrt{37}\left(\frac{37}{38}\right)^{18}<287.
+\]
+The bilinear high-high refinement gives an angular error of \(O(N^{-2\alpha})\) when both factors have \(L^2_sH^\alpha_\omega\) bounds, and a Fourier error of \(O(M^{-2\alpha})\) when both opposite-frequency factors have \(H^\alpha_sL^2_\omega\) bounds. Retain the previous one-sided Fourier estimate if only one factor's time Sobolev norm is certified.
 
-1. Obtain certified \(L^2_sH^\alpha_\omega\) and \(L^2_sL^2_\omega\) bounds for every radial coefficient field \(F_a\), \(a=0,\ldots,19\).
-2. Obtain certified \(H^\alpha_sL^2_\omega\) bounds for the same fields.
+To turn the sharper bound into a certificate, the remaining requirements are:
+
+1. Obtain certified \(L^2_sH^\alpha_\omega\) bounds for every radial coefficient field \(F_a\), \(a=0,\ldots,19\), including all poloidal and toroidal components.
+2. Obtain certified \(H^\alpha_sL^2_\omega\) bounds for the same fields if using the symmetric high-high Fourier estimate.
 3. Evaluate the finite ordered stress sum \(\mathcal R_{N,M}\) with outward-rounded interval arithmetic.
-4. Prove the complete tail bound \(E_{N,M}\) is smaller than the certified modulus (or real-part margin) of the finite sum.
+4. Prove the complete selected tail bound \(E_{N,M}\) is smaller than the certified modulus (or real-part margin) of the finite sum.
 
 Until these coefficient norms and the finite sum are certified, the D19 stress resonance remains undetermined for the exact profile.
 

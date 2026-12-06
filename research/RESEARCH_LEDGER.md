@@ -21,8 +21,21 @@
 
 ## 2026-12-05 — D19 stress-multipole spectral truncation theorem
 
-- Computed the Cartesian Hessian of \(H_{39,38}=z(x+iy)^{38}\) and proved the uniform bound \(\sup_{S^2}\|D^2H\|_F\leq76\sqrt{1370}\).
+- Computed the Cartesian Hessian of \(H_{39,38}=z(x+iy)^{38}\) and proved the uniform bound \(\sup_{S^2}\|D^2H\|_F\leq76\sqrt{37}(37/38)^{18}\).
 - Derived explicit \(O((N+1)^{-\alpha})\) angular spectral-tail and \(O((1+\xi_{M+1}^2)^{-\alpha/2})\) log-periodic Fourier-tail bounds for the ordered stress-multipole coefficient.
 - Combined the bounds over all 20 ordered radial splits \(a+b=19\) to obtain a finite approximation plus certified tail \(E_{N,M}\).
 - Established the exact nonvanishing criterion \(|\mathcal R_{N,M}|>E_{N,M}\Rightarrow\mathcal R_{39,38}^{(0)}\neq0\).
 - Added an exact-integer checker for the Hessian constant. The theorem is conditional on profile-coefficient Sobolev norms; those norms and the finite truncated coefficient remain to be extracted from the certificate.
+
+
+## 2026-12-06 — D19 bilinear high-high spectral-tail refinement
+
+- Proved that every Cartesian component of the D19 stress kernel \(\partial_i\partial_j\overline H_{39,38}\) is a spherical harmonic of degree 37.
+- Used the Gaunt triangle rule to show that a mode above angular cutoff \(N\) can only couple to a partner above \(N-37\). This yields a two-sided angular error with factors \((N+1)^{-\alpha}(N-36)^{-\beta}+(N-36)^{-\alpha}(N+1)^{-\beta}\).
+- Used opposite-frequency pairing in the stationary stress coefficient to show that both factors are high whenever either frequency is omitted. Weighted Cauchy--Schwarz yields the time-tail factor \((1+\xi_{M+1}^2)^{-(\alpha+\beta)/2}\).
+- With equal regularity on both factors, the angular and Fourier tails improve from \(O(N^{-\alpha})\), \(O(M^{-\alpha})\) to \(O(N^{-2\alpha})\), \(O(M^{-2\alpha})\), respectively. The symmetric Fourier improvement requires certified time Sobolev bounds on both paired factors; the previous one-sided estimate remains available otherwise.
+- Added an exact-rational checker and nine regression tests for the degree-37 cutoff shift, sharp triangle-rule boundary, symmetric frequency pairing, and weighted Cauchy factors.
+
+**Classification:** exact conditional refinement of the infinite-tail error budget. It does not supply the missing profile norms, finite interval sum, complete resonance sign, or any blow-up conclusion.
+
+Companion files: \`DSS_D19_BILINEAR_HIGH_HIGH_SPECTRAL_TAIL_20261206.md\`, \`check_dss_d19_bilinear_high_high_tail.py\`, and \`test_dss_d19_bilinear_high_high_tail.py\`.

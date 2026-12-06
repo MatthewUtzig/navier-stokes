@@ -113,11 +113,30 @@ def _observed_mount(path: pathlib.Path, mountinfo_path: pathlib.Path) -> dict[st
     return max(matches, key=lambda item: item[0])[1] if matches else None
 
 
+
+def _disk_used_pct(path: pathlib.Path) -> float | None:
+    """Return an untrusted filesystem occupancy observation, or None on any gap."""
+    try:
+        usage = shutil.disk_usage(path)
+        total = usage.total
+        free = usage.free
+    except (OSError, AttributeError, TypeError):
+        return None
+    if (
+        type(total) is not int or type(free) is not int
+        or total <= 0 or free < 0 or free > total
+    ):
+        return None
+    return (total - free) * 100.0 / total
+
+
 def collect_snapshot(
     scratch_path: str | pathlib.Path,
     *,
     proc_root: str | pathlib.Path = "/proc",
     mountinfo_path: str | pathlib.Path | None = None,
+    root_path: str | pathlib.Path = "/",
+    home_path: str | pathlib.Path | None = None,
     cpu_count: int | None = None,
     load1: float | None = None,
     observed_at_utc: str | None = None,
@@ -144,13 +163,18 @@ def collect_snapshot(
     except OSError:
         scratch_free_gib = None
 
+    root = pathlib.Path(root_path)
+    home = pathlib.Path(home_path) if home_path is not None else pathlib.Path.home()
+    root_disk_used_pct = _disk_used_pct(root)
+    home_disk_used_pct = _disk_used_pct(home)
+
     mountinfo = pathlib.Path(mountinfo_path) if mountinfo_path else proc / "self" / "mountinfo"
     mount = _observed_mount(scratch, mountinfo)
     if observed_at_utc is None:
         observed_at_utc = dt.datetime.now(dt.timezone.utc).isoformat()
 
     return {
-        "schema": "moana.raw-worker-observation.v1",
+        "schema": "moana.raw-worker-observation.v2",
         "trust": "unattested_local_observation",
         "observed_at_utc": observed_at_utc,
         "hostname_observed": platform.node(),
@@ -165,6 +189,10 @@ def collect_snapshot(
         "scratch_path_observed": str(scratch),
         "scratch_free_gib_observed": scratch_free_gib,
         "scratch_mount_observation": mount,
+        "root_path_observed": str(root),
+        "root_disk_used_pct_observed": root_disk_used_pct,
+        "home_path_observed": str(home),
+        "home_disk_used_pct_observed": home_disk_used_pct,
         "admission_decision": "not_authorized",
         "attestation_note": (
             "All fields are untrusted worker-local observations. No worker ID, "
@@ -179,11 +207,15 @@ def main() -> int:
     parser.add_argument("--scratch-path", required=True)
     parser.add_argument("--proc-root", default="/proc")
     parser.add_argument("--mountinfo")
+    parser.add_argument("--root-path", default="/")
+    parser.add_argument("--home-path", default=str(pathlib.Path.home()))
     args = parser.parse_args()
     snapshot = collect_snapshot(
         args.scratch_path,
         proc_root=args.proc_root,
         mountinfo_path=args.mountinfo,
+        root_path=args.root_path,
+        home_path=args.home_path,
     )
     print(json.dumps(snapshot, indent=2, sort_keys=True))
     return 0

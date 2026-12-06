@@ -162,8 +162,11 @@ The next certificate-facing task is to extract or certify the coefficient-field 
 
 Run from the repository root:
 
+    python3 -B -W error research/check_dss_d19_stress_multipole_tail_bound.py
     python3 -B -W error research/check_dss_d19_stress_hessian_sharp_constant.py
     PYTHONPATH=research python3 -B -W error -m unittest -v research.test_dss_d19_stress_hessian_sharp_constant
+
+The companion [bilinear high-high tail refinement](DSS_D19_BILINEAR_HIGH_HIGH_SPECTRAL_TAIL_20261206.md) improves the angular and opposite-frequency truncation rates using the degree-37 Gaunt selection band.
 
 The standard-library checker uses exact `fractions.Fraction` arithmetic. It verifies the derivative factorization, the critical point (t=1/38), the exact maximum (4\,37^{37}/38^{34}), the integer cap (C_H^\sharp<287), and the strict (>9.8) improvement over the previous envelope. The analytic derivative factorization in Section 1 proves the global maximum; the 1,004-point rational grid is an additional regression check, not a substitute for that proof.
 

@@ -12,6 +12,8 @@ This directory contains independent reference checks and analytical audits suppo
 - [Finite-order rotation pressure-response bound](DSS_FINITE_ORDER_ROTATION_PRESSURE_RESPONSE_BOUND_20261205.md) — composes the finite-group source-defect bound with the Floquet pressure gap, yielding an explicit non-invariant pressure-response estimate while preserving the invariant-mode solvability gate; exact-rational checker included.
 - [D19 space-time pressure resonance gap](DSS_D19_SPATIOTEMPORAL_PRESSURE_RESONANCE_GAP_20261205.md) — applies the candidate's actual D19 spatial symmetry and half-period screw law; eliminates zero-frequency odd pressure resonances through radial order 18 and identifies the first possible mean resonance at degree 39, azimuthal modes ±38; exact-integer/rational checker included.
 - [First D19-allowed vector pressure coupling](DSS_D19_FIRST_ALLOWED_VECTOR_PRESSURE_COUPLING_20261205.md) — constructs the lowest symmetry-compatible divergence-free poloidal mode pair at radial orders 9 and 10 and proves its exact vector pressure-source projection onto the first resonant mode (39,38,0) is nonzero; Gaussian-rational checker included.
+- [D19 bilinear high-high spectral tails](DSS_D19_BILINEAR_HIGH_HIGH_SPECTRAL_TAIL_20261206.md) — uses the degree-37 Gaunt selection band and opposite-frequency pairing to improve the conditional angular and Fourier truncation rates to O(N^-2α) and O(M^-2α) when both factors have the corresponding Sobolev bounds; exact-rational checker and nine regression tests included.
+- [check_dss_d19_bilinear_high_high_tail.py](check_dss_d19_bilinear_high_high_tail.py) and [test_dss_d19_bilinear_high_high_tail.py](test_dss_d19_bilinear_high_high_tail.py) — verify the angular cutoff shift, its sharp triangle-rule boundary, opposite-frequency pairing, and weighted Cauchy factors using exact integer/rational arithmetic.
 
 ## Reference certificate checks
 
@@ -766,7 +768,20 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - Scope: conditional on the weak relative-DSS profile, the projected physical equation, and the stated one-period bounds. The missing certificate and paper-to-formalization verification remain open.
 
 
+## C19 relative-periodic Floquet resolvent
+
+- `DSS_C19_FLOQUET_INDEX_CONVERSION_AND_RESOLVENT_20261206.md` distinguishes the full-period fixed-frame index from the half-period co-moving index, proves their conversion, identifies the stationary resonant sector, and derives the exact nonresonant resolvent bound for `D = ∂s + ΩA - mI`. The bound is conditional on the manuscript's stated C19/half-period profile symmetries and applies to this transport-drift operator, not the full nonlinear profile linearization.
+- `check_dss_c19_floquet_index_resolvent_20261206.py` checks the integer lattice, parity, resonance, stationary-tail weights, and symbolic denominator inequality using integer arithmetic.
+
+
+## C19 resonant/nonresonant forcing split
+
+- `DSS_C19_RESONANT_FORCING_PROJECTION_AND_TWO_CHANNEL_RESOLVENT_20261206.md` gives the exact fixed-frame time-average formula for the resonant projection and a two-channel energy estimate for the subleading transport-drift operator. The stationary source is treated algebraically; the Floquet gap is applied only to the zero-mean oscillatory remainder.
+- `check_dss_c19_resonant_forcing_split_20261206.py` checks the resonance lattice and the two-channel mode-energy inequality using exact integer and rational arithmetic.
+
+- [Weighted-L2 DSS zero-phase cutoff audit](DSS_PROFILE_WEIGHTED_L2_CUTOFF_AUDIT_20261206.md) — NS-04-S4: supplies explicit vanishing cutoff errors for the weighted velocity-energy uniqueness argument in merged PR #786 under the stated r^-1 velocity and r^-2 gradient envelopes. It removes the need for global second-derivative/time-derivative decay in that cutoff passage, conditional on canonical Riesz pressure; it does not prove the pressure normalization or construct a profile.
+
 ### 2026-12-06 sharp endpoint-L3 transfer threshold
 
-- \`research/DSS_DOT_H1_ENDPOINT_L3_TRANSFER_THRESHOLD_20261206.md\` derives the sharp \(\kappa\geq1/4\) threshold for transferring profile \(L^3\) growth to the exact solution on expanding similarity annuli from similarity \(\dot H^1\) convergence. It constructs a smooth divergence-free intermediate-scale family showing that every \(0<\kappa<1/4\) can still permit physical \(L^3\) error growth, even with bounded physical \(L^2\) error. This is a norm-topology sharpness result, not a PDE counterexample or a refutation of Theorem 1.1.
-- \`research/check_dss_dot_h1_endpoint_l3_transfer.py\` verifies the scaling exponents and threshold with exact rational arithmetic; it does not verify the PDE or the profile certificate.
+- `research/DSS_DOT_H1_ENDPOINT_L3_TRANSFER_THRESHOLD_20261206.md` derives the sharp \\(\\kappa\\geq1/4\\) threshold for transferring profile \\(L^3\\) growth to the exact solution on expanding similarity annuli from similarity \\(\\dot H^1\\) convergence. It constructs a smooth divergence-free intermediate-scale family showing that every \\(0<\\kappa<1/4\\) can still permit physical \\(L^3\\) error growth, even with bounded physical \\(L^2\\) error. This is a norm-topology sharpness result, not a PDE counterexample or a refutation of Theorem 1.1.
+- `research/check_dss_dot_h1_endpoint_l3_transfer.py` verifies the scaling exponents and threshold with exact rational arithmetic; it does not verify the PDE or the profile certificate.

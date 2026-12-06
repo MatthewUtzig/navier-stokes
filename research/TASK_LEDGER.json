@@ -27,13 +27,26 @@
       "id": "NS-03",
       "priority": "P0",
       "title": "Audit Lean theorem correspondence, axioms, and reproducibility",
-      "status": "unclaimed"
+      "status": "in_progress",
+      "branch": "research/NS-03-lean-manifest-audit-20261206",
+      "base_sha": "22e44b1e466b6fba99272362ccde552797d01bff",
+      "notes": "Master-chat claim. Static Lean release-manifest audit: comparator theorem targets, transitive challenge-module imports, PrintAxioms target coverage, pinned Lean/Mathlib metadata, and source-level admission scan. Does not run Lean or establish compiled axiom sets; full build remains pending."
     },
     {
       "id": "NS-04",
       "priority": "P0",
       "title": "Construct or independently certify a nonzero exact DSS profile",
-      "status": "unclaimed"
+      "status": "in_progress",
+      "related_prs": [
+        774,
+        783,
+        785,
+        786,
+        788,
+        791,
+        793
+      ],
+      "notes": "The parent nonzero exact DSS profile-existence obligation remains unproved. NS-04-S1 merged PR 774; NS-04-S2 merged PR 788; NS-04-S3 merged PR 793. NS-04-S4 is active and audits the weighted-L2 cutoff passage in PR 786. PR 791 adds an important limitation: with positive averaged 1/R-energy trace, a positive-measure set of DSS phases has infinite L2 energy, so a global exact profile cannot itself be the finite-energy physical solution. Localized-core/outer-tail gluing remains necessary."
     },
     {
       "id": "NS-05",
@@ -52,14 +65,23 @@
       "status": "in_progress",
       "branch": "research/NS-06-residual-degree-correction-20261205-gpt62",
       "base_sha": "7065fc04db503b798f2f1114f7b0ae0392ed9e72",
-      "related_prs": [126],
+      "related_prs": [
+        126
+      ],
       "notes": "Master-chat subtask: strengthen the finite-dimensional stable-slice degree correction with an additive coercivity residual and an exact limiting root-radius bound. This is a conditional topological lemma; the paper-specific obstruction-map coercivity, Floquet data, and full stable-manifold construction remain unverified."
     },
     {
       "id": "NS-07",
       "priority": "P0",
       "title": "Complete smooth finite-energy initial-data reconstruction",
-      "status": "unclaimed"
+      "status": "in_progress",
+      "related_prs": [
+        791,
+        812,
+        821,
+        823
+      ],
+      "notes": "Parent task active. NS-07-S1 exterior-pressure sublemma merged in PR #812; NS-07-S2 fixed-physical-radius local-energy flux estimate merged in PR #821. NS-07-S3 derives conditional H-minus-one nonlinear-stress and viscous truncation residuals for the solenoidal cutoff. Remaining gaps include actual profile tail proof, C1 Bogovskii-corrector time dependence, nonlinear stability/transition matching, stable-manifold persistence, smooth finite-energy reconstruction, and finite-time breakdown."
     },
     {
       "id": "NS-08",
@@ -98,7 +120,7 @@
       "priority": "P0",
       "title": "Reconcile Moana roles, route, leases, resource gates, and task manifests",
       "status": "blocked_admission",
-      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, Kūkülü lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
+      "notes": "Latest X48/X24 observation remains fail-closed: no signed device-to-logical-role crosswalk, reservation 242 hold, K\u016bk\u00fcl\u00fc lease absent, private-VPC route attestation absent, shared tracker absent, and no authenticated subagent executor. X48 and candidate X24 hosts are in different VPCs without route attestation; do not transfer artifacts or dispatch. Latest direct sample showed X24-C I/O PSI 26.79%; X48 /dev/shm reported zero free bytes."
     },
     {
       "id": "NS-13",
@@ -208,6 +230,147 @@
       "parent_task": "NS-04",
       "notes": "PR 775 adds the sharp periodic half-total-variation supremum bound and the improved Sobolev enstrophy-ODE closure. Five exact-rational scalar/algebraic regression tests pass. Conditional necessary profile estimate only; no DSS profile existence or blow-up proof.",
       "pr": 775
+    },
+    {
+      "id": "NS-26",
+      "priority": "P1",
+      "title": "Derive effective-rank Fisher absorption for the Q5 q^4 covariance determinant clock",
+      "status": "in_progress_review",
+      "pr": 778,
+      "branch": "research/NS-26-q5-covariance-fisher-20261205",
+      "base_sha": "7c51cfb867adbb444b07e741a5ec0e86ae4ab966",
+      "parent_task": "NS-11",
+      "notes": "Derived the exact 5D axisymmetric-swirl q^4 conservative source identity and covariance-weighted Fisher lower bound J_S >= M(tr S^{-1/2})^2. This yields the sufficient effective-rank threshold r_eff >= 8/3 for nonpositive diffusion-plus-gradient contribution to the log-det covariance clock. Exact-rational threshold tests, Gaussian mass-identity check, and the prior affine covariance regression pass. Remaining A q^4 source, non-affine transport covariance, and effective-rank persistence are open; no blow-up theorem is claimed."
+    },
+    {
+      "id": "NS-27",
+      "priority": "P1",
+      "title": "Generalize DSS zero-trace phase-sphere interpolation to anisotropic Holder regularity",
+      "status": "in_review",
+      "branch": "research/NS-27-anisotropic-trace-interpolation-20261206",
+      "base_sha": "22e44b1e466b6fba99272362ccde552797d01bff",
+      "pr": 777,
+      "parent_task": "NS-08",
+      "notes": "Derives an explicit two-scale phase-time/spherical Holder L2-to-Linfinity estimate with c0=4^(-1/min(alpha,beta)), sharp power D=2+1/alpha+2/beta, and a conditional uniform L3 tail from zero-trace spherical mass decay. Exact-rational checker covers exponent homogeneity and tail integrability. Uniform positive phase-time/angular Holder moduli and the zero-trace trace law remain hypotheses; this does not construct a profile or prove blow-up."
+    },
+    {
+      "id": "NS-04-S2",
+      "parent": "NS-04",
+      "priority": "P0",
+      "title": "Sharpen DSS enstrophy coercivity using solenoidal Hardy-Leray and weighted-tail bathtub",
+      "status": "merged",
+      "branch": "research/NS-04-S2-solenoidal-hardy-bathtub-20261206",
+      "base_sha": "1fb439f22aa50d18ee31c7a81c60fc42797902ef",
+      "related_prs": [
+        783,
+        785
+      ],
+      "notes": "Derives the conditional phasewise bound A >= 25 B^3/(3264 pi^2 C_Omega^4), with rational coefficient 1225/1579776, and a stronger necessary DSS decay-constant compatibility test. Profile hypotheses and the period-averaged enstrophy identity remain to be established for an actual nonzero profile. Merged in PR #788 at main commit 8500fd5.",
+      "pr": 788,
+      "merge_sha": "8500fd50849acb5b1718e4b30ac8caf286730ad1",
+      "evidence_level": "R1"
+    },
+    {
+      "id": "NS-04-S3",
+      "parent": "NS-04",
+      "priority": "P0",
+      "title": "Bridge the DSS no-zero-phase lemma to a uniform vorticity-enstrophy floor",
+      "status": "merged",
+      "branch": "research/NS-04-S3-no-zero-phase-enstrophy-bridge-20261206",
+      "base_sha": "8500fd50849acb5b1718e4b30ac8caf286730ad1",
+      "related_prs": [
+        786,
+        788,
+        791
+      ],
+      "notes": "Conditionally use PR #786's weighted-L2 no-zero-phase lemma to obtain m_* = min_s ||grad W(s)||_2 > 0. Prove the homogeneous div-curl identity ||grad W||_2^2 = ||curl W||_2^2 under the stated W=O(r^-1), grad W=O(r^-2) decay, so b_*=m_*^2 in the NS-04-S2 enstrophy gap. This does not independently close PR #786's pressure normalization/cutoff hypotheses. PR #791 also shows why this is only a profile/core constraint under positive averaged energy trace: a finite-energy physical construction needs a separate localized-core/outer-tail gluing argument.",
+      "pr": 793,
+      "merge_sha": "55baca76aa6f875b773a1e86a11f327a9d96b33f",
+      "merged_at": "2026-12-06T01:00:40Z",
+      "evidence_level": "R1"
+    },
+    {
+      "id": "NS-07-S1",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Construct a finite-energy localized-DSS-core to non-DSS-tail gluing theorem",
+      "status": "in_progress",
+      "base_sha": "e316c0e91f3cface593fd7f561feec22e060900f",
+      "related_prs": [
+        791
+      ],
+      "notes": "Overall localized-core to non-DSS-tail gluing task remains in progress. Its finite-energy exterior-pressure/pressure-flux sublemma was merged in PR #812 (merge b1e82b5a0e68fa358d7c80f1b9201e5fe37b6f5d). The separate fixed-physical-radius local-energy flux estimate is tracked by NS-07-S2. Moving-cutoff/Bogovskii correction, transition-annulus matching, inner/outer interaction, stable-manifold persistence, and complete reconstruction remain open.",
+      "branch": "research/NS-07-S1-outer-pressure-tail-20261206",
+      "branch_base_sha": "66bac4909da2d749e8bc4eb8619b9e130833b348",
+      "last_integrated_main_sha": "b1e82b5a0e68fa358d7c80f1b9201e5fe37b6f5d",
+      "pr": 812,
+      "merged_sha": "b1e82b5a0e68fa358d7c80f1b9201e5fe37b6f5d",
+      "merged_sublemma_prs": [
+        812
+      ]
+    },
+    {
+      "id": "NS-04-S4",
+      "parent": "NS-04",
+      "priority": "P0",
+      "title": "Prove the weighted-L2 DSS no-zero-phase spatial cutoff passage",
+      "status": "in_progress",
+      "branch": "research/NS-04-S4-weighted-DSS-cutoff-audit-20261206-gpt62",
+      "base_sha": "9d0a11f0a81ea484b4158685a7e4896a23a67216",
+      "related_prs": [
+        786,
+        793
+      ],
+      "notes": "Independent cutoff audit for merged PR 786. Shows that smoothness, the uniform |W|<=C0(1+|y|)^-1 and |grad W|<=C1(1+|y|)^-2 envelopes, and canonical A2-weighted Riesz pressure suffice for the weighted velocity-energy cutoff passage, with explicit R^-1, R^-2, R^-3 boundary errors. This closes the spatial cutoff passage only; canonical pressure normalization and the existence of a nonzero profile remain open. Validation: six new exact-rational cutoff tests and five merged-PR-786 algebra tests pass; the standalone checker, JSON parse, and git diff --check pass."
+    },
+    {
+      "id": "NS-07-S2",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Bound fixed-physical-radius local-energy cutoff flux from global energy and dissipation",
+      "status": "merged_R1",
+      "base_sha": "f169a57d062d6e8f0c33e6e76f6165476860368c",
+      "related_prs": [
+        812,
+        821
+      ],
+      "branch": "research/NS-07-S2-fixed-radius-local-energy-flux-20261206",
+      "notes": "R1 analytic estimate: for a fixed physical cutoff chi_R, global energy and integrated dissipation imply an L1_t convective-plus-full-pressure flux bound O(R^-1) and viscous cutoff bound O(R^-2). Uses L2-L6 interpolation, Sobolev, time Holder, and the L^(3/2) double-Riesz pressure bound. Exact-rational checker covers exponent/radius algebra only. Does not control shrinking cutoffs, the time-varying Bogovskii corrector, transition-annulus matching, stable manifold, or blow-up.",
+      "pr": 821,
+      "submitted_head_sha": "b646ec53d9033f7f428aafe78a274549c28d3d40",
+      "merged_sha": "8c685dc476fd8325fc42c921d48371ab12846b85",
+      "last_integrated_main_sha": "8c685dc476fd8325fc42c921d48371ab12846b85"
+    },
+    {
+      "id": "NS-07-S3",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Bound nonlinear and viscous residuals of the solenoidal DSS cutoff in H-minus-one",
+      "status": "in_review",
+      "base_sha": "0e98afd3ed88e6d200653920d4b0ca721a6fa08e",
+      "related_prs": [
+        812,
+        821,
+        823
+      ],
+      "branch": "research/NS-07-S3-solenoidal-cutoff-nonlinear-Hminus1-20261206",
+      "notes": "R1 conditional estimate: if a divergence-free profile has uniform |W|<=A0/r and |grad W|<=A1/r^2 tails, a fixed Bogovskii correction on the unit annulus produces a solenoidal cutoff V_R with ||V_R tensor V_R-W tensor W||_2 and ||nu Delta(V_R-W)||_Hminus1 both O(R^-1/2). The projected nonlinear stress residual is therefore O(R^-1/2) in homogeneous H^-1. Exact-rational checker verifies scaling exponents only. Actual profile tails, C1 corrector time dependence, and nonlinear stability remain unproved.",
+      "pr": 823,
+      "submitted_head_sha": "5f62c6cddd8b02e4312e0fbec1e52fc43cf7566a"
+    },
+    {
+      "id": "NS-07-S10",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Correct weighted DSS profile energy-transfer identity for diffusion commutator",
+      "status": "in_review",
+      "base_sha": "7ae7da645631ff9a86cde653dc61474c9a94863c",
+      "branch": "research/NS-07-S10-weighted-energy-commutator-20261206-gpt62",
+      "related_prs": [
+        818
+      ],
+      "notes": "R1 conditional analytic correction to merged PR #818. Pairing the backward DSS profile equation with rho W adds the diffusion commutator -(1/2) integral (Delta rho)|W|^2. The corrected potential V_corr=(r^4-4r^2+11)/(4(1+r^2)^3) satisfies V_corr/rho=7/64+(3r^2-13)^2/(64(1+r^2)^2), yielding the period-averaged signed transfer bound -(7/64) integral E. Requires explicit weighted decay/cutoff hypotheses; exact-rational checker covers scalar algebra only. Does not construct a profile, replay Appendix B, establish Floquet/stable manifold, construct finite-energy data, or prove blow-up. PR #825 opened with the corrected identity and four exact-rational regression checks.",
+      "pr": 825
     }
   ],
   "evidence_levels": [
