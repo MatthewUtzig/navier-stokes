@@ -81,3 +81,9 @@ Never mark the Navier–Stokes problem proved based solely on a passing syntheti
 - [Weak DSS vorticity blow-down](DSS_VORTICITY_WEAK_BLOWDOWN_LIMIT.md) — distributional transport of far-field vorticity tangents under first-derivative decay.
 - [Velocity tangent Liouville lemma](DSS_VELOCITY_TANGENT_LIOUVILLE.md) — harmonic Liouville upgrade from vorticity transport to velocity transport.
 - [Nonzero tangent (L^3) obstruction](NONZERO_DSS_TANGENT_L3_OBSTRUCTION.md) — a nonzero weak-* velocity tangent forces essential unboundedness of the profile strong-(L^3) norm; the nonzero tangent and transfer estimates still require certification.
+
+
+## Fixed-cell DSS scale-map audit (2026-12-06)
+
+- `FIXED_CELL_DSS_SCALE_MAP_AUDIT_20261206.md` derives the exact map `q(s+S,z)=R q(s,e^(S/2)R^{-1}z)` induced by an expanding-lattice DSS relation and proves a conditional obstruction when the scale-rotation matrix is a nonsingular integer matrix.
+- `check_fixed_cell_dss_scale_map.py` checks signed-permutation/integer-scale lattice examples with exact rational arithmetic. This does not check PDE hypotheses or any claimed blow-up certificate.
