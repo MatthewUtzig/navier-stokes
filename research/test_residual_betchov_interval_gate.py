@@ -5,6 +5,8 @@ from fractions import Fraction as F
 
 from residual_betchov_interval_gate import (
     atan_bounds,
+    certificate_residual_upper,
+    evaluate_certificate_gate,
     evaluate_gate,
     pi_bounds,
     residual_floor_bounds,
@@ -98,6 +100,25 @@ class RationalIntervalGateTests(unittest.TestCase):
                 result.threshold_squared_lower,
                 result.threshold_squared_upper,
             )
+
+
+    def test_certificate_residual_bound_includes_forcing_fields(self):
+        upper = certificate_residual_upper(F(1, 100), F(2), F(1, 50))
+        self.assertEqual(upper, F(1, 20))
+        with self.assertRaises(ValueError):
+            certificate_residual_upper(F(0), F(1), F(-1))
+
+    def test_certificate_gate_uses_delta_plus_bstar_beta(self):
+        result = evaluate_certificate_gate(
+            nu=(F(1), F(1)),
+            delta=F(1, 10),
+            b_star=F(2),
+            beta_norm=F(1, 10),
+            enstrophy=(F(1), F(1)),
+            peak_strain=(F(100), F(101)),
+        )
+        self.assertEqual(result.status, "NECESSARY_GATE_SATISFIED")
+        self.assertLessEqual(result.eta_upper, F(3, 10))
 
 
 if __name__ == "__main__":
