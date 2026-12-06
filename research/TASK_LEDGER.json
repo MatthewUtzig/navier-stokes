@@ -478,10 +478,14 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Bound the complete Leray-projected radial-homotopy cutoff profile residual",
-      "status": "in_review",
+      "status": "merged_R1",
       "branch": "research/NS-07-S9-complete-projected-cutoff-residual-20261206",
       "evidence_level": "R1",
-      "notes": "Combines static homotopy cutoff H1 error, moving similarity-generator L2 residual, nonlinear stress-tail L2 tensor bound implying projected divergence in homogeneous H^-1, and viscous truncation H^-1 bound. Under the NS-07-S6/S7 hypotheses, the projected profile residual lies in L2+homogeneous-H^-1 with bound B_all R^-1/2 + D R^-3/2(1+log(R/r0)); for R(s)=R_p exp(s/2), this is L1_s and L2_s integrable. This closes conditional projected-profile residual bookkeeping only; it does not establish stability in the mixed space, profile existence, finite-energy gluing or blow-up."
+      "notes": "Combines static homotopy cutoff H1 error, moving similarity-generator L2 residual, nonlinear stress-tail L2 tensor bound implying projected divergence in homogeneous H^-1, and viscous truncation H^-1 bound. Under the NS-07-S6/S7 hypotheses, the projected profile residual lies in L2+homogeneous-H^-1 with bound B_all R^-1/2 + D R^-3/2(1+log(R/r0)); for R(s)=R_p exp(s/2), this is L1_s and L2_s integrable. This closes conditional projected-profile residual bookkeeping only; it does not establish stability in the mixed space, profile existence, finite-energy gluing or blow-up.",
+      "pr": 941,
+      "merge_sha": "79980803aa2753981c573bfab7f63dd4f4f0efd8",
+      "submitted_head_sha": "1b1a645c8cc37b4ccb4075d1cde325ed4bc1ddea",
+      "merged_at": "2026-12-06T08:21:36Z"
     },
     {
       "id": "NS-07-S11",
@@ -502,10 +506,14 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Rescale the vanishing-residual cutoff family to fixed physical support and uniform kinetic energy",
-      "status": "in_review",
+      "status": "merged_R1",
       "branch": "research/NS-07-S12-uniform-energy-vanishing-residual-core-20261206",
       "evidence_level": "R1",
-      "notes": "Choose fixed physical outer radius L and candidate blow-up horizon T_p=(L/R_p)^2. With tau=T_p-t, s=-log(tau/T_p), y=x/sqrt(tau), and similarity cutoff R_p(s)=R_p exp(s/2), the physical cutoff radius sqrt(tau)R_p(s)=L is constant. The smooth divergence-free approximate field is supported in B_2L, agrees exactly with the candidate profile in B_L, and has physical kinetic-energy upper bound C_E L uniformly in time and p. The complete projected similarity residual from NS-07-S9 still vanishes in L1_s and L2_s of L2+homogeneous-H^-1 as R_p grows. Initial gradient upper bound scales like R_p/L; no exact solution, nonlinear shadowing, or blow-up is established."
+      "notes": "Choose fixed physical outer radius L and candidate blow-up horizon T_p=(L/R_p)^2. With tau=T_p-t, s=-log(tau/T_p), y=x/sqrt(tau), and similarity cutoff R_p(s)=R_p exp(s/2), the physical cutoff radius sqrt(tau)R_p(s)=L is constant. The smooth divergence-free approximate field is supported in B_2L, agrees exactly with the candidate profile in B_L, and has physical kinetic-energy upper bound C_E L uniformly in time and p. The complete projected similarity residual from NS-07-S9 still vanishes in L1_s and L2_s of L2+homogeneous-H^-1 as R_p grows. Initial gradient upper bound scales like R_p/L; no exact solution, nonlinear shadowing, or blow-up is established.",
+      "pr": 948,
+      "merge_sha": "840bb9d9ad919becd12f49e30727c52a23f40995",
+      "submitted_head_sha": "1a50233e75276b88c9dc9d081f17321fea2bee98",
+      "merged_at": "2026-12-06T08:29:18Z"
     }
   ],
   "evidence_levels": [
