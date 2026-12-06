@@ -1,11 +1,21 @@
-"""Exact rational intervals with fail-closed comparison semantics.
-
-This is a reference checker for rational portions of certificate verification.
-It intentionally does not implement transcendental functions or float rounding.
-"""
-
+"""Exact rational intervals with fail-closed comparison semantics."""
 from dataclasses import dataclass
 from fractions import Fraction
+from math import isqrt
+
+
+def _sqrt_dyadic_bounds(x: Fraction, bits: int):
+    if x < 0:
+        raise ValueError("square root requires a nonnegative rational")
+    if type(bits) is not int or bits < 1:
+        raise ValueError("bits must be a positive integer")
+    scale = 1 << bits
+    scaled_floor = (x.numerator << (2 * bits)) // x.denominator
+    k = isqrt(scaled_floor)
+    lower = Fraction(k, scale)
+    if k * k * x.denominator == x.numerator * scale * scale:
+        return lower, lower
+    return lower, Fraction(k + 1, scale)
 
 
 @dataclass(frozen=True, eq=False)
@@ -174,3 +184,10 @@ class RationalInterval:
         upper = max(self.lo**exponent, self.hi**exponent)
         lower = Fraction(0) if self.contains_zero else min(self.lo**exponent, self.hi**exponent)
         return RationalInterval(lower, upper)
+
+    def sqrt(self, bits=128):
+        if self.lo < 0:
+            raise ValueError("square root interval crosses negative values")
+        lo, _ = _sqrt_dyadic_bounds(self.lo, bits)
+        _, hi = _sqrt_dyadic_bounds(self.hi, bits)
+        return RationalInterval(lo, hi)
