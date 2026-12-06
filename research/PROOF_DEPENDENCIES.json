@@ -445,7 +445,7 @@
         },
         {
           "id": "fixed_physical_radius_local_energy_flux",
-          "status": "R1_derived_PR_pending"
+          "status": "in_review_PR821"
         },
         {
           "id": "fixed_physical_radius_similarity_dilation_cancellation",

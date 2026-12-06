@@ -77,7 +77,8 @@
       "status": "in_progress",
       "related_prs": [
         791,
-        812
+        812,
+        821
       ],
       "notes": "Parent task active. NS-07-S1 pressure sublemma merged in PR #812 (main merge b1e82b5a0e68fa358d7c80f1b9201e5fe37b6f5d). NS-07-S2 derives an R1 time-integrated fixed-physical-radius local-energy flux bound from global energy and dissipation; branch research/NS-07-S2-fixed-radius-local-energy-flux-20261206. Remaining obligations include the profile-specific Bogovskii-corrector time derivative, transition-annulus nonlinear matching, stable-manifold persistence, actual smooth finite-energy reconstruction, and finite-time breakdown."
     },
@@ -326,13 +327,16 @@
       "parent": "NS-07",
       "priority": "P0",
       "title": "Bound fixed-physical-radius local-energy cutoff flux from global energy and dissipation",
-      "status": "in_progress",
+      "status": "in_review",
       "base_sha": "f169a57d062d6e8f0c33e6e76f6165476860368c",
       "related_prs": [
-        812
+        812,
+        821
       ],
       "branch": "research/NS-07-S2-fixed-radius-local-energy-flux-20261206",
-      "notes": "R1 analytic estimate: for a fixed physical cutoff chi_R, global energy and integrated dissipation imply an L1_t convective-plus-full-pressure flux bound O(R^-1) and viscous cutoff bound O(R^-2). Uses L2-L6 interpolation, Sobolev, time Holder, and the L^(3/2) double-Riesz pressure bound. Exact-rational checker covers exponent/radius algebra only. Does not control shrinking cutoffs, the time-varying Bogovskii corrector, transition-annulus matching, stable manifold, or blow-up."
+      "notes": "R1 analytic estimate: for a fixed physical cutoff chi_R, global energy and integrated dissipation imply an L1_t convective-plus-full-pressure flux bound O(R^-1) and viscous cutoff bound O(R^-2). Uses L2-L6 interpolation, Sobolev, time Holder, and the L^(3/2) double-Riesz pressure bound. Exact-rational checker covers exponent/radius algebra only. Does not control shrinking cutoffs, the time-varying Bogovskii corrector, transition-annulus matching, stable manifold, or blow-up.",
+      "pr": 821,
+      "submitted_head_sha": "b646ec53d9033f7f428aafe78a274549c28d3d40"
     }
   ],
   "evidence_levels": [
