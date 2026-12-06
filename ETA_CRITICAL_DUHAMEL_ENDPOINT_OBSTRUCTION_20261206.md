@@ -57,6 +57,16 @@ Thus the direct Duhamel estimate for the source term has the endpoint kernel
 The time singularity is non-integrable. A bound on
 \(\|\xi^2\|_{L^\infty_tL^{5/2,1}_x}\) alone therefore does not justify the desired \(L_t^1L_x^{5,1}\) estimate by absolute-value Duhamel integration.
 
+More generally, for a one-derivative heat map in dimension \(d\), the time exponent is
+\[
+\gamma=\frac12+\frac d2\left(\frac1p-\frac1q\right).
+\]
+Absolute time integration near \(\tau=0\) is possible from this kernel bound exactly when
+\[
+\frac1p-\frac1q<\frac1d.
+\]
+Equality is the logarithmic endpoint; reversing the inequality produces a power divergence. This criterion is a property of the heat-kernel majorant, not a necessary condition for every estimate exploiting cancellation or the full PDE.
+
 ## 3. What this rules out—and what it does not
 
 It rules out the naive argument:

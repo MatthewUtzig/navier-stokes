@@ -32,6 +32,17 @@ def main():
     assert gamma - alpha == F(7, 8) < 1
     assert gamma - F(0) == 1  # no gain: endpoint remains non-integrable
 
+    # General d-dimensional criterion: gamma < 1 iff 1/p - 1/q < 1/d.
+    # The scale-matched pair p=d/2, q=d is exactly critical in every d.
+    for d in range(2, 10):
+        p = F(d, 2)
+        q_endpoint = F(d, 1)
+        q_subcritical = F(2 * d, 3)
+        q_supercritical = F(2 * d, 1)
+        assert heat_derivative_exponent(d, p, q_endpoint) == 1
+        assert heat_derivative_exponent(d, p, q_subcritical) == F(3, 4)
+        assert heat_derivative_exponent(d, p, q_supercritical) == F(5, 4)
+
     print("PASS: d=5, p=5/2 -> q=5 gives exact endpoint exponent gamma=1")
     print("PASS: dyadic shell contributions are scale-invariant at gamma=1")
     print("PASS: q=4 shells decay; q=6 shells grow toward the singular endpoint")
