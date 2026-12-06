@@ -155,4 +155,27 @@ class ArbAdapterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             arb_ball_to_interval(object())
 
+
+
+class ArbIntervalHullAdapterTests(unittest.TestCase):
+    def test_overlapping_arb_endpoint_balls_use_true_exact_product_hull(self):
+        from exact_rational_interval import arb_interval_product_hull
+
+        a_lo = FakeArbBall(FakeArbEndpoint(0, 0), FakeArbEndpoint(1, 0))
+        a_hi = FakeArbBall(FakeArbEndpoint(2, 0), FakeArbEndpoint(3, 0))
+        b_lo = FakeArbBall(FakeArbEndpoint(1, 0), FakeArbEndpoint(2, 0))
+        b_hi = FakeArbBall(FakeArbEndpoint(4, 0), FakeArbEndpoint(5, 0))
+        result = arb_interval_product_hull(a_lo, a_hi, b_lo, b_hi)
+        self.assertTrue(result.same_enclosure(RationalInterval(0, 15)))
+
+    def test_arb_interval_hull_rejects_inexact_endpoint_balls(self):
+        from exact_rational_interval import arb_interval_product_hull
+
+        a_lo = FakeArbBall(FakeArbEndpoint(0, 0, exact=False), FakeArbEndpoint(1, 0))
+        a_hi = FakeArbBall(FakeArbEndpoint(2, 0), FakeArbEndpoint(3, 0))
+        b_lo = FakeArbBall(FakeArbEndpoint(1, 0), FakeArbEndpoint(2, 0))
+        b_hi = FakeArbBall(FakeArbEndpoint(4, 0), FakeArbEndpoint(5, 0))
+        with self.assertRaises(ValueError):
+            arb_interval_product_hull(a_lo, a_hi, b_lo, b_hi)
+
 [executed on device: ip-10-74-16-24 (cd32ab68-cc3e-46e0-be05-44547a6bd80d)]
