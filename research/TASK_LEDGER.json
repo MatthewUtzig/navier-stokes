@@ -124,10 +124,14 @@
       "parent": "NS-10",
       "priority": "P1",
       "title": "Derive a global-time critical Lorentz heat-response bound and isolate the drift commutator for the axisymmetric swirl source",
-      "status": "in_progress",
+      "status": "merged",
       "branch": "research/NS-10-S6-heat-only-bilinear-lorentz-20261206",
       "base_sha": "7b77c19d472188dca38f654af437dbdaba33b313",
-      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier\u2013Stokes trajectory or a blow-up theorem."
+      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier\u2013Stokes trajectory or a blow-up theorem. Branch pushed and PR #897 opened; exact PR metadata is in the GitHub record. Verified GitHub PR #897 state=MERGED.",
+      "related_prs": [
+        897
+      ],
+      "merge_commit": "52daaf8cdca34da89d05655988c3bea2637f2e68"
     },
     {
       "id": "NS-11",
