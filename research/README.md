@@ -64,3 +64,8 @@
 
 - `NS07_FIXED_SUPPORT_UNIFORM_ENERGY_VANISHING_RESIDUAL_20261206_GPT62.md` rescales the NS-07-S9/S11 cutoff sequence with (T_p=(L/R_p)^2). The physical support remains (B_{2L}), the velocity agrees exactly with the candidate profile on (B_L), and the physical kinetic-energy upper bound is (C_E L), uniformly in time and cutoff index. The full projected similarity residual still tends to zero in (L^1_s) and (L^2_s) of (L^2+dot H^{-1}). Initial enstrophy grows at most like (R_p/L); the result is approximate only.
 - Regression: `check_ns07_fixed_support_uniform_energy_vanishing_residual_20261206.py`; support, energy, residual-budget and gradient-scaling checks pass.
+
+### 2026-12-06 NS-07-S13 physical-time energy-forcing norm
+
+- `NS07_PHYSICAL_TIME_ENERGY_FORCING_RESIDUAL_20261206_GPT62.md` converts the fixed-support approximate profile residual into physical time. The generator component is in (L^1_tL^2_x) with bound (sqrt L[2B/R_p+D(a_p+1/2)/R_p^2]); the stress/viscosity component is in (L^2_tdot H^{-1}_x) with bound (C_-sqrt L/R_p). Their sum tends to zero as (R_p	oinfty), in the natural duality for the energy class. This remains an approximate forcing estimate, not a nonlinear stability theorem.
+- Regression: `check_ns07_physical_time_energy_forcing_residual_20261206.py`; scaling and time-measure checks pass.

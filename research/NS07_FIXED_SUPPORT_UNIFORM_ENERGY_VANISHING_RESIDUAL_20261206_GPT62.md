@@ -98,7 +98,7 @@ This gives a sequence of smooth, compactly supported, uniformly energy-bounded *
 The rescaling removes the cutoff-energy obstruction for the *approximate sequence*: the physical energy no longer grows with \(R_p\). It does not remove the analytic gluing/stability problem.
 
 In particular:
-1. The residual is small in similarity coordinates; this is not yet a bound in a specified physical-time forcing norm uniform as \(T_p\downarrow0\).
+1. The conversion to a physical-time energy-forcing norm is supplied separately by NS07_PHYSICAL_TIME_ENERGY_FORCING_RESIDUAL_20261206_GPT62.md; this note alone only states the similarity-time residual.
 2. No exact unforced solution is shown to remain close to \(u_p\).
 3. The linearized evolution may have unstable modes, and no stable-manifold or nonlinear shadowing theorem in \(\mathcal X\) has been established.
 4. The enstrophy upper bound grows like \(R_p/L\); smoothness for each p does not give uniform regularity.
