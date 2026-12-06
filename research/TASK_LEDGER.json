@@ -357,6 +357,16 @@
       "notes": "R1 conditional estimate: if a divergence-free profile has uniform |W|<=A0/r and |grad W|<=A1/r^2 tails, a fixed Bogovskii correction on the unit annulus produces a solenoidal cutoff V_R with ||V_R tensor V_R-W tensor W||_2 and ||nu Delta(V_R-W)||_Hminus1 both O(R^-1/2). The projected nonlinear stress residual is therefore O(R^-1/2) in homogeneous H^-1. Exact-rational checker verifies scaling exponents only. Actual profile tails, C1 corrector time dependence, and nonlinear stability remain unproved.",
       "pr": 823,
       "submitted_head_sha": "5f62c6cddd8b02e4312e0fbec1e52fc43cf7566a"
+    },
+    {
+      "id": "NS07-S11",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Prove distributional solenoidality of the log-radial DSS tail and construct a finite-energy Bogovskii cutoff",
+      "status": "in_progress",
+      "branch": "research/NS-07-S11-solenoidal-logradial-tail-20261206",
+      "base_sha": "7ae7da645631ff9a86cde653dc61474c9a94863c",
+      "notes": "Master-local X48 work; no X24 worker assignment or cross-VPC transfer. Conditional R1 result: uniform characteristic convergence implies the leading trace is distributionally solenoidal without convergence of derivatives; first-derivative bounds give a Lipschitz representative and zero flux; an exterior Bogovskii correction yields compactly supported divergence-free approximants with O(R^-1/2) viscous H^-1 and nonlinear-stress H^-1 defects. Depends on NS07-S10 tail hypotheses; does not derive those envelopes, prove strong derivative convergence, or establish profile existence/blow-up."
     }
   ],
   "evidence_levels": [
