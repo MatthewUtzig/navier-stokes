@@ -127,7 +127,7 @@
       "status": "in_progress",
       "branch": "research/NS-10-S6-heat-only-bilinear-lorentz-20261206",
       "base_sha": "7b77c19d472188dca38f654af437dbdaba33b313",
-      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier\u2013Stokes trajectory or a blow-up theorem."
+      "notes": "R1 analytic subtask. Prove a global-time L^1_t L^{5,1}_x bound for the zero-drift 5D heat Duhamel response of a concentrated smooth swirl seed, with exact epsilon/nu scaling. Derive the exact z-derivative commutator for nonzero drift and show divergence-only control does not bound the shear term. This is a heat-model result and a full-drift obstruction diagnostic, not a bound for the coupled Navier–Stokes trajectory or a blow-up theorem."
     },
     {
       "id": "NS-10-S6-G",
@@ -537,6 +537,22 @@
       "branch": "research/NS-07-S13-physical-energy-forcing-residual-20261206",
       "evidence_level": "R1",
       "notes": "With T_p=(L/R_p)^2, tau=T_p-t, s=-log(tau/T_p), and physical forcing f=tau^-3/2 F(s,x/sqrt(tau)), the 3D scaling gives ||f_2||_{L1_t L2_x} <= sqrt(L)[2B/R_p + D(a_p+1/2)/R_p^2] for the generator component, and ||f_-1||_{L2_t homogeneous-H^-1_x} <= C_- sqrt(L)/R_p for stress/viscosity. Both vanish as R_p grows. This is the energy-class dual forcing norm, but no nonlinear shadowing, exact solution, or blow-up is established."
+    },
+    {
+      "id": "NS-07-S18",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Transfer the S13 similarity residual into an optimized S15 physical-energy shadowing budget",
+      "status": "in_progress",
+      "branch": "research/NS-07-S18-s13-s15-source-budget-20261206",
+      "base_sha": "2c5b6cc46e071f276ab1401b3d14e50ded672239",
+      "related_prs": [
+        952,
+        956,
+        1004
+      ],
+      "evidence_level": "R0",
+      "notes": "Master-chat task claim. Starting from merged NS-07-S13 / PR #952, derive exact unweighted and physical-energy-weighted squared similarity-time source budgets for the F2 + F-1 residual. Optimize the Young parameter as epsilon_R=(R/r0)^(-theta), then give an explicit logarithmic-window shadowing criterion in terms of the accumulated one-sided compressive strain. PR #956 (S14) and PR #1004 (S15) remain open dependencies; PR #1004 currently conflicts with latest main. This task must not modify or rewrite those branches. The result is conditional on the S13 residual bounds and the S15 relative-energy inequality; it does not derive a profile-specific compression bound, stable manifold, exact solution, or blow-up theorem."
     }
   ],
   "evidence_levels": [
