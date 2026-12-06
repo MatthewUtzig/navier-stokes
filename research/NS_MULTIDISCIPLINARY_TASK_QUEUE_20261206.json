@@ -90,7 +90,7 @@
       "status": "in_review",
       "branch": "research/NS-07-S16-weighted-energy-pairing-20261206",
       "pr": 826,
-      "head_sha": "ee41507",
+      "proof_commit": "ee41507",
       "depends_on": ["NS07-S7", "NS07-S9"],
       "goal": "Include the diffusion-weight term -1/2 int Delta(rho)|W|^2 in the PDE pairing and prove the corrected full-form coercivity.",
       "acceptance": ["Exact derivation of the diffusion cross-term and full weighted form", "Ground-state proof with the rational gap 6479/57600", "Updated period-average identity and non-smallness estimate", "Exact-rational checker passes", "Limitations and weighted form-domain hypotheses stated"]
