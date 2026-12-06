@@ -762,6 +762,7 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 
 - [Pressure-aware DSS cutoff commutator](DSS_PRESSURE_CUTOFF_COMMUTATOR_20261206.md) — exact localized Stokes equation including pressure-cutoff and divergence defects; companion exact-rational polynomial regression checker.
+- [Bogovskii localization regularity audit](DSS_BOGOVSKII_LOCALIZATION_REGULARITY_AUDIT_20261206.md) — exact solenoidal correction and explicit derivative costs in its evolution equation.
 
 ## Homogeneous-H1 heat decomposition and DSS graph-norm closure
 
