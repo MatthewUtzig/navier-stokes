@@ -125,4 +125,50 @@ theorem physicalCurveMeasurable_holds : PhysicalCurveMeasurable := by
   simp only [physicalCurve]
   rw [Real.exp_neg, Real.exp_log h]
 
+/-- The physical similarity curve has a continuous representative on `t < 1`.
+The proof first globalizes the local continuous representatives of the orbit,
+then transports the a.e. equality through the logarithmic time change, and
+finally uses joint continuity of dilation on positive scales. -/
+theorem physicalCurveContinuousRepresentative_holds :
+    ∀ (s₀ : ℝ) (x : ℝ → X),
+      (∀ a b : ℝ, a < b → ∃ c : ℝ → X, ContinuousOn c (Ioo a b) ∧
+        ∀ᵐ σ ∂(volume.restrict (Ioo a b)), c σ = x σ) →
+      ∃ u : ℝ → X, ContinuousOn u (Iio 1) ∧
+        u =ᵐ[volume.restrict (Iio 1)] physicalCurve x s₀ := by
+  intro s₀ x hx
+  obtain ⟨w, hw, hweq⟩ := globalRepresentative_holds x hx
+  let u : ℝ → X := fun t => dilX ((1 - t)⁻¹) (w (s₀ - Real.log (1 - t)))
+  have hJ : ContinuousOn (fun p : ℝ × X => dilX p.1 p.2) (Ioi 0 ×ˢ univ) :=
+    dilateJointContinuous_holds X realization.F
+  have hnonzero : ∀ t : ℝ, t ∈ Iio (1 : ℝ) → (1 - t) ≠ 0 := by
+    intro t ht
+    have ht' : t < 1 := ht
+    linarith
+  have hbase : ContinuousOn (fun t : ℝ => 1 - t) (Iio 1) :=
+    (continuous_const.sub continuous_id).continuousOn
+  have hscale : ContinuousOn (fun t : ℝ => (1 - t)⁻¹) (Iio 1) :=
+    hbase.inv₀ hnonzero
+  have hlog : ContinuousOn (fun t : ℝ => Real.log (1 - t)) (Iio 1) :=
+    hbase.log hnonzero
+  have harg : ContinuousOn (fun t : ℝ => s₀ - Real.log (1 - t)) (Iio 1) :=
+    (continuous_const.continuousOn).sub hlog
+  have hw' : ContinuousOn w univ := hw.continuousOn
+  have horbit : ContinuousOn (fun t : ℝ => w (s₀ - Real.log (1 - t))) (Iio 1) :=
+    hw'.comp harg (by intro t ht; exact mem_univ _)
+  have hpair : ContinuousOn (fun t : ℝ => ((1 - t)⁻¹, w (s₀ - Real.log (1 - t))))
+      (Iio 1) := hscale.prodMk horbit
+  have hpair_mem : ∀ t : ℝ, t ∈ Iio (1 : ℝ) →
+      ((1 - t)⁻¹, w (s₀ - Real.log (1 - t))) ∈ Ioi 0 ×ˢ univ := by
+    intro t ht
+    have ht' : t < 1 := ht
+    change 0 < (1 - t)⁻¹ ∧ True
+    exact ⟨inv_pos.mpr (sub_pos.mpr ht'), trivial⟩
+  have hu : ContinuousOn u (Iio 1) := hJ.comp hpair hpair_mem
+  have htime : (fun t : ℝ => w (s₀ - Real.log (1 - t))) =ᵐ[volume.restrict (Iio 1)]
+      fun t => x (s₀ - Real.log (1 - t)) :=
+    (timeChangeNull_holds s₀ (fun σ => w σ = x σ)).mp hweq
+  refine ⟨u, hu, ?_⟩
+  filter_upwards [htime] with t ht
+  simp [u, physicalCurve, ht]
+
 end Breakdown.WeakProfile
