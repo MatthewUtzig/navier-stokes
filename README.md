@@ -194,3 +194,8 @@ These are conditional necessary estimates and algebraic refinements, not a Navie
 ## New research note — 2026-12-06
 
 - `research/AXISYMMETRIC_HARDY_UNIT_ENERGY_NEAR_EXTREMIZERS_20261206.md` constructs smooth, compactly supported, divergence-free axisymmetric swirl data with any prescribed positive kinetic energy and asymptotically sharp radial Hardy ratio (p/2) (equivalently, sharp swirl-form constant (p)) for the projected centrifugal source. It repairs the earlier scratch construction's missing axial cutoff. This is an R1 kinematic sharpness result, not a Navier–Stokes trajectory or blow-up theorem; the Gamma-equation time-integrability and same-trajectory pressure/strain closure remain open.
+
+
+## 2026-12-06 research continuation
+
+- `research/DSS_SELF_NORMALIZED_HOLDER_TAIL_SHARPNESS_20261206.md` improves the uniform-phase spatial-tail lemma by replacing the global amplitude bound with the actual projected tail supremum. It yields the sharper exponent `2 alpha/(2 alpha+1)`, removes the global `M` constant, and proves exponent sharpness with an explicit scalar Hölder pulse. `research/check_dss_self_normalized_holder_tail_sharpness_20261206.py` checks the pulse integral, regime boundary, and exponent comparison using exact rational arithmetic. This is an abstract compactness estimate; the matching uniform Hölder modulus for a Navier–Stokes vorticity/strain profile remains an open PDE obligation.
