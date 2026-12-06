@@ -48,3 +48,10 @@ Companion files: \`DSS_D19_STRESS_MULTIPOLE_SPECTRAL_TAIL_BOUND_20261205.md\` an
 **Established exact model result:** a D19/Floquet-compatible divergence-free poloidal pair at radial orders 9 and 10 gives a nonzero degree-40-by-degree-3 stress-Hessian interaction, while the degree-40-by-degree-1 interaction vanishes. The complete vector contraction is nonzero, and the high-tail contribution paired with the full second field is exactly the nonzero degree-3 partner term. Hence the uniform degree-37 angular partner shift cannot be reduced to 36 from incompressibility and these symmetries alone.
 
 **Classification:** exact model-field sharpness witness. It does not establish that the actual profile has the witness coefficients, determine the actual order-19 coefficient, or prove profile existence or blow-up.
+
+
+## 2026-12-06 — one-sided compressive-strain DSS shadowing
+
+**Established conditionally:** the relative-energy production term is controlled by the one-sided compressive strain \(\Lambda_-\); trace-free symmetry gives the sharp \(\sqrt{2/3}\) Frobenius bound. Finite-q interpolation gives the exponent \(2q/(2q-3)\) on the compressive-strain norm and \(-3/(2q-3)\) on viscosity. Under the stated residual split and relative-energy inequality, a finite-window DSS shadowing estimate follows.
+
+**Classification:** conditional analytical lemma with exact-rational algebra/scaling checks. The hypotheses have not been verified for the actual profile; no unconditional stability or blow-up result follows.

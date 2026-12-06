@@ -58,3 +58,13 @@ Companion files: \`DSS_D19_BILINEAR_HIGH_HIGH_SPECTRAL_TAIL_20261206.md\`, \`che
 - Verified the degree-40-by-degree-3 stress-Hessian interaction is nonzero and the degree-40-by-degree-1 interaction vanishes.
 - Independently evaluated all four component-pair contractions. The complete vector contraction is nonzero, and the entire omitted high tail paired with the full second field equals the nonzero degree-3 partner term.
 - This proves the uniform angular shift 37 cannot be narrowed to 36 using only D19/Floquet symmetry and incompressibility. It remains a model witness, not an actual-profile coefficient or blow-up proof.
+
+
+## 2026-12-06 — one-sided compressive-strain DSS shadowing
+
+- Replaced the two-sided strain norm in the relative-energy production term by the one-sided compressive eigenvalue \(\Lambda_-\).
+- Proved the sharp trace-free bound \(\Lambda_-\le\sqrt{2/3}\|S_p\|_F\).
+- Derived finite-q interpolation and Young exponents for \(3/2<q<\infty\), plus the critical smallness and \(L^\infty\) endpoints.
+- Integrated the relative-energy inequality with its similarity drift and reweighted it by the physical-energy factor \(e^{-s/2}\).
+- Added exact-rational checks for matrix symmetrization, trace-free eigenvalue triples, finite-q exponents, Young equality, and physical scaling.
+- Remaining gaps: verify the relative-energy inequality, the candidate profile's compressive-strain budget, and residual decay for the actual DSS construction.
