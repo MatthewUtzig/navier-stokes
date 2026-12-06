@@ -68,23 +68,32 @@ def valid_limit_token(value: str | None) -> bool:
     return value is not None and value.isdigit()
 
 
-def valid_cpu_set(value: str | None) -> bool:
+def cpu_set_count(value: str | None) -> int | None:
     if not value:
-        return False
+        return None
+    cpus: set[int] = set()
     try:
         for part in value.split(","):
             ends = part.split("-")
             if len(ends) == 1:
-                int(ends[0])
+                lo = hi = int(ends[0])
             elif len(ends) == 2:
                 lo, hi = map(int, ends)
-                if lo < 0 or hi < lo:
-                    return False
             else:
-                return False
-        return True
+                return None
+            if lo < 0 or hi < lo:
+                return None
+            for cpu in range(lo, hi + 1):
+                if cpu in cpus:
+                    return None
+                cpus.add(cpu)
+        return len(cpus) if cpus else None
     except ValueError:
-        return False
+        return None
+
+
+def valid_cpu_set(value: str | None) -> bool:
+    return cpu_set_count(value) is not None
 
 
 def cgroup_snapshot(proc_cgroup: str, cgroup_root: str = "/sys/fs/cgroup") -> dict:
@@ -118,14 +127,29 @@ def cgroup_snapshot(proc_cgroup: str, cgroup_root: str = "/sys/fs/cgroup") -> di
         and cpu_fields[1].isdigit() and int(cpu_fields[1]) > 0
     )
     limits_ok = valid_limit_token(mem_max_raw) and valid_limit_token(pids_max_raw)
+    cpuset_count = cpu_set_count(cpus)
+    quota_capacity = (quota / period) if quota is not None and period else None
+    effective_cpu_capacity = (
+        min(float(cpuset_count), quota_capacity)
+        if cpuset_count is not None and quota_capacity is not None
+        else float(cpuset_count) if cpuset_count is not None and cpu_fields[0] == "max"
+        else None
+    )
+    memory_max = parse_limit(mem_max_raw)
+    pids_max = parse_limit(pids_max_raw)
     return {
-        "valid": cpu_ok and valid_cpu_set(cpus) and mem_cur is not None
+        "valid": cpu_ok and cpuset_count is not None and mem_cur is not None
                  and mem_max_raw is not None and pids_cur is not None
                  and pids_max_raw is not None and limits_ok,
         "path": str(base), "cpu_max": cpu_max, "cpu_quota": quota,
         "cpu_period": period, "cpuset_cpus_effective": cpus,
-        "memory_current_bytes": mem_cur, "memory_max_bytes": parse_limit(mem_max_raw),
-        "pids_current": pids_cur, "pids_max": parse_limit(pids_max_raw),
+        "cpuset_cpu_count": cpuset_count,
+        "quota_cpu_capacity": quota_capacity,
+        "effective_cpu_capacity": effective_cpu_capacity,
+        "memory_current_bytes": mem_cur, "memory_max_bytes": memory_max,
+        "memory_headroom_bytes": max(memory_max - mem_cur, 0) if memory_max is not None else None,
+        "pids_current": pids_cur, "pids_max": pids_max,
+        "pids_headroom": max(pids_max - pids_cur, 0) if pids_max is not None else None,
     }
 
 
