@@ -27,7 +27,10 @@
       "id": "NS-03",
       "priority": "P0",
       "title": "Audit Lean theorem correspondence, axioms, and reproducibility",
-      "status": "unclaimed"
+      "status": "in_progress",
+      "branch": "research/NS-03-lean-manifest-audit-20261206",
+      "base_sha": "22e44b1e466b6fba99272362ccde552797d01bff",
+      "notes": "Master-chat claim. Static Lean release-manifest audit: comparator theorem targets, transitive challenge-module imports, PrintAxioms target coverage, pinned Lean/Mathlib metadata, and source-level admission scan. Does not run Lean or establish compiled axiom sets; full build remains pending."
     },
     {
       "id": "NS-04",
