@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Read-only Moana X24 resource preflight; never dispatches, builds, or transfers."""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+from pathlib import Path
+import shutil
+import time
+
+
+def parse_mountinfo(text: str) -> list[dict]:
+    mounts = []
+    for line in text.splitlines():
+        left, sep, right = line.partition(" - ")
+        if not sep:
+            raise ValueError("malformed mountinfo separator")
+        a, b = left.split(), right.split()
+        if len(a) < 6 or len(b) < 3:
+            raise ValueError("malformed mountinfo record")
+        mountpoint = a[4].replace("\\040", " ").replace("\\011", "\t").replace("\\134", "\\")
+        mounts.append({
+            "mount_id": int(a[0]), "parent_id": int(a[1]), "device": a[2],
+            "root": a[3], "mountpoint": mountpoint,
+            "mount_options": a[5].split(","), "fs_type": b[0],
+            "source": b[1], "super_options": b[2].split(","),
+        })
+    return mounts
+
+
+def resolve_mount(path: str, mounts: list[dict]) -> dict:
+    target = os.path.realpath(path)
+    candidates = []
+    for mount in mounts:
+        mp = os.path.realpath(mount["mountpoint"])
+        if target == mp or target.startswith(mp.rstrip("/") + "/"):
+            candidates.append((len(mp), mount))
+    if not candidates:
+        raise ValueError(f"no mount covers {path}")
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    if len(candidates) > 1 and candidates[0][0] == candidates[1][0]:
+        raise ValueError(f"ambiguous longest-prefix mount for {path}")
+    return candidates[0][1]
+
+
+def read_text(path: str) -> str | None:
+    try:
+        return Path(path).read_text().strip()
+    except (OSError, UnicodeError):
+        return None
+
+
+def parse_limit(value: str | None) -> int | None:
+    if value is None or value == "max":
+        return None
+    try:
+        n = int(value)
+        return n if n >= 0 else None
+    except ValueError:
+        return None
+
+
+def cgroup_snapshot(proc_cgroup: str, cgroup_root: str = "/sys/fs/cgroup") -> dict:
+    rel = None
+    for line in proc_cgroup.splitlines():
+        parts = line.split(":", 2)
+        if len(parts) == 3 and parts[0] == "0" and parts[1] == "":
+            rel = parts[2].lstrip("/")
+            break
+    if rel is None:
+        return {"valid": False, "error": "unified cgroup v2 path missing"}
+    base = Path(cgroup_root) / rel
+    cpu_max = read_text(str(base / "cpu.max"))
+    cpus = read_text(str(base / "cpuset.cpus.effective"))
+    mem_cur = parse_limit(read_text(str(base / "memory.current")))
+    mem_max_raw = read_text(str(base / "memory.max"))
+    pids_cur = parse_limit(read_text(str(base / "pids.current")))
+    pids_max_raw = read_text(str(base / "pids.max"))
+    quota = period = None
+    if cpu_max:
+        fields = cpu_max.split()
+        if len(fields) == 2 and fields[0] != "max":
+            try:
+                quota, period = int(fields[0]), int(fields[1])
+            except ValueError:
+                pass
+    return {
+        "valid": all(v is not None for v in (cpu_max, cpus, mem_cur, mem_max_raw, pids_cur, pids_max_raw)),
+        "path": str(base), "cpu_max": cpu_max, "cpu_quota": quota,
+        "cpu_period": period, "cpuset_cpus_effective": cpus,
+        "memory_current_bytes": mem_cur, "memory_max_bytes": parse_limit(mem_max_raw),
+        "pids_current": pids_cur, "pids_max": parse_limit(pids_max_raw),
+    }
+
+
+def psi_snapshot(name: str) -> dict:
+    result = {}
+    raw = read_text(f"/proc/pressure/{name}")
+    if raw is None:
+        return result
+    for line in raw.splitlines():
+        fields = line.split()
+        if not fields:
+            continue
+        result[fields[0]] = {
+            k: float(v) for item in fields[1:]
+            for k, sep, v in [item.partition("=")] if sep and k.startswith("avg")
+        }
+    return result
+
+
+def snapshot(paths: list[str]) -> dict:
+    mounts = parse_mountinfo(Path("/proc/self/mountinfo").read_text())
+    mount_rows = []
+    mount_errors = []
+    for path in paths:
+        try:
+            m = resolve_mount(path, mounts)
+            st = os.statvfs(path)
+            mount_rows.append({
+                "path": path, "mount_id": m["mount_id"], "device": m["device"],
+                "mountpoint": m["mountpoint"], "fs_type": m["fs_type"],
+                "readonly": "ro" in m["mount_options"],
+                "free_bytes": st.f_bavail * st.f_frsize,
+                "free_inodes": st.f_favail,
+            })
+        except (OSError, ValueError) as exc:
+            mount_errors.append({"path": path, "error": str(exc)})
+    load = [float(x) for x in Path("/proc/loadavg").read_text().split()[:3]]
+    cg = cgroup_snapshot(Path("/proc/self/cgroup").read_text())
+    required = len(mount_rows) == len(paths) and not mount_errors and cg["valid"]
+    return {
+        "utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "hostname": os.uname().nodename, "logical_cpus": os.cpu_count(),
+        "loadavg": load, "mounts": mount_rows, "mount_errors": mount_errors,
+        "cgroup_v2": cg,
+        "psi": {name: psi_snapshot(name) for name in ("cpu", "memory", "io")},
+        "snapshot_complete": required,
+        "dispatch_admissible": False,
+        "dispatch_reason": "read-only preflight supplies no signed worker identity, task lease, reservation, or VPC route attestation",
+        "action": "NO_DISPATCH_NO_BUILD_NO_TRANSFER_NO_GIT_WRITE",
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--samples", type=int, default=1)
+    ap.add_argument("--interval", type=float, default=300.0)
+    ap.add_argument("--output", default="-")
+    ap.add_argument("--paths", nargs="*", default=["/", "/home", "/tmp", "/dev/shm"])
+    args = ap.parse_args()
+    if args.samples < 1 or args.samples > 1000 or args.interval < 0:
+        raise SystemExit("invalid sample count or interval")
+    out = None if args.output == "-" else open(args.output, "a", encoding="utf-8")
+    try:
+        for i in range(args.samples):
+            record = snapshot(args.paths)
+            record["sample"] = i
+            line = json.dumps(record, sort_keys=True)
+            print(line, flush=True)
+            if out:
+                out.write(line + "\n")
+                out.flush()
+            if i + 1 < args.samples:
+                time.sleep(args.interval)
+    finally:
+        if out:
+            out.close()
+
+
+if __name__ == "__main__":
+    main()
