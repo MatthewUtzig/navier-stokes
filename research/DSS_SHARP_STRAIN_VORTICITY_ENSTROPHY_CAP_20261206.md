@@ -55,7 +55,58 @@ In particular, any certified candidate profile with a lower enclosure for either
 
 ## Proof notes and scope
 
-The pressure-free identity follows by taking curl, pairing with \(\omega\) on \([0,P]\times B_R\), using orthogonal recurrence to cancel the time boundary term, and passing \(R\to\infty\). The stated decay gives \(\omega=O(r^{-2})\), \(\nabla\omega=O(r^{-3})\); the drift, transport, and diffusion boundary terms vanish. The resulting identity is the one recorded in the accompanying critical-profile enstrophy analysis.
+The pressure-free identity can be justified without assuming pointwise decay of \(\nabla\omega\). Taking curl gives
+\[
+\partial_s\omega+\omega+\tfrac12(y\cdot\nabla)\omega
+ +(W\cdot\nabla)\omega-(\omega\cdot\nabla)W=\nu\Delta\omega.
+\]
+The hypothesis implies
+\[
+|\omega(s,y)|\le \sqrt2 C(1+|y|)^{-2},
+\qquad
+\sup_{s\in[0,P],\,y\in\mathbb R^3}|W(s,y)|<\infty,
+\]
+where the second bound follows by integrating \(|\nabla W|\) radially from the origin and using smoothness on the compact time interval.
+
+Choose a smooth radial cutoff \(\chi_R(y)=\varphi(|y|/R)^2\), with \(\varphi=1\) on \([0,1]\) and \(\varphi=0\) on \([2,\infty)\). Then
+\[
+|\nabla\chi_R|\le C_\varphi R^{-1},\qquad
+\frac{|\nabla\chi_R|^2}{\chi_R}\le C_\varphi R^{-2}
+\]
+where \(\chi_R>0\). Testing the vorticity equation against \(\chi_R\omega\) and integrating by parts gives
+\[
+\begin{aligned}
+\frac12\frac{d}{ds}\int\chi_R|\omega|^2
++\frac14\int\chi_R|\omega|^2
++\nu\int\chi_R|\nabla\omega|^2
+={}&\int\chi_R\,\omega^TS\omega\\
+&+\frac14\int(y\cdot\nabla\chi_R)|\omega|^2
++\frac12\int(W\cdot\nabla\chi_R)|\omega|^2\\
+&-\nu\int\nabla\chi_R\cdot(\omega\cdot\nabla\omega).
+\end{aligned}
+\]
+The last term is bounded by
+\[
+\frac{\nu}{2}\int\chi_R|\nabla\omega|^2
++\frac{C\nu}{R^2}
+ \int_{R\le |y|\le2R}|\omega|^2.
+\]
+The vorticity envelope gives, uniformly in \(s\),
+\[
+\int_{R\le |y|\le2R}|\omega|^2\,dy=O(R^{-1}).
+\]
+Also \(|W|\) is uniformly bounded, so the transport cutoff term is \(O(R^{-2})\), the drift cutoff term is \(O(R^{-1})\), and the diffusion cutoff remainder after Young's inequality is \(O(R^{-3})\).
+
+The stretching term is absolutely integrable because
+\[
+|\omega^TS\omega|
+\le 2|S|_F|\Omega|_F^2
+\le \frac{4}{3\sqrt3}|\nabla W|_F^3
+\le \frac{4C^3}{3\sqrt3}(1+|y|)^{-6}.
+\]
+Integrate over one period. Orthogonal recurrence and radiality of \(\chi_R\) cancel the time-boundary term. The preceding bounds give a uniform bound on \(\int_0^P\int\chi_R|\nabla\omega|^2\); since \(\chi_R=1\) on \(B_R\), monotone convergence yields \(\nabla\omega\in L^2([0,P]\times\mathbb R^3)\). We can now let \(R\to\infty\): all cutoff errors vanish, and dominated/monotone convergence gives the asserted period-averaged identity.
+
+Thus the first-derivative envelope supplies the needed global \(L^2\) control of \(\nabla\omega\) through a Caccioppoli argument; it does **not** imply the pointwise estimate \(\nabla\omega=O(r^{-3})\), and no such pointwise estimate is used.
 
 The new step here is the sharp pointwise optimization across the symmetric-strain and skew-gradient components, followed by the exact radial integral. It improves the crude estimate \(|\omega|^2\le2|\nabla W|_F^2\) by exploiting the orthogonal decomposition of the full gradient.
 
