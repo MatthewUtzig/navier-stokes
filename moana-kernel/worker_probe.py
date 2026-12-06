@@ -174,7 +174,7 @@ def collect_snapshot(
         observed_at_utc = dt.datetime.now(dt.timezone.utc).isoformat()
 
     return {
-        "schema": "moana.raw-worker-observation.v1",
+        "schema": "moana.raw-worker-observation.v2",
         "trust": "unattested_local_observation",
         "observed_at_utc": observed_at_utc,
         "hostname_observed": platform.node(),
