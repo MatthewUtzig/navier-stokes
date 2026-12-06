@@ -357,6 +357,20 @@
       "notes": "R1 conditional estimate: if a divergence-free profile has uniform |W|<=A0/r and |grad W|<=A1/r^2 tails, a fixed Bogovskii correction on the unit annulus produces a solenoidal cutoff V_R with ||V_R tensor V_R-W tensor W||_2 and ||nu Delta(V_R-W)||_Hminus1 both O(R^-1/2). The projected nonlinear stress residual is therefore O(R^-1/2) in homogeneous H^-1. Exact-rational checker verifies scaling exponents only. Actual profile tails, C1 corrector time dependence, and nonlinear stability remain unproved.",
       "pr": 823,
       "submitted_head_sha": "5f62c6cddd8b02e4312e0fbec1e52fc43cf7566a"
+    },
+    {
+      "id": "NS-07-S10",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Correct weighted DSS profile energy-transfer identity for diffusion commutator",
+      "status": "in_review",
+      "base_sha": "7ae7da645631ff9a86cde653dc61474c9a94863c",
+      "branch": "research/NS-07-S10-weighted-energy-commutator-20261206-gpt62",
+      "related_prs": [
+        818
+      ],
+      "notes": "R1 conditional analytic correction to merged PR #818. Pairing the backward DSS profile equation with rho W adds the diffusion commutator -(1/2) integral (Delta rho)|W|^2. The corrected potential V_corr=(r^4-4r^2+11)/(4(1+r^2)^3) satisfies V_corr/rho=7/64+(3r^2-13)^2/(64(1+r^2)^2), yielding the period-averaged signed transfer bound -(7/64) integral E. Requires explicit weighted decay/cutoff hypotheses; exact-rational checker covers scalar algebra only. Does not construct a profile, replay Appendix B, establish Floquet/stable manifold, construct finite-energy data, or prove blow-up. PR #825 opened with the corrected identity and four exact-rational regression checks.",
+      "pr": 825
     }
   ],
   "evidence_levels": [
