@@ -224,4 +224,19 @@ def arb_ball_to_interval(ball):
         _dyadic_to_fraction(hi_m, hi_e),
     )
 
+
+
+def arb_endpoint_interval_to_rational(lower_endpoint_ball, upper_endpoint_ball):
+    """Enclose a custom [lo, hi] whose endpoints are themselves Arb balls."""
+    lo = arb_ball_to_interval(lower_endpoint_ball).lo
+    hi = arb_ball_to_interval(upper_endpoint_ball).hi
+    return RationalInterval(lo, hi)
+
+
+def arb_interval_product_hull(a_lo_ball, a_hi_ball, b_lo_ball, b_hi_ball):
+    """Rigorous exact-rational hull for products of two Arb-endpoint intervals."""
+    a = arb_endpoint_interval_to_rational(a_lo_ball, a_hi_ball)
+    b = arb_endpoint_interval_to_rational(b_lo_ball, b_hi_ball)
+    return a * b
+
 [executed on device: ip-10-74-16-24 (cd32ab68-cc3e-46e0-be05-44547a6bd80d)]
