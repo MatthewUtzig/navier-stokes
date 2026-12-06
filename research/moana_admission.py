@@ -378,6 +378,7 @@ def evaluate_worker(worker: Mapping[str, Any], policy: Mapping[str, Any]) -> Adm
         ("memory_available_gib", "min_available_memory_gib", "min"),
         ("scratch_free_gib", "min_scratch_free_gib", "min"),
         ("root_disk_used_pct", "max_root_disk_used_pct", "max"),
+        ("home_disk_used_pct", "max_home_disk_used_pct", "max"),
         ("telemetry_age_seconds", "max_telemetry_age_seconds", "max"),
     )
     for metric, limit_key, comparison in metric_limits:
@@ -475,6 +476,7 @@ def plan_dispatch(
         ("memory_available_gib", "min_coordinator_memory_available_gib", "min"),
         ("scratch_free_gib", "min_coordinator_scratch_free_gib", "min"),
         ("root_disk_used_pct", "max_coordinator_root_disk_used_pct", "max"),
+        ("home_disk_used_pct", "max_coordinator_home_disk_used_pct", "max"),
         ("telemetry_age_seconds", "max_coordinator_telemetry_age_seconds", "max"),
     )
     coordinator_reasons = []

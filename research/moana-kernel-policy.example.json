@@ -1,5 +1,5 @@
 {
-  "schema_version": "moana-admission-policy-v4",
+  "schema_version": "moana-admission-policy-v5",
   "dispatch_enabled": false,
   "operator_approval": false,
   "required_worker_role": "x24-compute",
@@ -32,6 +32,7 @@
   "min_available_memory_gib": 64.0,
   "min_scratch_free_gib": 32.0,
   "max_root_disk_used_pct": 85.0,
+  "max_home_disk_used_pct": 85.0,
   "max_telemetry_age_seconds": 15.0,
   "require_same_availability_zone": true,
   "require_same_vpc": false,
@@ -66,6 +67,7 @@
     "memory_available_gib": null,
     "scratch_free_gib": null,
     "root_disk_used_pct": null,
+    "home_disk_used_pct": null,
     "telemetry_age_seconds": null
   },
   "max_coordinator_load1_per_vcpu": 0.5,
@@ -76,5 +78,6 @@
   "min_coordinator_memory_available_gib": 64.0,
   "min_coordinator_scratch_free_gib": 32.0,
   "max_coordinator_root_disk_used_pct": 85.0,
+  "max_coordinator_home_disk_used_pct": 85.0,
   "max_coordinator_telemetry_age_seconds": 15.0
 }
