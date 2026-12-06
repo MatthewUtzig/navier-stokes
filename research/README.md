@@ -780,3 +780,8 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - `check_dss_c19_resonant_forcing_split_20261206.py` checks the resonance lattice and the two-channel mode-energy inequality using exact integer and rational arithmetic.
 
 - [Weighted-L2 DSS zero-phase cutoff audit](DSS_PROFILE_WEIGHTED_L2_CUTOFF_AUDIT_20261206.md) — NS-04-S4: supplies explicit vanishing cutoff errors for the weighted velocity-energy uniqueness argument in merged PR #786 under the stated r^-1 velocity and r^-2 gradient envelopes. It removes the need for global second-derivative/time-derivative decay in that cutoff passage, conditional on canonical Riesz pressure; it does not prove the pressure normalization or construct a profile.
+
+### 2026-12-06 sharp endpoint-L3 transfer threshold
+
+- `research/DSS_DOT_H1_ENDPOINT_L3_TRANSFER_THRESHOLD_20261206.md` derives the sharp \\(\\kappa\\geq1/4\\) threshold for transferring profile \\(L^3\\) growth to the exact solution on expanding similarity annuli from similarity \\(\\dot H^1\\) convergence. It constructs a smooth divergence-free intermediate-scale family showing that every \\(0<\\kappa<1/4\\) can still permit physical \\(L^3\\) error growth, even with bounded physical \\(L^2\\) error. This is a norm-topology sharpness result, not a PDE counterexample or a refutation of Theorem 1.1.
+- `research/check_dss_dot_h1_endpoint_l3_transfer.py` verifies the scaling exponents and threshold with exact rational arithmetic; it does not verify the PDE or the profile certificate.
