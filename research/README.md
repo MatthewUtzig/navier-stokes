@@ -44,3 +44,8 @@
 
 - `NS07_RADIAL_HOMOTOPY_SIMILARITY_GENERATOR_RESIDUAL_20261206_GPT62.md` derives the exact intertwining identity between the degree-zero homotopy-potential generator and the backward-DSS profile generator. For the moving radius (R(s)=R_{phys}e^{s/2}), the cutoff commutator cancels exactly and the full generator residual is (O(R^{-1/2})) in (L^2), under the stated pointwise profile, pressure-gradient and core bounds. This is a new conditional moving-cutoff estimate; it does not close nonlinear stability or prove blow-up.
 - Regression: `check_ns07_homotopy_similarity_generator_residual_20261206.py`; exact-rational integral, cutoff-cancellation and scaling checks pass in normal, `-O`, and `-OO` modes. The four existing radial-homotopy regression tests also pass.
+
+### 2026-12-06 NS-07-S8 similarity-time integrability of the homotopy generator residual
+
+- `NS07_RADIAL_HOMOTOPY_GENERATOR_TIME_INTEGRABILITY_20261206_GPT62.md` integrates the NS-07-S7 moving-radius residual with (R(s)=R_p e^{s/2}), proving explicit (L^1_sL^2_y) and (L^2_sL^2_y) bounds. This controls the generator forcing budget only; it does not assert that the full nonlinear/viscous/pressure residual lies in the same evolution space.
+- Regression: `check_ns07_homotopy_generator_time_integrability_20261206.py`; exact-rational Laplace moments pass.
