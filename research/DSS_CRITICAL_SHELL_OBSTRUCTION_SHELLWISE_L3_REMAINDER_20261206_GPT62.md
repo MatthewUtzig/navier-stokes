@@ -18,14 +18,17 @@ Let S_k={e^{kL}<=|x|<e^{(k+1)L}}, for all k with e^{kL}>=r0. Assume only that
 \|E\|_{L^3(S_k)}\longrightarrow0
 \quad (k\to\infty).
 \]
-No pointwise bound, angular uniformity, or derivative bound on E is required for this conclusion. Then W is not in L^3 on the exterior. More quantitatively, for every sufficiently large k such that
+No pointwise bound, angular uniformity, or derivative bound on E is required for this conclusion. Then W is not in L^3 on the exterior. More quantitatively, for every \(0<\theta<1\), all sufficiently large \(k\) satisfy
 \[
-\|E\|_{L^3(S_k)}\le\tfrac12 A^{1/3},
+\|E\|_{L^3(S_k)}\le\theta A^{1/3},
+\qquad
+\int_{S_k}|W|^3\,dx\ge (1-\theta)^3 A.
 \]
-we have
+In particular, the sharper asymptotic statement is
 \[
-\boxed{\int_{S_k}|W|^3\,dx\ge A/8.}
+\boxed{\liminf_{k\to\infty}\int_{S_k}|W|^3\,dx\ge A.}
 \]
+The convenient fixed-threshold consequence at \(\theta=1/2\) is the previous \(A/8\) bound.
 
 ## Proof
 
@@ -39,9 +42,9 @@ by periodicity. The reverse triangle inequality in L^3 gives
 \|W\|_{L^3(S_k)}
 =\|a+E\|_{L^3(S_k)}
 \ge \|a\|_{L^3(S_k)}-\|E\|_{L^3(S_k)}
-\ge A^{1/3}/2.
+\ge (1-\theta)A^{1/3}
 \]
-Cubing proves the shell lower bound A/8. Infinitely many disjoint shells each contribute at least A/8, so the exterior L^3 integral diverges.
+for every sufficiently large k, once the assumed shellwise error is at most \(\theta A^{1/3}\). Cubing gives the stated \((1-\theta)^3A\) bound. Since this holds for every fixed theta in (0,1), taking theta down to zero yields the liminf bound A. In particular, infinitely many disjoint shells contribute a fixed positive amount, so the exterior L3 integral diverges.
 
 ## Why this strengthens the earlier estimate
 
