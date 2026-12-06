@@ -147,3 +147,17 @@ It does **not** close the full radial-strain estimate. The remaining work is to 
 In particular, (1) uses radial derivative energy, which is part of a smooth-solution enstrophy budget but is not uniformly bounded by the basic energy inequality alone. The estimate therefore cannot be promoted to an unconditional global bound.
 
 **Conclusion:** the \(1/r\) tail is not merely a formal escape from the compact-cutoff no-go theorem. Under a natural lifted \(H^1\) hypothesis it yields a finite weighted observable and a vanishing boundary debt. The coupled PDE closure remains the decisive unresolved gate.
+
+
+## 7. Sign orientation in the radial-strain equation
+
+In the pressure-Poisson-recombined radial-strain equation, the swirl term appears as
+\[
+Q=-\xi^2-2r\xi\xi_r=-\partial_r(r\xi^2)
+\]
+with a **plus** sign on the right-hand side:
+\[
+D_ta=5a^2+6ab+2b^2+Q
++2r a_z u^z_r+p_{rr}+p_{zz}+\nu\Delta_5a.
+\]
+Therefore (3) says that this particular weighted spatial contribution is nonnegative. It must not be counted as a negative-strain production mechanism. In a compression argument based on negative \(a\), it is an opposing contribution at the level of this weighted identity. This is not a pointwise or material-trajectory statement: transport of the weight and all other terms still have to be included before drawing a dynamical conclusion.
