@@ -770,3 +770,9 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - `DSS_C19_FLOQUET_INDEX_CONVERSION_AND_RESOLVENT_20261206.md` distinguishes the full-period fixed-frame index from the half-period co-moving index, proves their conversion, identifies the stationary resonant sector, and derives the exact nonresonant resolvent bound for `D = ∂s + ΩA - mI`. The bound is conditional on the manuscript's stated C19/half-period profile symmetries and applies to this transport-drift operator, not the full nonlinear profile linearization.
 - `check_dss_c19_floquet_index_resolvent_20261206.py` checks the integer lattice, parity, resonance, stationary-tail weights, and symbolic denominator inequality using integer arithmetic.
+
+
+## C19 resonant/nonresonant forcing split
+
+- `DSS_C19_RESONANT_FORCING_PROJECTION_AND_TWO_CHANNEL_RESOLVENT_20261206.md` gives the exact fixed-frame time-average formula for the resonant projection and a two-channel energy estimate for the subleading transport-drift operator. The stationary source is treated algebraically; the Floquet gap is applied only to the zero-mean oscillatory remainder.
+- `check_dss_c19_resonant_forcing_split_20261206.py` checks the resonance lattice and the two-channel mode-energy inequality using exact integer and rational arithmetic.
