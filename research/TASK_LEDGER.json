@@ -454,6 +454,16 @@
       "branch": "research/NS-07-S6-homotopy-similarity-generator-20261206",
       "evidence_level": "R1",
       "notes": "New conditional commutation result: for H[F](y)=integral_0^1 t F(ty) cross y dt, D H[W]=H[LW] with D=partial_s+(1/2)y dot grad and L=D+1/2. The expanding radial cutoff R_s/R=1/2 satisfies D chi_R=0, so L W_R-LW=(chi_R-1)LW+grad chi_R cross H[LW]. Under the NS-07-S4/S5 pointwise profile and canonical pressure-gradient tails plus a uniform core bound on LW, H[LW]=O(r^-1) and the full generator residual is O(R^-1/2) in L2. Exact-rational checker passes in normal/-O/-OO and the four static radial-homotopy regression tests pass. This closes a distinct moving-generator estimate for the homotopy cutoff only; full nonlinear stability, gluing, finite-energy data and blow-up remain open."
+    },
+    {
+      "id": "NS-07-S8",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Integrate the moving homotopy-cutoff generator residual in similarity time",
+      "status": "in_review",
+      "branch": "research/NS-07-S8-integrated-homotopy-generator-residual-20261206",
+      "evidence_level": "R1",
+      "notes": "Exact corollary of NS-07-S7: for R(s)=R_p exp(s/2), the pointwise generator residual bound integrates to explicit L1_s L2_y and L2_s L2_y budgets. The dominant shell term contributes 4 B R_p^-1/2 in L1 and sqrt(2) B R_p^-1/2 in L2; the logarithmic tail term has exact Laplace-moment coefficients. This makes the generator forcing time-integrable only. It does not establish that the complete nonlinear, viscous and pressure-projected perturbation lies in the required evolution norm, nor profile existence or blow-up."
     }
   ],
   "evidence_levels": [
