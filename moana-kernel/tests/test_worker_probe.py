@@ -29,16 +29,22 @@ class WorkerProbeTests(unittest.TestCase):
             root = self.make_proc(Path(td) / "proc")
             scratch = Path(td) / "scratch"
             scratch.mkdir()
+            shm = Path(td) / "shm"
+            shm.mkdir()
             mountinfo = Path(td) / "mountinfo"
             mountinfo.write_text(
                 "1 0 8:1 / / rw - ext4 /dev/root rw\n"
                 "2 1 8:2 / /tmp rw - xfs /dev/scratch rw\n"
+                f"3 1 0:99 / {shm} rw - tmpfs tmpfs rw\n"
             )
-            with patch("worker_probe.shutil.disk_usage",
-                       return_value=SimpleNamespace(total=128 * 1024**3, used=64 * 1024**3, free=64 * 1024**3)):
+            with (
+                patch("worker_probe.shutil.disk_usage",
+                      return_value=SimpleNamespace(total=128 * 1024**3, used=64 * 1024**3, free=64 * 1024**3)),
+                patch("worker_probe.os.statvfs", return_value=SimpleNamespace(f_bavail=1024, f_frsize=1024**2)),
+            ):
                 result = collect_snapshot(
                     scratch, proc_root=root, mountinfo_path=mountinfo,
-                    root_path=root, home_path=scratch,
+                    root_path=root, home_path=scratch, shm_path=shm,
                     cpu_count=4, load1=3.0, observed_at_utc="2026-12-05T00:00:00Z",
                 )
             self.assertEqual(result["schema"], "moana.raw-worker-observation.v2")
@@ -51,6 +57,9 @@ class WorkerProbeTests(unittest.TestCase):
             self.assertEqual(result["scratch_free_gib_observed"], 64)
             self.assertEqual(result["root_disk_used_pct_observed"], 50.0)
             self.assertEqual(result["home_disk_used_pct_observed"], 50.0)
+            self.assertEqual(result["shm_free_bytes_observed"], 1024**3)
+            self.assertEqual(result["shm_mount_observation"]["mountpoint_observed"], str(shm))
+            self.assertEqual(result["shm_mount_observation"]["filesystem_type_observed"], "tmpfs")
             self.assertEqual(result["admission_decision"], "not_authorized")
 
     def test_d_state_parser_handles_parentheses_in_comm(self):
@@ -88,8 +97,10 @@ class WorkerProbeTests(unittest.TestCase):
             root = Path(td)
             scratch = root / "scratch"
             scratch.mkdir()
-            with patch("worker_probe.shutil.disk_usage",
-                       return_value=SimpleNamespace(free=0)):
+            with (
+                patch("worker_probe.shutil.disk_usage", return_value=SimpleNamespace(free=0)),
+                patch("worker_probe.os.statvfs", side_effect=OSError),
+            ):
                 result = collect_snapshot(
                     scratch, proc_root=root, mountinfo_path=root / "missing",
                     cpu_count=4, load1=1.0,
@@ -101,6 +112,26 @@ class WorkerProbeTests(unittest.TestCase):
             self.assertIsNone(result["scratch_mount_observation"])
             self.assertIsNone(result["root_disk_used_pct_observed"])
             self.assertIsNone(result["home_disk_used_pct_observed"])
+            self.assertIsNone(result["shm_free_bytes_observed"])
+
+    def test_invalid_shared_memory_stat_fails_closed(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = self.make_proc(Path(td) / "proc")
+            scratch = Path(td) / "scratch"
+            scratch.mkdir()
+            shm = Path(td) / "shm"
+            shm.mkdir()
+            for stat in (
+                SimpleNamespace(f_bavail=-1, f_frsize=4096),
+                SimpleNamespace(f_bavail=1, f_frsize=0),
+            ):
+                with (
+                    self.subTest(stat=stat),
+                    patch("worker_probe.os.statvfs", return_value=stat),
+                    patch("worker_probe.shutil.disk_usage", return_value=SimpleNamespace(free=0)),
+                ):
+                    result = collect_snapshot(scratch, proc_root=root, shm_path=shm, cpu_count=2, load1=0.5)
+                    self.assertIsNone(result["shm_free_bytes_observed"])
 
     def test_probe_never_emits_trusted_attestation_fields(self):
         forbidden = {
