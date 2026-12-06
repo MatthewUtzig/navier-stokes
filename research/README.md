@@ -112,3 +112,8 @@
 
 - `CRITICAL_L3_ENERGY_GAP_SCALING_20261206.md` derives the exact physical L3-to-renormalized L3 identity and gives a smooth divergence-free concentration sequence with fixed L2, growing L3, and growing H1 seminorm. It proves only that energy control alone cannot yield a uniform critical L3 bound; the sequence is not a Navier–Stokes trajectory.
 - Regression: `check_critical_l3_energy_gap_scaling.py` verifies the scaling exponents with exact rational arithmetic.
+
+## 2026-12-06 — DSS perturbation stability
+
+- [DSS perturbation energy identity and Floquet coercivity target](DSS_LINEARIZED_ENERGY_FORM_FLOQUET_GAP_20261206.md): exact dimension-dependent (L^2) perturbation identity, a conditional coercivity/Floquet criterion, and the ( (T-t)^{-1/4} ) gradient-scaling check. The profile-specific gap remains open.
+- [Exact scaling checker](check_dss_linearized_energy_form_20261206.py): rational checks for the similarity coefficient, gradient exponent, and critical Serrin scaling.
