@@ -85,6 +85,44 @@ def residual_floor_bounds(
     return lower, upper
 
 
+def certificate_residual_upper(
+    delta: Fraction, b_star: Fraction, beta_norm: Fraction
+) -> Fraction:
+    """Bound the unforced solenoidal residual by delta + b_star*|beta^a|."""
+    delta, b_star, beta_norm = map(Fraction, (delta, b_star, beta_norm))
+    if delta < 0 or b_star < 0 or beta_norm < 0:
+        raise ValueError("certificate residual bounds must be nonnegative")
+    return delta + b_star * beta_norm
+
+
+def evaluate_certificate_gate(
+    *,
+    nu: tuple[Fraction, Fraction],
+    delta: Fraction,
+    b_star: Fraction,
+    beta_norm: Fraction,
+    enstrophy: tuple[Fraction, Fraction],
+    peak_strain: tuple[Fraction, Fraction],
+    bits: int = 192,
+    pi_terms: int = 48,
+) -> GateResult:
+    """Apply the gate using certificate data from equations (7.9)-(7.10).
+
+    Since the approximate-profile equation is modulo gradients, the Betchov
+    pairing sees only the Leray projection. Orthogonal projection is a
+    contraction, so ||P R_a||_H <= ||F_a||_H + b_star*|beta_a|.
+    """
+    residual_upper = certificate_residual_upper(delta, b_star, beta_norm)
+    return evaluate_gate(
+        nu=nu,
+        residual_l2=(Fraction(0), residual_upper),
+        enstrophy=enstrophy,
+        peak_strain=peak_strain,
+        bits=bits,
+        pi_terms=pi_terms,
+    )
+
+
 def evaluate_gate(
     *,
     nu: tuple[Fraction, Fraction],

@@ -38,6 +38,28 @@ Every square root is enclosed by dyadic rationals computed with integer square r
 \eta_+^2<\nu_-.
 \]
 
+### Certificate residual bridge
+
+The Alpöge–Buckmaster certificate supplies a direct conservative upper bound for the residual input. In its notation, \(F_\alpha^a\in\mathcal H=L^2((0,1)\times\mathbb R^3)\) and
+\[
+\mathcal T_{S(\alpha)}W_\alpha^a
++(W_\alpha^a\cdot\nabla)W_\alpha^a
++\sum_i\beta_i^a(\alpha)b_i
+\simeq F_\alpha^a.
+\]
+Let \(R_a\) denote the unforced left-hand side. The Betchov identity pairs this residual with the divergence-free field \(-\Delta W_\alpha^a\), so only its Leray projection matters. Since the Leray projection is an orthogonal contraction on \(\mathcal H\), (7.9), (7.10), and (7.23) imply
+\[
+\begin{aligned}
+\|\mathbb P R_a\|_{\mathcal H}
+&=\left\|\mathbb P F_\alpha^a
+-\sum_i\beta_i^a(\alpha)\mathbb P b_i\right\|_{\mathcal H}\\
+&\leq\|F_\alpha^a\|_{\mathcal H}
++\left(\sum_i\|b_i\|_{\mathcal H}^2\right)^{1/2}|\beta^a(\alpha)|\\
+&\leq\delta(\alpha)+b_*|\beta^a(\alpha)|.
+\end{aligned}
+\]
+Thus the evaluator can be called with \(R_-=0\) and the outward upper bound \(R_+=\delta_++b_{*,+}\beta_+\), using its certificate-adapted wrapper. This avoids incorrectly treating an arbitrary representative of the residual modulo gradients as the quantity paired in the Betchov identity.
+
 ## 3. Exact outward arithmetic
 
 For rational \(x\ge0\), the square-root routine returns dyadic \(L,U\) with
@@ -88,6 +110,6 @@ Tests cover outward square roots, Machin-series \(\pi\) bounds, the cancellation
 
 ## 6. Limitations and next data required
 
-The evaluator is rigorous only for the supplied rational enclosures. It does not produce \(R_2\), \(B\), or \(X_*\), nor certify their spatial tails or time interpolation. A finite-box numerical computation cannot be used as an essential-supremum or whole-space residual bound without validated exterior and between-time-node estimates.
+The certificate-adapted wrapper supplies the conservative residual enclosure \(R_2\in[0,\delta_++b_{*,+}\beta_+]\) from the paper's Hilbert-space residual and forcing data. It does not supply the enclosures for \(B\) or \(X_*\); those must be computed from the approximate-profile representation with validated whole-space tails and between-time-node estimates. A finite-box numerical computation cannot be used as an essential-supremum or whole-space enstrophy bound without those exterior and temporal certificates.
 
-The Alpöge–Buckmaster certificate and independent interval verifier remain separate proof-critical dependencies. Once the actual certificate, manifest, and verified enclosures are available, this gate can provide a reproducible necessary-condition screen without relying on the external verifier's current Arb wrapper.
+The Alpöge–Buckmaster certificate and independent interval verifier remain separate proof-critical dependencies. Once the actual certificate data are available, this gate can provide a reproducible necessary-condition screen without relying on the external verifier's current Arb wrapper. Passing the gate would only show consistency with this necessary inequality, not verify the full Appendix B conditions or establish blow-up.
