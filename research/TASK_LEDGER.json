@@ -327,7 +327,7 @@
       "priority": "P0",
       "title": "Bound fixed-physical-radius local-energy cutoff flux from global energy and dissipation",
       "status": "in_progress",
-      "base_sha": "9c77f0a237e3d6840f0ba14d4612f80d28e3987a",
+      "base_sha": "f169a57d062d6e8f0c33e6e76f6165476860368c",
       "related_prs": [
         812
       ],
