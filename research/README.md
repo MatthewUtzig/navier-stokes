@@ -112,3 +112,8 @@
 
 - `CRITICAL_L3_ENERGY_GAP_SCALING_20261206.md` derives the exact physical L3-to-renormalized L3 identity and gives a smooth divergence-free concentration sequence with fixed L2, growing L3, and growing H1 seminorm. It proves only that energy control alone cannot yield a uniform critical L3 bound; the sequence is not a Navier–Stokes trajectory.
 - Regression: `check_critical_l3_energy_gap_scaling.py` verifies the scaling exponents with exact rational arithmetic.
+
+## 2026-12-06 — DSS H1 stability route
+
+- [DSS H1 perturbation estimate and critical Serrin closure](DSS_H1_PERTURBATION_ENERGY_ESTIMATE_20261206.md): derives the exact H1 drift coefficient ((d-4)/4), a three-dimensional small-error estimate, and a conditional route to vanishing (L^4_sL^6_y) tails. Profile derivative bounds and the smallness threshold remain unverified.
+- [Exact exponent checker](check_dss_h1_perturbation_estimate_20261206.py): checks the dimension coefficient, Young exponents, and critical Serrin scaling.
