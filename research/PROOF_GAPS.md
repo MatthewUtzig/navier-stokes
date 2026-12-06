@@ -45,3 +45,9 @@ Until these coefficient norms and the finite sum are certified, the D19 stress r
 
 
 The truncation estimate is component-agnostic and must be applied to the complete poloidal/toroidal coefficient fields. In particular, retain the P-P, T-T, and mixed P-T/T-P sectors identified in \`DSS_D19_VECTOR_TYPE_PRESSURE_COUPLINGS_20261205.md\`; no sector may be discarded on a parity assumption alone. The required Sobolev norms must bound their combined full-vector coefficients (or provide separate certified norms for each sector and sum the resulting errors).
+
+## 2026-12-06 — D19 divergence-free angular-tail sharpness
+
+The open question whether incompressibility plus D19/Floquet symmetry improves the uniform high-high angular shift from 37 to 36 is closed negatively. An exact divergence-free poloidal pair at radial orders 9 and 10 has a nonzero degree-40 by degree-3 boundary coupling at cutoff N=39. See `DSS_D19_DIVERGENCE_FREE_ANGULAR_BAND_SHARPNESS_20261206.md` and its exact-rational checker.
+
+This does not establish that the actual profile has the witness coefficients or that the complete order-19 pressure coefficient is nonzero. The remaining decisive obligations are the actual profile coefficient enclosures, the complete finite low-mode sum, and the released/independently reproducible numerical certificate.

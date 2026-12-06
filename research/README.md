@@ -785,3 +785,5 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - `research/DSS_DOT_H1_ENDPOINT_L3_TRANSFER_THRESHOLD_20261206.md` derives the sharp \\(\\kappa\\geq1/4\\) threshold for transferring profile \\(L^3\\) growth to the exact solution on expanding similarity annuli from similarity \\(\\dot H^1\\) convergence. It constructs a smooth divergence-free intermediate-scale family showing that every \\(0<\\kappa<1/4\\) can still permit physical \\(L^3\\) error growth, even with bounded physical \\(L^2\\) error. This is a norm-topology sharpness result, not a PDE counterexample or a refutation of Theorem 1.1.
 - `research/check_dss_dot_h1_endpoint_l3_transfer.py` verifies the scaling exponents and threshold with exact rational arithmetic; it does not verify the PDE or the profile certificate.
+
+- `DSS_D19_DIVERGENCE_FREE_ANGULAR_BAND_SHARPNESS_20261206.md`: exact-rational D19/Floquet-compatible divergence-free poloidal witness showing the degree-37 angular tail shift cannot be uniformly narrowed to 36. This is a model sharpness result, not an actual-profile coefficient result.

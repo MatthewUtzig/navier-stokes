@@ -203,3 +203,7 @@ PYTHONPATH=research python3 -B -W error -m unittest -v research.test_dss_d19_bil
 \`\`\`
 
 The standard-library checker uses exact integer and rational arithmetic for the degree-37 cutoff shift, the sharp boundary index, Sobolev tail weights, opposite-frequency pairing, weighted Cauchy factors, and the old/new decay ratios. The Gaunt selection rule and the analytic inequalities are proved above; the checker is a regression check, not a substitute for those proofs.
+
+## 2026-12-06 correction: divergence-free sharpness witness
+
+The scalar-only caveat above is superseded for the uniform divergence-free D19/Floquet class by `DSS_D19_DIVERGENCE_FREE_ANGULAR_BAND_SHARPNESS_20261206.md`. The exact poloidal pair at radial orders 9 and 10 has a nonzero degree-40 by degree-3 boundary term at N=39. Thus incompressibility and D19/Floquet symmetry alone do not narrow the required partner shift from 37 to 36. This remains a model-field sharpness result, not an assertion about the actual profile coefficients or the complete order-19 sum.
