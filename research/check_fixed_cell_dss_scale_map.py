@@ -74,3 +74,20 @@ if __name__ == "__main__":
     check_covering_not_automorphism()
     print("PASS: scale map is a finite covering, not necessarily an automorphism")
     print("SCOPE: exact rational lattice/Fourier algebra only; no PDE hypotheses checked")
+
+
+def check_sqrt2_dense_period_witness():
+    # Pell recurrence generates p^2 - 2 q^2 = +/-1. Therefore
+    # |p - sqrt(2) q| = 1/(p + sqrt(2) q) < 1/q -> 0.
+    p, q = 1, 1
+    previous_q = 0
+    for _ in range(12):
+        assert p*p - 2*q*q in (-1, 1)
+        assert q > previous_q
+        previous_q = q
+        p, q = 3*p + 4*q, 2*p + 3*q
+
+
+if __name__ == "__main__":
+    check_sqrt2_dense_period_witness()
+    print("PASS: Pell sequence supplies arbitrarily small sqrt(2)-lattice periods")

@@ -45,3 +45,12 @@ The covolume identity gives n=|det A| m. A change of variables therefore yields
       = integral_[0,1)^3 f.
 
 Thus the same energy-contraction contradiction holds for every nonsingular rational A=cR^{-1}, not merely integer A. The integer case is the special case Lambda=Z^3. This extension still requires rational entries; no conclusion is asserted for an incommensurable/irrational lattice pair.
+
+
+## 7. Dense-period obstruction for selected irrational maps
+
+There is also a useful noncommensurable special case. The recurrence and periodicity imply that q(s,.) is invariant under the additive subgroup G=Z^3+A Z^3. If G is dense in R^3, continuity forces q(s,.) to be spatially constant. The fixed-cell energy identity then gives exponential decay of that constant mode; the DSS recurrence has equal vector magnitude across a period because R is orthogonal, so the constant must be zero.
+
+A concrete example is A=sqrt(2) I (R=I and S=log 2). In each coordinate, the period group contains Z+sqrt(2)Z, which is dense in R: Pell solutions p_n^2-2q_n^2= +/-1 give nonzero periods |p_n-sqrt(2)q_n|=1/(p_n+sqrt(2)q_n) tending to zero, and an additive subgroup of R with arbitrarily small positive elements is dense. Hence a continuous q with both period families must be spatially constant, and the energy/DSS contradiction forces q=0.
+
+More generally, a sufficient criterion for G to be dense is that there is no nonzero k in Z^3 with A^T k in Z^3. This follows from the character criterion for closed subgroups of R^3: any proper closed subgroup containing G has a nontrivial character x -> exp(2 pi i k dot x) that is one on both Z^3 and A Z^3, which would give such a k. This criterion is only sufficient for the present argument; when such a k exists, no nonzero profile is thereby established.
