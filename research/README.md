@@ -134,3 +134,8 @@
 
 
 - [D19 divergence-free angular-band sharpness](DSS_D19_DIVERGENCE_FREE_ANGULAR_BAND_SHARPNESS_20261206.md) — exact D19/Floquet-compatible divergence-free poloidal witness showing the degree-37 partner shift cannot be uniformly narrowed to 36; includes all four component-pair contractions and the complete nonzero high-tail contribution. Model sharpness only, not an actual-profile coefficient.
+
+### 2026-12-06 NS-07-S15 finite-q compressive-strain shadowing
+
+- NS07_ONE_SIDED_COMPRESSIVE_STRAIN_SHADOWING_20261206_GPT62.md replaces the full-gradient perturbation-growth coefficient by the one-sided compressive strain, proves the sharp trace-free factor, and derives a finite-q receiver for q>3/2. The q=2 specialization uses finite enstrophy; the critical q=3/2 endpoint requires smallness. The physical-energy identities include the exact T^(1/2) factor. This remains conditional and does not establish a profile-specific compression budget or blow-up.
+- Regression: check_ns07_one_sided_strain_shadowing_20261206.py; 5,000 rational matrix/vector samples, 40,401 trace-free eigenvalue triples, finite-q interpolation/Young exponents, and the q=2 equality witness pass in normal, -O, and -OO modes.

@@ -669,7 +669,7 @@
         },
         {
           "id": "one_sided_compressive_strain_relative_energy_estimate",
-          "status": "open_PR1004"
+          "status": "conditional_R1_NS-07-S15"
         },
         {
           "id": "S13_to_S15_squared_source_budget_transfer",
@@ -706,6 +706,10 @@
         {
           "id": "forced_energy_coercivity_for_S13_Hminus1_residual",
           "status": "unproved"
+        },
+        {
+          "id": "finite_q_compressive_strain_receiver",
+          "status": "derived_conditional_R1_NS-07-S15"
         }
       ],
       "edges": [
@@ -760,6 +764,14 @@
         [
           "forced_energy_coercivity_for_S13_Hminus1_residual",
           "infinite_similarity_time_stability_or_stable_manifold"
+        ],
+        [
+          "one_sided_compressive_strain_relative_energy_estimate",
+          "finite_q_compressive_strain_receiver"
+        ],
+        [
+          "finite_q_compressive_strain_receiver",
+          "logarithmic_window_shadowing_under_compression_budget"
         ]
       ]
     }
