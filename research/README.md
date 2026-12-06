@@ -94,3 +94,9 @@
 
 - `VARIABLE_SHELL_LORENTZ_OBSTRUCTION_VANISHING_GAPS_20261206.md` removes even the uniform multiplicative shell-gap assumption: if disjoint shell volumes V_k increase without bound and the scale-invariant amplitude-volume lower bound holds on every whole shell, then the Lorentz integral diverges for every finite real q>0. The key fact is that V_k→∞ forces sum(1−V_(k−1)/V_k)=∞. This remains a conditional function-space obstruction, not a profile or blow-up theorem.
 - Regression: `check_variable_shell_lorentz_vanishing_gaps_20261206.py`; 960 exact-rational shell/q cases passed, including a vanishing-relative-gap sequence whose volume ratios telescope to 1/33 over the finite witness.
+
+
+### 2026-12-06 mean-free DSS spectral-gap recurrence defect
+
+- `DSS_MEAN_FREE_SPECTRAL_GAP_RECURRENCE_20261206.md` sharpens the fixed-cell approximate-recurrence lower bound using the mean-free torus spectral gap and the exact mean/fluctuation decomposition. The extra gain decays in late similarity time; this is conditional and does not bridge to an R³ DSS profile or prove blow-up.
+- Regression: `check_dss_mean_free_spectral_gap.py` uses exact rational arithmetic for strict gain, the zero-gap limit, and monotonicity.
