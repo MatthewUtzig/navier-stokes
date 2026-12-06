@@ -357,6 +357,17 @@
       "notes": "R1 conditional estimate: if a divergence-free profile has uniform |W|<=A0/r and |grad W|<=A1/r^2 tails, a fixed Bogovskii correction on the unit annulus produces a solenoidal cutoff V_R with ||V_R tensor V_R-W tensor W||_2 and ||nu Delta(V_R-W)||_Hminus1 both O(R^-1/2). The projected nonlinear stress residual is therefore O(R^-1/2) in homogeneous H^-1. Exact-rational checker verifies scaling exponents only. Actual profile tails, C1 corrector time dependence, and nonlinear stability remain unproved.",
       "pr": 823,
       "submitted_head_sha": "5f62c6cddd8b02e4312e0fbec1e52fc43cf7566a"
+    },
+    {
+      "id": "NS-07-S16",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Correct the full weighted DSS energy pairing and sharpen its exact spectral gap",
+      "status": "in_review",
+      "branch": "research/NS-07-S16-weighted-energy-pairing-20261206",
+      "base_sha": "7ae7da645631ff9a86cde653dc61474c9a94863c",
+      "evidence_level": "R1",
+      "notes": "The PDE pairing of -Delta W with rho W contains -1/2 int Delta(rho)|W|^2. This correction supersedes the use of the drift-only 11/144 form in NS-07-S8/NS-07-S9. The complete form has the exact rational gap 6479/57600 via phi0=(1+r^2)^(-7/16). Exact-rational algebra checker included. This is a conditional necessary identity, not profile existence or blow-up."
     }
   ],
   "evidence_levels": [
