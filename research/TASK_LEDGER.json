@@ -40,9 +40,11 @@
       "related_prs": [
         774,
         783,
-        785
+        785,
+        788,
+        791
       ],
-      "notes": "The parent nonzero exact DSS profile-existence obligation remains unproved. Supporting subtask NS-04-S1 merged as PR 774 (common-phase heat closure). NS-04-S2 is active: it sharpens the conditional vorticity-enstrophy gap using solenoidal Hardy-Leray plus a weighted-tail bathtub estimate; this does not construct or certify an exact profile."
+      "notes": "The parent nonzero exact DSS profile-existence obligation remains unproved. NS-04-S1 merged PR 774; NS-04-S2 merged PR 788 (solenoidal Hardy-Leray plus weighted-tail bathtub enstrophy gap); NS-04-S3 is active and bridges PR 786's conditional no-zero-phase lemma to a uniform vorticity-enstrophy floor. PR 791 adds an important limitation: with positive averaged 1/R-energy trace, a positive-measure set of DSS phases has infinite L2 energy, so such a global exact profile cannot itself be the finite-energy physical solution. Localized-core/outer-tail gluing remains necessary."
     },
     {
       "id": "NS-05",
@@ -70,7 +72,11 @@
       "id": "NS-07",
       "priority": "P0",
       "title": "Complete smooth finite-energy initial-data reconstruction",
-      "status": "unclaimed"
+      "status": "unclaimed",
+      "related_prs": [
+        791
+      ],
+      "notes": "PR #791 shows that a global exact DSS profile with positive averaged 1/R-energy trace has a positive-measure set of infinite-L2 phases and cannot directly generate a finite-energy physical solution. The next constructive route is a localized DSS core with a non-DSS finite-energy outer tail, with uniform-in-time control of cutoff commutator, pressure, and nonlinear flux."
     },
     {
       "id": "NS-08",
@@ -247,14 +253,44 @@
       "parent": "NS-04",
       "priority": "P0",
       "title": "Sharpen DSS enstrophy coercivity using solenoidal Hardy-Leray and weighted-tail bathtub",
-      "status": "in_progress",
+      "status": "merged",
       "branch": "research/NS-04-S2-solenoidal-hardy-bathtub-20261206",
       "base_sha": "1fb439f22aa50d18ee31c7a81c60fc42797902ef",
       "related_prs": [
         783,
         785
       ],
-      "notes": "Derives the conditional phasewise bound A >= 25 B^3/(3264 pi^2 C_Omega^4), with rational coefficient 1225/1579776, and a stronger necessary DSS decay-constant compatibility test. Profile hypotheses and the period-averaged enstrophy identity remain to be established for an actual nonzero profile."
+      "notes": "Derives the conditional phasewise bound A >= 25 B^3/(3264 pi^2 C_Omega^4), with rational coefficient 1225/1579776, and a stronger necessary DSS decay-constant compatibility test. Profile hypotheses and the period-averaged enstrophy identity remain to be established for an actual nonzero profile. Merged in PR #788 at main commit 8500fd5.",
+      "pr": 788,
+      "merge_sha": "8500fd50849acb5b1718e4b30ac8caf286730ad1",
+      "evidence_level": "R1"
+    },
+    {
+      "id": "NS-04-S3",
+      "parent": "NS-04",
+      "priority": "P0",
+      "title": "Bridge the DSS no-zero-phase lemma to a uniform vorticity-enstrophy floor",
+      "status": "in_progress",
+      "branch": "research/NS-04-S3-no-zero-phase-enstrophy-bridge-20261206",
+      "base_sha": "8500fd50849acb5b1718e4b30ac8caf286730ad1",
+      "related_prs": [
+        786,
+        788,
+        791
+      ],
+      "notes": "Conditionally use PR #786's weighted-L2 no-zero-phase lemma to obtain m_* = min_s ||grad W(s)||_2 > 0. Prove the homogeneous div-curl identity ||grad W||_2^2 = ||curl W||_2^2 under the stated W=O(r^-1), grad W=O(r^-2) decay, so b_*=m_*^2 in the NS-04-S2 enstrophy gap. This does not independently close PR #786's pressure normalization/cutoff hypotheses. PR #791 also shows why this is only a profile/core constraint under positive averaged energy trace: a finite-energy physical construction needs a separate localized-core/outer-tail gluing argument."
+    },
+    {
+      "id": "NS-07-S1",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Construct a finite-energy localized-DSS-core to non-DSS-tail gluing theorem",
+      "status": "unclaimed",
+      "base_sha": "e316c0e91f3cface593fd7f561feec22e060900f",
+      "related_prs": [
+        791
+      ],
+      "notes": "PR #791 excludes the direct finite-energy use of a global exact DSS profile when its averaged 1/R-energy trace is positive. Build a uniform-in-time localized-core/outer-tail construction controlling the cutoff commutator, pressure, and nonlinear flux up to T. No worker task has been claimed yet."
     }
   ],
   "evidence_levels": [
