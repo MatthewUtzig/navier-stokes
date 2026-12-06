@@ -433,7 +433,7 @@
       "evidence_level": "R1",
       "notes": "Derive A(y)=integral_0^1 t W(ty) cross y dt, prove curl A=W, explicit bounds |A|<=C0 and |grad A|<=(C0+C1)/(1+|y|), and construct W_R=curl(chi_R A). Obtain exact inner agreement, O(R^-1/2) homogeneous-H1 error, O(R) kinetic energy, O(R^-2)/O(R^-3) local pressure/gradient-pressure tails, and a Gaussian heat-tail estimate under the stated pointwise profile hypotheses. Four regression tests pass, including closed forms vs quadrature and a polynomial curl check. This is an alternative cutoff lemma only; profile tails, A_s/moving-cutoff residual, nonlinear stability and blow-up remain open. Published as PR #901; PR head d436d63203980e77d0de1844d186e8b7292d72fe. Four local regression tests passed. GitHub reports mergeable_state=clean and no checks are configured/reported; do not merge until independent review of the exact head.",
       "pr": 901,
-      "submitted_head_sha": "d436d63203980e77d0de1844d186e8b7292d72fe"
+      "submitted_head_sha": "fc712b19705a10b51ac150168821d8116d03aa6b"
     }
   ],
   "evidence_levels": [
