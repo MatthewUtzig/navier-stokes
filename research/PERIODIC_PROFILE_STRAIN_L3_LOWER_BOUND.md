@@ -1,6 +1,6 @@
 # L3 strain lower bound for periodic unforced similarity profiles
 
-**Date:** 2026-12-06  
+**Date:** 2026-12-06
 **Status:** conditional necessary estimate; not a profile-existence or blow-up theorem.
 
 Let W be a smooth, spatially decaying, nontrivial, similarity-time-periodic profile for unforced 3D incompressible Navier–Stokes on R^3, viscosity nu>0. Assume the integrations by parts justify the period-averaged vorticity/enstrophy identity
