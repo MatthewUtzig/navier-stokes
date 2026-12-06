@@ -34,3 +34,10 @@ Companion files: \`DSS_D19_STRESS_MULTIPOLE_SPECTRAL_TAIL_BOUND_20261205.md\` an
 **Established conditional estimate:** because each stress-kernel component is a degree-37 spherical harmonic, the Gaunt triangle rule forces the two angular factors to lie within 37 degrees. The angular truncation error therefore has a two-sided tail with decay \(O(N^{-2\alpha})\) when both coefficient factors have \(H^\alpha_\omega\) regularity. The stationary stress coefficient pairs opposite Fourier frequencies, so its omitted Fourier tail has decay \(O(M^{-2\alpha})\) when both paired factors have \(H^\alpha_s\) regularity. The exact sharp Hessian constant \(C_H^\sharp=76\sqrt{37}(37/38)^{18}<287\) is retained.
 
 **Classification:** rigorous conditional truncation refinement. It improves the certificate error budget but does not determine the actual order-19 coefficient because the exact profile norms and finite interval sum remain unavailable. No blow-up conclusion follows.
+
+
+## 2026-12-06 — D19 radial-pair symmetry reduction
+
+**Established exact algebra:** symmetry of the Hessian kernel gives \(B_{b,a,-n}=B_{a,b,n}\). The complete order-19 stress coefficient therefore equals twice the sum over the ten unordered radial pairs \((a,19-a)\), \(a=0,\ldots,9\). For even total order, the central diagonal pair is retained once. For the real mean source, the \(M=-38\) target coefficient is the conjugate of \(M=38\).
+
+**Classification:** exact reduction of certificate bookkeeping, checked with Gaussian-rational synthetic coefficients and a nonsymmetric-kernel counterexample. No actual profile coefficients were evaluated; no nonvanishing, profile existence, or blow-up conclusion follows.

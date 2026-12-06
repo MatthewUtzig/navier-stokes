@@ -45,3 +45,14 @@ Until these coefficient norms and the finite sum are certified, the D19 stress r
 
 
 The truncation estimate is component-agnostic and must be applied to the complete poloidal/toroidal coefficient fields. In particular, retain the P-P, T-T, and mixed P-T/T-P sectors identified in \`DSS_D19_VECTOR_TYPE_PRESSURE_COUPLINGS_20261205.md\`; no sector may be discarded on a parity assumption alone. The required Sobolev norms must bound their combined full-vector coefficients (or provide separate certified norms for each sector and sum the resulting errors).
+
+
+## Exact radial-pair symmetry reduction for the D19 stress coefficient (2026-12-06)
+
+The Hessian kernel in the order-19 stress-multipole formula is symmetric. Therefore the ordered terms \((a,19-a,n)\) and \((19-a,a,-n)\) are identical. For odd total order 19,
+\[
+\mathcal R_{19}=2\sum_{a=0}^{9}\sum_n B_{a,19-a,n}.
+\]
+The twenty ordered radial splits reduce to ten independent unordered contractions. This does not remove any of the twenty coefficient fields, angular/time modes, or P-P/T-T/P-T/T-P sectors. Use symmetric Fourier cutoffs. The real-source spherical-harmonic conjugacy also makes the \(M=-38\) target the conjugate of \(M=38\), so only one target sign needs an independent nonvanishing certificate.
+
+Remaining obligations are unchanged: recover all actual profile coefficient fields, evaluate the complete ten-pair sum with all allowed modes and pressure/constraint corrections, certify the spectral tails, and determine whether the exact coefficient is nonzero. See DSS_D19_RADIAL_SPLIT_SYMMETRY_REDUCTION_20261206.md and check_dss_d19_radial_split_symmetry.py.

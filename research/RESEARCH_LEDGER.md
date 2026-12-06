@@ -39,3 +39,13 @@
 **Classification:** exact conditional refinement of the infinite-tail error budget. It does not supply the missing profile norms, finite interval sum, complete resonance sign, or any blow-up conclusion.
 
 Companion files: \`DSS_D19_BILINEAR_HIGH_HIGH_SPECTRAL_TAIL_20261206.md\`, \`check_dss_d19_bilinear_high_high_tail.py\`, and \`test_dss_d19_bilinear_high_high_tail.py\`.
+
+
+## 2026-12-06 — D19 radial-pair symmetry reduction
+
+- Used symmetry of the Hessian kernel and the full symmetric Fourier sum to prove \(B_{b,a,-n}=B_{a,b,n}\).
+- Reduced the order-19 resonant stress coefficient from twenty ordered radial-split contractions to ten unordered pairs with an exact factor of two.
+- Recorded the even-order diagonal rule so that a central pair is never doubled.
+- Recorded real-source conjugacy of target harmonics \(M=\pm38\); only one target sign needs an independent nonvanishing certificate.
+- Added a Gaussian-rational checker for \(1\le k\le19\), three symmetric Fourier bands, and a nonsymmetric-kernel counterexample.
+- This is a bookkeeping reduction only. All profile coefficient fields, angular/time modes, vector sectors, spectral tails, and the actual resonance sign remain to be certified.
