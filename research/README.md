@@ -88,3 +88,9 @@
 
 - `VARIABLE_SHELL_LORENTZ_OBSTRUCTION_ALL_REAL_Q_20261206.md` extends the variable-volume shell argument from integer q to every finite real q>0, including 0<q<1. The explicit lower bound is N c^q (1-rho) min(1,3/q). It requires only a uniform multiplicative volume gap and a scale-invariant amplitude-volume lower bound; exact geometric self-similarity is unnecessary. The result remains conditional on verifying the whole-shell pointwise lower bound for an actual candidate profile or solution, and is not a blow-up theorem.
 - Regression: `check_variable_shell_lorentz_all_real_q_20261206.py` checks the Bernoulli-power bound and finite-shell coefficient using exact rational arithmetic for rational q>0 and rational 0<rho<1.
+
+
+### 2026-12-06 variable-shell Lorentz obstruction without a uniform gap
+
+- `VARIABLE_SHELL_LORENTZ_OBSTRUCTION_VANISHING_GAPS_20261206.md` removes even the uniform multiplicative shell-gap assumption: if disjoint shell volumes V_k increase without bound and the scale-invariant amplitude-volume lower bound holds on every whole shell, then the Lorentz integral diverges for every finite real q>0. The key fact is that V_k→∞ forces sum(1−V_(k−1)/V_k)=∞. This remains a conditional function-space obstruction, not a profile or blow-up theorem.
+- Regression: `check_variable_shell_lorentz_vanishing_gaps_20261206.py`; 960 exact-rational shell/q cases passed, including a vanishing-relative-gap sequence whose volume ratios telescope to 1/33 over the finite witness.
