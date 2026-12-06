@@ -135,6 +135,11 @@ E_R^\omega\ge A_R^\omega
 }
 \tag{9}
 \]
+On the small branch \(A_R^\omega\le4M_\omega L_\omega\sqrt{P/2}\),
+\[
+A_R^\omega\le(16M_\omega^2L_\omega^2E_R^\omega)^{1/3};
+\]
+on the saturated branch, \(A_R^\omega\le2E_R^\omega/P\).
 Since \(M_\omega<\infty\), \(E_R^\omega\to0\) by dominated convergence. Therefore
 \[
 \sup_{s\in[0,P]}\int_{|y|>R}|\omega(s,y)|^2\,dy\longrightarrow0.
