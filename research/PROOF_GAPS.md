@@ -63,3 +63,10 @@ Remaining obligations are unchanged: recover all actual profile coefficient fiel
 The uniform degree-37 partner shift cannot be reduced to 36 using only the Hessian selection rule, D19/Floquet symmetry, and divergence-free constraints. An exact poloidal witness at radial orders 9 and 10 has a nonzero high-tail degree-40-by-degree-3 interaction at cutoff \(N=39\); the degree-40-by-degree-1 term vanishes. The complete four-term vector contraction is also nonzero, and the entire high tail paired with the second full field equals the nonzero degree-40-by-degree-3 term.
 
 This is a model sharpness result, not an actual-profile coefficient. The actual coefficient, profile enclosures, complete finite sum, and released/reproducible certificate remain outstanding. See DSS_D19_DIVERGENCE_FREE_ANGULAR_BAND_SHARPNESS_20261206.md and its exact-rational checker.
+
+
+## 2026-12-06 — one-sided compressive-strain DSS shadowing
+
+A conditional relative-energy refinement now controls perturbations by the most compressive eigenvalue of the comparison strain, \(\Lambda_-=\|(-\lambda_{\min}S_p)_+\|_\infty\), rather than a two-sided gradient norm. For trace-free strain, \(\Lambda_-\le\sqrt{2/3}\|S_p\|_F\), with a sharp constant. A finite-q interpolation/Young estimate is also available for \(\sigma_-\in L^q\), \(q>3/2\), with the \(q=3/2\) smallness endpoint and \(q=\infty\) direct endpoint.
+
+Under a weak-strong relative-energy inequality and an \(L^2+H^{-1}\) residual split, this yields a finite-window energy/dissipation estimate. Physical-energy reweighting removes the universal similarity-drift exponent. The actual candidate profile's compressive-strain budget and residual decay remain unverified; this is not yet a profile-stability theorem. See NS07_S15_DSS_ENERGY_SHADOWING_20261206.md.
