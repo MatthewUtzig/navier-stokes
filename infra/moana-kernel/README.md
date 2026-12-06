@@ -22,9 +22,10 @@ The initial policy mirrors the observed four-host candidate policy:
 - Keep x48 coordinator work to one job and one CPU slot; use it for scheduling, provenance, tests, and Git integration rather than heavy numerical work.
 - Refuse public-network egress. Accept either same-VPC private addressing or an explicitly verified private VPC-peering / transit-gateway route.
 - Require unique worker IDs, private IPs, fresh heartbeats, and secret references. Never put tokens or private keys in the manifest or repository.
-- Gate dispatch on CPU and I/O PSI plus available memory on both coordinator and workers.
+- Gate dispatch on CPU and I/O PSI, normalized 1-minute load, available memory, and root-filesystem free space on both coordinator and workers.
+- Require at least 10 GiB free on each root filesystem and normalized load1 no greater than 0.75 per logical CPU; these are conservative starting thresholds and must be reconciled with installed Moana policy.
 
-The PSI thresholds in workers.template.json are conservative starting values and must be reconciled with the installed Moana policy before live dispatch. The preflight is an additional guard, not a replacement for the fleet scheduler.
+The PSI, normalized-load, and root-headroom thresholds in workers.template.json are conservative starting values and must be reconciled with the installed Moana policy before live dispatch. The preflight is an additional guard, not a replacement for the fleet scheduler.
 
 ## Proposed role split
 

@@ -9,7 +9,10 @@ from __future__ import annotations
 import argparse
 import ipaddress
 import json
+import math
+import os
 import re
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -20,7 +23,7 @@ def _nonempty(value: Any) -> bool:
 
 
 def _number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
 def _private_ip(value: Any) -> bool:
@@ -93,11 +96,15 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
     io_limit = policy.get("io_psi_avg10_max")
     io_full_limit = policy.get("io_full_psi_avg10_max")
     reserve = policy.get("coordinator_memory_reserve_gib", 16)
+    load_limit = policy.get("load1_per_cpu_max", 0.75)
+    root_free_min = policy.get("root_free_gib_min", 10)
     for key, value in (
         ("cpu_psi_avg10_max", cpu_limit),
         ("io_psi_avg10_max", io_limit),
         ("io_full_psi_avg10_max", io_full_limit),
         ("coordinator_memory_reserve_gib", reserve),
+        ("load1_per_cpu_max", load_limit),
+        ("root_free_gib_min", root_free_min),
     ):
         if not _number(value) or value < 0:
             errors.append(f"resource_policy.{key} must be a nonnegative number")
@@ -123,6 +130,16 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
     )
     if _number(metrics.get("memory_available_gib")) and metrics["memory_available_gib"] < required_memory:
         errors.append("coordinator available memory is below reserve plus active-job budget")
+    coordinator_load = metrics.get("load1")
+    coordinator_cores = metrics.get("cpu_cores")
+    if not _number(coordinator_load) or coordinator_load < 0 or not _number(coordinator_cores) or coordinator_cores < 1:
+        errors.append("coordinator load1 or cpu_cores is missing or invalid")
+    elif _number(load_limit) and coordinator_load / coordinator_cores > load_limit:
+        errors.append("coordinator normalized load exceeds admission threshold")
+    if not _number(metrics.get("root_free_gib")):
+        errors.append("coordinator root_free_gib is missing or invalid")
+    elif _number(root_free_min) and metrics["root_free_gib"] < root_free_min:
+        errors.append("coordinator root filesystem free space is below admission reserve")
 
     if not isinstance(workers, list) or len(workers) != 4:
         errors.append("workers must contain exactly four x24 entries")
@@ -204,6 +221,16 @@ def validate_manifest(manifest: dict[str, Any], metrics: dict[str, float]) -> li
             per_job_memory = 8
         if not _number(worker.get("free_memory_gib")) or worker["free_memory_gib"] < per_job_memory:
             errors.append(f"{label}: free memory is below the per-job memory budget")
+        worker_load = worker.get("load1")
+        worker_cores = worker.get("cpu_cores")
+        if not _number(worker_load) or worker_load < 0 or not _number(worker_cores) or worker_cores < 1:
+            errors.append(f"{label}: load1 or cpu_cores is missing or invalid")
+        elif _number(load_limit) and worker_load / worker_cores > load_limit:
+            errors.append(f"{label}: normalized load exceeds admission threshold")
+        if not _number(worker.get("root_free_gib")):
+            errors.append(f"{label}: root_free_gib is missing or invalid")
+        elif _number(root_free_min) and worker["root_free_gib"] < root_free_min:
+            errors.append(f"{label}: root filesystem free space is below admission reserve")
         if not _number(cpu_limit) or not _number(worker.get("cpu_psi_avg10")) or worker["cpu_psi_avg10"] > cpu_limit:
             errors.append(f"{label}: CPU PSI is missing or exceeds admission threshold")
         if not _number(io_limit) or not _number(worker.get("io_psi_avg10")) or worker["io_psi_avg10"] > io_limit:
@@ -242,7 +269,13 @@ def load_local_metrics() -> dict[str, float]:
             break
     if mem_available_kib is None:
         raise ValueError("MemAvailable missing from /proc/meminfo")
+    load1 = os.getloadavg()[0]
+    cpu_cores = os.cpu_count() or 0
+    root_free_gib = shutil.disk_usage("/").free / (1024.0 ** 3)
     return {
+        "load1": load1,
+        "cpu_cores": cpu_cores,
+        "root_free_gib": root_free_gib,
         "cpu_psi_avg10": cpu,
         "io_psi_avg10": io_some,
         "io_full_psi_avg10": io_full,

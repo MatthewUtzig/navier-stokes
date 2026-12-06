@@ -13,6 +13,9 @@ GOOD_METRICS = {
     "io_psi_avg10": 1.0,
     "io_full_psi_avg10": 0.1,
     "memory_available_gib": 64.0,
+    "load1": 2.0,
+    "cpu_cores": 96,
+    "root_free_gib": 100.0,
 }
 
 
@@ -28,6 +31,8 @@ def ready_manifest():
             "auth_ref": f"secrets://moana/test-worker-{i}",
             "heartbeat_age_seconds": 5,
             "free_memory_gib": 32,
+            "load1": 2.0,
+            "root_free_gib": 100.0,
             "cpu_psi_avg10": 1.0,
             "io_psi_avg10": 1.0,
         })
@@ -90,6 +95,28 @@ class MoanaPreflightTests(unittest.TestCase):
         manifest["resource_policy"]["max_parallel_workers"] = 4
         errors = validate_manifest(manifest, GOOD_METRICS)
         self.assertTrue(any("max_parallel_workers must equal 2" in error for error in errors))
+
+
+    def test_high_normalized_load_is_rejected(self):
+        metrics = dict(GOOD_METRICS, load1=80.0, cpu_cores=96)
+        errors = validate_manifest(ready_manifest(), metrics)
+        self.assertTrue(any("coordinator normalized load" in error for error in errors))
+
+    def test_low_coordinator_root_headroom_is_rejected(self):
+        metrics = dict(GOOD_METRICS, root_free_gib=2.0)
+        errors = validate_manifest(ready_manifest(), metrics)
+        self.assertTrue(any("coordinator root filesystem" in error for error in errors))
+
+    def test_low_worker_root_headroom_is_rejected(self):
+        manifest = ready_manifest()
+        manifest["workers"][0]["root_free_gib"] = 1.0
+        errors = validate_manifest(manifest, GOOD_METRICS)
+        self.assertTrue(any("x24-1: root filesystem" in error for error in errors))
+
+    def test_nonfinite_load_is_rejected(self):
+        metrics = dict(GOOD_METRICS, load1=float("nan"))
+        errors = validate_manifest(ready_manifest(), metrics)
+        self.assertTrue(any("coordinator load1 or cpu_cores" in error for error in errors))
 
     def test_non_private_worker_ip_is_rejected(self):
         manifest = ready_manifest()
