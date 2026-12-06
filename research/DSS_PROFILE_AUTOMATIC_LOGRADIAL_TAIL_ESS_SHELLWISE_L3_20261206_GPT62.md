@@ -89,16 +89,26 @@ Thus \(A\) is periodic in log-radius up to the orthogonal cocycle \(Q=R^{-1}\). 
 
 ## Step 4: the leading coefficient cannot vanish
 
-If \(A\equiv0\), the expansion gives \(|W(s,y)|\le C|y|^{-3}\) uniformly for large \(|y|\). Smoothness on the core then gives
+If \(A\equiv0\), the expansion gives \(|W(s,y)|\le C|y|^{-3}\) uniformly for large \(|y|\). Smoothness on the core then gives uniform \(L^2\) and \(L^3\) bounds for \(W(s)\). The physical DSS solution has
 \[
-\sup_s\|W(s)\|_{L^3(\mathbb R^3)}<\infty.
+\|u_T^*(t)\|_2^2=(T-t)^{1/2}\|W(s)\|_2^2,
+\qquad
+\|u_T^*(t)\|_3=\|W(s)\|_3.
 \]
-The associated physical DSS solution
+Its dissipation is locally integrable up to \(T\), since
 \[
-u_T^*(t,x)=(T-t)^{-1/2}
-W\!\left(\log\frac{T}{T-t},\frac{x}{\sqrt{T-t}}\right)
+\int_{t_0}^T\|\nabla u_T^*(t)\|_2^2\,dt
+=\int_{t_0}^T(T-t)^{-1/2}\|\nabla W(s)\|_2^2\,dt<\infty
 \]
-has the same scale-invariant \(L^3\) bound. The Escauriaza–Seregin–Šverák endpoint criterion excludes a singularity for such a suitable/mild solution. But a nonzero DSS profile gives the singular backward solution in Theorem 1.1 (in particular its nonzero recurrent profile norm prevents smooth continuation at \((T,0)\)). This is a contradiction.
+by the uniform profile gradient bound. Thus the smooth pre-\(T\) solution has the finite-energy/suitable weak extension needed for the Escauriaza–Seregin–Šverák endpoint criterion. The scale-invariant \(L^3\) bound would make it regular at \((T,0)\).
+
+This contradicts the nonzero DSS profile: Lemma 4.2 of the paper gives \(\|\nabla W(s)\|_2\ge c_0>0\) uniformly in \(s\), while \(|\nabla W|\le Cr^{-2}\) makes the gradient tail outside \(B_R\) at most \(C/R\) in squared \(L^2\). Choosing a fixed large \(R\), we obtain \(\|\nabla W(s)\|_{L^2(B_R)}\ge c_1>0\). Consequently
+\[
+\|\nabla u_T^*(t)\|_{L^2(B_{R\sqrt{T-t}})}
+=(T-t)^{-1/4}\|\nabla W(s)\|_{L^2(B_R)}
+\ge c_1(T-t)^{-1/4},
+\]
+which diverges inside every fixed neighborhood of the origin, contradicting regularity at \((T,0)\).
 
 Hence \(A\not\equiv0\). Since \(A\) is continuous and bounded, its mass over one log-period is finite and strictly positive:
 \[
