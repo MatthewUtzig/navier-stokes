@@ -60,16 +60,16 @@ This is a limitation of estimate (2), not a theorem that the true Navier–Stoke
 
 ## 4. Sharpness: scalar equality model
 
-For (K>0), (\epsilon>0), consider
+For (K>0), (\epsilon>0), consider the scalar equality model with the same coefficient as the energy inequality:
 [
-y'(t)=\frac{K}{T-t}y(t)+\epsilon,\qquad y(0)=0.
+y'(t)=\frac{2K}{T-t}y(t)+\epsilon,\qquad y(0)=0.
 ]
 Direct integration gives
 [
-y(t)=\frac{\epsilon}{(T-t)^K}
-\frac{T^{K+1}-(T-t)^{K+1}}{K+1}.
+y(t)=\frac{\epsilon}{(T-t)^{2K}}
+\frac{T^{2K+1}-(T-t)^{2K+1}}{2K+1}.
 ]
-Thus (y(t)\sim \epsilon T^{K+1}[(K+1)(T-t)^K]^{-1}), which diverges. The forcing has arbitrarily small (L^2(0,T)) norm (\epsilon\sqrt T). The scalar model realizes the same Gronwall amplification and shows why an unweighted smallness claim cannot be substituted for terminal stability.
+Thus (y(t)\sim \epsilon T^{2K+1}[(2K+1)(T-t)^{2K}]^{-1}), which diverges at the same terminal power as the Gronwall multiplier in (2). The forcing has arbitrarily small (L^2(0,T)) norm (\epsilon\sqrt T). The scalar model realizes the same Gronwall amplification and shows why an unweighted smallness claim cannot be substituted for terminal stability.
 
 ## 5. What can close the gap
 
