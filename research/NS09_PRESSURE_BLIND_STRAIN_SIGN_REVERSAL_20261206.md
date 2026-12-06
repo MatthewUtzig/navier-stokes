@@ -264,7 +264,29 @@ Indeed, integrate \(\nabla_5p\) against \(e_rq^2/r\) and use
 =2\left(\frac{q\,\partial_rq}{r}+\frac{q^2}{r^2}\right).
 \]
 The boundary flux vanishes at the axis and at infinity for the smooth
-decaying class considered here.
+decaying class considered here. In three-dimensional measure the same
+pairing is
+\[
+\int_{\mathbb R^5}\frac{\partial_rp}{r}q^2\,dY
+=\pi\int_{\mathbb R^3}r\,\partial_rp\,q^2\,dx
+=-2\pi\int_{\mathbb R^3}p\,q\,\partial_ru_\theta\,dx.
+\tag{7}
+\]
+Here \(\partial_ru_\theta=q+r\partial_rq\). The Riesz-transform
+\(L^2\) bound for pressure and the \(L^2\)-\(L^6\) interpolation/Sobolev
+inequality give the valid but non-closing estimate
+\[
+\left|\int_{\mathbb R^5}\frac{\partial_rp}{r}q^2\,dY\right|
+\le C\|u\|_2^{1/2}\|\nabla u\|_2^{3/2}
+\|q\,\partial_ru_\theta\|_{L^2(\mathbb R^3)}.
+\tag{8}
+\]
+All norms in (8) are three-dimensional norms. Since
+\(\partial_ru_\theta=\omega_z-q\), the remaining factor is
+\(\|q(\omega_z-q)\|_{L^2(\mathbb R^3)}\). It is not controlled by
+kinetic energy and enstrophy alone; an additional swirl--vorticity
+product estimate is required. Thus (8) bounds the pressure term without
+supplying its sign or closing the Q2 feedback.
 
 For the sign-reversal pair above, \(I_\varepsilon=D_\varepsilon/2
 =\varepsilon\nu\pi^{5/2}\), while \(p\) and \(q\) are identical.
