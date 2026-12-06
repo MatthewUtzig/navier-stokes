@@ -198,12 +198,17 @@ such a dynamical estimate.
 
 ## 7. Limitations and next obligation
 
-- The pair consists of admissible initial data, not two constructed
-  finite-time singular solutions.
-- The result is instantaneous; it does not assert that either sign
-  persists under Navier–Stokes evolution.
-- It does not invalidate pressure estimates that explicitly retain
-  meridional velocity/strain information.
+- Each datum is smooth and belongs to every Sobolev space, so it has a
+  local classical Navier–Stokes solution. By continuity of the right-hand
+  side of (1), the strict sign of \(M_2'(0)\) persists on a
+  data-dependent, nonzero short-time interval. This upgrades the
+  construction to a local trajectory statement.
+- The two trajectories need not retain equal pressure after \(t=0\);
+  no uniform lower bound on the persistence interval or long-time sign
+  persistence is proved.
+- The pair is not a pair of finite-time singular solutions, and the
+  construction does not invalidate pressure estimates that explicitly
+  retain meridional velocity/strain information.
 - It does not prove blow-up or regularity.
 
 **Next missing implication:** derive a trajectory-level estimate that
