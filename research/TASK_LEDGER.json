@@ -76,9 +76,10 @@
       "title": "Complete smooth finite-energy initial-data reconstruction",
       "status": "in_progress",
       "related_prs": [
-        791
+        791,
+        812
       ],
-      "notes": "Parent task active. NS-07-S1 has an R1 finite-energy exterior-pressure/pressure-flux sublemma on branch research/NS-07-S1-outer-pressure-tail-20261206. Remaining core-to-tail obligations include moving-cutoff derivative, convective/viscous commutators, transition-annulus nonlinear flux, inner pressure, stable-manifold persistence and smooth finite-energy reconstruction."
+      "notes": "Parent task active. NS-07-S1 pressure sublemma merged in PR #812 (main merge b1e82b5a0e68fa358d7c80f1b9201e5fe37b6f5d). NS-07-S2 derives an R1 time-integrated fixed-physical-radius local-energy flux bound from global energy and dissipation; branch research/NS-07-S2-fixed-radius-local-energy-flux-20261206. Remaining obligations include the profile-specific Bogovskii-corrector time derivative, transition-annulus nonlinear matching, stable-manifold persistence, actual smooth finite-energy reconstruction, and finite-time breakdown."
     },
     {
       "id": "NS-08",
@@ -296,10 +297,15 @@
       "related_prs": [
         791
       ],
-      "notes": "R1 pressure sublemma now written and exact-rational checker passes: for finite-energy exterior stress, the canonical Newtonian pressure obeys ||grad p_out||_Linf(B_R/2) <= 24 E0/(pi R^4), with local pressure-flux bound 4 sqrt(6/pi) E0^(3/2) R^(-5/2), and rescaled core gradient O((T-t)^(3/2)). Moving-cutoff derivative, convective/viscous commutators, nonlinear transition flux, inner pressure, stability and complete finite-energy reconstruction remain open.",
+      "notes": "Overall localized-core to non-DSS-tail gluing task remains in progress. Its finite-energy exterior-pressure/pressure-flux sublemma was merged in PR #812 (merge b1e82b5a0e68fa358d7c80f1b9201e5fe37b6f5d). The separate fixed-physical-radius local-energy flux estimate is tracked by NS-07-S2. Moving-cutoff/Bogovskii correction, transition-annulus matching, inner/outer interaction, stable-manifold persistence, and complete reconstruction remain open.",
       "branch": "research/NS-07-S1-outer-pressure-tail-20261206",
       "branch_base_sha": "66bac4909da2d749e8bc4eb8619b9e130833b348",
-      "last_integrated_main_sha": "d7d85a5815d31b59515be115921a93eb771684d5"
+      "last_integrated_main_sha": "b1e82b5a0e68fa358d7c80f1b9201e5fe37b6f5d",
+      "pr": 812,
+      "merged_sha": "b1e82b5a0e68fa358d7c80f1b9201e5fe37b6f5d",
+      "merged_sublemma_prs": [
+        812
+      ]
     },
     {
       "id": "NS-04-S4",
@@ -314,6 +320,19 @@
         793
       ],
       "notes": "Independent cutoff audit for merged PR 786. Shows that smoothness, the uniform |W|<=C0(1+|y|)^-1 and |grad W|<=C1(1+|y|)^-2 envelopes, and canonical A2-weighted Riesz pressure suffice for the weighted velocity-energy cutoff passage, with explicit R^-1, R^-2, R^-3 boundary errors. This closes the spatial cutoff passage only; canonical pressure normalization and the existence of a nonzero profile remain open. Validation: six new exact-rational cutoff tests and five merged-PR-786 algebra tests pass; the standalone checker, JSON parse, and git diff --check pass."
+    },
+    {
+      "id": "NS-07-S2",
+      "parent": "NS-07",
+      "priority": "P0",
+      "title": "Bound fixed-physical-radius local-energy cutoff flux from global energy and dissipation",
+      "status": "in_progress",
+      "base_sha": "9c77f0a237e3d6840f0ba14d4612f80d28e3987a",
+      "related_prs": [
+        812
+      ],
+      "branch": "research/NS-07-S2-fixed-radius-local-energy-flux-20261206",
+      "notes": "R1 analytic estimate: for a fixed physical cutoff chi_R, global energy and integrated dissipation imply an L1_t convective-plus-full-pressure flux bound O(R^-1) and viscous cutoff bound O(R^-2). Uses L2-L6 interpolation, Sobolev, time Holder, and the L^(3/2) double-Riesz pressure bound. Exact-rational checker covers exponent/radius algebra only. Does not control shrinking cutoffs, the time-varying Bogovskii corrector, transition-annulus matching, stable manifold, or blow-up."
     }
   ],
   "evidence_levels": [

@@ -434,6 +434,58 @@
           "finite_time_breakdown"
         ]
       ]
+    },
+    {
+      "id": "DSS-finite-energy-gluing",
+      "priority": "P0",
+      "nodes": [
+        {
+          "id": "finite_energy_exterior_pressure_core_bound",
+          "status": "merged_R1_PR812"
+        },
+        {
+          "id": "fixed_physical_radius_local_energy_flux",
+          "status": "R1_derived_PR_pending"
+        },
+        {
+          "id": "fixed_physical_radius_similarity_dilation_cancellation",
+          "status": "conditional_existing_lemma"
+        },
+        {
+          "id": "Bogovskii_corrector_time_derivative",
+          "status": "conditional_sigma_gt_1_over_2"
+        },
+        {
+          "id": "transition_annulus_nonlinear_matching",
+          "status": "unproved"
+        },
+        {
+          "id": "smooth_finite_energy_reconstruction",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "finite_energy_exterior_pressure_core_bound",
+          "transition_annulus_nonlinear_matching"
+        ],
+        [
+          "fixed_physical_radius_local_energy_flux",
+          "transition_annulus_nonlinear_matching"
+        ],
+        [
+          "fixed_physical_radius_similarity_dilation_cancellation",
+          "Bogovskii_corrector_time_derivative"
+        ],
+        [
+          "Bogovskii_corrector_time_derivative",
+          "transition_annulus_nonlinear_matching"
+        ],
+        [
+          "transition_annulus_nonlinear_matching",
+          "smooth_finite_energy_reconstruction"
+        ]
+      ]
     }
   ],
   "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."
