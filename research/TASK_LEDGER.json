@@ -148,6 +148,17 @@
       "notes": "Merged into main on 2026-12-05. Canonical master instructions, task ledger, and proof dependency graph are published; this refresh reconciles subsequent merges."
     },
     {
+      "id": "NS-10-S5",
+      "parent": "NS-10",
+      "priority": "P1",
+      "title": "Derive energy-class bounds and critical obstruction for the full axisymmetric swirl source in Q4",
+      "status": "in_progress",
+      "branch": "research/NS-10-S5-swirl-source-energy-closure-20261206",
+      "base_sha": "d2d571b75bbfc21754ff69edfb760c91015f190b",
+      "related_prs": [828, 855],
+      "notes": "Claimed from latest main. Derive the exact 5D lifted source S=partial_z(F^2), energy-class L1 and L2_t W^{-1,5/4} bounds, a conditional heat-response L2_t L^{5/3} estimate, and the H1_5 scaling obstruction to closing the full L2 quotient-energy source pairing. Does not close the drift-coupled Q4 trajectory bound or moving-core boundary debt."
+    },
+    {
       "id": "NS-15",
       "priority": "P0",
       "title": "Audit DSS logarithmic-time normalization and phase-uniformity step",
