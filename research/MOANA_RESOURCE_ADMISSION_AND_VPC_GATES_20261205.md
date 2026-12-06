@@ -118,3 +118,42 @@ Consequently:
 - A numerical result cannot be promoted to a theorem without its stated proof/certificate obligations.
 
 **Deployment status:** proposal only. Do not enable worker dispatch until the acceptance tests and live identity/route evidence pass.
+
+## 10. Live fleet revalidation (2026-12-06 07:14 UTC)
+
+This is a fresh read-only observation, not a worker admission receipt.
+
+### Identity and topology
+
+IMDSv2 identified:
+- X48 coordinator candidate: i8g.48xlarge, us-east-2, AZ name us-east-2b.
+- Two actual X24 candidates: m8gd.24xlarge in us-east-2, AZ name us-east-2b. They share an AWS account and VPC with each other.
+- The X48 and the two X24 candidates are in different AWS accounts and different VPCs. The AZ name matches, but the physical AZ ID for the X48 was not verified; AZ-name equality across accounts is not proof of the same physical AZ.
+- Two other connected hosts are r8gd.16xlarge and i4g.16xlarge, not X24 workers. They must not be counted as the missing third and fourth X24 workers.
+
+The AWS CLI is unavailable on the X48 and X24 hosts, so authenticated route-table, peering, and control-plane evidence could not be obtained. The observed host route to an X24 address traverses a gateway; this is not proof of a private, non-metered VPC path. No bulk artifact transfer is authorized by this observation.
+
+### Resource gate observations
+
+| Host role | Observed resource state | Admission |
+|---|---|---|
+| X48 i8g.48xlarge | 192 visible CPUs; load average 136.48 at the initial sample; CPU PSI low; IO PSI full 5.5%; /srv/x48 filesystem 91% used | HOLD / PAUSE |
+| X24 candidate A | root filesystem 96% used with 1.5 GiB free; IO PSI full 57.25% | PAUSE |
+| X24 candidate B | home filesystem 100% used with 2.6 GiB free; IO PSI full 38.81% | PAUSE |
+| r8gd.16xlarge | root and home filesystems 100% used, about 113 MiB free | NOT A WORKER |
+| i4g.16xlarge | home filesystem 100% used; root 95% used | NOT A WORKER |
+
+The X48 also had approximately 978 GiB MemAvailable, but healthy memory does not override the IO and disk gates. Existing processes were not interrupted and no scratch was deleted.
+
+### Fail-closed interpretation
+
+The admission column in the policy table is a strict healthy band, not a soft preference. A value between the admit and pause thresholds is HOLD: do not admit a new task. A pause threshold, missing identity, missing route proof, missing lease, or missing artifact budget blocks dispatch. Resume only after all admission signals are healthy for three consecutive samples.
+
+### Current disposition
+
+- Zero of the four requested X24 worker slots are admitted by this observation: only two X24-class hosts are currently visible, and both fail IO/disk admission.
+- X48 remains the integration/control-plane candidate but fails its current IO/disk admission thresholds for new heavy work.
+- No Moana lease was issued, no subagent was dispatched, no new compute job was started, and no cross-VPC data was transferred.
+- Re-run IMDSv2 identity, physical AZ ID, AWS route-table/peering, disk, memory, CPU and PSI checks immediately before any future admission.
+
+This section records a temporary fleet state. It does not enable dispatch or change any runtime configuration.
