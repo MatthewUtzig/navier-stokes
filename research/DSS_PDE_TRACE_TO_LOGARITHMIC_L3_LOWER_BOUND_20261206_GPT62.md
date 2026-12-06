@@ -82,3 +82,11 @@ This result identifies a necessary far-field critical-norm cost for every nonzer
 It does **not** automatically transfer this divergence to a localized physical solution on a fixed domain. Such a transfer requires a separate matching argument on the expanding similarity region, with quantitative control of the outer cutoff, pressure, and time-dependent errors. Nor does divergence of a profile norm by itself establish a finite-time singularity.
 
 The next decisive task is to reconcile this trace-law consequence with the precise function spaces and physical-domain matching used by the Alpöge–Buckmaster construction.
+
+## 6. Elementary proof of the logarithm surrogate
+
+For `Q > 1`, define `h(Q) = log(Q) - 2(Q-1)/(Q+1)`. Then `h(1)=0` and
+
+`h'(Q) = (Q-1)^2 / (Q (Q+1)^2) >= 0`.
+
+Therefore `log(Q) >= 2(Q-1)/(Q+1)` for every `Q >= 1`, with strict inequality for `Q > 1`. This supplies the analytic justification for the rational lower bound used by the checker.
