@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-06  
 **Status:** conditional functional-analytic improvement; not a profile-existence result, certificate verification, or blow-up proof.  
-**Follows:** PR #882 (Hilbert–Schmidt finite-rank approximation), PR #885 (Schatten-4 improvement), and the smooth-coefficient cutoff estimate in \`DSS_MONODROMY_L2_CUTOFF_RATE_20261206_GPT62.md\`.
+**Follows:** PR #882 (Hilbert–Schmidt finite-rank approximation), PR #885 (Schatten-4 improvement), and the smooth-coefficient cutoff estimate in `DSS_MONODROMY_L2_CUTOFF_RATE_20261206_GPT62.md`.
 
 ## 1. Main result
 
