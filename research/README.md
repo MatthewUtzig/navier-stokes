@@ -100,3 +100,9 @@
 
 - `DSS_MEAN_FREE_SPECTRAL_GAP_RECURRENCE_20261206.md` sharpens the fixed-cell approximate-recurrence lower bound using the mean-free torus spectral gap and the exact mean/fluctuation decomposition. The extra gain decays in late similarity time; this is conditional and does not bridge to an R³ DSS profile or prove blow-up.
 - Regression: `check_dss_mean_free_spectral_gap.py` uses exact rational arithmetic for strict gain, the zero-gap limit, and monotonicity.
+
+
+### 2026-12-06 physical slow-time interpretation of mean-free DSS contraction
+
+- `DSS_PHYSICAL_SLOW_TIME_CONTRACTION_20261206.md` removes the artificial similarity damping by setting `r=exp(s/2)q` and `theta=1-exp(-s)`. The mean-free spectral-gap gain is exactly ordinary viscous Poincare decay over the shrinking physical slow-time interval; the universal `exp(-T/2)` factor cancels. This is a coordinate/energy identity, not a blow-up result.
+- Regression: `check_dss_physical_slow_time_contraction.py` checks slow-time increments and exponent cancellation with exact rational arithmetic.
