@@ -1,9 +1,9 @@
 # NS-07-S18: exact S13-to-S15 source-budget transfer and optimized shadowing window
 
-**Date:** 2026-12-06  
-**Status:** conditional analytic theorem; evidence level R1 after exact-rational regression.  
-**Task:** NS-07-S18.  
-**Base:** \`2c5b6cc46e071f276ab1401b3d14e50ded672239\` (\`origin/main\`).  
+**Date:** 2026-12-06
+**Status:** conditional analytic theorem; evidence level R1 after exact-rational regression.
+**Task:** NS-07-S18.
+**Base:** \`4d38c867d1c0c8fee0984428f08df7a9e20571a7\` (\`origin/main\`).
 **Dependencies:** NS-07-S13, merged PR #952; NS-07-S14, open PR #956; NS-07-S15, open PR #1004 at head \`7073d80cf390265581f4740bf04e524afe6b0bfd\`.
 
 This contribution is deliberately separate from PR #1004. It does not rewrite that branch. It supplies the exact source-budget calculation needed to instantiate its one-sided compressive-strain relative-energy inequality from the already merged S13 residual bounds.
