@@ -201,6 +201,21 @@ class MoanaVPCManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(AdmissionError, "invalid resource_snapshot.cpu_psi"):
             self.validate(manifest)
 
+    def test_nonfinite_policy_and_snapshot_psi_values_are_rejected(self):
+        fields = [
+            ("resource_policy", "cpu_psi_avg10_max_pct"),
+            ("resource_policy", "io_psi_avg10_max_pct"),
+            ("resource_snapshot", "cpu_psi_avg10_pct"),
+            ("resource_snapshot", "io_psi_avg10_pct"),
+        ]
+        for section, key in fields:
+            for value in (float("nan"), float("inf"), float("-inf")):
+                with self.subTest(section=section, key=key, value=value):
+                    manifest = valid_manifest()
+                    manifest[section][key] = value
+                    with self.assertRaises(AdmissionError):
+                        self.validate(manifest)
+
     def test_non_utc_or_naive_time_is_rejected(self):
         manifest = valid_manifest()
         with self.assertRaisesRegex(AdmissionError, "now must be"):
