@@ -146,3 +146,9 @@
 - NS-10-S10-critical-scaling-drift-onset-20261206.md classifies the concentrated swirl family xi_epsilon = epsilon^(-alpha) Phi(x/epsilon). The physical Navier-Stokes critical exponent is alpha=2; the earlier S6 exponent alpha=3/2 has ||u_0||_3 = O(epsilon^(1/2)) and is small-data globally regular for sufficiently small epsilon at fixed viscosity.
 - For pure swirl, the exact initial meridional acceleration is P[(u_theta^2/r)e_r]; for an axially varying profile it is nonzero and has L2 size epsilon^(5/2-2 alpha). The first-order diffusive-time impulse relative to swirl L2 scales as epsilon^(2-alpha)/nu. At critical scaling neither this diagnostic nor the heat-only response gains smallness from epsilon. This is not a full-trajectory drift bound or a blow-up theorem.
 - Regression: check_ns10_s10_critical_scaling_drift_onset.py; seven exact-rational scaling tests pass in normal, -O, and -OO Python modes.
+
+
+### 2026-12-06 D19 first-jet full-sphere normalization
+
+- \`DSS_D19_FIRST_JET_FULL_SPHERE_NORMALIZATION_20261206_GPT62.md\` derives the normalized full-sphere projection for the first \((\ell,m)=(39,38)\) zero-frequency pressure channel, including the smooth pole factor, D19 half-turn parity, real/complex Fourier-pair conversion, and the screw-periodic boundary cancellation that equates the first-jet and stress-Hessian formulas. It explicitly separates a one-sided complex model coefficient from the real-sine coefficient of the complete invariant source.
+- Regression: \`check_dss_d19_first_jet_full_sphere_normalization_20261206.py\` verifies 16 exact beta moments, the recurrence, full-versus-northern hemisphere normalization, polynomial projections, Fourier-pair conversion, D19 parity, and homogeneous boundary/radial exponents. It does not evaluate the unpublished profile certificate or prove blow-up.
