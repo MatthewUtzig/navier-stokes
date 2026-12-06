@@ -785,3 +785,9 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 
 - `research/DSS_DOT_H1_ENDPOINT_L3_TRANSFER_THRESHOLD_20261206.md` derives the sharp \\(\\kappa\\geq1/4\\) threshold for transferring profile \\(L^3\\) growth to the exact solution on expanding similarity annuli from similarity \\(\\dot H^1\\) convergence. It constructs a smooth divergence-free intermediate-scale family showing that every \\(0<\\kappa<1/4\\) can still permit physical \\(L^3\\) error growth, even with bounded physical \\(L^2\\) error. This is a norm-topology sharpness result, not a PDE counterexample or a refutation of Theorem 1.1.
 - `research/check_dss_dot_h1_endpoint_l3_transfer.py` verifies the scaling exponents and threshold with exact rational arithmetic; it does not verify the PDE or the profile certificate.
+
+
+## Explicit radial-homotopy solenoidal cutoff — 2026-12-06
+
+- [Explicit radial-homotopy solenoidal cutoff](NS07_RADIAL_HOMOTOPY_SOLENOIDAL_CUTOFF_20261206_GPT62.md) gives a closed-form Poincare-homotopy vector potential for smooth divergence-free 1/r DSS tails. It yields exact agreement on the inner ball, an O(R^-1/2) homogeneous-H1 error, O(R) kinetic energy, and conditional local pressure/heat-tail estimates. This is an alternative to the annular Bogovskii correction; it does not establish profile existence, the moving-cutoff time derivative, nonlinear stability, or blow-up.
+- Regression: `test_ns07_radial_homotopy_cutoff_20261206.py` (four tests: quadrature, scalar bounds, small-radius limits, and a polynomial curl identity).
