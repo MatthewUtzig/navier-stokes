@@ -761,6 +761,11 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - This complements merged PR #737's measure-valued endpoint extremizer and merged PR #749's bounded-rate approximation for \(0<D<m_0\). It does not prove fixed-cap optimality or the missing Q5 Navier–Stokes observable/debt inequality.
 
 
+- [Pressure-aware DSS cutoff commutator](DSS_PRESSURE_CUTOFF_COMMUTATOR_20261206.md) — exact localized Stokes equation including pressure-cutoff and divergence defects; companion exact-rational polynomial regression checker.
+- [Bogovskii localization regularity audit](DSS_BOGOVSKII_LOCALIZATION_REGULARITY_AUDIT_20261206.md) — exact solenoidal correction and explicit derivative costs in its evolution equation.
+- [Gauge-normalized pressure cutoff](DSS_GAUGE_NORMALIZED_PRESSURE_TAIL_20261206.md) — removes arbitrary pressure constants and isolates the global nonlinear-tensor or exterior harmonic-tail estimate needed to bound the annular pressure commutator.
+- [DSS error-product criticality audit](DSS_ERROR_PRODUCT_CRITICALITY_20261206.md) — separates controlled profile/error cross terms from the quadratic error self-interaction and identifies the H¹ circularity in a global L^{3/2} pressure route.
+
 ## Homogeneous-H1 heat decomposition and DSS graph-norm closure
 
 - [Homogeneous-H1 heat uniqueness and DSS graph-norm closure](HOMOGENEOUS_H1_HEAT_UNIQUENESS_DSS_GRAPH_NORM_CLOSURE_20261205.md) proves a conditional heat/Duhamel decomposition in \(C_t\dot H^1\) without assuming the similarity slice is in \(L^2\). It uses spatial heat regularization and a homogeneous-gradient energy identity to prove uniqueness, then derives an explicit \(Z_3=\|\mathcal TW\|_{L^3_sL^2_y}\) bound from the one-period weak-profile constants. The shifted physical-time normalization gives the factor \(e^{P/2}\) in the nonlinear forcing estimate. The resulting \(L^3_sL^2_y\) Laplacian bound controls the strain-excess second moment under the existing Sobolev closure; it does not bound the full untruncated strain moment.
