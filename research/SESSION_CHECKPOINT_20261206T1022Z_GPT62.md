@@ -17,9 +17,9 @@ All four are conditional analytical or proof-audit results, not independent cert
 
 ## Active research candidate
 
-- [#997](https://github.com/MatthewUtzig/navier-stokes/pull/997) is a draft: derive a nonzero log-radial \(r^{-1}\) leading coefficient from the backward DSS profile PDE, then use the shellwise obstruction.
-- The characteristic calculation is explicit: for \(Z(s,\rho,\omega)=e^\rho W(s,e^\rho\omega)\), the profile PDE gives \((\partial_s+\frac12\partial_\rho)Z=e^\rho G\). If \(G=O(e^{-3\rho})\), integration along characteristics yields \(W=r^{-1}A(\log r-s/2,\omega)+O(r^{-3})\).
-- The remaining proof gate is the suitable-solution extension and ESS endpoint argument used to rule out \(A\equiv0\). Keep #997 draft until independently reviewed and, ideally, formalized.
+- [#997](https://github.com/MatthewUtzig/navier-stokes/pull/997) merged as 19ae8ebd77146de9d52d0c5a1ed3b0c7ff041ed8: the backward DSS profile PDE yields a nonzero log-radial r^-1 leading coefficient with O(r^-3) remainder, and the shellwise obstruction gives a uniform positive L3 mass per distant shell.
+- The characteristic calculation is explicit: for Z(s,rho,omega)=e^rho W(s,e^rho omega), the profile PDE gives (partial_s + (1/2)partial_rho)Z=e^rho G. If G=O(e^-3rho), integration along characteristics yields W=r^-1 A(log r-s/2,omega)+O(r^-3).
+- The nonvanishing argument uses the finite-energy suitable zero extension in the A=0 case and ESS endpoint regularity, contradicting the profile's uniform gradient lower bound. The result remains conditional on the profile hypotheses and canonical pressure bound; it does not instantiate the numerical certificate.
 
 ## Alpöge–Buckmaster certificate verification
 
@@ -32,7 +32,7 @@ Pinned upstream clone:
 - The published digest 3f7a335b84b6c7631742cacc5343dfcd11cf72f5221ff79b2b9268790b4b22c5 was not found among files in the inspected public clone, nor in repository-wide GitHub code search.
 - The current Clopen registry entry says the certificate will be released soon and records no verification run for this version.
 
-A pinned lake build is running on ip-10-74-16-152 with output at /home/ubuntu/tmp-lean-bootstrap/lean-build.log. At this checkpoint it had built 9,033 of 10,987 targets; this is **in progress**, not a successful completed build. The Lean build is capped to two CPUs because the host was heavily loaded. Root filesystem is full; build and toolchain artifacts are under /home, which had 238 GiB free at the checkpoint.
+A pinned lake build is running on ip-10-74-16-152 with output at /home/ubuntu/tmp-lean-bootstrap/lean-build.log. At this checkpoint it had built 9,043 of 10,987 targets; this is **in progress**, not a successful completed build. The Lean build is capped to two CPUs because the host was heavily loaded. Root filesystem is full; build and toolchain artifacts are under /home, which had 238 GiB free at the checkpoint.
 
 ## Moana fleet and resource controls
 
