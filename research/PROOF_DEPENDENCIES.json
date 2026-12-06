@@ -586,6 +586,58 @@
           "actual_PDE_blowup"
         ]
       ]
+    },
+    {
+      "id": "Q4-axisymmetric-swirl",
+      "priority": "P1",
+      "nodes": [
+        {
+          "id": "five_dimensional_swirl_lift",
+          "status": "derived_R1"
+        },
+        {
+          "id": "zero_drift_heat_source_transfer",
+          "status": "merged_R1_PR897"
+        },
+        {
+          "id": "Gaussian_heat_response_explicit_Lorentz_bound",
+          "status": "in_review_R1_PR946"
+        },
+        {
+          "id": "full_drift_shear_commutator_bound",
+          "status": "unproved"
+        },
+        {
+          "id": "same_trajectory_critical_source_control",
+          "status": "unproved"
+        },
+        {
+          "id": "actual_unforced_finite_time_blowup",
+          "status": "unproved"
+        }
+      ],
+      "edges": [
+        [
+          "five_dimensional_swirl_lift",
+          "zero_drift_heat_source_transfer"
+        ],
+        [
+          "zero_drift_heat_source_transfer",
+          "Gaussian_heat_response_explicit_Lorentz_bound"
+        ],
+        [
+          "zero_drift_heat_source_transfer",
+          "full_drift_shear_commutator_bound"
+        ],
+        [
+          "full_drift_shear_commutator_bound",
+          "same_trajectory_critical_source_control"
+        ],
+        [
+          "same_trajectory_critical_source_control",
+          "actual_unforced_finite_time_blowup"
+        ]
+      ]
     }
   ],
   "acceptance_rule": "A route is complete only when all nodes are proved for the same actual PDE solution and the end-to-end argument is independently reproduced."
