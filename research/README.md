@@ -778,3 +778,11 @@ See `research/B41_RANK_BOUND_GENERALIZATION_20261205.md`.
 - `check_dss_c19_resonant_forcing_split_20261206.py` checks the resonance lattice and the two-channel mode-energy inequality using exact integer and rational arithmetic.
 
 - [Weighted-L2 DSS zero-phase cutoff audit](DSS_PROFILE_WEIGHTED_L2_CUTOFF_AUDIT_20261206.md) — NS-04-S4: supplies explicit vanishing cutoff errors for the weighted velocity-energy uniqueness argument in merged PR #786 under the stated r^-1 velocity and r^-2 gradient envelopes. It removes the need for global second-derivative/time-derivative decay in that cutoff passage, conditional on canonical Riesz pressure; it does not prove the pressure normalization or construct a profile.
+
+
+## NS-28 — Distribution-weighted DSS Betchov fourth-moment gap (2026-12-06)
+
+- [Derivation](NS_DSS_DISTRIBUTION_WEIGHTED_BETCHOV_FOURTH_MOMENT_20261206.md) derives the exact eigenvalue-ratio envelope and a profile-dependent fourth-moment necessary condition, including the universal coefficient \(39/4\).
+- [Validation record](NS_DSS_DISTRIBUTION_WEIGHTED_BETCHOV_FOURTH_MOMENT_VALIDATION_20261206.md) records the exact-rational regression and its evidence limits.
+- [Exact-rational checker](test_dss_distribution_weighted_betchov_20261206.py) checks the scalar identities, monotonicity, endpoint values, and moment coefficients. Run with `python3 -B -W error research/test_dss_distribution_weighted_betchov_20261206.py`.
+- Evidence level: R1 conditional analytic result. This is a screening inequality, not a nonzero-profile construction, certificate verification, or finite-time blow-up proof.

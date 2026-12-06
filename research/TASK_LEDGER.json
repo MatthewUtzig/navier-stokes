@@ -314,6 +314,22 @@
         793
       ],
       "notes": "Independent cutoff audit for merged PR 786. Shows that smoothness, the uniform |W|<=C0(1+|y|)^-1 and |grad W|<=C1(1+|y|)^-2 envelopes, and canonical A2-weighted Riesz pressure suffice for the weighted velocity-energy cutoff passage, with explicit R^-1, R^-2, R^-3 boundary errors. This closes the spatial cutoff passage only; canonical pressure normalization and the existence of a nonzero profile remain open. Validation: six new exact-rational cutoff tests and five merged-PR-786 algebra tests pass; the standalone checker, JSON parse, and git diff --check pass."
+    },
+    {
+      "id": "NS-28",
+      "priority": "P1",
+      "title": "Distribution-weighted DSS Betchov fourth-moment gap",
+      "status": "in_progress_review",
+      "description": "Derive the exact eigenvalue-ratio envelope kappa(r), integrate it against positive-Betchov strain mass, and obtain a profile-dependent fourth-moment necessary condition for DSS profile screening.",
+      "dependencies": [
+        "NS-04",
+        "NS-16"
+      ],
+      "owner": "master-chat",
+      "branch": "research/ns28-dss-betchov-fourth-moment-20261206-mainline",
+      "base_sha": "f169a57d062d6e8f0c33e6e76f6165476860368c",
+      "created_utc": "2026-12-06T01:11:54Z",
+      "notes": "R1 conditional analytic result. The global corollary is M4 >= (39/4) Q^2/B; the new profile-dependent form retains K. Exact rational algebra checks are included. Does not construct a nonzero DSS profile or prove finite-time blow-up."
     }
   ],
   "evidence_levels": [
