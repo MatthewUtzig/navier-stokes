@@ -51,6 +51,13 @@ Choose \(r_n\downarrow r_*(k)\). The zeros \(\eta_{r_n}\) lie in a bounded subse
   \[
   r_*(k)=\frac{b+\sqrt{b^2+4ac}}{2a}\,\|k\|.
   \]
+- **General residual envelope:** the defining quadratic gives
+  \[
+  \max\!\left\{\frac{b}{a}\|k\|,\sqrt{\frac{\varepsilon_k}{a}}\right\}
+  \le r_*(k)
+  \le \frac{b}{a}\|k\|+\sqrt{\frac{\varepsilon_k}{a}}.
+  \]
+  Consequently, \(\varepsilon_k=O(\|k\|^2)\) preserves an \(O(\|k\|)\) correction. If \(b>0\) and \(\varepsilon_k=o(\|k\|^2)\), then \(r_*(k)/\|k\|\to b/a\).
 - **Near-identity map:** if \(F(k,\eta)=\eta+G(k,\eta)\) and
   \(\|G(k,\eta)\|\le C(\|k\|+\|\eta\|^2)\), then on a domain with \(\delta\le1/(2C)\) one may take \(a=1/2\), \(b=C\), and \(\varepsilon_k=0\), giving \(\|\eta_k\|\le2C\|k\|\).
 

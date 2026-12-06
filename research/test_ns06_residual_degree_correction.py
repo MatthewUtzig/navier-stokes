@@ -38,6 +38,15 @@ class ResidualDegreeCorrectionTests(unittest.TestCase):
         self.assertEqual(residual_radius(a, b, k, eps), F(1, 2))
         self.assertEqual(boundary_margin(a, b, k, eps, F(9, 16)), F(13, 256))
 
+    def test_general_residual_envelope(self):
+        a, b, k, eps = F(1), F(1), F(3, 5), F(4, 25)
+        r = residual_radius(a, b, k, eps)
+        self.assertEqual(r, F(4, 5))
+        lower = max(b * k / a, rational_sqrt(eps / a))
+        upper = b * k / a + rational_sqrt(eps / a)
+        self.assertLessEqual(lower, r)
+        self.assertLessEqual(r, upper)
+
     def test_non_square_discriminant_is_not_rounded(self):
         self.assertIsNone(rational_sqrt(F(5, 16)))
         self.assertIsNone(residual_radius(F(1), F(1), F(1, 4), F(1, 16)))
