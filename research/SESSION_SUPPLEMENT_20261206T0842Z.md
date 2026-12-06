@@ -73,3 +73,8 @@ The X24-152 observer (PID 4174911) was still running at elapsed 47 minutes, with
 ## 09:21 UTC resource-guard checkpoint
 
 The X24-152 low-impact observer (PID 4174911) reached 55 minutes with 12 of 13 planned samples recorded. All recorded samples remain dispatch_admissible=false. The final sample and process completion marker are still pending; the one-hour observation is not yet complete.
+
+
+## 09:26 UTC one-hour boundary
+
+The planned 60-minute observation window (started 08:26:09 UTC) has elapsed. The last visible process check was at 59 minutes with 13 planned samples in the log. A final completion-marker/exit-status confirmation was attempted, but the remote result was not available in this session. Accordingly, the observer is recorded as having reached its one-hour boundary, but its successful monitor_completed marker is not certified here. No worker dispatch was enabled.
