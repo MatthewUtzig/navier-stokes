@@ -62,16 +62,16 @@ a_\beta(r)=-\frac14+\frac{\beta}{2}\frac{r^2}{1+r^2}.
 Choose
 \[
 \boxed{
-\max\!\left(-\frac32,\frac12-\delta\right)<\beta<\frac12.
+\max\!\left(\frac12,\frac12-\delta\right)<\beta<\frac32.
 }
 \tag{3.2}
 \]
 This interval is nonempty for every \(\delta>0\). Then:
 - \(\rho_\beta|\mathcal R|^2\) is integrable at infinity;
 - \(\rho_\beta\) is an \(A_2\) weight, so the weighted pressure estimate remains available;
-- the asymptotic similarity-drift coefficient is strictly negative:
+- the asymptotic similarity-drift coefficient is strictly positive and therefore dissipative in the energy identity:
 \[
-a_\beta(\infty)=\frac{2\beta-1}{4}<0.
+a_\beta(\infty)=\frac{2\beta-1}{4}>0.
 \]
 
 For example, if \(0<\delta<1\), choosing \(\beta=1/2-\delta/2\) gives residual energy decay \(r^{-1-\delta}\) in the radial integrand and drift coefficient \(-\delta/4\).
