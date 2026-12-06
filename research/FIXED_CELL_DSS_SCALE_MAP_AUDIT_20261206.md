@@ -29,3 +29,19 @@ For signed-permutation R, integer scale factors c>=2 are examples, with S=2 log(
 For general c R^{-1}, the map need not descend to the unit torus; the simple covering-map norm identity is unavailable. The result applies only if the candidate supplies the exact expanding-lattice DSS relation and the same fixed-cell field obeys the energy identity without forcing, flux, or defect terms. It must not be transferred to an R3 profile or a periodic physical solution without deriving the coordinate/lattice correspondence.
 
 The companion checker tests exact rational signed-permutation examples and determinant/lattice conditions. Such tests verify algebra only, not the PDE hypotheses or any candidate certificate.
+
+
+## 6. Rational lattice maps: extension beyond integer matrices
+
+The integer condition can be weakened. Suppose A is any nonsingular matrix with rational entries. Since both Z^3 and A Z^3 are commensurable full-rank lattices, their sum Lambda=Z^3+A Z^3 is a full-rank lattice. Periodicity of q(s,.) under Z^3 and the recurrence identity imply periodicity under A Z^3, hence under Lambda. Write m=[Lambda:Z^3] and n=[Lambda:A Z^3]. For f=|q(s,.)|^2, integration over fundamental domains gives
+
+    integral_[0,1)^3 f = m integral_FLambda f,
+    integral_A[0,1)^3 f = n integral_FLambda f.
+
+The covolume identity gives n=|det A| m. A change of variables therefore yields
+
+    integral_[0,1)^3 f(Az) dz
+      = |det A|^{-1} integral_A[0,1)^3 f
+      = integral_[0,1)^3 f.
+
+Thus the same energy-contraction contradiction holds for every nonsingular rational A=cR^{-1}, not merely integer A. The integer case is the special case Lambda=Z^3. This extension still requires rational entries; no conclusion is asserted for an incommensurable/irrational lattice pair.
