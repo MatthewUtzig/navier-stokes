@@ -113,3 +113,36 @@ PR status is time-sensitive; inspect live GitHub state before relying on this li
 - The earlier PR #969 was not merged: its tree differed from current `main` by 67 paths, including unrelated deletions in research and Moana files. The replacement branch intentionally carries only the S9 note, checker, task-ledger entry, README entry, and Q4 dependency node/edges.
 - Current fleet admission remains HOLD: only two connected 96-vCPU X24 candidates match the expected worker size; both need storage/runtime reconciliation, the other connected candidates are 64-vCPU and/or in a separate VPC, and the live Moana advisory returned `invalid_capture`. No worker dispatch or cross-VPC payload transfer was performed.
 - Mainline replacement PR #1008 is open from `research/NS-10-S9-mainline-20261206`; exact head `aeea751b1cddf9b47768a6704a3276636e3ad62f`. The oversized PR #969 remains unmerged and is superseded.
+
+
+## 2026-12-06 addendum — NS-10 critical scaling and fleet safety
+
+Canonical repository: MatthewUtzig/navier-stokes. Fresh remote main at branch creation: 7813cc6a6f59b237058f2d4eca770ae9791e4200.
+
+### Mathematical improvement NS-10-S10
+
+Created NS-10-S10-critical-scaling-drift-onset-20261206.md and its exact-rational regression checker. The S6 alpha=3/2 concentration family is subcritical in physical L3 (O(epsilon^(1/2))) and hence small-data globally regular for sufficiently small epsilon at fixed viscosity. The critical alpha=2 family preserves L3 and H^(1/2), has energy O(epsilon), and its zero-drift heat response and initial meridional-drift impulse are concentration-invariant. The exact initial acceleration identity is partial_t u_mer(0)=P[(u_theta^2/r)e_r]. The first-order impulse is explicitly not a bound on the actual drift at diffusive time.
+
+Seven exact-rational regression tests passed in normal, optimized, and -OO Python modes. The task ledger, Q4 dependency graph, claim status, proof gaps, research index, and bibliography were updated.
+
+### Merged Q4 work reconciled
+
+- PR #866 (NS-10-S5) merged at a44011b158f8108c2e63bfd3e06d8a7cf617d38f on 2026-12-06 07:07:38 UTC.
+- PR #946 (NS-10-S6-G) merged at 38adf89cdbf6f95399c077a09848924b0c90adf8 on 2026-12-06 10:55:11 UTC.
+- PR #1008 (NS-10-S9) merged at fe95796cda7360a0c26055c523b8f2eb9a1f5d17 on 2026-12-06 11:34:59 UTC.
+
+### Remaining Q4 proof gap
+
+The next target is a same-trajectory, critical-scale estimate for the actual lifted drift commutator (partial_z V) dot grad_5(xi^2), with viscosity or PDE-specific cancellation. No unforced blow-up theorem has been proved by this work.
+
+### Fleet admission status
+
+X48 is the coordinator. The four connected X24 hosts were inspected read-only. At the check time, X24-1 had severe I/O pressure and a nearly full home filesystem; X24-2 and X24-3 had exhausted root/shared-memory capacity; X24-4 had active CPU-intensive research. Existing jobs were left untouched. Current Moana PR review also records different VPC identifiers for the X48 and X24 groups and lacks a signed private-route attestation. No worker job or cross-host artifact transfer was dispatched. Moana admission remains fail-closed pending signed worker identity, role, fenced lease, private-route attestation, and fresh mount-specific resource telemetry.
+
+## 2026-12-06 15:02 UTC — NS-10-S10 mainline publication
+
+- Reconciled the S10 checkpoint onto fresh canonical main `89cec206559694371a638bc6f4315a3e28ea7d07` in isolated worktree `ns10-s10-mainline-20261206`, preserving newer D19 and NS-07 entries.
+- PR #1072: https://github.com/MatthewUtzig/navier-stokes/pull/1072
+- Initial exact head: `90488d4128e1250dd291d7ddf5162b71d99e40d7`; task ledger records the PR and R1 evidence level.
+- Seven exact-rational scaling tests pass in normal, `-O`, and `-OO` Python modes; JSON validation and `git diff --check` pass. GitHub reported no configured checks and no reviews at this snapshot.
+- Result remains R1: exact scaling and initial-acceleration identity only. The first-order impulse is not a full-trajectory drift estimate and no blow-up theorem follows.

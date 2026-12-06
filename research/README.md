@@ -139,3 +139,10 @@
 
 - NS07_ONE_SIDED_COMPRESSIVE_STRAIN_SHADOWING_20261206_GPT62.md replaces the full-gradient perturbation-growth coefficient by the one-sided compressive strain, proves the sharp trace-free factor, and derives a finite-q receiver for q>3/2. The q=2 specialization uses finite enstrophy; the critical q=3/2 endpoint requires smallness. The physical-energy identities include the exact T^(1/2) factor. This remains conditional and does not establish a profile-specific compression budget or blow-up.
 - Regression: check_ns07_one_sided_strain_shadowing_20261206.py; 5,000 rational matrix/vector samples, 40,401 trace-free eigenvalue triples, finite-q interpolation/Young exponents, and the q=2 equality witness pass in normal, -O, and -OO modes.
+
+
+### 2026-12-06 NS-10-S10 critical scaling and induced meridional drift
+
+- NS-10-S10-critical-scaling-drift-onset-20261206.md classifies the concentrated swirl family xi_epsilon = epsilon^(-alpha) Phi(x/epsilon). The physical Navier-Stokes critical exponent is alpha=2; the earlier S6 exponent alpha=3/2 has ||u_0||_3 = O(epsilon^(1/2)) and is small-data globally regular for sufficiently small epsilon at fixed viscosity.
+- For pure swirl, the exact initial meridional acceleration is P[(u_theta^2/r)e_r]; for an axially varying profile it is nonzero and has L2 size epsilon^(5/2-2 alpha). The first-order diffusive-time impulse relative to swirl L2 scales as epsilon^(2-alpha)/nu. At critical scaling neither this diagnostic nor the heat-only response gains smallness from epsilon. This is not a full-trajectory drift bound or a blow-up theorem.
+- Regression: check_ns10_s10_critical_scaling_drift_onset.py; seven exact-rational scaling tests pass in normal, -O, and -OO Python modes.

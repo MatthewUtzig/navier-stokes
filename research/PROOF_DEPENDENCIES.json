@@ -601,7 +601,7 @@
         },
         {
           "id": "Gaussian_heat_response_explicit_Lorentz_bound",
-          "status": "in_review_R1_PR946"
+          "status": "merged_R1_PR946"
         },
         {
           "id": "full_drift_shear_commutator_bound",
@@ -617,6 +617,18 @@
         },
         {
           "id": "axisymmetric_lifted_divergence_only_commutator_obstruction",
+          "status": "merged_R1_PR1008"
+        },
+        {
+          "id": "critical_swirl_scaling_and_drift_onset",
+          "status": "derived_R1"
+        },
+        {
+          "id": "small_L3_data_global_regularity",
+          "status": "established"
+        },
+        {
+          "id": "subcritical_swirl_family_small_data_globality",
           "status": "derived_R1"
         }
       ],
@@ -648,6 +660,30 @@
         [
           "axisymmetric_lifted_divergence_only_commutator_obstruction",
           "full_drift_shear_commutator_bound"
+        ],
+        [
+          "five_dimensional_swirl_lift",
+          "critical_swirl_scaling_and_drift_onset"
+        ],
+        [
+          "zero_drift_heat_source_transfer",
+          "critical_swirl_scaling_and_drift_onset"
+        ],
+        [
+          "critical_swirl_scaling_and_drift_onset",
+          "subcritical_swirl_family_small_data_globality"
+        ],
+        [
+          "small_L3_data_global_regularity",
+          "subcritical_swirl_family_small_data_globality"
+        ],
+        [
+          "critical_swirl_scaling_and_drift_onset",
+          "full_drift_shear_commutator_bound"
+        ],
+        [
+          "critical_swirl_scaling_and_drift_onset",
+          "same_trajectory_critical_source_control"
         ]
       ]
     },

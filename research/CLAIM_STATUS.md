@@ -48,3 +48,16 @@ Companion files: \`DSS_D19_STRESS_MULTIPOLE_SPECTRAL_TAIL_BOUND_20261205.md\` an
 **Established exact model result:** a D19/Floquet-compatible divergence-free poloidal pair at radial orders 9 and 10 gives a nonzero degree-40-by-degree-3 stress-Hessian interaction, while the degree-40-by-degree-1 interaction vanishes. The complete vector contraction is nonzero, and the high-tail contribution paired with the full second field is exactly the nonzero degree-3 partner term. Hence the uniform degree-37 angular partner shift cannot be reduced to 36 from incompressibility and these symmetries alone.
 
 **Classification:** exact model-field sharpness witness. It does not establish that the actual profile has the witness coefficients, determine the actual order-19 coefficient, or prove profile existence or blow-up.
+
+
+## 2026-12-06 — NS-10-S10 critical scaling and induced drift
+
+**Established exact scaling:** for xi_(epsilon,alpha)=epsilon^(-alpha) Phi(x/epsilon), the physical swirl velocity L3 and homogeneous H^(1/2) norms scale as epsilon^(2-alpha); kinetic energy scales as epsilon^(5-2 alpha); the lifted quadratic-source L2 norm scales as epsilon^(3/2-2 alpha); and the zero-drift heat response in L1_t L^(5,1)_x scales as nu^(-2) epsilon^(4-2 alpha).
+
+**Established exact initial-time identity:** for pure swirl, the meridional acceleration is partial_t u_mer(0)=P[(u_theta^2/r)e_r]. For an axially varying profile its Leray projection is nonzero, with L2 scaling epsilon^(5/2-2 alpha). The first-order impulse over t_diff=epsilon^2/nu relative to the initial swirl L2 norm scales as nu^(-1) epsilon^(2-alpha).
+
+**Corollary:** the S6 exponent alpha=3/2 is subcritical in physical L3 and falls into the small-data global-regularity regime for sufficiently small epsilon at fixed viscosity. The Navier-Stokes critical exponent is alpha=2: L3 is invariant, energy is O(epsilon), and neither the heat response nor the initial-drift impulse becomes small solely by concentration.
+
+**Classification:** exact scaling and initial-acceleration results (R1). The diffusive-time impulse is a first-order Taylor diagnostic, not an estimate of the actual drift at t_diff. No full-trajectory commutator estimate, large-data singularity, or blow-up theorem follows. See NS-10-S10-critical-scaling-drift-onset-20261206.md.
+
+**Merged dependencies reconciled:** NS-10-S5 / PR #866, NS-10-S6-G / PR #946, and NS-10-S9 / PR #1008 are merged; the task ledger and Q4 proof graph now record their merge commits.
