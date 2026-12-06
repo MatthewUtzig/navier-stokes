@@ -52,6 +52,21 @@ assert Fraction(-2, 1) == -2
 assert Fraction(-1, 1) + Fraction(3, 1) == 2
 assert Fraction(2, 1) == 2
 
+# Concentration sequence q_lambda=lambda^(3/2) phi(lambda*r,lambda*z):
+# verify exact scaling exponents for lifted mass, Fisher, quartic,
+# 3D swirl energy/enstrophy, and the pressure dual.
+q_amplitude = Fraction(3, 2)
+measure_5d = Fraction(-5, 1)
+measure_3d = Fraction(-3, 1)
+u_amplitude = q_amplitude - 1
+pressure_amplitude = 2 * u_amplitude
+assert 2 * q_amplitude + measure_5d == -2
+assert 2 * (q_amplitude + 1) + measure_5d == 0
+assert 4 * q_amplitude + measure_5d == 1
+assert 2 * u_amplitude + measure_3d == -2
+assert 2 * q_amplitude + measure_3d == 0
+assert pressure_amplitude + 2 + 2 * q_amplitude + measure_5d == 1
+
 
 # Tiny exact polynomial algebra verifies invariance of tr(A^2) under
 # meridional reversal for the cylindrical gradient matrix.
@@ -124,6 +139,7 @@ assert sum_of_squares(omega_plus) == sum_of_squares(omega_minus)
 print("PASS: exact Gaussian moments and dilation coefficient")
 print("PASS: exact five-dimensional Fisher coefficient")
 print("PASS: mixed strain-swirl moment and pressure-dual coefficients")
+print("PASS: exact quartic concentration scaling exponents")
 print("PASS: polynomial pressure-Poisson source invariance")
 print("PASS: pointwise gradient and enstrophy density invariance")
 print("PASS: opposite signs of the two initial M2 derivatives")

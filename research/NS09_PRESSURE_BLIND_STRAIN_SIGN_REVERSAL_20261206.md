@@ -295,3 +295,55 @@ correlations that accompany the pressure dual. It is an exact
 trajectory identity, not a sign estimate: controlling the right-hand
 pressure pairing and the two mixed diffusion terms over time remains
 the next Q2 obligation.
+
+
+## 9. Five-dimensional quartic-source scaling obstruction
+
+The positive source \(\int_{\mathbb R^5}q^4\) in (5) cannot be bounded
+by the lifted \(L^2\) mass and Fisher information alone, even within
+smooth axisymmetric swirl fields. Choose nonzero
+\(\varphi\in C_c^\infty((1,2))\) and
+\(\chi\in C_c^\infty((-1,1))\), and set
+\[
+q_\lambda(r,z)=\lambda^{3/2}\varphi(\lambda r)\chi(\lambda z),
+\qquad
+u_\theta^\lambda=rq_\lambda,\qquad
+u_r^\lambda=u_z^\lambda=0.
+\]
+For every \(\lambda\ge1\), this is a smooth compactly supported
+divergence-free axisymmetric swirl field; its support stays away from
+the axis for each fixed \(\lambda\). With \(\rho=\lambda r\) and
+\(\zeta=\lambda z\), direct change of variables gives
+\[
+\|u^\lambda\|_{L^2(\mathbb R^3)}^2=C_E\lambda^{-2},
+\qquad
+\|\omega^\lambda\|_{L^2(\mathbb R^3)}^2=C_\omega,
+\]
+and
+\[
+\|q_\lambda\|_{L^2(\mathbb R^5)}^2=C_M\lambda^{-2},
+\qquad
+\|\nabla_5q_\lambda\|_{L^2(\mathbb R^5)}^2=C_F,
+\qquad
+\int_{\mathbb R^5}q_\lambda^4\,dY=C_4\lambda,
+\]
+where all constants are finite, and \(C_F,C_4>0\) for nonzero
+profiles. The enstrophy scaling follows from
+\[
+\omega_r^\lambda=-r\partial_zq_\lambda,\qquad
+\omega_z^\lambda=2q_\lambda+r\partial_rq_\lambda.
+\]
+A fixed disjoint smooth swirl background can be added if a positive
+lower bound on total kinetic energy is desired; it does not change
+the boundedness of energy/enstrophy or the divergence of the quartic
+moment.
+
+The associated pressure scales as
+\(p_\lambda(x)=\lambda p_1(\lambda x)\), because
+\(u^\lambda(x)=\lambda^{1/2}u^1(\lambda x)\). Hence the pressure dual
+\(\int_{\mathbb R^5}(p_{\lambda,r}/r)q_\lambda^2\,dY\) has the same
+\(\lambda\)-scaling as \(\int q_\lambda^4\). This does **not** show
+that their difference in (5) diverges: cancellation between the
+quartic and pressure terms remains possible and must be analyzed
+jointly. It does show that neither term can be closed separately by
+energy and enstrophy bounds.
