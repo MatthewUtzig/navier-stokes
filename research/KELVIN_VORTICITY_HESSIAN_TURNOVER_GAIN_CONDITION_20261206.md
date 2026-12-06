@@ -61,7 +61,7 @@ If a proposed mechanism requires a relative Kelvin-circulation change of at leas
 \]
 Thus bounded scale-local geometry and nondegenerate circulation force a definite vorticity-Hessian amplification. The condition is on the actual solution over the actual material-loop interval, not on an assigned sequence of amplitudes.
 
-## Smooth-data obstruction at small initial scales
+## Scale dependence and limitation
 
 For one fixed smooth initial datum, \(H_*\) is bounded on a sufficiently short compact time interval. If the characteristic velocity obeys the smooth-scale estimate \(U_R\asymp R\), then
 \[
