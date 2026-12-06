@@ -21,9 +21,16 @@ Assume smoothness, axis regularity, decay, and integrability sufficient for all 
 
 For \(p\ge2\), multiply (1) by \(|\xi|^{p-2}\xi\). The transport term is
 \[
+\begin{aligned}
 \int |\xi|^{p-2}\xi\,\operatorname{div}(V\xi)
-=\frac1p\int (\operatorname{div}V)|\xi|^p.
+&=\frac1p\int V\cdot\nabla |\xi|^p
+  +\int (\operatorname{div}V)|\xi|^p\\
+&=\left(1-\frac1p\right)
+  \int (\operatorname{div}V)|\xi|^p
+ =\frac{p-1}{p}\int (\operatorname{div}V)|\xi|^p.
+\end{aligned}
 \]
+The second equality uses integration by parts and vanishing boundary flux. This factor is essential for the general finite-\(p\) hierarchy (the \(p=2\) identity alone does not distinguish the competing coefficients).
 The diffusion term is
 \[
 \nu(p-1)\int |\xi|^{p-2}|\nabla\xi|^2
