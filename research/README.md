@@ -82,3 +82,9 @@
 - Regressions: test_ns_dss_vorticity_weak_h1_transfer_20261206.py (PASS: 1,024 exact spectral samples, twisted-period witness, and scaling checks) and test_ns_dss_fixed_shell_typei_20261206.py (PASS: 7 tests).
 - Status: conditional analytic corollary only. Independent review of the projected-tail estimate, ESS suitability passage, spectral decomposition, and tracking theorem remains required; the numerical certificate remains a separate gate.
 - Session handoff: SESSION_HANDOFF_20261206_DSS_WEAK_H1_GPT62.md.
+
+
+### 2026-12-06 variable-shell Lorentz obstruction for all finite real q
+
+- `VARIABLE_SHELL_LORENTZ_OBSTRUCTION_ALL_REAL_Q_20261206.md` extends the variable-volume shell argument from integer q to every finite real q>0, including 0<q<1. The explicit lower bound is N c^q (1-rho) min(1,3/q). It requires only a uniform multiplicative volume gap and a scale-invariant amplitude-volume lower bound; exact geometric self-similarity is unnecessary. The result remains conditional on verifying the whole-shell pointwise lower bound for an actual candidate profile or solution, and is not a blow-up theorem.
+- Regression: `check_variable_shell_lorentz_all_real_q_20261206.py` checks the Bernoulli-power bound and finite-shell coefficient using exact rational arithmetic for rational q>0 and rational 0<rho<1.
