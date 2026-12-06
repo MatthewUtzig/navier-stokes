@@ -121,6 +121,39 @@ def appendix_b_profile_bounds(
     return (B_lower, B_upper), (X_lower, X_upper)
 
 
+def appendix_b_required_Ca_squared_lower(
+    *,
+    nu_lower: Fraction,
+    delta: Fraction,
+    b_star: Fraction,
+    beta_norm: Fraction,
+    epsilon: Fraction,
+    w_star: Fraction,
+    bits: int = 192,
+    pi_terms: int = 48,
+) -> Fraction | None:
+    """Return a rigorous lower bound for C_a^2, or None outside the floor regime.
+
+    Combining X_*^2 <= (4*pi/3) C_a^2 with
+    X_*^2 >= 16*pi^2 F(nu, eta) cancels one common factor of pi:
+        C_a^2 >= 12*pi*F(nu, eta).
+    The certificate scalars give eta <= eta_upper, and F increases in nu
+    and decreases in eta, so 12*pi_lower*F_lower is a necessary lower bound.
+    """
+    nu_lower, epsilon, w_star = map(Fraction, (nu_lower, epsilon, w_star))
+    if nu_lower <= 0 or epsilon <= 0 or w_star <= 0:
+        raise ValueError("require nu_lower, epsilon, and w_star to be positive")
+    residual_upper = certificate_residual_upper(delta, b_star, beta_norm)
+    B_lower = 4 * epsilon * epsilon / w_star
+    sqrt_B_lower, _ = sqrt_bounds(B_lower, bits)
+    eta_upper = residual_upper / sqrt_B_lower
+    if eta_upper * eta_upper >= nu_lower:
+        return None
+    f_lower, _ = residual_floor_bounds(nu_lower, eta_upper, bits)
+    pi_lower, _ = pi_bounds(pi_terms)
+    return 12 * pi_lower * f_lower
+
+
 def evaluate_appendix_b_gate(
     *,
     nu: tuple[Fraction, Fraction],

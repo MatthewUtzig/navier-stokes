@@ -90,6 +90,26 @@ C_a\sqrt{\frac{4\pi_+}{3}}_+\right],
 \]
 where the subscript signs denote rational lower/upper square-root bounds. The helper appendix_b_profile_bounds implements this step. Together with the residual bridge, evaluate_appendix_b_gate now screens a candidate using only the certificate scalars \(\nu,\delta,b_*,|\beta^a|,\varepsilon,w_*,C_a\). A rejection is a genuine incompatibility among these necessary bounds; passing remains only a necessary-condition check.
 
+### A compact scalar compatibility inequality
+
+The two bounds on \(X_*^2\) share the same exact factor of \(\pi\), so it cancels before intervalization:
+\[
+\frac{4\pi C_a^2}{3}\ge16\pi^2F(\nu,\eta)
+\quad\Longrightarrow\quad
+C_a^2\ge12\pi F(\nu,\eta).
+\]
+The certificate scalars imply
+\[
+\eta\le\eta_+:=
+\frac{(\delta_++b_{*,+}\beta_+)\sqrt{w_*}}{2\varepsilon}.
+\]
+Using monotonicity of \(F\), every admissible certificate must therefore satisfy
+\[
+C_a^2\ge12\pi F(\nu_-,\eta_+),
+\qquad \eta_+^2<\nu_-.
+\]
+The helper appendix_b_required_Ca_squared_lower returns a rigorous rational lower bound for this required \(C_a^2\). If the supplied \(C_a^2\) is smaller, the scalar certificate conditions are mutually incompatible, without needing to evaluate the full B or X integrals.
+
 ## 3. Exact outward arithmetic
 
 For rational \(x\ge0\), the square-root routine returns dyadic \(L,U\) with
