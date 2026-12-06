@@ -49,3 +49,8 @@
 
 - `NS07_RADIAL_HOMOTOPY_GENERATOR_TIME_INTEGRABILITY_20261206_GPT62.md` integrates the NS-07-S7 moving-radius residual with (R(s)=R_p e^{s/2}), proving explicit (L^1_sL^2_y) and (L^2_sL^2_y) bounds. This controls the generator forcing budget only; it does not assert that the full nonlinear/viscous/pressure residual lies in the same evolution space.
 - Regression: `check_ns07_homotopy_generator_time_integrability_20261206.py`; exact-rational Laplace moments pass.
+
+### 2026-12-06 NS-07-S9 complete projected homotopy-cutoff residual
+
+- `NS07_RADIAL_HOMOTOPY_COMPLETE_PROJECTED_RESIDUAL_20261206_GPT62.md` combines the static homogeneous-H1 cutoff error, the moving similarity-generator L2 residual, the nonlinear stress tail in homogeneous-H-1, and the viscous truncation in homogeneous-H-1. The Leray-projected profile residual is bounded in the sum space L2 plus homogeneous-H-1 by B_all R^(-1/2)+D R^(-3/2)(1+log(R/r0)), hence is L1/L2 integrable in similarity time for R(s)=R_p e^(s/2). This is a complete conditional projected-profile residual estimate, not a stability or blow-up theorem.
+- Regression: `check_ns07_homotopy_complete_projected_residual_20261206.py`; exact-rational scaling and time-budget checks pass.
