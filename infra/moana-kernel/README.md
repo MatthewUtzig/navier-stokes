@@ -6,9 +6,9 @@ This directory contains an admission-only prototype. It is separate from the ins
 
 The latest read-only inventory does **not** establish four eligible X24 workers:
 
-- Two observed candidates are `m8gd.24xlarge` (96 vCPU).
-- Two other connected machines are 16xlarge auxiliary instances, not X24 workers.
-- The X48 coordinator and the two true X24 candidates are in different VPCs.
+- Two observed candidates expose 96 logical CPUs; exact EC2 instance types are not authenticated.
+- Two other connected machines expose 64 logical CPUs and are auxiliary, not X24 workers.
+- The X48 coordinator and the two 96-CPU candidates were observed in different private network ranges; VPC IDs and route tables are not verified.
 - No AWS route-table evidence establishes a same-VPC local route between the coordinator and those candidates.
 - Coordinator and worker identities are not authenticated to the current Moana fleet; dispatch and worker-claim authorization are disabled.
 
@@ -93,3 +93,7 @@ This permits later mathematics and physics modules without coupling domain solve
 7. Increase concurrency only after an explicit signed policy revision and clean telemetry.
 
 Until all admission conditions pass, no X24 compute is dispatched. This avoids guessing worker credentials, misclassifying auxiliary instances, or bypassing the installed scheduler.
+
+### Latest sanitized endpoint refresh (December 6, 2026, 09:53 UTC)
+
+The updated read-only observation is recorded in `FLEET_RECHECK_20261206T0953Z.md`. The X48 coordinator remains heavily loaded; the only healthy 96-logical-CPU research candidate now has limited root and home filesystem headroom and no verified dedicated scratch mount. The second 96-CPU candidate remains storage-constrained, two 64-CPU endpoints remain auxiliaries, and the fourth X24 is absent. The admission decision remains **BLOCKED**; no dispatch or cross-host transfer is authorized.
