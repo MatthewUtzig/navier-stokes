@@ -62,7 +62,8 @@ cryptographic trust.
 
 `worker_probe.py` is an M2 preparation utility for Linux worker candidates. It reads local procfs and filesystem metadata only and emits a JSON observation record containing load per vCPU, available memory, CPU/I/O PSI, D-state count, scratch free space, and the observed mountpoint/filesystem. It does not contact the network, read credentials, start subprocesses, create scheduler leases, or transfer artifacts.
 
-The output is explicitly `unattested_local_observation` and sets `admission_decision` to `not_authorized`. It deliberately omits canonical worker ID, registration, signed heartbeat, private-route/application-handshake, transfer-cost, persistent-mount attestation, active-job count, CPU-slot count, ABI, kernel-digest, and dispatch fields. The authenticated X48 control plane must independently verify and attach those facts; raw worker JSON must never be promoted directly into trusted admission booleans.
+The output is explicitly `unattested_local_observation` and sets `admission_decision` to `not_authorized`. It reports root and home
+filesystem occupancy separately from the scratch mount, so a full home volume cannot be hidden by a healthy scratch volume. It deliberately omits canonical worker ID, registration, signed heartbeat, private-route/application-handshake, transfer-cost, persistent-mount attestation, active-job count, CPU-slot count, ABI, kernel-digest, and dispatch fields. The authenticated X48 control plane must independently verify and attach those facts; raw worker JSON must never be promoted directly into trusted admission booleans.
 
 Example local invocation:
 
@@ -122,8 +123,7 @@ heartbeat, scratch, ABI, and kernel attestation fields must be populated only
 after trusted verification; never copy them or other attestation booleans from
 untrusted worker JSON.
 
-The example policy caps full I/O PSI avg10 at 5% and D-state processes at
-zero. Its roster is intentionally empty and unattested until the canonical
+The example policy caps full I/O PSI avg10 at 5%, D-state processes at zero, and both root and home filesystem occupancy at 85%. Its roster is intentionally empty and unattested until the canonical
 x24-coordinator board supplies the authoritative revision and worker identity
 mapping. The example keeps dispatch and operator approval false.
 
